@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Т3 — Счёт выборок и расстановок</title>
+<title>6. Предметы, стоящие подряд, склей в блок (новый)</title>
 <style>
   :root{
     --bg:#0d1117; --bg2:#131923; --ink:#e8eef6; --muted:#93a1b1; --dim:#5d6b7c;
@@ -91,6 +91,7 @@
 
   .frm{font:clamp(18px,1.7vw,22px)/1.6 var(--mono);color:var(--ink);margin:18px 0 0;
     padding-left:14px;border-left:2px solid var(--gold)}
+  .ascii.zam{display:none}
   .ascii{font:14.5px/1.55 var(--mono);color:var(--muted);background:var(--bg2);border-radius:10px;
     padding:16px 18px;margin:16px 0 0;overflow-x:auto}
 
@@ -179,6 +180,10 @@
   .cols2>.col>:first-child{margin-top:0}
   details.spoiler{background:var(--bg2);border-left:3px solid var(--muted);padding:12px 18px 14px} details.spoiler summary{cursor:pointer;color:var(--muted);font-weight:600} details.spoiler[open] summary{margin-bottom:8px}
   .card.box{background:var(--bg2);border-left:3px solid var(--muted);padding:14px 18px 16px} .card.box p,.card.box .frm{margin-top:10px} .card.box figure{background:transparent;padding:8px 0 0}
+  .card.priem{background:#10201a;border:1px solid #2f6b4a;border-left:4px solid var(--green);border-radius:12px;padding:14px 20px 18px}
+  .card.priem .tag{color:var(--green)} .card.priem .hook{font-size:clamp(20px,2.1vw,25px);line-height:1.3;font-weight:700;color:var(--green);margin-top:4px}
+  .card.priem p,.card.priem .frm{margin-top:10px} .card.priem .frm{border-left-color:var(--green)} .card.priem figure{background:transparent;padding:8px 0 0}
+  .card.priem.split~p.sec,.card.priem.split~p.sec b{color:var(--green)}
   @media (max-width:700px){.cols2{grid-template-columns:1fr}}
   .num{display:inline-flex;vertical-align:middle}
   ol.num{display:block}
@@ -316,11 +321,26 @@
 </aside>
 <main>
   
-  <h1>Т3 — Счёт выборок и расстановок</h1>
+  <h1>6. Предметы, стоящие подряд, склей в блок (новый)</h1>
   <p class="sub">Учебник Т3</p>
-<p class="st">Сколько способов выбрать, расставить или разложить объекты (людей, цвета, фишки, дни, числа); условия стоят на сами объекты, а не на клетки доски, цифры числа или уравнение на состав.</p>
-<p class="st"><small><b>Боевые задачи (17):</b> инт 2014 №3 · инт 2015 №3 · инт 2016 №3 · инт 2020 №5 · инт 2020 №6 · инт 2021 №6 · инт 2022 №3 · зон 2013 №3 · зон 2020 №5 · пров 2014 metro №3 · пров 2025 №3 — образец · рег 2014 №3 · рег 2019 №3 · нац 2014 №3 · нац 2018 II №6 · нац 2023 II №6 · нац 2024 II №6</small></p>
-<p class="st"><b>Образец решения:</b> <a href="../../idealnye_resheniya/faza1/05-t3-provincial-2025-3-parol-s-semerkoy.html">пров 2025 №3: Пароль из 4 символов</a></p>
+<p class="st"><a href="index.html">← оглавление учебника</a></p>
+<p class="st">Если в задаче предметы одного вида должны стоять подряд, склей их в один блок: сначала выбери порядок блоков, потом порядок предметов внутри каждого блока. Если два предмета из разных блоков тоже должны стоять рядом, они стоят на стыке этих блоков.</p>
+<p class="st"><small><b>Боевые задачи (4):</b> инт 2016 №3 · инт 2020 №5 · нац 2018 II №6 · нац 2023 II №6</small></p>
+<div class="card task st"><span class="tag">Условие</span><p>Ученики составляют программу школьного концерта из шести разных номеров, которые идут друг за другом, каждый ровно один раз:</p><ul class="st"><li>два танца: вальс и танго;</li><li>две песни: «Лето» и «Дождь»;</li><li>фокус;</li><li>стихотворение.</li></ul><p>Программу составляют так, чтобы:</p><ul class="st"><li>оба танца шли подряд, один сразу за другим;</li><li>обе песни шли подряд, одна сразу за другой.</li></ul><p>Сколькими способами можно составить программу концерта? Объясни, как ты их считал.</p></div>
+<details class="card spoiler st"><summary>Решение и ответ</summary><p class="st"><b>Способ</b> — порядок шести номеров по местам 1–6: на месте 1 первый номер концерта, на месте 6 последний.</p><div class="card priem split st"><span class="tag">Приём</span><p class="hook">Предметы, стоящие подряд, склей в блок</p><p class="st"><em>«оба танца шли подряд, один сразу за другим»</em> ⇒ вальс и танго занимают два соседних места: склеим два танца в один блок танцев.</p><p class="st"><em>«обе песни шли подряд, одна сразу за другой»</em> ⇒ «Лето» и «Дождь» склеим в один блок песен.</p><p class="st">Фокус и стихотворение условие ни с чем не связывает ⇒ каждый из них считаем блоком из одного номера.</p><p class="st">Значит, программа — это ряд из четырёх блоков: танцы, песни, фокус, стихотворение.</p><figure class='st'><svg viewBox='-1 0 158 27' role='img' aria-label='Программа из четырёх блоков' style='max-width:520px'><rect x='0' y='6' width='26' height='12' fill='none' stroke='#cfdae6' stroke-width='0.4'/><text x='13.0' y='13.4' fill='#cfdae6' font-size='4.2' text-anchor='middle'>фокус</text><text x='13.0' y='3.5' fill='#cfdae6' fill-opacity='0.6' font-size='3.4' text-anchor='middle'>1</text><rect x='26' y='6' width='26' height='12' fill='#f0a83c' fill-opacity='0.22'/><rect x='26' y='6' width='26' height='12' fill='none' stroke='#cfdae6' stroke-width='0.4'/><text x='39.0' y='13.4' fill='#cfdae6' font-size='4.2' text-anchor='middle'>вальс</text><text x='39.0' y='3.5' fill='#cfdae6' fill-opacity='0.6' font-size='3.4' text-anchor='middle'>2</text><rect x='52' y='6' width='26' height='12' fill='#f0a83c' fill-opacity='0.22'/><rect x='52' y='6' width='26' height='12' fill='none' stroke='#cfdae6' stroke-width='0.4'/><text x='65.0' y='13.4' fill='#cfdae6' font-size='4.2' text-anchor='middle'>танго</text><text x='65.0' y='3.5' fill='#cfdae6' fill-opacity='0.6' font-size='3.4' text-anchor='middle'>3</text><rect x='78' y='6' width='26' height='12' fill='none' stroke='#cfdae6' stroke-width='0.4'/><text x='91.0' y='13.4' fill='#cfdae6' font-size='3.4' text-anchor='middle'>стихотворение</text><text x='91.0' y='3.5' fill='#cfdae6' fill-opacity='0.6' font-size='3.4' text-anchor='middle'>4</text><rect x='104' y='6' width='26' height='12' fill='#5ba8f5' fill-opacity='0.22'/><rect x='104' y='6' width='26' height='12' fill='none' stroke='#cfdae6' stroke-width='0.4'/><text x='117.0' y='13.4' fill='#cfdae6' font-size='4.2' text-anchor='middle'>«Дождь»</text><text x='117.0' y='3.5' fill='#cfdae6' fill-opacity='0.6' font-size='3.4' text-anchor='middle'>5</text><rect x='130' y='6' width='26' height='12' fill='#5ba8f5' fill-opacity='0.22'/><rect x='130' y='6' width='26' height='12' fill='none' stroke='#cfdae6' stroke-width='0.4'/><text x='143.0' y='13.4' fill='#cfdae6' font-size='4.2' text-anchor='middle'>«Лето»</text><text x='143.0' y='3.5' fill='#cfdae6' fill-opacity='0.6' font-size='3.4' text-anchor='middle'>6</text><rect x='0.8' y='6.8' width='24.4' height='10.4' fill='none' stroke='#cfdae6' stroke-width='1' rx='1.5'/><rect x='26.8' y='6.8' width='50.4' height='10.4' fill='none' stroke='#f0a83c' stroke-width='1' rx='1.5'/><text x='52.0' y='23.5' fill='#f0a83c' font-size='3.6' text-anchor='middle' font-weight='700'>танцы</text><rect x='78.8' y='6.8' width='24.4' height='10.4' fill='none' stroke='#cfdae6' stroke-width='1' rx='1.5'/><rect x='104.8' y='6.8' width='50.4' height='10.4' fill='none' stroke='#5ba8f5' stroke-width='1' rx='1.5'/><text x='130.0' y='23.5' fill='#5ba8f5' font-size='3.6' text-anchor='middle' font-weight='700'>песни</text></svg><figcaption>Одна из программ: четыре блока в ряд.</figcaption></figure><p class="st"><b>Вопрос: что ещё нужно знать о программе, кроме порядка блоков?</b></p><p class="st">Порядок номеров внутри блока танцев и внутри блока песен.</p><p class="st"><b>Выпишем по порядку:</b> сначала порядок блоков, потом порядок номеров внутри блока танцев, потом внутри блока песен.</p><div class="st"><div class="tw"><table>
+<tr><th>порядок блоков</th><th>порядки номеров в блоках танцев и песен</th><th>строк</th></tr>
+<tr><td>танцы, песни, фокус, стихотворение</td><td>(вальс, танго и «Лето», «Дождь»), (вальс, танго и «Дождь», «Лето»), (танго, вальс и «Лето», «Дождь»), (танго, вальс и «Дождь», «Лето»)</td><td>4</td></tr>
+<tr><td>танцы, песни, стихотворение, фокус</td><td>те же четыре</td><td>4</td></tr>
+<tr><td>любой другой порядок блоков</td><td>те же четыре</td><td>4</td></tr>
+</table></div></div><p class="st"><b>Как устроен список:</b></p><ul class="st"><li>одна группа — это один порядок блоков;</li><li>в группе четыре строки: два порядка танцев, и для каждого два порядка песен;</li><li>порядок номеров внутри блока не зависит от того, где стоит блок и как стоят номера в другом блоке ⇒ в каждой группе те же четыре строки, все группы одной длины ⇒ умножение.</li></ul><div class="frm st">N(программ) = N(порядков блоков) · N(порядков в блоке танцев) · N(порядков в блоке песен)</div><p class="st">В каждом множителе переставляются только блоки или только номера одного блока ⇒ каждый множитель считается гораздо проще, чем задача в целом.</p><p class="st">Цель приёма: разбить одну сложную задачу на несколько простых.</p></div><p class="sec st"><b>1. N(порядков блоков).</b></p><p class="st">Блоков четыре, и условие не говорит, какой блок где стоит ⇒ годится любой порядок.</p><p class="st"><b>Выпишем по порядку:</b> сначала все порядки, где первым стоит блок танцев, потом где первым песни, потом фокус, потом стихотворение.</p><div class="st"><div class="tw"><table>
+<tr><th>первый блок</th><th>порядки остальных трёх блоков</th><th>строк</th></tr>
+<tr><td>танцы</td><td>(песни, фокус, стихотворение), (песни, стихотворение, фокус), (фокус, песни, стихотворение), (фокус, стихотворение, песни), (стихотворение, песни, фокус), (стихотворение, фокус, песни)</td><td>6</td></tr>
+<tr><td>песни</td><td>танцы, фокус, стихотворение в шести порядках</td><td>6</td></tr>
+<tr><td>фокус</td><td>танцы, песни, стихотворение в шести порядках</td><td>6</td></tr>
+<tr><td>стихотворение</td><td>танцы, песни, фокус в шести порядках</td><td>6</td></tr>
+</table></div></div><p class="st"><b>Как устроен список:</b></p><ul class="st"><li>групп четыре: первым стоит любой из четырёх блоков;</li><li>в каждой группе шесть строк: вторым стоит любой из трёх оставшихся блоков, третьим любой из двух оставшихся, четвёртым последний оставшийся.</li></ul><div class="frm st">N(порядков блоков) = 4 · 3 · 2 · 1 = 24</div><p class="sec st"><b>2. N(порядков в блоке танцев).</b></p><p class="st">В блоке танцев порядок (вальс, танго) или (танго, вальс):</p><div class="frm st">N(порядков в блоке танцев) = 2 · 1 = 2</div><p class="sec st"><b>3. N(порядков в блоке песен).</b></p><p class="st">В блоке песен порядок («Лето», «Дождь») или («Дождь», «Лето»):</p><div class="frm st">N(порядков в блоке песен) = 2 · 1 = 2</div><p class="st"><small>в блоке фокуса и в блоке стихотворения по одному номеру, порядок внутри у каждого один</small></p><p class="sec st"><b>Сборка.</b></p><div class="frm st">N(программ) = 24 · 2 · 2 = 96</div><p class="st"><b>Ответ на задачу:</b> программу концерта можно составить <b>96 способами</b>.</p><p class="st"><b>⚠ Ловушки.</b></p><ul class="st"><li>Переставить только блоки и забыть порядок номеров внутри блоков: выйдет 24.</li><li>Переставлять номера внутри блока танцев, а внутри блока песен забыть: выйдет 48.</li><li>Ставить в ряд только блоки танцев и песен, забыв, что фокус и стихотворение встают в ряд наравне с блоками: выйдет 8.</li></ul></details>
+<p class="st"><a href="glava-05.html">← 5. Все расстановки минус расстановки, где условие нарушено (новый)</a></p>
+<p class="st"><a href="glava-07.html">7. Запрет стоять рядом ⇒ найди места, которые закрывает один предмет (новый) →</a></p>
 <div class="pager"></div>
 </main>
 </div>
@@ -334,6 +354,13 @@
       });
     },{threshold:0.05,rootMargin:'0px 0px -4% 0px'});
     document.querySelectorAll('.st').forEach(function(el){io.observe(el);});
+    // анимированная иллюстрация играет, когда видна почти целиком (без этого .fi оставались невидимыми до «ещё раз»)
+    var io3=new IntersectionObserver(function(es){
+      es.forEach(function(e){
+        if(e.isIntersecting){e.target.classList.add('seen');io3.unobserve(e.target);}
+      });
+    },{threshold:0.5});
+    document.querySelectorAll('figure.fx').forEach(function(f){io3.observe(f);});
 
     var arts=[].slice.call(document.querySelectorAll('.art'));
     var secs=[].slice.call(document.querySelectorAll('[data-art]'));
