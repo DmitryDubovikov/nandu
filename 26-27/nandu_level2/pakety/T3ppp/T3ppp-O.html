@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Т3‴ · условия на опознание</title>
+<style>
+  :root{
+    --bg:#0d1117; --bg2:#131923; --ink:#e8eef6; --muted:#93a1b1; --dim:#5d6b7c;
+    --blue:#5ba8f5; --gold:#f0a83c; --green:#5fd38d; --red:#f2686c; --line:#243040;
+    --mono:ui-monospace,Menlo,Consolas,monospace;
+    --sans:ui-sans-serif,-apple-system,"Helvetica Neue",sans-serif;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+    -webkit-font-smoothing:antialiased}
+  .wrap{display:grid;grid-template-columns:minmax(300px,340px) 1fr;align-items:start}
+  /* колонка боевой записи шире учебниковой: там формулы, а не короткие фразы остатка */
+  .wrap.battle{grid-template-columns:minmax(400px,470px) 1fr}
+  .wrap.single{display:block} .wrap.single aside{display:none} .wrap.single main{margin:0 auto}
+  .wrap.single figure>svg{max-width:460px}
+
+  /* ——— левая четверть: оглавление + сухой остаток главы ——— */
+  aside{position:sticky;top:0;height:100vh;overflow-y:auto;padding:24px 20px 40px;
+    border-right:1px solid var(--line);background:#0b0f16}
+  .rtitle{font-family:var(--sans);font-size:11px;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--dim);margin:0 0 16px}
+  .chapnav{font-family:var(--sans);font-size:12px;color:var(--dim);margin:0 0 20px}
+  .chapnav a{color:var(--blue);text-decoration:none}
+  .chapnav a:hover{text-decoration:underline}
+  .xlink{margin:52px 0 0;font-family:var(--sans);font-size:15.5px;
+    border:1px solid #3d5a82;border-radius:12px;background:#0f1725;padding:14px 20px;
+    display:inline-block}
+  .xlink a{color:var(--blue);text-decoration:none}
+  p a,li a{color:var(--blue);text-decoration:none} p a:hover,li a:hover{text-decoration:underline}
+  .xlink a:hover{text-decoration:underline}
+  .xlink b{color:var(--ink);font-weight:600}
+  .pager{display:flex;justify-content:space-between;gap:20px;margin:34px 0 0;
+    border-top:1px solid var(--line);padding-top:20px;font-family:var(--sans);font-size:15px}
+  .pager a{color:var(--blue);text-decoration:none;max-width:45%}
+  .pager a:hover{text-decoration:underline}
+  .art{display:block;width:100%;text-align:left;background:transparent;color:inherit;border:none;
+    border-left:2px solid var(--line);padding:9px 0 11px 14px;margin:0 0 7px;cursor:pointer;
+    transition:border-color .3s ease}
+  /* Боевая колонка. Ярлык не повторяется, поэтому подряд идущие строки записи
+     сливались бы в один поток: группы разводим воздухом, а пункты внутри группы
+     прижимаем друг к другу и метим точкой — иначе перенос длинной формулы
+     не отличить от начала следующей строки. */
+  .wrap.battle .art{margin:0 0 15px}
+  .wrap.battle .art.cont{margin-top:-13px;padding-top:3px}
+  /* Маркера у продолжения нет намеренно: «·» уже занят умножением
+     (`4 · 1 = 4`), и третий смысл того же значка сделал строки нечитаемыми.
+     Границу пункта показывает висячий отступ .val.f — первая строка стоит
+     у левого края, перенос сдвинут вправо. */
+  .wrap.battle .art .val.ph{font-size:12.5px;line-height:1.45}
+  .wrap.battle .art .val.ph em{color:var(--dim);font-style:normal}
+  .art.cur{border-left-color:var(--gold)}
+  .art .lbl{font-family:var(--sans);font-size:11px;letter-spacing:.08em;text-transform:uppercase;
+    color:var(--dim);display:block;margin-bottom:4px}
+  .art.cur .lbl{color:var(--gold)}
+  .art .val{font-family:var(--sans);font-size:13.5px;color:#cfdae6;line-height:1.5;display:block}
+  .art .val code,.art .val b{color:#fff}
+  .art .val.f{font:13px/1.65 var(--mono);color:var(--green);
+    padding-left:1.2em;text-indent:-1.2em}
+
+  /* ——— правая часть ——— */
+  main{padding:28px 60px 60vh;max-width:1200px}
+  h1{font-size:clamp(26px,3vw,34px);line-height:1.2;margin:0 0 4px;letter-spacing:-.01em}
+  .sub{font-family:var(--sans);font-size:14px;color:var(--dim);margin:0 0 8px}
+  .partlab{font-family:var(--sans);font-size:12px;letter-spacing:.12em;text-transform:uppercase;
+    color:var(--gold);margin:0 0 10px}
+  .part{margin:clamp(50px,8vh,90px) 0 30px;border-top:1px solid var(--line);padding-top:26px}
+  .part h1{font-size:clamp(22px,2.6vw,28px);color:var(--gold)}
+  section{margin:0 0 clamp(44px,6vh,80px);scroll-margin-top:20px}
+  h2{font-size:clamp(21px,2.6vw,28px);line-height:1.25;margin:0 0 14px}
+  /* h3 внутри разбора — переход к новой подзадаче (вопрос а), б)…, часть решения): крупно и с чертой */
+  h3{font-size:clamp(21px,2.4vw,26px);line-height:1.25;color:var(--gold);font-weight:600;
+    margin:clamp(40px,6vh,64px) 0 4px;padding-top:22px;border-top:1px solid var(--line)}
+  h4{font-size:18px;margin:22px 0 0}
+  p{font-size:18px;line-height:1.62;color:#cfdae6;margin:14px 0 0;max-width:none}
+  b{color:#fff;font-weight:600} em{color:var(--muted)}
+  code{font:14.5px var(--mono);color:var(--blue);background:#151c27;padding:1px 5px;border-radius:4px}
+  ul,ol{max-width:none;padding-left:1.3em;margin:12px 0 0}
+  ol.num{list-style:none;padding-left:0}
+  ol.num>li{padding-left:2em;text-indent:-2em}
+  li .lip{display:block;margin-top:8px;text-indent:0}
+  ol.num .lin{color:var(--gold);font-family:var(--sans);font-size:14px;margin-right:8px;display:inline-block;width:1.2em;text-indent:0}
+  li{font-size:17.5px;line-height:1.62;color:#cfdae6;margin:9px 0}
+  hr{border:none;border-top:1px solid var(--line);margin:34px 0 0;max-width:none}
+
+  .frm{font:clamp(18px,1.7vw,22px)/1.6 var(--mono);color:var(--ink);margin:18px 0 0;
+    padding-left:14px;border-left:2px solid var(--gold)}
+  .ascii.zam{display:none}
+  .ascii{font:14.5px/1.55 var(--mono);color:var(--muted);background:var(--bg2);border-radius:10px;
+    padding:16px 18px;margin:16px 0 0;overflow-x:auto}
+
+  .sys{font:clamp(16px,1.6vw,20px)/1.75 var(--mono);color:var(--ink);background:var(--bg2);border-radius:10px;
+    border-left:2px solid var(--gold);padding:12px 18px;margin:16px 0 0;overflow-x:auto}
+  .pen1{color:var(--red);font-weight:700} .pen2{color:var(--blue);font-weight:700}
+  .pen3{color:var(--gold);font-weight:700} .pen4{color:var(--green);font-weight:700} .pen5{color:#c39bff;font-weight:700}
+  .sys .found{color:var(--muted);font-size:.85em}
+
+  .card{border-radius:0 12px 12px 0;padding:15px 20px;margin:18px 0 0;max-width:none}
+  .card .tag{font-family:var(--sans);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;
+    display:block;margin-bottom:7px}
+  .card p{margin:0}
+  .key{border-left:3px solid var(--gold);background:#1a1408}
+  .key .tag{color:var(--gold)}
+  .wrong{border-left:3px solid var(--red);background:#1c1114}
+  .wrong .tag{color:var(--red)}
+  .idea{border-left:3px solid var(--blue);background:#0f1725}
+  .idea .tag{color:var(--blue)}
+  .arsenal{border-left:3px solid var(--green);background:#0f1a14}
+  .arsenal .tag{color:var(--green)}
+
+  /* Постановка задачи примера: замкнутая рамка со всех сторон — у условия
+     должны быть видимые начало и конец, иначе оно растворяется в потоке. */
+  .task{border:1px solid #4a5a70;border-radius:12px;background:#141a24;padding:15px 20px}
+  .task .tag{color:var(--ink)}
+  .task p{font-size:17.5px;color:var(--ink)}
+  .task ul{font-size:17.5px;color:var(--ink);margin:6px 0 10px}
+
+  p.exam{font-size:19px;color:#fff;margin-top:30px}
+  p.step{font-size:17.5px;margin-top:22px}
+  .frm .imp{margin:0 1.8em}
+  p.sec{font-size:clamp(24px,2.3vw,29px);line-height:1.3;margin-top:38px;color:var(--ink)}
+  p.subsec{font-size:clamp(21px,1.95vw,24px);line-height:1.3;margin-top:28px;color:var(--ink)}
+  p.step b:first-child{color:var(--gold)}
+  p.ritual{margin-top:20px}
+  p.ritual b:first-child{color:var(--gold)}
+
+  .plan{border:1px solid #3d5a82;border-radius:12px;background:#0f1725;padding:14px 20px;
+    margin:18px 0 0;max-width:none}
+  .plan p{font-size:16.5px} .plan .frm{border-left-color:var(--blue)}
+  .tldr{border:1px solid #2b5c3d;border-radius:12px;background:#0e1712;padding:14px 20px 16px;
+    margin:22px 0 0;max-width:none}
+  .tldr .tag{display:block;font-family:var(--sans);font-size:11.5px;letter-spacing:.1em;
+    text-transform:uppercase;color:var(--green);margin:0 0 4px}
+  .tldr p{font-size:16.5px} .tldr .frm{border-left-color:var(--green)}
+  .tldr figure{margin-top:14px}
+  .tldr p.res{border-left:3px solid var(--green);padding:3px 0 3px 12px;margin:10px 0 18px;background:#13261a}
+  .tldr details.stp{border-top:1px solid #1f3a29;padding:2px 0}
+  .tldr details.stp:last-of-type{border-bottom:1px solid #1f3a29}
+  .tldr summary{cursor:pointer;list-style:none;padding:9px 0 9px 22px;position:relative}
+  .tldr summary::-webkit-details-marker{display:none}
+  .tldr summary::before{content:"▸";position:absolute;left:2px;top:9px;color:var(--green)}
+  .tldr details[open]>summary::before{content:"▾"}
+  .tldr summary .tl-h{display:block;font-family:var(--serif,inherit);font-size:16.5px}
+  .tldr summary .tl-r{display:block;margin-top:4px;padding:2px 0 2px 10px;border-left:3px solid var(--green);font-size:16px}
+  .tldr summary .tl-r::before{content:"→ ";color:var(--green)}
+  .tldr .tl-b{padding:0 0 10px 22px}
+  .tldr .openall{display:block;margin:2px 0 10px;background:none;border:1px solid #2b5c3d;color:var(--green);border-radius:8px;padding:4px 10px;font-size:13px;cursor:pointer}
+  .tldr p.src{font-size:14.5px;margin:14px 0 -8px} .tldr p.src em{color:var(--muted)}
+  .res{border-left:3px solid var(--green);background:rgba(88,178,120,.10);border-radius:0 10px 10px 0;padding:8px 18px 10px;margin:18px 0 0}
+  .res .frm{border-left:none;padding-left:0;margin-top:4px} .res p{margin-top:4px} .res table{margin-top:6px} .res > .st:first-child{margin-top:0}
+  .note{border-left:2px solid var(--line);padding:2px 0 2px 18px;margin:18px 0 0;max-width:none}
+  .note p{color:var(--muted);font-size:16px}
+
+  .tw{overflow-x:auto;margin:18px 0 0}
+  table{border-collapse:collapse;font-family:var(--sans);font-size:15.5px}
+  th,td{border:1px solid var(--line);padding:9px 14px;text-align:left;color:#cfdae6;
+    line-height:1.45;vertical-align:top}
+  th{color:var(--dim);font-weight:500;font-size:13.5px;background:#101620}
+  tr.t-red td{background:#24161a} tr.t-red td:first-child{color:var(--red)}
+  tr.t-yellow td{background:#221e10} tr.t-yellow td:first-child{color:#f2d24b}
+  tr.t-green td{background:#122019} tr.t-green td:first-child{color:var(--green)}
+  tr.t-orange td{background:#251a10} tr.t-orange td:first-child{color:#f39a4a}
+  table.grow th:not(:first-child),table.grow td:not(:first-child){width:190px}
+  table.grow th:first-child,table.grow td:first-child{width:140px}
+  td.new{outline:2px solid var(--ink);outline-offset:-2px} td.new b{color:var(--ink)}
+  th.inp,td.inp{background:#2a2312;color:var(--gold);font-weight:600}
+
+  /* ——— визуальный слой ——— */
+  figure{margin:20px 0 0;background:var(--bg2);border-radius:12px;padding:20px}
+  figcaption{font-family:var(--sans);font-size:13.5px;color:var(--muted);margin-top:12px;line-height:1.5}
+  p small{font-family:var(--sans);font-size:13.5px;color:var(--muted);line-height:1.5}
+  p:has(>small)+p:has(>small){margin-top:2px}
+  .cols2{display:grid;grid-template-columns:1fr 1fr;gap:0 28px;margin-top:14px}
+  .cols2>.col>:first-child{margin-top:0}
+  details.spoiler{background:var(--bg2);border-left:3px solid var(--muted);padding:12px 18px 14px} details.spoiler summary{cursor:pointer;color:var(--muted);font-weight:600} details.spoiler[open] summary{margin-bottom:8px}
+  .card.box{background:var(--bg2);border-left:3px solid var(--muted);padding:14px 18px 16px} .card.box p,.card.box .frm{margin-top:10px} .card.box figure{background:transparent;padding:8px 0 0}
+  .card.priem{background:#10201a;border:1px solid #2f6b4a;border-left:4px solid var(--green);border-radius:12px;padding:14px 20px 18px}
+  .card.priem .tag{color:var(--green)} .card.priem .hook{font-size:clamp(20px,2.1vw,25px);line-height:1.3;font-weight:700;color:var(--green);margin-top:4px}
+  .card.priem p,.card.priem .frm{margin-top:10px} .card.priem .frm{border-left-color:var(--green)} .card.priem figure{background:transparent;padding:8px 0 0}
+  .card.priem.split~p.sec,.card.priem.split~p.sec b{color:var(--green)}
+  @media (max-width:700px){.cols2{grid-template-columns:1fr}}
+  .num{display:inline-flex;vertical-align:middle}
+  ol.num{display:block}
+  .d{width:28px;height:36px;line-height:34px;text-align:center;font:18px var(--mono);
+    color:var(--ink);background:#1a2230;border:1px solid #2c394c}
+  .d+.d{border-left:none}
+  .d:first-child{border-radius:6px 0 0 6px} .d:last-child{border-radius:0 6px 6px 0}
+  .d.sp{background:#3a2f18;border-color:#6b5320;color:var(--gold)}
+  .d.zr{background:#3a2228;border-color:#5a3540;color:var(--red)}
+  .d.dm{color:var(--dim)}
+  .d.gr{background:#12281c;border-color:#2b5c3d;color:var(--green)}
+  .fgrid{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:flex-start}
+  .fcol{display:flex;flex-direction:column;gap:8px}
+  .flab{font-family:var(--sans);font-size:13px;color:var(--muted);line-height:1.5}
+
+
+  /* ——— примитивы иллюстраций ——— */
+  .dot{width:13px;height:13px;border-radius:50%;background:var(--blue);display:inline-block;margin:2px}
+  .dot.gold{background:var(--gold)}
+  .cbox{border:1px solid #2c394c;border-radius:10px;padding:12px 10px 8px;background:#151d29;
+    display:flex;flex-direction:column;align-items:center;gap:6px;max-width:104px}
+  .cbox.open{border-style:dashed;border-color:#6b5320;background:#1d1810}
+  .clab{font-family:var(--sans);font-size:12px;color:var(--muted)}
+  .prow{display:flex;gap:7px;align-items:center;margin:5px 0}
+  .pair{width:30px;height:15px;border-radius:8px;background:#24405e;border:1px solid #37587c}
+  .dot.solo{width:15px;height:15px;box-shadow:0 0 0 3px #3a2f18}
+  .packrow{display:flex;gap:6px;align-items:flex-end;flex-wrap:wrap}
+  .pack{width:30px;height:38px;border:1px solid #2c394c;border-radius:6px;background:#151d29;
+    display:flex;align-items:center;justify-content:center;font:13px var(--mono);color:var(--muted);
+    position:relative}
+  .pack.full{background:#16263a;border-color:#3d5a82;color:var(--blue)}
+  .pack.cur{width:auto;padding:6px 9px;flex-direction:column;gap:6px;border-color:var(--gold);
+    color:var(--gold);height:auto}
+  .inpack{display:grid;grid-template-columns:repeat(6,1fr);gap:3px}
+  .slot{width:11px;height:11px;border:1px solid #2c394c;border-radius:2px}
+  .slot.pre{background:#3a2f18;border-color:#6b5320}
+  .slot.hit{background:var(--gold);border-color:var(--gold)}
+  .shrow{display:flex;gap:4px}
+  .sh{width:34px;height:30px;line-height:28px;text-align:center;font:14px var(--mono);
+    border:1px solid #2c394c;border-radius:5px}
+  .sh0{background:#16263a;border-color:#3d5a82;color:var(--blue)}
+  .sh1{background:#3a2f18;border-color:#6b5320;color:var(--gold)}
+  .sh2{background:#12281c;border-color:#2b5c3d;color:var(--green)}
+  .shelf{font-family:var(--sans);font-size:14px;padding:7px 12px;border-radius:7px;margin:3px 0;
+    border:1px solid #2c394c}
+  .shelf b{font-size:12px;letter-spacing:.04em;margin-right:8px}
+  .shelf.sh0{color:var(--blue)} .shelf.sh0 b{color:var(--blue)}
+  .shelf.sh1{color:var(--gold)} .shelf.sh1 b{color:var(--gold)}
+  .shelf.sh2{color:var(--green)} .shelf.sh2 b{color:var(--green)}
+  .rcol{display:flex;flex-direction:column;align-items:center;gap:7px}
+  .rcol .d.big{width:44px;height:54px;line-height:52px;font-size:28px;border-radius:8px}
+  .wgt{font-family:var(--sans);font-size:12px;color:var(--muted)}
+  .rcol .val{font:16px var(--mono);color:var(--green)}
+  .rcol .val.tot{font-size:22px} .eq{font:26px var(--mono);color:var(--muted)}
+  .stolb{display:inline-block;font:22px var(--mono);line-height:1.35;text-align:right}
+  .stolb .srow,.stolb .carry{display:grid;grid-template-columns:repeat(3,32px)}
+  .stolb .carry{font-size:13px;color:var(--gold);height:18px;line-height:18px}
+  .stolb .sum{border-top:1px solid var(--muted);padding-top:4px;color:var(--green)}
+  .ruler{display:flex;gap:4px;align-items:stretch;flex-wrap:wrap}
+  .seg{border:1px solid #2c394c;border-radius:8px;padding:11px 14px;position:relative;
+    font-family:var(--sans);font-size:13px;color:var(--muted);display:flex;flex-direction:column;gap:5px}
+  .seg.one{background:#151d29}
+  .seg.two{background:#16263a;border-color:#3d5a82;flex:1;min-width:260px}
+  .segn{color:var(--gold);font-size:13px}
+  .mark{position:absolute;right:16px;top:0;bottom:0;width:2px;background:var(--gold)}
+
+
+  /* ——— анимированные чертежи (иллюстрации из .vis.json) ———
+     Движение оправдано только там, где показывает ход: как отрезок переезжает,
+     как змейка обходит контур. Рисунок условия рисуется сразу и статично. */
+  figure svg{display:block;width:100%;height:auto;max-width:640px;margin:0 auto;overflow:visible}
+  figure svg.narrow{max-width:520px}
+  figure{position:relative}
+  .taskfig{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start;margin-top:14px}
+  .taskfig>.card,.taskfig>div>.card{margin-top:0} .taskfig .tf-fig figure{margin-top:0}
+  @media (max-width:900px){.taskfig{display:block} .taskfig .tf-fig figure{margin-top:20px}}
+  figure text{font-family:var(--sans)}
+  .fgrid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px 22px;
+    max-width:760px;margin:0 auto}
+  .fgrid2 .cell svg{max-width:none}
+  .ccap{font-family:var(--sans);font-size:13px;line-height:1.45;color:var(--muted);
+    margin:6px 0 0;text-align:center}
+  .ccap b{color:#e8eef6;font-weight:600}
+  .replay{position:absolute;top:10px;right:12px;background:#1a2230;border:1px solid #2c394c;
+    color:var(--dim);border-radius:7px;font-family:var(--sans);font-size:12px;padding:4px 9px;
+    cursor:pointer;line-height:1}
+  .replay:hover{color:var(--gold);border-color:#6b5320}
+  /* Куда переезжает отрезок, задаёт сама иллюстрация: --to на элементе.
+     Без анимации он сразу лежит на месте назначения. */
+  .sl{transform-box:view-box;transform-origin:0 0;transform:var(--to)}
+  @keyframes drw{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}
+  @keyframes fin{from{opacity:0}to{opacity:1}}
+  @keyframes sld{from{transform:none}to{transform:var(--to)}}
+  /* Гаснет то, что выбыло: --o — с какой яркостью остаётся (0 — исчезает совсем) */
+  .fo{opacity:var(--o,0)}
+  @keyframes fout{from{opacity:1}to{opacity:var(--o,0)}}
+  @media (prefers-reduced-motion:no-preference){
+    html.anim figure.fx:not(.seen) .fo{opacity:1}
+    html.anim figure.fx.seen .fo{animation:fout .6s ease var(--d,0s) both}
+    html.anim figure.fx:not(.seen) .dr{stroke-dasharray:100;stroke-dashoffset:100}
+    html.anim figure.fx:not(.seen) .fi{opacity:0}
+    html.anim figure.fx:not(.seen) .sl{transform:none}
+    html.anim figure.fx.seen .dr{stroke-dasharray:100;animation:drw var(--dur,2.2s) ease var(--d,0s) both}
+    html.anim figure.fx.seen .fi{animation:fin .55s ease var(--d,0s) both}
+    html.anim figure.fx.seen .sl{animation:sld 1.3s cubic-bezier(.55,0,.35,1) var(--d,0s) both}
+  }
+
+  html.anim .st{opacity:0;transform:translateY(8px);transition:opacity .5s ease,transform .5s ease}
+  html.anim .st.seen,html.anim .seen .st{opacity:1;transform:none}
+
+  @media (max-width:900px){
+    .wrap{grid-template-columns:1fr}
+    aside{position:static;height:auto;border-right:none;border-bottom:1px solid var(--line)}
+    .art .val{display:block}
+    main{padding:20px 18px 40vh}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{transition:none!important;animation:none!important}
+    /* вес обязателен: иначе html.anim .st{opacity:0} перебивает и страница пуста */
+    .st,html.anim .st{opacity:1;transform:none}
+  }
+  @media print{
+    aside{display:none} .wrap{display:block} main{max-width:none;padding:0}
+    body{background:#fff;color:#000} .st{opacity:1;transform:none}
+    p,li,td,th{color:#000} b{color:#000}
+  }
+</style>
+</head>
+<body>
+<div class="wrap single">
+<aside>
+  <p class="chapnav"><a href="index.html">все главы</a> · 1 из 1</p>
+  
+  
+</aside>
+<main>
+  
+  <h1>Т3‴ · условия на опознание</h1>
+  <p class="sub">Учебник Т3‴</p>
+<p class="st"><a href="index.html">← учебник Т3‴</a></p>
+<p class="st">Прочитай условие и, не решая, выпиши первые 3–5 строк по порядку, назови приём и запиши первую формулу.</p>
+<div id="a0" data-art="0"><h3 class="st">T3ppp-O-1 — запись грибников</h3></div>
+<div class="card task st"><span class="tag">Условие</span><p>Друзья вернулись из леса и считают найденные грибы:</p><ul class="st"><li>в лес ходило не меньше двух грибников;</li><li>каждый нашёл не меньше двух грибов;</li><li>все нашли разное число грибов;</li><li>вместе они нашли 27 грибов;</li><li>потом они записали, сколько грибов нашёл каждый: от меньшего числа к большему, без имён.</li></ul><p>Сколько разных записей могло получиться? Объясни, как ты их считал.</p></div>
+<details class="card spoiler st"><summary>Список, приём и формула</summary><p class="st"><b>Выпиши по порядку:</b> для двух грибников, потом для трёх, четырёх и так далее — запись из самых маленьких чисел и её сумму.</p><div class="st"><div class="tw"><table>
+<tr><th>грибников</th><th>самые маленькие числа</th><th>сумма</th></tr>
+<tr><td>2</td><td>2, 3</td><td>5</td></tr>
+<tr><td>3</td><td>2, 3, 4</td><td>9</td></tr>
+<tr><td>4</td><td>2, 3, 4, 5</td><td>14</td></tr>
+<tr><td>5</td><td>2, 3, 4, 5, 6</td><td>20</td></tr>
+<tr><td>6</td><td>2, 3, 4, 5, 6, 7</td><td>27</td></tr>
+<tr><td>7</td><td>2, 3, 4, 5, 6, 7, 8</td><td>35</td></tr>
+</table></div></div><p class="st"><b>Вопрос: при скольких грибниках самая маленькая сумма уже больше 27?</b></p><p class="st"><b>Как устроен список:</b> самая маленькая сумма растёт с числом грибников, при шести она равна 27, при семи уже больше 27 ⇒ грибников от двух до шести.</p><p class="st"><b>Приём:</b> Разных чисел много ⇒ сравни сумму с 1 + 2 + 3 + …</p><p class="st"><b>Дано:</b> <em>«каждый нашёл не меньше двух грибов»</em> ⇒ сравниваем с суммой 2 + 3 + 4 + …</p><p class="st"><b>Первая формула:</b></p><div class="frm st">N = N(2 грибника) + N(3 грибника) + N(4 грибника) + N(5 грибников) + N(6 грибников)</div></details>
+<div id="a1" data-art="1"><h3 class="st">T3ppp-O-2 — улов в блокноте</h3></div>
+<div class="card task st"><span class="tag">Условие</span><p>Дедушка поймал на рыбалке восемь карпов и записал в блокнот вес каждого в килограммах, одной цифрой:</p><ul class="st"><li>каждый карп весит 3 кг, 4 кг или 5 кг;</li><li>цифры записаны в ряд в том порядке, в котором дедушка ловил карпов;</li><li>какой-то из трёх цифр в записи может не быть;</li><li>все восемь карпов вместе весят 34 кг.</li></ul><p>Сколько разных записей могло получиться в блокноте? Объясни, как ты их считал.</p></div>
+<details class="card spoiler st"><summary>Список, приём и формула</summary><p class="st"><b>Выпиши по порядку:</b> сначала без 3, потом с одной 3; в каждой группе сначала без 5, потом с одной 5, с двумя и так далее, пока сумма не станет 34; внутри строки цифры по возрастанию.</p><div class="st"><div class="tw"><table>
+<tr><th>сколько раз 3</th><th>цифры записи по возрастанию</th><th>сумма</th></tr>
+<tr><td>0</td><td>4, 4, 4, 4, 4, 4, 4, 4</td><td>32</td></tr>
+<tr><td>0</td><td>4, 4, 4, 4, 4, 4, 4, 5</td><td>33</td></tr>
+<tr><td>0</td><td>4, 4, 4, 4, 4, 4, 5, 5</td><td class="new"><b>34</b></td></tr>
+<tr><td>1</td><td>3, 4, 4, 4, 4, 4, 4, 4</td><td>31</td></tr>
+<tr><td>1</td><td>3, 4, 4, 4, 4, 4, 4, 5</td><td>32</td></tr>
+<tr><td>1</td><td>3, 4, 4, 4, 4, 4, 5, 5</td><td>33</td></tr>
+<tr><td>1</td><td>3, 4, 4, 4, 4, 5, 5, 5</td><td class="new"><b>34</b></td></tr>
+</table></div></div><p class="st"><b>Как устроен список:</b> 3 вместо 4 уменьшает сумму на 1, а 5 вместо 4 увеличивает сумму на 1.</p><p class="st"><b>Вопрос: на сколько сумма 34 больше суммы, в которой все веса равны 4?</b></p><p class="st"><b>Дано:</b> <em>«каждый карп весит 3 кг, 4 кг или 5 кг»</em> ⇒ в записи стоят только цифры 3, 4 и 5, они идут подряд, средняя 4.</p><p class="st"><b>Приём:</b> Разрешены три цифры подряд ⇒ считай отклонения от средней.</p><p class="st">N₃ и N₅ — сколько раз в записи встречаются 3 и 5.</p><div class="frm st">N₅ − N₃ = 34 − 8 · 4 = 2</div><p class="st"><b>Первая формула:</b></p><div class="frm st">N = N(без 3) + N(одна 3) + N(две 3) + N(три 3)</div><p class="st"><small>четыре 3 ⇒ нужно шесть 5, это уже 4 + 6 = 10 карпов, а их восемь</small></p></details>
+<div id="a2" data-art="2"><h3 class="st">T3ppp-O-3 — пчелиные соты</h3></div>
+<div class="taskfig"><div class="card task st"><span class="tag">Условие</span><p>На рисунке кусочек сот из двух рядов, верхнего и нижнего:</p><ul class="st"><li>в верхнем ряду шесть ячеек, в нижнем девять;</li><li>каждую ячейку пчёлы заполнили мёдом или пыльцой;</li><li>в верхнем ряду ячеек с мёдом столько же, сколько с пыльцой;</li><li>в нижнем ряду ячеек с мёдом на 3 больше, чем с пыльцой.</li></ul><p>Сколькими способами пчёлы могли заполнить эти соты? Объясни, как ты их считал.</p></div><div class="tf-fig"><figure class='st'><svg viewBox='-1 -1 111.1 26.5' role='img' aria-label='Соты: верхний ряд из шести ячеек, нижний из девяти' style='max-width:460px'><polygon points='24.25,0.00 30.31,3.50 30.31,10.50 24.25,14.00 18.19,10.50 18.19,3.50' fill='none' stroke='#cfdae6' stroke-width='0.6'/><text x='24.25' y='8.60' fill='#93a1b1' font-size='4.4' text-anchor='middle'>1</text><polygon points='36.37,0.00 42.44,3.50 42.44,10.50 36.37,14.00 30.31,10.50 30.31,3.50' fill='none' stroke='#cfdae6' stroke-width='0.6'/><text x='36.37' y='8.60' fill='#93a1b1' font-size='4.4' text-anchor='middle'>2</text><polygon points='48.50,0.00 54.56,3.50 54.56,10.50 48.50,14.00 42.44,10.50 42.44,3.50' fill='none' stroke='#cfdae6' stroke-width='0.6'/><text x='48.50' y='8.60' fill='#93a1b1' font-size='4.4' text-anchor='middle'>3</text><polygon points='60.62,0.00 66.68,3.50 66.68,10.50 60.62,14.00 54.56,10.50 54.56,3.50' fill='none' stroke='#cfdae6' stroke-width='0.6'/><text x='60.62' y='8.60' fill='#93a1b1' font-size='4.4' text-anchor='middle'>4</text><polygon points='72.75,0.00 78.81,3.50 78.81,10.50 72.75,14.00 66.68,10.50 66.68,3.50' fill='none' stroke='#cfdae6' stroke-width='0.6'/><text x='72.75' y='8.60' fill='#93a1b1' font-size='4.4' text-anchor='middle'>5</text><polygon points='84.87,0.00 90.93,3.50 90.93,10.50 84.87,14.00 78.81,10.50 78.81,3.50' fill='none' stroke='#cfdae6' stroke-width='0.6'/><text x='84.87' y='8.60' fill='#93a1b1' font-size='4.4' text-anchor='middle'>6</text><polygon points='6.06,10.50 12.12,14.00 12.12,21.00 6.06,24.50 0.00,21.00 -0.00,14.00' fill='none' stroke='#cfdae6' stroke-width='0.6'/><text x='6.06' y='19.10' fill='#93a1b1' font-size='4.4' text-anchor='middle'>1</text><polygon points='18.19,10.50 24.25,14.00 24.25,21.00 18.19,24.50 12.12,21.00 12.12,14.00' fill='none' stroke='#cfdae6' stroke-width='0.6'/><text x='18.19' y='19.10' fill='#93a1b1' font-size='4.4' text-anchor='middle'>2</text><polygon points='30.31,10.50 36.37,14.00 36.37,21.00 30.31,24.50 24.25,21.00 24.25,14.00' fill='none' stroke='#cfdae6' stroke-width='0.6'/><text x='30.31' y='19.10' fill='#93a1b1' font-size='4.4' text-anchor='middle'>3</text><polygon points='42.44,10.50 48.50,14.00 48.50,21.00 42.44,24.50 36.37,21.00 36.37,14.00' fill='none' stroke='#cfdae6' stroke-width='0.6'/><text x='42.44' y='19.10' fill='#93a1b1' font-size='4.4' text-anchor='middle'>4</text><polygon points='54.56,10.50 60.62,14.00 60.62,21.00 54.56,24.50 48.50,21.00 48.50,14.00' fill='none' stroke='#cfdae6' stroke-width='0.6'/><text x='54.56' y='19.10' fill='#93a1b1' font-size='4.4' text-anchor='middle'>5</text><polygon points='66.68,10.50 72.75,14.00 72.75,21.00 66.68,24.50 60.62,21.00 60.62,14.00' fill='none' stroke='#cfdae6' stroke-width='0.6'/><text x='66.68' y='19.10' fill='#93a1b1' font-size='4.4' text-anchor='middle'>6</text><polygon points='78.81,10.50 84.87,14.00 84.87,21.00 78.81,24.50 72.75,21.00 72.75,14.00' fill='none' stroke='#cfdae6' stroke-width='0.6'/><text x='78.81' y='19.10' fill='#93a1b1' font-size='4.4' text-anchor='middle'>7</text><polygon points='90.93,10.50 96.99,14.00 96.99,21.00 90.93,24.50 84.87,21.00 84.87,14.00' fill='none' stroke='#cfdae6' stroke-width='0.6'/><text x='90.93' y='19.10' fill='#93a1b1' font-size='4.4' text-anchor='middle'>8</text><polygon points='103.06,10.50 109.12,14.00 109.12,21.00 103.06,24.50 96.99,21.00 96.99,14.00' fill='none' stroke='#cfdae6' stroke-width='0.6'/><text x='103.06' y='19.10' fill='#93a1b1' font-size='4.4' text-anchor='middle'>9</text></svg><figcaption>Верхний ряд: ячейки 1–6. Нижний ряд: ячейки 1–9.</figcaption></figure></div></div>
+<details class="card spoiler st"><summary>Список, приём и формула</summary><p class="st"><b>Выпиши по порядку:</b> номера ячеек с пыльцой в верхнем ряду, начиная с самых маленьких, и для каждого набора — номера ячеек с пыльцой в нижнем ряду.</p><p class="st"><b>Дано:</b> <em>«в верхнем ряду ячеек с мёдом столько же, сколько с пыльцой»</em> ⇒ в верхнем ряду три ячейки с мёдом и три с пыльцой.</p><p class="st"><b>Дано:</b> <em>«в нижнем ряду ячеек с мёдом на 3 больше, чем с пыльцой»</em> ⇒ в нижнем ряду шесть ячеек с мёдом и три с пыльцой.</p><div class="st"><div class="tw"><table>
+<tr><th>пыльца в верхнем ряду</th><th>пыльца в нижнем ряду</th></tr>
+<tr><td>1, 2, 3</td><td>1, 2, 3; потом 1, 2, 4; потом 1, 2, 5; …</td></tr>
+<tr><td>1, 2, 4</td><td>1, 2, 3; потом 1, 2, 4; потом 1, 2, 5; …</td></tr>
+<tr><td>1, 2, 5</td><td>1, 2, 3; потом 1, 2, 4; потом 1, 2, 5; …</td></tr>
+</table></div></div><p class="st"><b>Вопрос: меняется ли список для нижнего ряда, когда меняется верхний ряд?</b></p><p class="st"><b>Как устроен список:</b> нет, ни одно условие не связывает ряды ⇒ в каждой группе одни и те же строки.</p><p class="st"><b>Приём:</b> Условия на две части не связаны ⇒ посчитай каждую и умножь.</p><p class="st"><b>Первая формула:</b></p><div class="frm st">N = N(заполнений верхнего ряда) · N(заполнений нижнего ряда)</div></details>
+<div id="a3" data-art="3"><h3 class="st">T3ppp-O-4 — батарейки для игрушек</h3></div>
+<div class="card task st"><span class="tag">Условие</span><p>Мастер покупает батарейки для игрушек:</p><ul class="st"><li>маленькая батарейка стоит $0,45;</li><li>средняя батарейка стоит $0,90;</li><li>большая батарейка стоит $2,25;</li><li>он тратит ровно $13,50;</li><li>батареек какого-то вида в покупке может не быть;</li><li>покупки различаются только тем, сколько в них батареек каждого вида.</li></ul><p>Сколько разных покупок может сделать мастер? Объясни, как ты их считал.</p></div>
+<details class="card spoiler st"><summary>Список, приём и формула</summary><p class="st"><b>Выпиши по порядку:</b> цены от самой дешёвой, а в конце все деньги, и для каждой суммы — сколько это маленьких батареек.</p><div class="st"><div class="tw"><table>
+<tr><th></th><th>цена, $</th><th>в ценах маленькой</th></tr>
+<tr><td>маленькая</td><td>0,45</td><td>1</td></tr>
+<tr><td>средняя</td><td>0,90 = 2 · 0,45</td><td>2</td></tr>
+<tr><td>большая</td><td>2,25 = 5 · 0,45</td><td>5</td></tr>
+<tr><td>все деньги</td><td>13,50 = 30 · 0,45</td><td>30</td></tr>
+</table></div></div><p class="st"><b>Как устроен список:</b> в последнем столбце все числа целые ⇒ десятичные дроби больше не нужны.</p><p class="st"><b>Приём:</b> Все цены кратны самой дешёвой ⇒ меряй деньги ею.</p><p class="st">N<sub>мал</sub>, N<sub>ср</sub>, N<sub>бол</sub> — сколько в покупке маленьких, средних и больших батареек.</p><div class="frm st">N<sub>мал</sub> + 2 · N<sub>ср</sub> + 5 · N<sub>бол</sub> = 30</div><p class="st"><b>Вопрос: сколько больших батареек может быть в покупке?</b></p><p class="st">5 · 6 = 30 ⇒ больших батареек от 0 до 6.</p><p class="st"><b>Первая формула:</b></p><div class="frm st">N = N(без больших) + N(одна большая) + N(две большие) + … + N(шесть больших)</div></details>
+<div id="a4" data-art="4"><h3 class="st">T3ppp-O-5 — номера велопробега</h3></div>
+<div class="card task st"><span class="tag">Условие</span><p>Участникам велопробега раздают пятизначные номера, у которых:</p><ul class="st"><li>последняя цифра обозначает возрастную группу: 1 или 2;</li><li>все пять цифр разные;</li><li>сумма цифр равна 24;</li><li>первая цифра не 0.</li></ul><p>Сколько разных номеров можно раздать? Объясни, как ты их считал.</p></div>
+<details class="card spoiler st"><summary>Список, приём и формула</summary><p class="st"><b>Выпиши по порядку:</b> сначала номера с 1 на конце: остальные четыре цифры без 1 дают сумму 24 − 1 = 23, и их наборы идут по наибольшей цифре, начиная с 9.</p><div class="st"><div class="tw"><table>
+<tr><th>на конце</th><th>наборы остальных цифр</th></tr>
+<tr><td>1</td><td>9, 8, 6, 0</td></tr>
+<tr><td>1</td><td>9, 8, 4, 2</td></tr>
+<tr><td>1</td><td>9, 7, 5, 2</td></tr>
+<tr><td>1</td><td>9, 7, 4, 3</td></tr>
+<tr><td>1</td><td>9, 6, 5, 3</td></tr>
+</table></div></div><p class="st"><b>Вопрос: из какого набора получается меньше номеров, чем из остальных?</b></p><p class="st"><b>Как устроен список:</b> из набора с 0, потому что 0 не может стоять на первом месте; наборы без 0 дают номеров поровну.</p><p class="st"><b>Приём:</b> Цифры разные, сумма задана ⇒ сначала наборы, потом расстановки.</p><p class="st"><b>Первая формула:</b></p><div class="frm st">N = N(на конце 1) + N(на конце 2)</div><div class="frm st">N(на конце 1) = N(на конце 1, есть 0) + N(на конце 1, нет 0)</div><div class="frm st">N(на конце 1, нет 0) = N(наборов без 0) · N(расстановок набора)</div><p class="st"><small>есть 0 — номера, в которых есть цифра 0; N(на конце 2) раскладывается так же, но остальные цифры дают сумму 24 − 2 = 22</small></p></details>
+<div id="a5" data-art="5"><h3 class="st">T3ppp-O-6 — ряды в театре</h3></div>
+<div class="card task st"><span class="tag">Условие</span><p>В зале театра 20 рядов:</p><ul class="st"><li>в первом ряду 5 мест;</li><li>в каждом следующем ряду на 3 места больше, чем в предыдущем;</li><li>школа выкупает несколько рядов целиком, не обязательно соседних;</li><li>в выкупленных рядах вместе ровно 100 мест.</li></ul><p>Сколькими способами школа может выбрать ряды? Объясни, как ты их считал.</p></div>
+<details class="card spoiler st"><summary>Список, приём и формула</summary><p class="st"><b>Выпиши по порядку:</b> число мест в рядах, начиная с первого, и сколько раз к 5 прибавили 3.</p><div class="st"><div class="tw"><table>
+<tr><th>ряд</th><th>мест</th><th>запись</th></tr>
+<tr><td>1</td><td>5</td><td>5 + 3 · 0</td></tr>
+<tr><td>2</td><td>8</td><td>5 + 3 · 1</td></tr>
+<tr><td>3</td><td>11</td><td>5 + 3 · 2</td></tr>
+<tr><td>4</td><td>14</td><td>5 + 3 · 3</td></tr>
+</table></div></div><p class="st"><b>Как устроен список:</b> в каждом ряду 5 мест и ещё от 0 до 19 шагов по 3.</p><p class="st"><b>Приём:</b> Числа идут с одним шагом ⇒ запиши каждое как первое и несколько шагов.</p><p class="st">n — сколько рядов выкупила школа.</p><p class="st">x₁ &lt; x₂ &lt; … &lt; x<sub>n</sub> — сколько шагов по 3 в каждом из этих рядов.</p><div class="frm st">5 · n + 3 · (x₁ + x₂ + … + x<sub>n</sub>) = 100</div><p class="st"><b>Вопрос: при каких n число 100 − 5 · n делится на 3?</b></p><div class="st"><div class="tw"><table>
+<tr><th>n</th><th>100 − 5 · n</th><th>делится на 3?</th></tr>
+<tr><td>1</td><td>95</td><td>нет</td></tr>
+<tr><td>2</td><td>90</td><td>да</td></tr>
+<tr><td>3</td><td>85</td><td>нет</td></tr>
+<tr><td>4</td><td>80</td><td>нет</td></tr>
+<tr><td>5</td><td>75</td><td>да</td></tr>
+</table></div></div><p class="st">Дальше подходит каждое третье n: 8, 11, …, но в восьми самых маленьких рядах мест уже больше 100:</p><div class="frm st">5 · 8 + 3 · (0 + 1 + 2 + 3 + 4 + 5 + 6 + 7) = 124</div><p class="st"><b>Первая формула:</b></p><div class="frm st">N = N(2 ряда) + N(5 рядов)</div></details>
+<div id="a6" data-art="6"><h3 class="st">T3ppp-O-7 — почтовые ящики</h3></div>
+<div class="card task st"><span class="tag">Условие</span><p>На почте каждому ящику дают пятизначный номер, у которого:</p><ul class="st"><li>произведение всех пяти цифр равно 540;</li><li>цифры могут повторяться;</li><li>цифра 1 разрешена.</li></ul><p>Сколько разных номеров можно дать ящикам? Объясни, как ты их считал.</p></div>
+<details class="card spoiler st"><summary>Список, приём и формула</summary><p class="st"><b>Выпиши по порядку:</b> разложи 540 на простые множители, а потом разложи цифры от 0 до 9.</p><div class="frm st">540 = 2 · 2 · 3 · 3 · 3 · 5</div><div class="st"><div class="tw"><table>
+<tr><th>цифра</th><th>простые множители</th><th>может стоять в номере?</th></tr>
+<tr><td>0</td><td></td><td>нет: произведение станет равно 0</td></tr>
+<tr><td>1</td><td>множителей нет</td><td>да</td></tr>
+<tr><td>2</td><td>2</td><td>да</td></tr>
+<tr><td>3</td><td>3</td><td>да</td></tr>
+<tr><td>4</td><td>2 · 2</td><td>да</td></tr>
+<tr><td>5</td><td>5</td><td>да</td></tr>
+<tr><td>6</td><td>2 · 3</td><td>да</td></tr>
+<tr><td>7</td><td>7</td><td>нет: в 540 нет множителя 7</td></tr>
+<tr><td>8</td><td>2 · 2 · 2</td><td>нет: в 540 только два множителя 2</td></tr>
+<tr><td>9</td><td>3 · 3</td><td>да</td></tr>
+</table></div></div><p class="st"><b>Как устроен список:</b> множитель 5 есть только у цифры 5, а в 540 он один ⇒ 5 встречается в номере ровно один раз; множитель 3 есть у цифр 3, 6 и 9.</p><p class="st"><b>Приём:</b> Произведение цифр задано ⇒ раздай цифрам простые множители.</p><p class="st"><b>Вопрос: какие цифры могут забрать три множителя 3?</b></p><p class="st">Две цифры: 3 и 9 либо 6 и 9.</p><p class="st">Три цифры: 3, 3, 3 либо 3, 3, 6 либо 3, 6, 6.</p><p class="st"><small>6, 6, 6 не годится: нужны три множителя 2, а их два</small></p><p class="st"><b>Первая формула:</b></p><div class="frm st">N = N(3 и 9) + N(6 и 9) + N(3, 3, 3) + N(3, 3, 6) + N(3, 6, 6)</div><p class="st"><small>в скобках цифры номера, которые забрали множители 3</small></p></details>
+<div id="a7" data-art="7"><h3 class="st">T3ppp-O-8 — заказ в пиццерии</h3></div>
+<div class="card task st"><span class="tag">Условие</span><p>Для праздника заказывают пиццы пяти размеров, которые режут на 4, 5, 6, 7 и 9 кусков:</p><ul class="st"><li>в заказе есть хотя бы одна пицца каждого размера;</li><li>пицц на 4 куска в заказе меньше четырёх;</li><li>во всех пиццах вместе ровно 63 куска;</li><li>заказы различаются только тем, сколько в них пицц каждого размера.</li></ul><p>Сколько разных заказов можно сделать? Объясни, как ты их считал.</p></div>
+<details class="card spoiler st"><summary>Список, приём и формула</summary><p class="st"><b>Выпиши по порядку:</b> сначала самый маленький заказ, по одной пицце каждого размера, потом добавляй к нему пиццы на 4 куска.</p><div class="st"><div class="tw"><table>
+<tr><th>заказ</th><th>кусков в нём</th><th>осталось набрать</th></tr>
+<tr><td>по одной каждого размера</td><td>4 + 5 + 6 + 7 + 9 = 31</td><td>63 − 31 = 32</td></tr>
+<tr><td>и ещё одна на 4 куска</td><td>35</td><td>28</td></tr>
+<tr><td>и ещё две на 4 куска</td><td>39</td><td>24</td></tr>
+</table></div></div><p class="st"><b>Вопрос: сколько пицц на 4 куска можно добавить к самому маленькому заказу?</b></p><p class="st"><b>Дано:</b> <em>«пицц на 4 куска в заказе меньше четырёх»</em> ⇒ их не больше трёх, одна уже отложена ⇒ лишних не больше двух, поэтому строк в списке три.</p><p class="st"><b>Как устроен список:</b> 31 кусок есть в любом заказе ⇒ заказы различаются только лишними пиццами, а лишних пицц любого размера может не быть.</p><p class="st"><b>Приём:</b> «Хотя бы один каждого» ⇒ отложи по одному и считай лишние.</p><p class="st"><b>Первая формула:</b></p><div class="frm st">S<sub>лишних</sub> = 63 − (4 + 5 + 6 + 7 + 9) = 32</div><div class="frm st">N = N(без лишних на 4 куска) + N(одна лишняя на 4 куска) + N(две лишние на 4 куска)</div><p class="st"><small>S<sub>лишних</sub> — сколько кусков в лишних пиццах</small></p></details>
+<div id="a8" data-art="8"><h3 class="st">T3ppp-O-9 — пароходы с автомобилями</h3></div>
+<div class="card task st"><span class="tag">Условие</span><p>По реке друг за другом идут пять пароходов и везут автомобили:</p><ul class="st"><li>на первом пароходе есть хотя бы один автомобиль;</li><li>на каждом следующем пароходе автомобилей больше, чем на предыдущем;</li><li>на всех пяти пароходах вместе 38 автомобилей;</li><li>на первом, втором и пятом пароходах вместе 21 автомобиль;</li><li>способы различаются только тем, сколько автомобилей на каждом пароходе.</li></ul><p>Сколькими способами можно распределить автомобили по пароходам? Объясни, как ты их считал.</p></div>
+<details class="card spoiler st"><summary>Список, приём и формула</summary><p class="st"><b>Выпиши:</b> обе суммы одну под другой.</p><p class="st">s₁ &lt; s₂ &lt; s₃ &lt; s₄ &lt; s₅ — сколько автомобилей на пароходах с первого по пятый.</p><div class="frm st">s₁ + s₂ + s₃ + s₄ + s₅ = 38</div><div class="frm st">s₁ + s₂ + s₅ = 21</div><p class="st"><b>Вопрос: какие буквы есть в первой сумме, но не во второй?</b></p><p class="st"><b>Приём:</b> Две суммы с общими буквами ⇒ вычти одну из другой.</p><div class="frm st">s₃ + s₄ = 38 − 21 = 17</div><p class="st"><b>Выпиши по порядку:</b> пары s₃ и s₄ с самого маленького s₃; перед s₃ стоят s₁ и s₂ ⇒ s₃ не меньше 3.</p><div class="st"><div class="tw"><table>
+<tr><th>s₃</th><th>s₄</th></tr>
+<tr><td>3</td><td>14</td></tr>
+<tr><td>4</td><td>13</td></tr>
+<tr><td>5</td><td>12</td></tr>
+<tr><td>6</td><td>11</td></tr>
+<tr><td>7</td><td>10</td></tr>
+<tr><td>8</td><td>9</td></tr>
+</table></div></div><p class="st"><b>Как устроен список:</b> s₃ решает s₄, а при s₃ = 9 вышло бы s₄ = 8, меньше s₃.</p><p class="st"><b>Первая формула:</b></p><div class="frm st">N = N(s₃ = 3) + N(s₃ = 4) + N(s₃ = 5) + N(s₃ = 6) + N(s₃ = 7) + N(s₃ = 8)</div></details>
+<div id="a9" data-art="9"><h3 class="st">T3ppp-O-10 — шарада с числом</h3></div>
+<div class="card task st"><span class="tag">Условие</span><p>В шараде загадано пятизначное число A:</p><ul class="st"><li>в записи A стоят только цифры 2, 3, 4 и 5: все четыре или только некоторые;</li><li>цифры могут повторяться;</li><li>у числа 2A столько же цифр, сколько у A;</li><li>у числа 3A больше цифр, чем у A.</li></ul><p>Сколько разных чисел могло быть загадано? Объясни, как ты их считал.</p></div>
+<details class="card spoiler st"><summary>Список, приём и формула</summary><p class="st"><b>Выпиши по порядку:</b> самое маленькое и самое большое A с первой цифрой 2, потом с первой цифрой 3, 4 и 5, и для каждого числа 2A и 3A.</p><div class="st"><div class="tw"><table>
+<tr><th>A</th><th>2A</th><th>3A</th><th>годится?</th></tr>
+<tr><td>22222</td><td>44444</td><td>66666</td><td>нет: 3A не длиннее</td></tr>
+<tr><td>25555</td><td>51110</td><td>76665</td><td>нет: 3A не длиннее</td></tr>
+<tr><td>32222</td><td>64444</td><td>96666</td><td>нет: 3A не длиннее</td></tr>
+<tr><td>35555</td><td>71110</td><td>106665</td><td>да</td></tr>
+<tr><td>42222</td><td>84444</td><td>126666</td><td>да</td></tr>
+<tr><td>45555</td><td>91110</td><td>136665</td><td>да</td></tr>
+<tr><td>52222</td><td>104444</td><td>156666</td><td>нет: 2A длиннее</td></tr>
+<tr><td>55555</td><td>111110</td><td>166665</td><td>нет: 2A длиннее</td></tr>
+</table></div></div><p class="st"><b>Как устроен список:</b> с первой цифрой 2 и 5 не годится ничего, с первой цифрой 4 годится всё, с первой цифрой 3 годится только часть чисел.</p><p class="st"><b>Вопрос: с какого числа 3A становится шестизначным?</b></p><p class="st">3 · 33333 = 99999, а 3 · 33334 = 100002 ⇒ A не меньше 33334.</p><p class="st"><b>Приём:</b> У 2A цифр столько же, у 3A больше ⇒ A начинается с 3 или 4.</p><p class="st"><b>Первая формула:</b></p><div class="frm st">N = N(первая 3) + N(первая 4)</div><p class="st"><small>N(первая 3) — только числа не меньше 33334</small></p></details>
+<div id="a10" data-art="10"><h3 class="st">T3ppp-O-11 — тетради в двух папках</h3></div>
+<div class="card task st"><span class="tag">Условие</span><p>У Веры 11 тетрадей с номерами 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11 и две папки, красная и синяя:</p><ul class="st"><li>каждую тетрадь она кладёт в одну из двух папок;</li><li>сумма номеров в синей папке на 10 больше суммы номеров в красной.</li></ul><p>Сколькими способами Вера может разложить тетради? Объясни, как ты их считал.</p></div>
+<details class="card spoiler st"><summary>Список, приём и формула</summary><p class="st"><b>Выпиши по порядку:</b> в красной папке одна тетрадь, сначала 1, потом 2, потом 3, а все остальные в синей; для каждой строки — суммы номеров.</p><div class="st"><div class="tw"><table>
+<tr><th>в красной</th><th>сумма в красной</th><th>сумма в синей</th><th>вместе</th></tr>
+<tr><td>1</td><td>1</td><td>65</td><td>66</td></tr>
+<tr><td>2</td><td>2</td><td>64</td><td>66</td></tr>
+<tr><td>3</td><td>3</td><td>63</td><td>66</td></tr>
+</table></div></div><p class="st"><b>Как устроен список:</b> каждая тетрадь лежит ровно в одной папке ⇒ суммы двух папок вместе всегда дают 1 + 2 + … + 11 = 66.</p><p class="st"><b>Вопрос: какими должны быть две суммы, чтобы вместе было 66, а синяя была на 10 больше?</b></p><p class="st"><b>Приём:</b> Сумма всех чисел известна ⇒ одна часть решает другую.</p><div class="frm st">S<sub>кр</sub> + S<sub>син</sub> = 66</div><div class="frm st">S<sub>син</sub> = S<sub>кр</sub> + 10</div><div class="frm st">S<sub>кр</sub> = (66 − 10) : 2 = 28</div><div class="frm st">S<sub>син</sub> = 28 + 10 = 38</div><p class="st"><b>Первая формула:</b></p><div class="frm st">N = N(наборов номеров с суммой 28 в красной папке)</div><div class="frm st">N = N(3 тетради) + N(4 тетради) + N(5 тетрадей) + N(6 тетрадей) + N(7 тетрадей)</div><p class="st"><small>в скобках число тетрадей в красной папке: у двух тетрадей сумма не больше 10 + 11 = 21, у восьми не меньше 1 + 2 + … + 8 = 36</small></p></details>
+<div id="a11" data-art="11"><h3 class="st">T3ppp-O-12 — шахматные часы</h3></div>
+<div class="card task st"><span class="tag">Условие</span><p>В шахматном клубе на каждые часы клеят код из четырёх цифр:</p><ul class="st"><li>первая цифра обозначает номер зала: 1 или 2;</li><li>остальные три цифры любые, от 0 до 9;</li><li>цифры могут повторяться;</li><li>сумма всех четырёх цифр равна 17.</li></ul><p>Сколько разных кодов можно составить? Объясни, как ты их считал.</p></div>
+<details class="card spoiler st"><summary>Список, приём и формула</summary><p class="st"><b>Выпиши по порядку:</b> первая цифра 1, вторая 0, потом 1, потом 2, и для каждой — все пары последних двух цифр.</p><div class="st"><div class="tw"><table>
+<tr><th>первые две цифры</th><th>сумма последних двух</th><th>последние две цифры</th><th>строк</th></tr>
+<tr><td>1, 0</td><td>16</td><td>79, 88, 97</td><td>3</td></tr>
+<tr><td>1, 1</td><td>15</td><td>69, 78, 87, 96</td><td>4</td></tr>
+<tr><td>1, 2</td><td>14</td><td>59, 68, 77, 86, 95</td><td>5</td></tr>
+</table></div></div><p class="st"><b>Как устроен список:</b> первые две цифры решают сумму последних двух, а длину группы решает только эта сумма.</p><p class="st"><b>Вопрос: сколько пар цифр дают сумму t?</b></p><p class="st"><b>Приём:</b> Сумма двух цифр известна ⇒ пар t + 1 или 19 − t.</p><p class="st"><b>Первая формула:</b></p><div class="frm st">N = N(первая 1) + N(первая 2)</div><div class="frm st">N(первая 1) = N(пар с суммой 16) + N(пар с суммой 15) + … + N(пар с суммой 7)</div><div class="frm st">N(первая 2) = N(пар с суммой 15) + N(пар с суммой 14) + … + N(пар с суммой 6)</div><p class="st"><small>вторая цифра идёт от 0 до 9 ⇒ в каждой сумме десять слагаемых</small></p></details>
+<div class="pager"></div>
+</main>
+</div>
+<script>
+(function(){
+  var root=document.documentElement;
+  try{
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(e){
+        if(e.isIntersecting){e.target.classList.add('seen');io.unobserve(e.target);}
+      });
+    },{threshold:0.05,rootMargin:'0px 0px -4% 0px'});
+    document.querySelectorAll('.st').forEach(function(el){io.observe(el);});
+    // анимированная иллюстрация играет, когда видна почти целиком (без этого .fi оставались невидимыми до «ещё раз»)
+    var io3=new IntersectionObserver(function(es){
+      es.forEach(function(e){
+        if(e.isIntersecting){e.target.classList.add('seen');io3.unobserve(e.target);}
+      });
+    },{threshold:0.5});
+    document.querySelectorAll('figure.fx').forEach(function(f){io3.observe(f);});
+
+    var arts=[].slice.call(document.querySelectorAll('.art'));
+    var secs=[].slice.call(document.querySelectorAll('[data-art]'));
+    var io2=new IntersectionObserver(function(es){
+      es.forEach(function(e){
+        if(!e.isIntersecting)return;
+        var n=+e.target.dataset.art;
+        arts.forEach(function(a){
+          var i=+a.dataset.art;
+          a.classList.toggle('cur',i===n);
+          if(i<=n)a.classList.add('on');
+        });
+        var cur=arts.filter(function(a){return a.classList.contains('cur');})[0];
+        if(cur)cur.scrollIntoView({block:'nearest'});
+      });
+    },{rootMargin:'-20% 0px -55% 0px'});
+    secs.forEach(function(s){io2.observe(s);});
+
+    arts.forEach(function(a){
+      a.addEventListener('click',function(){
+        var t=document.getElementById('a'+a.dataset.art);
+        if(t)t.scrollIntoView({behavior:'smooth',block:'start'});
+      });
+    });
+
+    // кнопка перезапуска — только у иллюстраций, где движение что-то показывает
+    document.querySelectorAll('figure.fx').forEach(function(f){
+      var b=document.createElement('button');
+      b.className='replay';b.type='button';b.textContent='↻ ещё раз';
+      b.addEventListener('click',function(){
+        f.classList.remove('seen');void f.offsetWidth;f.classList.add('seen');
+      });
+      f.appendChild(b);
+    });
+
+    root.classList.add('anim');          // проявление включаем, только если всё живо
+  }catch(err){
+    root.classList.remove('anim');       // JS сломался — текст всё равно виден
+    console.error(err);
+  }
+})();
+</script>
+</body>
+</html>

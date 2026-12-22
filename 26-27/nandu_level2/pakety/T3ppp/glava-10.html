@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Т3‴ — Счёт с уравнением на входе</title>
+<title>10. Разных чисел много ⇒ сравни сумму с 1 + 2 + 3 + … (новый)</title>
 <style>
   :root{
     --bg:#0d1117; --bg2:#131923; --ink:#e8eef6; --muted:#93a1b1; --dim:#5d6b7c;
@@ -91,6 +91,7 @@
 
   .frm{font:clamp(18px,1.7vw,22px)/1.6 var(--mono);color:var(--ink);margin:18px 0 0;
     padding-left:14px;border-left:2px solid var(--gold)}
+  .ascii.zam{display:none}
   .ascii{font:14.5px/1.55 var(--mono);color:var(--muted);background:var(--bg2);border-radius:10px;
     padding:16px 18px;margin:16px 0 0;overflow-x:auto}
 
@@ -179,6 +180,10 @@
   .cols2>.col>:first-child{margin-top:0}
   details.spoiler{background:var(--bg2);border-left:3px solid var(--muted);padding:12px 18px 14px} details.spoiler summary{cursor:pointer;color:var(--muted);font-weight:600} details.spoiler[open] summary{margin-bottom:8px}
   .card.box{background:var(--bg2);border-left:3px solid var(--muted);padding:14px 18px 16px} .card.box p,.card.box .frm{margin-top:10px} .card.box figure{background:transparent;padding:8px 0 0}
+  .card.priem{background:#10201a;border:1px solid #2f6b4a;border-left:4px solid var(--green);border-radius:12px;padding:14px 20px 18px}
+  .card.priem .tag{color:var(--green)} .card.priem .hook{font-size:clamp(20px,2.1vw,25px);line-height:1.3;font-weight:700;color:var(--green);margin-top:4px}
+  .card.priem p,.card.priem .frm{margin-top:10px} .card.priem .frm{border-left-color:var(--green)} .card.priem figure{background:transparent;padding:8px 0 0}
+  .card.priem.split~p.sec,.card.priem.split~p.sec b{color:var(--green)}
   @media (max-width:700px){.cols2{grid-template-columns:1fr}}
   .num{display:inline-flex;vertical-align:middle}
   ol.num{display:block}
@@ -316,11 +321,71 @@
 </aside>
 <main>
   
-  <h1>Т3‴ — Счёт с уравнением на входе</h1>
+  <h1>10. Разных чисел много ⇒ сравни сумму с 1 + 2 + 3 + … (новый)</h1>
   <p class="sub">Учебник Т3‴</p>
-<p class="st">То, что надо сосчитать или выписать, задано равенством на состав (сумма, произведение, итог очков); сначала решить его в целых, потом сосчитать (или выписать) наборы и их расстановки.</p>
-<p class="st"><small><b>Боевые задачи (15):</b> зон 2022 №3 · пров 2013 №3 · пров 2015 №3 (+Т5) · пров 2022 №3 · рег 2012 №3 · рег 2015 №3 · рег 2017 №3 · рег 2024 №3 · рег 2025 №3 · нац 2013 №3 · нац 2017 II №6 — образец · нац 2020 I №3 · нац 2020 II №6 · нац 2025 I №3 · нац 2026 II №6</small></p>
-<p class="st"><b>Образец решения:</b> <a href="../../idealnye_resheniya/faza1/09-t3-nacional-2017-den-ii-6-chisla-iz-cifr-4-5-6-s.html">нац 2017 II №6: Цифры 4,5,6, сумма цифр 30</a></p>
+<p class="st"><a href="index.html">← оглавление учебника</a></p>
+<p class="st">Известна сумма разных целых чисел, а сколько их, не сказано ⇒ возьми два, три, четыре и больше самых маленьких разрешённых чисел и каждый раз сравни их сумму с данной. Сумма самых маленьких больше данной ⇒ столько чисел взять нельзя. Сумма самых маленьких равна данной ⇒ набор один, это самые маленькие числа. Каждое количество чисел, которое взять можно, задаёт свой мир.</p>
+<p class="st"><small><b>Боевые задачи (3):</b> пров 2015 №3 · рег 2017 №3 · нац 2026 II №6</small></p>
+<div class="card task st"><span class="tag">Условие</span><p>Вера раскладывает по коробкам 14 одинаковых конфет:</p><ul class="st"><li>все конфеты лежат в коробках;</li><li>коробок хотя бы две;</li><li>в каждой коробке хотя бы одна конфета;</li><li>в любых двух коробках разное число конфет;</li><li>порядок коробок не важен: «5 и 9» и «9 и 5» — одна и та же раскладка.</li></ul><p>Сколькими способами Вера может разложить конфеты? Объясни, как ты их считал.</p></div>
+<p class="st"><b>Способ</b> — набор разных чисел с суммой 14: сколько конфет в каждой коробке.</p>
+<div class="card priem split st"><span class="tag">Приём</span><p class="hook">Разных чисел много ⇒ сравни сумму с 1 + 2 + 3 + …</p><p class="st"><em>«в любых двух коробках разное число конфет»</em> ⇒ числа набора разные, а сколько в нём чисел, условие не говорит.</p><p class="st"><b>Вопрос: сколько коробок может взять Вера?</b></p><p class="st"><b>Выпишем по порядку:</b> две коробки, потом три, четыре, пять, и в коробках самые маленькие разные числа.</p><div class="st"><div class="tw"><table>
+<tr><th>коробок</th><th>самые маленькие числа</th><th>конфет нужно не меньше</th><th>хватает 14?</th></tr>
+<tr><td>2</td><td>1 + 2</td><td>3</td><td>да</td></tr>
+<tr><td>3</td><td>1 + 2 + 3</td><td>6</td><td>да</td></tr>
+<tr><td>4</td><td>1 + 2 + 3 + 4</td><td>10</td><td>да</td></tr>
+<tr><td>5</td><td>1 + 2 + 3 + 4 + 5</td><td>15</td><td>нет</td></tr>
+</table></div></div><p class="st"><b>Как устроен список:</b> с каждой новой коробкой конфет нужно ещё больше ⇒ пять коробок и больше взять нельзя.</p><div class="frm st">N = N(2 коробки) + N(3 коробки) + N(4 коробки)</div><p class="st">В каждом мире известно, сколько коробок ⇒ каждый мир считается гораздо проще, чем задача в целом.</p><p class="st">Цель приёма: разбить одну сложную задачу на несколько простых.</p></div>
+<p class="st">В каждом мире запишем числа конфет по возрастанию: x₁ &lt; x₂ &lt; …</p>
+<p class="sec st"><b>1. N(2 коробки).</b></p>
+<p class="st">x₁ + x₂ = 14 ⇒ x₁ решает x₂.</p>
+<p class="st"><b>Выпишем по порядку:</b> x₁ = 1, потом 2, 3, 4, 5, 6, 7, и для каждого x₂ = 14 − x₁.</p>
+<div class="st"><div class="tw"><table>
+<tr><th>x₁</th><th>x₂</th><th>годится?</th></tr>
+<tr><td>1, 2, 3, 4, 5, 6</td><td>13, 12, 11, 10, 9, 8</td><td>да</td></tr>
+<tr><td>7</td><td>7</td><td>нет: числа разные</td></tr>
+</table></div></div>
+<p class="st"><b>Как устроен список:</b> x₂ больше x₁ ⇒ x₁ меньше половины от 14.</p>
+<div id="a0" data-art="0"><div class="frm st">N(2 коробки) = 6</div></div>
+<p class="sec st"><b>2. N(3 коробки).</b></p>
+<div id="a1" data-art="1"><div class="frm st">x₁ + x₂ + x₃ = 14</div></div>
+<div id="a2" data-art="2"><div class="frm st">x₁ = 4<span class="imp">⇒</span>x₁ + x₂ + x₃ ≥ 4 + 5 + 6 = 15 &gt; 14<span class="imp">⇒</span>x₁ = 1, 2 или 3</div></div>
+<p class="st"><b>Выпишем по порядку:</b> x₁ = 1, потом 2, 3, и для каждого — все пары (x₂, x₃), где x₁ &lt; x₂ &lt; x₃.</p>
+<div class="st"><div class="tw"><table>
+<tr><th>x₁</th><th>x₂ + x₃</th><th>пары (x₂, x₃)</th><th>пар</th></tr>
+<tr><td>1</td><td>13</td><td>(2, 11), (3, 10), (4, 9), (5, 8), (6, 7)</td><td>5</td></tr>
+<tr><td>2</td><td>12</td><td>(3, 9), (4, 8), (5, 7)</td><td>3</td></tr>
+<tr><td>3</td><td>11</td><td>(4, 7), (5, 6)</td><td>2</td></tr>
+</table></div></div>
+<p class="st"><b>Как устроен список:</b> x₂ начинается с x₁ + 1 и остаётся меньше половины от x₂ + x₃.</p>
+<div id="a3" data-art="3"><div class="frm st">N(3 коробки) = 5 + 3 + 2 = 10</div></div>
+<p class="sec st"><b>3. N(4 коробки).</b></p>
+<div id="a4" data-art="4"><div class="frm st">x₁ + x₂ + x₃ + x₄ = 14</div></div>
+<div id="a5" data-art="5"><div class="frm st">x₁ = 3<span class="imp">⇒</span>x₁ + x₂ + x₃ + x₄ ≥ 3 + 4 + 5 + 6 = 18 &gt; 14<span class="imp">⇒</span>x₁ = 1 или 2</div></div>
+<div id="a6" data-art="6"><div class="frm st">N(4 коробки) = N(4 коробки, x₁ = 1) + N(4 коробки, x₁ = 2)</div></div>
+<p class="subsec st"><b>3.1. N(4 коробки, x₁ = 1).</b></p>
+<div id="a7" data-art="7"><div class="frm st">x₁ = 1<span class="imp">⇒</span>x₂ + x₃ + x₄ = 14 − 1 = 13</div></div>
+<div id="a8" data-art="8"><div class="frm st">x₂ = 4<span class="imp">⇒</span>x₂ + x₃ + x₄ ≥ 4 + 5 + 6 = 15 &gt; 13<span class="imp">⇒</span>x₂ = 2 или 3</div></div>
+<p class="st"><b>Выпишем по порядку:</b> x₂ = 2, потом 3, и для каждого — все пары (x₃, x₄), где x₂ &lt; x₃ &lt; x₄.</p>
+<div class="st"><div class="tw"><table>
+<tr><th>x₂</th><th>x₃ + x₄</th><th>пары (x₃, x₄)</th><th>пар</th></tr>
+<tr><td>2</td><td>11</td><td>(3, 8), (4, 7), (5, 6)</td><td>3</td></tr>
+<tr><td>3</td><td>10</td><td>(4, 6)</td><td>1</td></tr>
+</table></div></div>
+<div id="a9" data-art="9"><div class="frm st">N(4 коробки, x₁ = 1) = 3 + 1 = 4</div></div>
+<p class="subsec st"><b>3.2. N(4 коробки, x₁ = 2).</b></p>
+<p class="st">x₁ = 2 ⇒ числа меньше 2 брать нельзя ⇒ самые маленькие разрешённые числа 2, 3, 4, 5:</p>
+<div id="a10" data-art="10"><div class="frm st">2 + 3 + 4 + 5 = 14</div></div>
+<p class="st">Сумма самых маленьких чисел равна данной ⇒ ни одно число увеличить нельзя, набор один.</p>
+<div id="a11" data-art="11"><div class="frm st">N(4 коробки, x₁ = 2) = 1</div></div>
+<p class="subsec st"><b>3.3. Сборка мира.</b></p>
+<div id="a12" data-art="12"><div class="frm st">N(4 коробки) = 4 + 1 = 5</div></div>
+<p class="sec st"><b>Сборка.</b></p>
+<div id="a13" data-art="13"><div class="frm st">N = 6 + 10 + 5 = 21</div></div>
+<p class="st"><b>Ответ на задачу:</b> Вера может разложить конфеты <b>21 способом</b>.</p>
+<p class="st"><b>⚠ Ловушки.</b></p>
+<ul class="st"><li>Потерять набор 2, 3, 4, 5, решив, что в четырёх коробках обязательно есть число 1: выйдет 20.</li><li>Посчитать и одну коробку со всеми 14 конфетами: выйдет 22, а коробок хотя бы две.</li><li>Считать разными раскладки, где те же числа стоят в другом порядке: выйдет 192.</li></ul>
+<p class="st"><a href="glava-09.html">← 9. Числа растут ⇒ первое число маленькое (новый)</a></p>
+<p class="st"><a href="glava-11.html">11. Две суммы с общими буквами ⇒ вычти одну из другой (новый) →</a></p>
 <div class="pager"></div>
 </main>
 </div>
@@ -334,6 +399,13 @@
       });
     },{threshold:0.05,rootMargin:'0px 0px -4% 0px'});
     document.querySelectorAll('.st').forEach(function(el){io.observe(el);});
+    // анимированная иллюстрация играет, когда видна почти целиком (без этого .fi оставались невидимыми до «ещё раз»)
+    var io3=new IntersectionObserver(function(es){
+      es.forEach(function(e){
+        if(e.isIntersecting){e.target.classList.add('seen');io3.unobserve(e.target);}
+      });
+    },{threshold:0.5});
+    document.querySelectorAll('figure.fx').forEach(function(f){io3.observe(f);});
 
     var arts=[].slice.call(document.querySelectorAll('.art'));
     var secs=[].slice.call(document.querySelectorAll('[data-art]'));

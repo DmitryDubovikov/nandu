@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Т3‴ · задачи 70 %</title>
+<style>
+  :root{
+    --bg:#0d1117; --bg2:#131923; --ink:#e8eef6; --muted:#93a1b1; --dim:#5d6b7c;
+    --blue:#5ba8f5; --gold:#f0a83c; --green:#5fd38d; --red:#f2686c; --line:#243040;
+    --mono:ui-monospace,Menlo,Consolas,monospace;
+    --sans:ui-sans-serif,-apple-system,"Helvetica Neue",sans-serif;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+    -webkit-font-smoothing:antialiased}
+  .wrap{display:grid;grid-template-columns:minmax(300px,340px) 1fr;align-items:start}
+  /* колонка боевой записи шире учебниковой: там формулы, а не короткие фразы остатка */
+  .wrap.battle{grid-template-columns:minmax(400px,470px) 1fr}
+  .wrap.single{display:block} .wrap.single aside{display:none} .wrap.single main{margin:0 auto}
+  .wrap.single figure>svg{max-width:460px}
+
+  /* ——— левая четверть: оглавление + сухой остаток главы ——— */
+  aside{position:sticky;top:0;height:100vh;overflow-y:auto;padding:24px 20px 40px;
+    border-right:1px solid var(--line);background:#0b0f16}
+  .rtitle{font-family:var(--sans);font-size:11px;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--dim);margin:0 0 16px}
+  .chapnav{font-family:var(--sans);font-size:12px;color:var(--dim);margin:0 0 20px}
+  .chapnav a{color:var(--blue);text-decoration:none}
+  .chapnav a:hover{text-decoration:underline}
+  .xlink{margin:52px 0 0;font-family:var(--sans);font-size:15.5px;
+    border:1px solid #3d5a82;border-radius:12px;background:#0f1725;padding:14px 20px;
+    display:inline-block}
+  .xlink a{color:var(--blue);text-decoration:none}
+  p a,li a{color:var(--blue);text-decoration:none} p a:hover,li a:hover{text-decoration:underline}
+  .xlink a:hover{text-decoration:underline}
+  .xlink b{color:var(--ink);font-weight:600}
+  .pager{display:flex;justify-content:space-between;gap:20px;margin:34px 0 0;
+    border-top:1px solid var(--line);padding-top:20px;font-family:var(--sans);font-size:15px}
+  .pager a{color:var(--blue);text-decoration:none;max-width:45%}
+  .pager a:hover{text-decoration:underline}
+  .art{display:block;width:100%;text-align:left;background:transparent;color:inherit;border:none;
+    border-left:2px solid var(--line);padding:9px 0 11px 14px;margin:0 0 7px;cursor:pointer;
+    transition:border-color .3s ease}
+  /* Боевая колонка. Ярлык не повторяется, поэтому подряд идущие строки записи
+     сливались бы в один поток: группы разводим воздухом, а пункты внутри группы
+     прижимаем друг к другу и метим точкой — иначе перенос длинной формулы
+     не отличить от начала следующей строки. */
+  .wrap.battle .art{margin:0 0 15px}
+  .wrap.battle .art.cont{margin-top:-13px;padding-top:3px}
+  /* Маркера у продолжения нет намеренно: «·» уже занят умножением
+     (`4 · 1 = 4`), и третий смысл того же значка сделал строки нечитаемыми.
+     Границу пункта показывает висячий отступ .val.f — первая строка стоит
+     у левого края, перенос сдвинут вправо. */
+  .wrap.battle .art .val.ph{font-size:12.5px;line-height:1.45}
+  .wrap.battle .art .val.ph em{color:var(--dim);font-style:normal}
+  .art.cur{border-left-color:var(--gold)}
+  .art .lbl{font-family:var(--sans);font-size:11px;letter-spacing:.08em;text-transform:uppercase;
+    color:var(--dim);display:block;margin-bottom:4px}
+  .art.cur .lbl{color:var(--gold)}
+  .art .val{font-family:var(--sans);font-size:13.5px;color:#cfdae6;line-height:1.5;display:block}
+  .art .val code,.art .val b{color:#fff}
+  .art .val.f{font:13px/1.65 var(--mono);color:var(--green);
+    padding-left:1.2em;text-indent:-1.2em}
+
+  /* ——— правая часть ——— */
+  main{padding:28px 60px 60vh;max-width:1200px}
+  h1{font-size:clamp(26px,3vw,34px);line-height:1.2;margin:0 0 4px;letter-spacing:-.01em}
+  .sub{font-family:var(--sans);font-size:14px;color:var(--dim);margin:0 0 8px}
+  .partlab{font-family:var(--sans);font-size:12px;letter-spacing:.12em;text-transform:uppercase;
+    color:var(--gold);margin:0 0 10px}
+  .part{margin:clamp(50px,8vh,90px) 0 30px;border-top:1px solid var(--line);padding-top:26px}
+  .part h1{font-size:clamp(22px,2.6vw,28px);color:var(--gold)}
+  section{margin:0 0 clamp(44px,6vh,80px);scroll-margin-top:20px}
+  h2{font-size:clamp(21px,2.6vw,28px);line-height:1.25;margin:0 0 14px}
+  /* h3 внутри разбора — переход к новой подзадаче (вопрос а), б)…, часть решения): крупно и с чертой */
+  h3{font-size:clamp(21px,2.4vw,26px);line-height:1.25;color:var(--gold);font-weight:600;
+    margin:clamp(40px,6vh,64px) 0 4px;padding-top:22px;border-top:1px solid var(--line)}
+  h4{font-size:18px;margin:22px 0 0}
+  p{font-size:18px;line-height:1.62;color:#cfdae6;margin:14px 0 0;max-width:none}
+  b{color:#fff;font-weight:600} em{color:var(--muted)}
+  code{font:14.5px var(--mono);color:var(--blue);background:#151c27;padding:1px 5px;border-radius:4px}
+  ul,ol{max-width:none;padding-left:1.3em;margin:12px 0 0}
+  ol.num{list-style:none;padding-left:0}
+  ol.num>li{padding-left:2em;text-indent:-2em}
+  li .lip{display:block;margin-top:8px;text-indent:0}
+  ol.num .lin{color:var(--gold);font-family:var(--sans);font-size:14px;margin-right:8px;display:inline-block;width:1.2em;text-indent:0}
+  li{font-size:17.5px;line-height:1.62;color:#cfdae6;margin:9px 0}
+  hr{border:none;border-top:1px solid var(--line);margin:34px 0 0;max-width:none}
+
+  .frm{font:clamp(18px,1.7vw,22px)/1.6 var(--mono);color:var(--ink);margin:18px 0 0;
+    padding-left:14px;border-left:2px solid var(--gold)}
+  .ascii.zam{display:none}
+  .ascii{font:14.5px/1.55 var(--mono);color:var(--muted);background:var(--bg2);border-radius:10px;
+    padding:16px 18px;margin:16px 0 0;overflow-x:auto}
+
+  .sys{font:clamp(16px,1.6vw,20px)/1.75 var(--mono);color:var(--ink);background:var(--bg2);border-radius:10px;
+    border-left:2px solid var(--gold);padding:12px 18px;margin:16px 0 0;overflow-x:auto}
+  .pen1{color:var(--red);font-weight:700} .pen2{color:var(--blue);font-weight:700}
+  .pen3{color:var(--gold);font-weight:700} .pen4{color:var(--green);font-weight:700} .pen5{color:#c39bff;font-weight:700}
+  .sys .found{color:var(--muted);font-size:.85em}
+
+  .card{border-radius:0 12px 12px 0;padding:15px 20px;margin:18px 0 0;max-width:none}
+  .card .tag{font-family:var(--sans);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;
+    display:block;margin-bottom:7px}
+  .card p{margin:0}
+  .key{border-left:3px solid var(--gold);background:#1a1408}
+  .key .tag{color:var(--gold)}
+  .wrong{border-left:3px solid var(--red);background:#1c1114}
+  .wrong .tag{color:var(--red)}
+  .idea{border-left:3px solid var(--blue);background:#0f1725}
+  .idea .tag{color:var(--blue)}
+  .arsenal{border-left:3px solid var(--green);background:#0f1a14}
+  .arsenal .tag{color:var(--green)}
+
+  /* Постановка задачи примера: замкнутая рамка со всех сторон — у условия
+     должны быть видимые начало и конец, иначе оно растворяется в потоке. */
+  .task{border:1px solid #4a5a70;border-radius:12px;background:#141a24;padding:15px 20px}
+  .task .tag{color:var(--ink)}
+  .task p{font-size:17.5px;color:var(--ink)}
+  .task ul{font-size:17.5px;color:var(--ink);margin:6px 0 10px}
+
+  p.exam{font-size:19px;color:#fff;margin-top:30px}
+  p.step{font-size:17.5px;margin-top:22px}
+  .frm .imp{margin:0 1.8em}
+  p.sec{font-size:clamp(24px,2.3vw,29px);line-height:1.3;margin-top:38px;color:var(--ink)}
+  p.subsec{font-size:clamp(21px,1.95vw,24px);line-height:1.3;margin-top:28px;color:var(--ink)}
+  p.step b:first-child{color:var(--gold)}
+  p.ritual{margin-top:20px}
+  p.ritual b:first-child{color:var(--gold)}
+
+  .plan{border:1px solid #3d5a82;border-radius:12px;background:#0f1725;padding:14px 20px;
+    margin:18px 0 0;max-width:none}
+  .plan p{font-size:16.5px} .plan .frm{border-left-color:var(--blue)}
+  .tldr{border:1px solid #2b5c3d;border-radius:12px;background:#0e1712;padding:14px 20px 16px;
+    margin:22px 0 0;max-width:none}
+  .tldr .tag{display:block;font-family:var(--sans);font-size:11.5px;letter-spacing:.1em;
+    text-transform:uppercase;color:var(--green);margin:0 0 4px}
+  .tldr p{font-size:16.5px} .tldr .frm{border-left-color:var(--green)}
+  .tldr figure{margin-top:14px}
+  .tldr p.res{border-left:3px solid var(--green);padding:3px 0 3px 12px;margin:10px 0 18px;background:#13261a}
+  .tldr details.stp{border-top:1px solid #1f3a29;padding:2px 0}
+  .tldr details.stp:last-of-type{border-bottom:1px solid #1f3a29}
+  .tldr summary{cursor:pointer;list-style:none;padding:9px 0 9px 22px;position:relative}
+  .tldr summary::-webkit-details-marker{display:none}
+  .tldr summary::before{content:"▸";position:absolute;left:2px;top:9px;color:var(--green)}
+  .tldr details[open]>summary::before{content:"▾"}
+  .tldr summary .tl-h{display:block;font-family:var(--serif,inherit);font-size:16.5px}
+  .tldr summary .tl-r{display:block;margin-top:4px;padding:2px 0 2px 10px;border-left:3px solid var(--green);font-size:16px}
+  .tldr summary .tl-r::before{content:"→ ";color:var(--green)}
+  .tldr .tl-b{padding:0 0 10px 22px}
+  .tldr .openall{display:block;margin:2px 0 10px;background:none;border:1px solid #2b5c3d;color:var(--green);border-radius:8px;padding:4px 10px;font-size:13px;cursor:pointer}
+  .tldr p.src{font-size:14.5px;margin:14px 0 -8px} .tldr p.src em{color:var(--muted)}
+  .res{border-left:3px solid var(--green);background:rgba(88,178,120,.10);border-radius:0 10px 10px 0;padding:8px 18px 10px;margin:18px 0 0}
+  .res .frm{border-left:none;padding-left:0;margin-top:4px} .res p{margin-top:4px} .res table{margin-top:6px} .res > .st:first-child{margin-top:0}
+  .note{border-left:2px solid var(--line);padding:2px 0 2px 18px;margin:18px 0 0;max-width:none}
+  .note p{color:var(--muted);font-size:16px}
+
+  .tw{overflow-x:auto;margin:18px 0 0}
+  table{border-collapse:collapse;font-family:var(--sans);font-size:15.5px}
+  th,td{border:1px solid var(--line);padding:9px 14px;text-align:left;color:#cfdae6;
+    line-height:1.45;vertical-align:top}
+  th{color:var(--dim);font-weight:500;font-size:13.5px;background:#101620}
+  tr.t-red td{background:#24161a} tr.t-red td:first-child{color:var(--red)}
+  tr.t-yellow td{background:#221e10} tr.t-yellow td:first-child{color:#f2d24b}
+  tr.t-green td{background:#122019} tr.t-green td:first-child{color:var(--green)}
+  tr.t-orange td{background:#251a10} tr.t-orange td:first-child{color:#f39a4a}
+  table.grow th:not(:first-child),table.grow td:not(:first-child){width:190px}
+  table.grow th:first-child,table.grow td:first-child{width:140px}
+  td.new{outline:2px solid var(--ink);outline-offset:-2px} td.new b{color:var(--ink)}
+  th.inp,td.inp{background:#2a2312;color:var(--gold);font-weight:600}
+
+  /* ——— визуальный слой ——— */
+  figure{margin:20px 0 0;background:var(--bg2);border-radius:12px;padding:20px}
+  figcaption{font-family:var(--sans);font-size:13.5px;color:var(--muted);margin-top:12px;line-height:1.5}
+  p small{font-family:var(--sans);font-size:13.5px;color:var(--muted);line-height:1.5}
+  p:has(>small)+p:has(>small){margin-top:2px}
+  .cols2{display:grid;grid-template-columns:1fr 1fr;gap:0 28px;margin-top:14px}
+  .cols2>.col>:first-child{margin-top:0}
+  details.spoiler{background:var(--bg2);border-left:3px solid var(--muted);padding:12px 18px 14px} details.spoiler summary{cursor:pointer;color:var(--muted);font-weight:600} details.spoiler[open] summary{margin-bottom:8px}
+  .card.box{background:var(--bg2);border-left:3px solid var(--muted);padding:14px 18px 16px} .card.box p,.card.box .frm{margin-top:10px} .card.box figure{background:transparent;padding:8px 0 0}
+  .card.priem{background:#10201a;border:1px solid #2f6b4a;border-left:4px solid var(--green);border-radius:12px;padding:14px 20px 18px}
+  .card.priem .tag{color:var(--green)} .card.priem .hook{font-size:clamp(20px,2.1vw,25px);line-height:1.3;font-weight:700;color:var(--green);margin-top:4px}
+  .card.priem p,.card.priem .frm{margin-top:10px} .card.priem .frm{border-left-color:var(--green)} .card.priem figure{background:transparent;padding:8px 0 0}
+  .card.priem.split~p.sec,.card.priem.split~p.sec b{color:var(--green)}
+  @media (max-width:700px){.cols2{grid-template-columns:1fr}}
+  .num{display:inline-flex;vertical-align:middle}
+  ol.num{display:block}
+  .d{width:28px;height:36px;line-height:34px;text-align:center;font:18px var(--mono);
+    color:var(--ink);background:#1a2230;border:1px solid #2c394c}
+  .d+.d{border-left:none}
+  .d:first-child{border-radius:6px 0 0 6px} .d:last-child{border-radius:0 6px 6px 0}
+  .d.sp{background:#3a2f18;border-color:#6b5320;color:var(--gold)}
+  .d.zr{background:#3a2228;border-color:#5a3540;color:var(--red)}
+  .d.dm{color:var(--dim)}
+  .d.gr{background:#12281c;border-color:#2b5c3d;color:var(--green)}
+  .fgrid{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:flex-start}
+  .fcol{display:flex;flex-direction:column;gap:8px}
+  .flab{font-family:var(--sans);font-size:13px;color:var(--muted);line-height:1.5}
+
+
+  /* ——— примитивы иллюстраций ——— */
+  .dot{width:13px;height:13px;border-radius:50%;background:var(--blue);display:inline-block;margin:2px}
+  .dot.gold{background:var(--gold)}
+  .cbox{border:1px solid #2c394c;border-radius:10px;padding:12px 10px 8px;background:#151d29;
+    display:flex;flex-direction:column;align-items:center;gap:6px;max-width:104px}
+  .cbox.open{border-style:dashed;border-color:#6b5320;background:#1d1810}
+  .clab{font-family:var(--sans);font-size:12px;color:var(--muted)}
+  .prow{display:flex;gap:7px;align-items:center;margin:5px 0}
+  .pair{width:30px;height:15px;border-radius:8px;background:#24405e;border:1px solid #37587c}
+  .dot.solo{width:15px;height:15px;box-shadow:0 0 0 3px #3a2f18}
+  .packrow{display:flex;gap:6px;align-items:flex-end;flex-wrap:wrap}
+  .pack{width:30px;height:38px;border:1px solid #2c394c;border-radius:6px;background:#151d29;
+    display:flex;align-items:center;justify-content:center;font:13px var(--mono);color:var(--muted);
+    position:relative}
+  .pack.full{background:#16263a;border-color:#3d5a82;color:var(--blue)}
+  .pack.cur{width:auto;padding:6px 9px;flex-direction:column;gap:6px;border-color:var(--gold);
+    color:var(--gold);height:auto}
+  .inpack{display:grid;grid-template-columns:repeat(6,1fr);gap:3px}
+  .slot{width:11px;height:11px;border:1px solid #2c394c;border-radius:2px}
+  .slot.pre{background:#3a2f18;border-color:#6b5320}
+  .slot.hit{background:var(--gold);border-color:var(--gold)}
+  .shrow{display:flex;gap:4px}
+  .sh{width:34px;height:30px;line-height:28px;text-align:center;font:14px var(--mono);
+    border:1px solid #2c394c;border-radius:5px}
+  .sh0{background:#16263a;border-color:#3d5a82;color:var(--blue)}
+  .sh1{background:#3a2f18;border-color:#6b5320;color:var(--gold)}
+  .sh2{background:#12281c;border-color:#2b5c3d;color:var(--green)}
+  .shelf{font-family:var(--sans);font-size:14px;padding:7px 12px;border-radius:7px;margin:3px 0;
+    border:1px solid #2c394c}
+  .shelf b{font-size:12px;letter-spacing:.04em;margin-right:8px}
+  .shelf.sh0{color:var(--blue)} .shelf.sh0 b{color:var(--blue)}
+  .shelf.sh1{color:var(--gold)} .shelf.sh1 b{color:var(--gold)}
+  .shelf.sh2{color:var(--green)} .shelf.sh2 b{color:var(--green)}
+  .rcol{display:flex;flex-direction:column;align-items:center;gap:7px}
+  .rcol .d.big{width:44px;height:54px;line-height:52px;font-size:28px;border-radius:8px}
+  .wgt{font-family:var(--sans);font-size:12px;color:var(--muted)}
+  .rcol .val{font:16px var(--mono);color:var(--green)}
+  .rcol .val.tot{font-size:22px} .eq{font:26px var(--mono);color:var(--muted)}
+  .stolb{display:inline-block;font:22px var(--mono);line-height:1.35;text-align:right}
+  .stolb .srow,.stolb .carry{display:grid;grid-template-columns:repeat(3,32px)}
+  .stolb .carry{font-size:13px;color:var(--gold);height:18px;line-height:18px}
+  .stolb .sum{border-top:1px solid var(--muted);padding-top:4px;color:var(--green)}
+  .ruler{display:flex;gap:4px;align-items:stretch;flex-wrap:wrap}
+  .seg{border:1px solid #2c394c;border-radius:8px;padding:11px 14px;position:relative;
+    font-family:var(--sans);font-size:13px;color:var(--muted);display:flex;flex-direction:column;gap:5px}
+  .seg.one{background:#151d29}
+  .seg.two{background:#16263a;border-color:#3d5a82;flex:1;min-width:260px}
+  .segn{color:var(--gold);font-size:13px}
+  .mark{position:absolute;right:16px;top:0;bottom:0;width:2px;background:var(--gold)}
+
+
+  /* ——— анимированные чертежи (иллюстрации из .vis.json) ———
+     Движение оправдано только там, где показывает ход: как отрезок переезжает,
+     как змейка обходит контур. Рисунок условия рисуется сразу и статично. */
+  figure svg{display:block;width:100%;height:auto;max-width:640px;margin:0 auto;overflow:visible}
+  figure svg.narrow{max-width:520px}
+  figure{position:relative}
+  .taskfig{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start;margin-top:14px}
+  .taskfig>.card,.taskfig>div>.card{margin-top:0} .taskfig .tf-fig figure{margin-top:0}
+  @media (max-width:900px){.taskfig{display:block} .taskfig .tf-fig figure{margin-top:20px}}
+  figure text{font-family:var(--sans)}
+  .fgrid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px 22px;
+    max-width:760px;margin:0 auto}
+  .fgrid2 .cell svg{max-width:none}
+  .ccap{font-family:var(--sans);font-size:13px;line-height:1.45;color:var(--muted);
+    margin:6px 0 0;text-align:center}
+  .ccap b{color:#e8eef6;font-weight:600}
+  .replay{position:absolute;top:10px;right:12px;background:#1a2230;border:1px solid #2c394c;
+    color:var(--dim);border-radius:7px;font-family:var(--sans);font-size:12px;padding:4px 9px;
+    cursor:pointer;line-height:1}
+  .replay:hover{color:var(--gold);border-color:#6b5320}
+  /* Куда переезжает отрезок, задаёт сама иллюстрация: --to на элементе.
+     Без анимации он сразу лежит на месте назначения. */
+  .sl{transform-box:view-box;transform-origin:0 0;transform:var(--to)}
+  @keyframes drw{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}
+  @keyframes fin{from{opacity:0}to{opacity:1}}
+  @keyframes sld{from{transform:none}to{transform:var(--to)}}
+  /* Гаснет то, что выбыло: --o — с какой яркостью остаётся (0 — исчезает совсем) */
+  .fo{opacity:var(--o,0)}
+  @keyframes fout{from{opacity:1}to{opacity:var(--o,0)}}
+  @media (prefers-reduced-motion:no-preference){
+    html.anim figure.fx:not(.seen) .fo{opacity:1}
+    html.anim figure.fx.seen .fo{animation:fout .6s ease var(--d,0s) both}
+    html.anim figure.fx:not(.seen) .dr{stroke-dasharray:100;stroke-dashoffset:100}
+    html.anim figure.fx:not(.seen) .fi{opacity:0}
+    html.anim figure.fx:not(.seen) .sl{transform:none}
+    html.anim figure.fx.seen .dr{stroke-dasharray:100;animation:drw var(--dur,2.2s) ease var(--d,0s) both}
+    html.anim figure.fx.seen .fi{animation:fin .55s ease var(--d,0s) both}
+    html.anim figure.fx.seen .sl{animation:sld 1.3s cubic-bezier(.55,0,.35,1) var(--d,0s) both}
+  }
+
+  html.anim .st{opacity:0;transform:translateY(8px);transition:opacity .5s ease,transform .5s ease}
+  html.anim .st.seen,html.anim .seen .st{opacity:1;transform:none}
+
+  @media (max-width:900px){
+    .wrap{grid-template-columns:1fr}
+    aside{position:static;height:auto;border-right:none;border-bottom:1px solid var(--line)}
+    .art .val{display:block}
+    main{padding:20px 18px 40vh}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{transition:none!important;animation:none!important}
+    /* вес обязателен: иначе html.anim .st{opacity:0} перебивает и страница пуста */
+    .st,html.anim .st{opacity:1;transform:none}
+  }
+  @media print{
+    aside{display:none} .wrap{display:block} main{max-width:none;padding:0}
+    body{background:#fff;color:#000} .st{opacity:1;transform:none}
+    p,li,td,th{color:#000} b{color:#000}
+  }
+</style>
+</head>
+<body>
+<div class="wrap single">
+<aside>
+  <p class="chapnav"><a href="index.html">все главы</a> · 1 из 1</p>
+  
+  
+</aside>
+<main>
+  
+  <h1>Т3‴ · задачи 70 %</h1>
+  <p class="sub">Учебник Т3‴</p>
+<p class="st"><a href="index.html">← учебник Т3‴</a></p>
+<div id="a0" data-art="0"><h3 class="st">T3ppp-70-1 — капсулы времени</h3></div>
+<div class="card task st"><span class="tag">Условие</span><p>Школа закапывает во дворе капсулы времени и на каждой выбивает свой код, то есть число, у которого:</p><ul class="st"><li>в записи стоят только цифры 1, 6 и 8: одна, две или все три из этих цифр;</li><li>одна и та же цифра может стоять в записи несколько раз;</li><li>цифр не больше пяти;</li><li>само число делится на 9.</li></ul><p>Сколько разных кодов капсул можно составить? Объясни, как ты их считал.</p></div>
+<details class="card spoiler st"><summary>Решение и ответ</summary><h4 class="st">Решение</h4><p class="st"><b>Способ</b> — расстановка цифр 1, 6, 8 по местам кода: 18 и 81 — разные коды.</p><div class="card priem split st"><span class="tag">Приём</span><p class="hook">Число кратно 9 ⇒ сумма цифр одна из немногих</p><p class="st"><em>«само число делится на 9»</em> ⇒ сумма цифр кода делится на 9.</p><p class="st"><b>Вопрос: какой бывает сумма цифр?</b></p><p class="st">Самая большая цифра 8, а <em>«цифр не больше пяти»</em> ⇒ сумма цифр не больше</p><div class="frm st">5 · 8 = 40</div><p class="st"><b>Выпишем по порядку</b> числа, кратные 9:</p><div class="st"><div class="tw"><table>
+<tr><th>сумма цифр</th><th>не больше 40?</th></tr>
+<tr><td>9</td><td>да</td></tr>
+<tr><td>18</td><td>да</td></tr>
+<tr><td>27</td><td>да</td></tr>
+<tr><td>36</td><td>да</td></tr>
+<tr><td>45</td><td>нет, и следующие тоже нет</td></tr>
+</table></div></div><p class="st"><b>Как устроен список:</b> годятся четыре суммы цифр ⇒ миров четыре.</p><div class="frm st">N = N(S<sub>цифр</sub> = 9) + N(S<sub>цифр</sub> = 18) + N(S<sub>цифр</sub> = 27) + N(S<sub>цифр</sub> = 36)</div><p class="st">В каждом мире известна сумма цифр ⇒ каждый мир считается гораздо проще, чем задача в целом.</p><p class="st">Цель приёма: разбить одну сложную задачу на несколько простых.</p></div><p class="st">N₁, N₆, N₈ — сколько раз в коде встречаются 1, 6 и 8.</p><p class="sec st"><b>1. N(S<sub>цифр</sub> = 9).</b></p><div class="card priem split st"><span class="tag">Приём</span><p class="hook">Чётность суммы решает, сколько в числе нечётных цифр</p><p class="st">6 и 8 чётные ⇒ чётность суммы цифр меняют только цифры 1.</p><p class="st">Сумма 9 нечётная ⇒ N₁ нечётное.</p><p class="st"><b>Выпишем по порядку:</b> N₁ = 1, потом 3, 5, и для каждого — сколько остаётся набрать цифрами 6 и 8.</p><div class="st"><div class="tw"><table>
+<tr><th>N₁</th><th>осталось набрать</th><th>чем набрать</th></tr>
+<tr><td>1</td><td>9 − 1 = 8</td><td>одна 8</td></tr>
+<tr><td>3</td><td>9 − 3 = 6</td><td>одна 6</td></tr>
+<tr><td>5</td><td>9 − 5 = 4</td><td>нечем: 6 и 8 больше 4</td></tr>
+</table></div></div><p class="st"><b>Как устроен список:</b> третья группа пустая ⇒ миров два.</p><div class="frm st">N(S<sub>цифр</sub> = 9) = N(одна 1, одна 8) + N(три 1, одна 6)</div><p class="st">В каждом мире известно, какие цифры стоят в коде ⇒ остаётся только расставить их по местам.</p><p class="st">Цель приёма: разбить одну сложную задачу на несколько простых.</p></div><p class="subsec st"><b>1.1. N(одна 1, одна 8).</b></p><p class="st">Коды по порядку: 18, 81.</p><div class="frm st">N(одна 1, одна 8) = 2</div><p class="subsec st"><b>1.2. N(три 1, одна 6).</b></p><p class="st">Коды по порядку: 1116, 1161, 1611, 6111.</p><div class="frm st">N(три 1, одна 6) = 4</div><p class="subsec st"><b>1.3. Сборка мира.</b></p><div class="frm st">N(S<sub>цифр</sub> = 9) = 2 + 4 = 6</div><p class="sec st"><b>2. N(S<sub>цифр</sub> = 18).</b></p><p class="st">Сумма 18 чётная ⇒ N₁ чётное.</p><p class="st"><b>Выпишем по порядку:</b> N₁ = 0, потом 2, 4, и для каждого — N₈ = 0, потом 1, 2, пока сумма цифр 8 не больше того, что осталось набрать.</p><div class="st"><div class="tw"><table>
+<tr><th>N₁</th><th>осталось набрать цифрами 6 и 8</th><th>N₈</th><th>осталось набрать цифрами 6</th><th>годится?</th></tr>
+<tr><td>0</td><td>18</td><td>0</td><td>18</td><td>да: три 6</td></tr>
+<tr><td>0</td><td>18</td><td>1</td><td>10</td><td>нет: 10 на 6 не делится</td></tr>
+<tr><td>0</td><td>18</td><td>2</td><td>2</td><td>нет: 2 на 6 не делится</td></tr>
+<tr><td>2</td><td>16</td><td>0</td><td>16</td><td>нет: 16 на 6 не делится</td></tr>
+<tr><td>2</td><td>16</td><td>1</td><td>8</td><td>нет: 8 на 6 не делится</td></tr>
+<tr><td>2</td><td>16</td><td>2</td><td>0</td><td>да: две 8 без 6</td></tr>
+<tr><td>4</td><td>14</td><td>—</td><td>—</td><td>нет: свободно одно место, а 14 больше 8</td></tr>
+</table></div></div><p class="st"><b>Как устроен список:</b> годятся две строки ⇒ миров два.</p><div class="frm st">N(S<sub>цифр</sub> = 18) = N(три 6) + N(две 1, две 8)</div><p class="subsec st"><b>2.1. N(три 6).</b></p><p class="st">Код один: 666.</p><div class="frm st">N(три 6) = 1</div><p class="subsec st"><b>2.2. N(две 1, две 8).</b></p><div class="card priem st"><span class="tag">Приём</span><p class="hook">Места одинаковых цифр выбрал ⇒ остальные встали сами</p><p class="st">В коде четыре места: два места занимают цифры 1, на двух остальных стоят цифры 8.</p><p class="st"><b>Выпишем по порядку</b> места двух цифр 1: более левая 1 стоит на месте 1, потом на месте 2, 3.</p><div class="st"><div class="tw"><table>
+<tr><th>место левой 1</th><th>место правой 1</th><th>коды</th><th>строк</th></tr>
+<tr><td>1</td><td>2, 3, 4</td><td>1188, 1818, 1881</td><td>3</td></tr>
+<tr><td>2</td><td>3, 4</td><td>8118, 8181</td><td>2</td></tr>
+<tr><td>3</td><td>4</td><td>8811</td><td>1</td></tr>
+</table></div></div><p class="st"><b>Как устроен список:</b> каждая группа на 1 короче предыдущей, а цифры 8 каждый раз встают на свободные места одним способом.</p><p class="st">Способов столько, сколько выборов двух мест из четырёх:</p><div class="frm st">N(две 1, две 8) = C(4, 2) = 3 + 2 + 1 = 6</div></div><p class="subsec st"><b>2.3. Сборка мира.</b></p><div class="frm st">N(S<sub>цифр</sub> = 18) = 1 + 6 = 7</div><p class="sec st"><b>3. N(S<sub>цифр</sub> = 27).</b></p><p class="st">Сумма 27 нечётная ⇒ N₁ нечётное.</p><p class="st"><b>Выпишем по порядку:</b> N₁ = 1, потом 3, 5, и для каждого — N₈ = 0, потом 1, 2, 3.</p><div class="st"><div class="tw"><table>
+<tr><th>N₁</th><th>осталось набрать цифрами 6 и 8</th><th>N₈</th><th>осталось набрать цифрами 6</th><th>годится?</th></tr>
+<tr><td>1</td><td>26</td><td>0</td><td>26</td><td>нет: 26 на 6 не делится</td></tr>
+<tr><td>1</td><td>26</td><td>1</td><td>18</td><td>да: три 6</td></tr>
+<tr><td>1</td><td>26</td><td>2</td><td>10</td><td>нет: 10 на 6 не делится</td></tr>
+<tr><td>1</td><td>26</td><td>3</td><td>2</td><td>нет: 2 на 6 не делится</td></tr>
+<tr><td>3</td><td>24</td><td>—</td><td>—</td><td>нет: свободны два места, а 24 больше 8 + 8</td></tr>
+<tr><td>5</td><td>22</td><td>—</td><td>—</td><td>нет: свободных мест не осталось</td></tr>
+</table></div></div><p class="st"><b>Как устроен список:</b> годится одна строка ⇒ в коде одна 1, три 6 и одна 8, всего пять цифр.</p><p class="st"><b>Выпишем по порядку:</b> 1 стоит на месте 1, потом на месте 2, 3, 4, 5, и для каждого — места для 8.</p><div class="st"><div class="tw"><table>
+<tr><th>место цифры 1</th><th>место цифры 8</th><th>строк</th></tr>
+<tr><td>1</td><td>2, 3, 4, 5</td><td>4</td></tr>
+<tr><td>2</td><td>1, 3, 4, 5</td><td>4</td></tr>
+<tr><td>3</td><td>1, 2, 4, 5</td><td>4</td></tr>
+<tr><td>4</td><td>1, 2, 3, 5</td><td>4</td></tr>
+<tr><td>5</td><td>1, 2, 3, 4</td><td>4</td></tr>
+</table></div></div><p class="st"><b>Как устроен список:</b> групп пять, в каждой четыре строки, а три 6 встают на свободные места сами ⇒ умножение.</p><div class="frm st">N(S<sub>цифр</sub> = 27) = N(мест для 1) · N(мест для 8) = 5 · 4 = 20</div><p class="sec st"><b>4. N(S<sub>цифр</sub> = 36).</b></p><p class="st">Сумма 36 чётная ⇒ N₁ чётное.</p><p class="st"><b>Выпишем по порядку:</b> N₁ = 0, потом 2, 4, и для каждого — N₈ = 0, потом 1, 2, 3, 4.</p><div class="st"><div class="tw"><table>
+<tr><th>N₁</th><th>осталось набрать цифрами 6 и 8</th><th>N₈</th><th>осталось набрать цифрами 6</th><th>годится?</th></tr>
+<tr><td>0</td><td>36</td><td>0</td><td>36</td><td>нет: нужно шесть 6, а мест пять</td></tr>
+<tr><td>0</td><td>36</td><td>1</td><td>28</td><td>нет: 28 на 6 не делится</td></tr>
+<tr><td>0</td><td>36</td><td>2</td><td>20</td><td>нет: 20 на 6 не делится</td></tr>
+<tr><td>0</td><td>36</td><td>3</td><td>12</td><td>да: две 6</td></tr>
+<tr><td>0</td><td>36</td><td>4</td><td>4</td><td>нет: 4 на 6 не делится</td></tr>
+<tr><td>2</td><td>34</td><td>—</td><td>—</td><td>нет: свободны три места, а 34 больше 8 + 8 + 8</td></tr>
+<tr><td>4</td><td>32</td><td>—</td><td>—</td><td>нет: свободно одно место, а 32 больше 8</td></tr>
+</table></div></div><p class="st"><b>Как устроен список:</b> годится одна строка ⇒ в коде две 6 и три 8, всего пять цифр.</p><p class="st">Места двух цифр 6 выбрал ⇒ цифры 8 встали сами.</p><p class="st"><b>Выпишем по порядку</b> места двух цифр 6: более левая 6 стоит на месте 1, потом на месте 2, 3, 4.</p><div class="st"><div class="tw"><table>
+<tr><th>место левой 6</th><th>место правой 6</th><th>строк</th></tr>
+<tr><td>1</td><td>2, 3, 4, 5</td><td>4</td></tr>
+<tr><td>2</td><td>3, 4, 5</td><td>3</td></tr>
+<tr><td>3</td><td>4, 5</td><td>2</td></tr>
+<tr><td>4</td><td>5</td><td>1</td></tr>
+</table></div></div><p class="st">Способов столько, сколько выборов двух мест из пяти:</p><div class="frm st">N(S<sub>цифр</sub> = 36) = C(5, 2) = 4 + 3 + 2 + 1 = 10</div><p class="sec st"><b>Сборка.</b></p><div class="frm st">N = 6 + 7 + 20 + 10 = 43</div><p class="st"><b>Ответ на задачу:</b> можно составить <b>43 кода</b>.</p><p class="st"><b>⚠ Ловушки.</b></p><ul class="st"><li>Считать только пятизначные коды, хотя <em>«цифр не больше пяти»</em> разрешает и более короткие: выйдет 30.</li><li>Считать только коды, где есть все три цифры, хотя в записи могут стоять <em>«одна, две или все три из этих цифр»</em>: выйдет 20.</li><li>Решить, что сумма цифр равна только 9: выйдет 6.</li></ul></details>
+<div id="a1" data-art="1"><h3 class="st">T3ppp-70-2 — шарики над сценой</h3></div>
+<div class="card task st"><span class="tag">Условие</span><p>Над сценой в один ряд подвешивают семь воздушных шариков, места в ряду пронумерованы слева направо от 1 до 7:</p><ul class="st"><li>на каждом месте висит один шарик: красный, синий, белый или зелёный;</li><li>шарики одного цвета одинаковые;</li><li>синих шариков в ряду на один больше, чем красных;</li><li>белых шариков в ряду меньше, чем зелёных;</li><li>шариков одного или нескольких цветов в ряду может не быть совсем.</li></ul><p>Сколькими способами можно составить такой ряд? Объясни, как ты их считал.</p></div>
+<details class="card spoiler st"><summary>Решение и ответ</summary><h4 class="st">Решение</h4><p class="st"><b>Способ</b> — какого цвета шарик на каждом из семи мест.</p><p class="st">r, b, w, g — сколько в ряду красных, синих, белых и зелёных шариков.</p><div class="card priem split st"><span class="tag">Приём</span><p class="hook">Количества сравнили ⇒ вырази одно через другое</p><p class="st"><em>«синих шариков в ряду на один больше, чем красных»</em> ⇒ b = r + 1.</p><p class="st"><em>«семь воздушных шариков»</em> ⇒ четыре количества вместе дают 7:</p><pre class="sys st">r + b + w + g = 7
+r + (r + 1) + w + g = 7        | − 1 − 2r
+w + g = 6 − 2r</pre><p class="st"><b>Вопрос: сколько красных шариков может быть в ряду?</b></p><p class="st"><b>Выпишем по порядку:</b> r = 0, потом 1, 2, 3, и для каждого — сколько синих и сколько мест остаётся белым и зелёным.</p><div class="st"><div class="tw"><table>
+<tr><th>r</th><th>b = r + 1</th><th>w + g = 6 − 2r</th><th>годится?</th></tr>
+<tr><td>0</td><td>1</td><td>6</td><td>да</td></tr>
+<tr><td>1</td><td>2</td><td>4</td><td>да</td></tr>
+<tr><td>2</td><td>3</td><td>2</td><td>да</td></tr>
+<tr><td>3</td><td>4</td><td>0</td><td>нет: w = 0 и g = 0, а белых должно быть меньше, чем зелёных</td></tr>
+<tr><td>4 и больше</td><td>5 и больше</td><td>—</td><td>нет: красных и синих вместе уже не меньше девяти, а мест семь</td></tr>
+</table></div></div><p class="st"><b>Как устроен список:</b> годятся строки r = 0, r = 1 и r = 2 ⇒ миров три.</p><figure class='st'><svg viewBox='0 0 104 46' role='img' aria-label='Состав ряда в трёх мирах' style='max-width:480px'><text x='1' y='9.5' fill='#93a1b1' font-size='4.2'>без красных</text><circle cx='38' cy='8' r='4' fill='#5ba8f5' fill-opacity='0.35' stroke='#5ba8f5' stroke-width='0.6'/><circle cx='48' cy='8' r='4' fill='none' stroke='#cfdae6' stroke-width='0.5' stroke-dasharray='1.4 1'/><circle cx='58' cy='8' r='4' fill='none' stroke='#cfdae6' stroke-width='0.5' stroke-dasharray='1.4 1'/><circle cx='68' cy='8' r='4' fill='none' stroke='#cfdae6' stroke-width='0.5' stroke-dasharray='1.4 1'/><circle cx='78' cy='8' r='4' fill='none' stroke='#cfdae6' stroke-width='0.5' stroke-dasharray='1.4 1'/><circle cx='88' cy='8' r='4' fill='none' stroke='#cfdae6' stroke-width='0.5' stroke-dasharray='1.4 1'/><circle cx='98' cy='8' r='4' fill='none' stroke='#cfdae6' stroke-width='0.5' stroke-dasharray='1.4 1'/><text x='1' y='23.5' fill='#93a1b1' font-size='4.2'>один красный</text><circle cx='38' cy='22' r='4' fill='#f2686c' fill-opacity='0.35' stroke='#f2686c' stroke-width='0.6'/><circle cx='48' cy='22' r='4' fill='#5ba8f5' fill-opacity='0.35' stroke='#5ba8f5' stroke-width='0.6'/><circle cx='58' cy='22' r='4' fill='#5ba8f5' fill-opacity='0.35' stroke='#5ba8f5' stroke-width='0.6'/><circle cx='68' cy='22' r='4' fill='none' stroke='#cfdae6' stroke-width='0.5' stroke-dasharray='1.4 1'/><circle cx='78' cy='22' r='4' fill='none' stroke='#cfdae6' stroke-width='0.5' stroke-dasharray='1.4 1'/><circle cx='88' cy='22' r='4' fill='none' stroke='#cfdae6' stroke-width='0.5' stroke-dasharray='1.4 1'/><circle cx='98' cy='22' r='4' fill='none' stroke='#cfdae6' stroke-width='0.5' stroke-dasharray='1.4 1'/><text x='1' y='37.5' fill='#93a1b1' font-size='4.2'>два красных</text><circle cx='38' cy='36' r='4' fill='#f2686c' fill-opacity='0.35' stroke='#f2686c' stroke-width='0.6'/><circle cx='48' cy='36' r='4' fill='#f2686c' fill-opacity='0.35' stroke='#f2686c' stroke-width='0.6'/><circle cx='58' cy='36' r='4' fill='#5ba8f5' fill-opacity='0.35' stroke='#5ba8f5' stroke-width='0.6'/><circle cx='68' cy='36' r='4' fill='#5ba8f5' fill-opacity='0.35' stroke='#5ba8f5' stroke-width='0.6'/><circle cx='78' cy='36' r='4' fill='#5ba8f5' fill-opacity='0.35' stroke='#5ba8f5' stroke-width='0.6'/><circle cx='88' cy='36' r='4' fill='none' stroke='#cfdae6' stroke-width='0.5' stroke-dasharray='1.4 1'/><circle cx='98' cy='36' r='4' fill='none' stroke='#cfdae6' stroke-width='0.5' stroke-dasharray='1.4 1'/></svg><figcaption>Сколько в ряду красных и синих шариков в каждом мире; пунктир: белые и зелёные вместе. Места шариков в ряду ещё не выбраны.</figcaption></figure><div class="frm st">N = N(без красных) + N(один красный) + N(два красных)</div><p class="st">В каждом мире известно, сколько в ряду красных и сколько синих ⇒ каждый мир считается гораздо проще, чем задача в целом.</p><p class="st">Цель приёма: разбить одну сложную задачу на несколько простых.</p></div><p class="sec st"><b>1. N(без красных).</b></p><p class="st">r = 0 ⇒ один синий шарик, а белых и зелёных вместе шесть.</p><p class="st">Где бы ни висел синий шарик, белые и зелёные заполняют шесть остальных мест одними и теми же способами ⇒ умножение:</p><div class="frm st">N(без красных) = N(мест для синего) · N(заполнений шести мест)</div><p class="subsec st"><b>1.1. N(мест для синего).</b></p><p class="st">Синий шарик висит на любом из семи мест:</p><div class="frm st">N(мест для синего) = 7</div><p class="subsec st"><b>1.2. N(заполнений шести мест).</b></p><p class="st">На шести остальных местах висят белые и зелёные шарики.</p><div class="card priem split st"><span class="tag">Приём</span><p class="hook">Белых меньше, чем зелёных ⇒ белые занимают меньше половины их общих мест</p><p class="st"><em>«белых шариков в ряду меньше, чем зелёных»</em>, а вместе их шесть ⇒ w &lt; g и w + g = 6.</p><p class="st"><b>Выпишем по порядку:</b> w = 0, потом 1, 2, 3, и для каждого g = 6 − w.</p><div class="st"><div class="tw"><table>
+<tr><th>w</th><th>g</th><th>белых меньше, чем зелёных?</th></tr>
+<tr><td>0</td><td>6</td><td>да</td></tr>
+<tr><td>1</td><td>5</td><td>да</td></tr>
+<tr><td>2</td><td>4</td><td>да</td></tr>
+<tr><td>3</td><td>3</td><td>нет: поровну, и дальше белых только больше</td></tr>
+</table></div></div><p class="st"><b>Как устроен список:</b> половина шести мест — это 3, и годятся только w меньше 3 ⇒ миров три.</p><div class="frm st">N(заполнений шести мест) = N(без белых) + N(один белый) + N(два белых)</div><p class="st">В каждом мире известно, сколько белых и сколько зелёных шариков ⇒ остаётся только выбрать для них места.</p><p class="st">Цель приёма: разбить одну сложную задачу на несколько простых.</p></div><p class="st">Белых нет ⇒ на всех шести местах зелёные шарики:</p><div class="frm st">N(без белых) = 1</div><p class="st">Белый шарик один ⇒ он висит на любом из шести мест, на остальных пяти зелёные:</p><div class="frm st">N(один белый) = 6</div><div class="card priem st"><span class="tag">Приём</span><p class="hook">Места одинаковых шариков выбрал ⇒ остальные встали сами</p><p class="st">Белых шариков два ⇒ они занимают два места из шести, на остальных четырёх висят зелёные.</p><p class="st"><b>Выпишем по порядку</b> места двух белых шариков: шесть мест назовём по порядку 1-м, 2-м, …, 6-м, и более левый белый висит на 1-м, потом на 2-м, 3-м, 4-м, 5-м.</p><div class="st"><div class="tw"><table>
+<tr><th>место левого белого</th><th>место правого белого</th><th>строк</th></tr>
+<tr><td>1-е</td><td>2-е, 3-е, 4-е, 5-е, 6-е</td><td>5</td></tr>
+<tr><td>2-е</td><td>3-е, 4-е, 5-е, 6-е</td><td>4</td></tr>
+<tr><td>3-е</td><td>4-е, 5-е, 6-е</td><td>3</td></tr>
+<tr><td>4-е</td><td>5-е, 6-е</td><td>2</td></tr>
+<tr><td>5-е</td><td>6-е</td><td>1</td></tr>
+</table></div></div><p class="st"><b>Как устроен список:</b> каждая группа на 1 короче предыдущей, а зелёные шарики каждый раз встают на свободные места одним способом.</p><p class="st">Способов столько, сколько выборов двух мест из шести:</p><div class="frm st">N(два белых) = C(6, 2) = 5 + 4 + 3 + 2 + 1 = 15</div></div><div class="frm st">N(заполнений шести мест) = 1 + 6 + 15 = 22</div><p class="subsec st"><b>1.3. Сборка мира.</b></p><p class="st">Мест для синего семь, и при каждом шесть остальных мест заполняются 22 способами:</p><div class="frm st">N(без красных) = 7 · 22 = 154</div><p class="sec st"><b>2. N(один красный).</b></p><p class="st">r = 1 ⇒ красный шарик один, синих два, а белых и зелёных вместе четыре.</p><p class="st">При любом месте красного для синих остаются шесть мест, а при любых местах красного и синих для белых и зелёных остаются четыре места ⇒ умножение:</p><p class="st">N(один красный) = N(мест для красного) · N(мест для двух синих) · N(заполнений четырёх мест)</p><p class="subsec st"><b>2.1. N(мест для красного).</b></p><p class="st">Красный шарик висит на любом из семи мест:</p><div class="frm st">N(мест для красного) = 7</div><p class="subsec st"><b>2.2. N(мест для двух синих).</b></p><p class="st">После красного свободны шесть мест, два из них занимают синие шарики.</p><p class="st">Два места из шести уже выбирали в разделе 1.2 для двух белых ⇒ список тот же:</p><div class="frm st">N(мест для двух синих) = C(6, 2) = 15</div><p class="subsec st"><b>2.3. N(заполнений четырёх мест).</b></p><p class="st">Белые занимают меньше половины четырёх мест ⇒ w = 0 или w = 1.</p><p class="st"><small>w = 2 ⇒ g = 2, поровну</small></p><p class="st">Белых нет ⇒ способ один: все четыре шарика зелёные.</p><p class="st">Белый один ⇒ он висит на любом из четырёх мест.</p><div class="frm st">N(заполнений четырёх мест) = 1 + 4 = 5</div><p class="subsec st"><b>2.4. Сборка мира.</b></p><div class="frm st">N(один красный) = 7 · 15 · 5 = 525</div><p class="sec st"><b>3. N(два красных).</b></p><p class="st">r = 2 ⇒ красных два, синих три, а белых и зелёных вместе два.</p><p class="st">Белые занимают меньше половины двух мест ⇒ белых нет, зелёных два.</p><p class="st">При любых местах красных для зелёных и синих остаются пять мест ⇒ умножение:</p><div class="frm st">N(два красных) = N(мест для двух красных) · N(мест для двух зелёных)</div><p class="st">Места двух зелёных выбрал ⇒ синие встали сами.</p><p class="subsec st"><b>3.1. N(мест для двух красных).</b></p><p class="st">Более левый красный висит на месте 1 ⇒ для правого шесть мест, на месте 2 ⇒ пять, и так далее до места 6 ⇒ одно.</p><div class="frm st">N(мест для двух красных) = C(7, 2) = 6 + 5 + 4 + 3 + 2 + 1 = 21</div><p class="subsec st"><b>3.2. N(мест для двух зелёных).</b></p><p class="st">После красных свободны пять мест, два из них занимают зелёные шарики.</p><p class="st">Более левый зелёный висит на 1-м из пяти мест ⇒ для правого четыре места, на 2-м ⇒ три, на 3-м ⇒ два, на 4-м ⇒ одно.</p><div class="frm st">N(мест для двух зелёных) = C(5, 2) = 4 + 3 + 2 + 1 = 10</div><p class="subsec st"><b>3.3. Сборка мира.</b></p><div class="frm st">N(два красных) = 21 · 10 = 210</div><p class="sec st"><b>Сборка.</b></p><div class="frm st">N = 154 + 525 + 210 = 889</div><p class="st"><b>Ответ на задачу:</b> ряд можно составить <b>889 способами</b>.</p><p class="st"><b>⚠ Ловушки.</b></p><ul class="st"><li>«Меньше» прочитать как «не больше» и пустить ряды, где белых и зелёных поровну: выйдет 2114.</li><li>Пропустить ряды без красных шариков, хотя <em>«шариков одного или нескольких цветов в ряду может не быть совсем»</em>: выйдет 735.</li><li>Забыть условие про белые и зелёные шарики: выйдет 3003.</li></ul></details>
+<div class="pager"></div>
+</main>
+</div>
+<script>
+(function(){
+  var root=document.documentElement;
+  try{
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(e){
+        if(e.isIntersecting){e.target.classList.add('seen');io.unobserve(e.target);}
+      });
+    },{threshold:0.05,rootMargin:'0px 0px -4% 0px'});
+    document.querySelectorAll('.st').forEach(function(el){io.observe(el);});
+    // анимированная иллюстрация играет, когда видна почти целиком (без этого .fi оставались невидимыми до «ещё раз»)
+    var io3=new IntersectionObserver(function(es){
+      es.forEach(function(e){
+        if(e.isIntersecting){e.target.classList.add('seen');io3.unobserve(e.target);}
+      });
+    },{threshold:0.5});
+    document.querySelectorAll('figure.fx').forEach(function(f){io3.observe(f);});
+
+    var arts=[].slice.call(document.querySelectorAll('.art'));
+    var secs=[].slice.call(document.querySelectorAll('[data-art]'));
+    var io2=new IntersectionObserver(function(es){
+      es.forEach(function(e){
+        if(!e.isIntersecting)return;
+        var n=+e.target.dataset.art;
+        arts.forEach(function(a){
+          var i=+a.dataset.art;
+          a.classList.toggle('cur',i===n);
+          if(i<=n)a.classList.add('on');
+        });
+        var cur=arts.filter(function(a){return a.classList.contains('cur');})[0];
+        if(cur)cur.scrollIntoView({block:'nearest'});
+      });
+    },{rootMargin:'-20% 0px -55% 0px'});
+    secs.forEach(function(s){io2.observe(s);});
+
+    arts.forEach(function(a){
+      a.addEventListener('click',function(){
+        var t=document.getElementById('a'+a.dataset.art);
+        if(t)t.scrollIntoView({behavior:'smooth',block:'start'});
+      });
+    });
+
+    // кнопка перезапуска — только у иллюстраций, где движение что-то показывает
+    document.querySelectorAll('figure.fx').forEach(function(f){
+      var b=document.createElement('button');
+      b.className='replay';b.type='button';b.textContent='↻ ещё раз';
+      b.addEventListener('click',function(){
+        f.classList.remove('seen');void f.offsetWidth;f.classList.add('seen');
+      });
+      f.appendChild(b);
+    });
+
+    root.classList.add('anim');          // проявление включаем, только если всё живо
+  }catch(err){
+    root.classList.remove('anim');       // JS сломался — текст всё равно виден
+    console.error(err);
+  }
+})();
+</script>
+</body>
+</html>
