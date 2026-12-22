@@ -217,7 +217,7 @@ These conventions are load-bearing across all materials — keep them.
    = chance of meeting the type on national 0.5 / provincial 0.2 / qualifying 0.3, table in
    `nandu_n2_tipologia_svodnaya.md`; k = 1 enumeration, 0.7 new level-2 geometry, 0.5 known from level 1),
    recognition statements by trouble alone (every enumeration type ≥ 6, however rare); floor 1 / 1 / 2, nobody
-   dropped; the table is in the roadmap; (3) **rounds 1 and 2 by type**, in tour order, one session = one type (the
+   dropped; the table is in the roadmap; (3) **rounds 1 and 2 by type**, all Т3 types first, then in tour order (22 Dec 2026), one session = one type (the
    parent: focused load on one muscle consolidates the move; no mixed warm-ups inside them); each type of round 2 closes with one
    battle corpus problem; **round 3 mixed and unlabelled**: the recognition statements (write examples, name the move
    and formula, stop before the mechanics, ≤ 10 min) plus 100 % new-plot problems on time — its size is set from the
