@@ -180,6 +180,10 @@
   .cols2>.col>:first-child{margin-top:0}
   details.spoiler{background:var(--bg2);border-left:3px solid var(--muted);padding:12px 18px 14px} details.spoiler summary{cursor:pointer;color:var(--muted);font-weight:600} details.spoiler[open] summary{margin-bottom:8px}
   .card.box{background:var(--bg2);border-left:3px solid var(--muted);padding:14px 18px 16px} .card.box p,.card.box .frm{margin-top:10px} .card.box figure{background:transparent;padding:8px 0 0}
+  .card.priem{background:#10201a;border:1px solid #2f6b4a;border-left:4px solid var(--green);border-radius:12px;padding:14px 20px 18px}
+  .card.priem .tag{color:var(--green)} .card.priem .hook{font-size:clamp(20px,2.1vw,25px);line-height:1.3;font-weight:700;color:var(--green);margin-top:4px}
+  .card.priem p,.card.priem .frm{margin-top:10px} .card.priem .frm{border-left-color:var(--green)} .card.priem figure{background:transparent;padding:8px 0 0}
+  .card.priem.split~p.sec,.card.priem.split~p.sec b{color:var(--green)}
   @media (max-width:700px){.cols2{grid-template-columns:1fr}}
   .num{display:inline-flex;vertical-align:middle}
   ol.num{display:block}
@@ -322,38 +326,39 @@
 <p class="st"><a href="index.html">← учебник Т1</a></p>
 <div id="a0" data-art="0"><h3 class="st">T1-30-1 — прокат лодок</h3></div>
 <div class="card task st"><span class="tag">Условие</span><p>Пункт проката на озере сдаёт двухместные, четырёхместные и шестиместные лодки. Известно:</p><ul class="st"><li>всего в пункте 25 лодок;</li><li>во всех лодках вместе 102 места;</li><li>если бы четырёхместных лодок было вдвое больше, а шестиместных — вдвое меньше, то всего было бы 26 лодок.</li></ul><p>Сколько в пункте лодок каждого вида?</p></div>
-<details class="card spoiler st"><summary>Решение и ответ</summary><h4 class="st">Часть 1 — запись системы</h4><p class="st">b₂, b₄, b₆ — сколько в пункте лодок на 2, 4, 6 мест.</p><div class="st"><div class="tw"><table>
-<tr><th></th><th>2 места</th><th>4 места</th><th>6 мест</th></tr>
-<tr><td>настоящая</td><td>b₂</td><td>b₄</td><td>b₆</td></tr>
+<details class="card spoiler st"><summary>Решение и ответ</summary><h4 class="st">Часть 1 — запись системы</h4><p class="st">b₂, b₄, b₆ — сколько в пункте лодок на 2, 4, 6 мест.</p><p class="st"><em>«Всего в пункте 25 лодок»</em> ⇒</p><div class="frm st">(1) b₂ + b₄ + b₆ = 25</div><p class="st"><em>«Во всех лодках вместе 102 места»</em> ⇒</p><div class="frm st">(2) 2b₂ + 4b₄ + 6b₆ = 102</div><div class="card priem st"><span class="tag">Приём</span><p class="hook">Есть «если бы» ⇒ запиши каждый вариант набора отдельной строкой таблицы</p><p class="st"><em>«Если бы четырёхместных лодок было вдвое больше, а шестиместных — вдвое меньше»</em> ⇒ набор лодок дан в двух вариантах ⇒ две строки таблицы.</p><div class="st"><div class="tw"><table>
+<tr><th>число лодок</th><th>на 2 места</th><th>на 4 места</th><th>на 6 мест</th></tr>
+<tr><td>настоящий набор</td><td>b₂</td><td>b₄</td><td>b₆</td></tr>
 <tr><td>«если бы»</td><td>b₂</td><td>2b₄</td><td>b₆ : 2</td></tr>
-</table></div></div><p class="st"><em>«Всего в пункте 25 лодок»</em> ⇒</p><div class="frm st">(1) b₂ + b₄ + b₆ = 25</div><p class="st"><em>«…во всех лодках вместе 102 места»</em> ⇒</p><div class="frm st">(2) 2b₂ + 4b₄ + 6b₆ = 102</div><p class="st"><em>«…то всего было бы 26 лодок»</em> — по строке «если бы» ⇒</p><div class="frm st">(3) b₂ + 2b₄ + (b₆ : 2) = 26</div><p class="st">⚠ В (3) количества четырёхместных и шестиместных лодок — из строки «если бы», а не настоящие.</p><p class="st">⚠ В (3) считаются лодки, а не места: число мест в лодке (2, 4, 6) в (3) множителем не входит.</p><h4 class="st">Часть 2 — решение системы</h4><p class="st"><b>Система:</b></p><pre class="sys st">(1) b₂ + b₄ + b₆ = 25
-(2) 2b₂ + 4b₄ + 6b₆ = 102    | : 2
-(3) b₂ + 2b₄ + b₆ : 2 = 26         | · 2</pre><p class="st"><b>Причёсанная система:</b></p><pre class="sys st">(1) b₂ + b₄ + b₆ = 25
+</table></div></div><p class="st"><em>«То всего было бы 26 лодок»</em> ⇒ по строке «если бы»:</p><div class="frm st">(3) b₂ + 2b₄ + (b₆ : 2) = 26</div></div><p class="st">⚠ В (3) количества четырёхместных и шестиместных лодок — из строки «если бы», а не настоящие.</p><p class="st">⚠ В (3) считаются лодки, а не места: число мест в лодке (2, 4, 6) в (3) множителем не входит.</p><h4 class="st">Часть 2 — решение системы</h4><p class="st"><b>Система:</b></p><pre class="sys st">(1) b₂ + b₄ + b₆ = 25
+(2) 2b₂ + 4b₄ + 6b₆ = 102     | : 2
+(3) b₂ + 2b₄ + b₆ : 2 = 26    | · 2</pre><div class="card priem st"><span class="tag">Приём</span><p class="hook">В уравнении скобки, дроби или общий множитель ⇒ сначала причеши его</p><p class="st"><b>Заметим:</b> в (2) у всех чисел общий множитель 2, а в (3) стоит дробь b₆ : 2 ⇒ делим (2) на 2, умножаем (3) на 2.</p><p class="st"><b>Причёсанная система:</b></p><pre class="sys st">(1) b₂ + b₄ + b₆ = 25
 (2) <span class="pen2">b₂ + 2b₄</span> + 3b₆ = 51
-(3) <span class="pen2">2b₂ + 4b₄</span> + b₆ = 52</pre><p class="st"><b>Ходы:</b></p><pre class="sys st"><span class="pen2">2 · (2) − (3)</span>   5b₆ = 50    | : 5
-                  b₆ = 10</pre><p class="st"><b>Система:</b> b₆ найдено, подставляется в (1) и (2).</p><pre class="sys st">(1) b₂ + b₄ + <span class="pen1">10</span> = 25
+(3) <span class="pen2">2b₂ + 4b₄</span> + b₆ = 52</pre></div><div class="card priem st"><span class="tag">Приём</span><p class="hook">Множители при одной группе букв разные ⇒ умножь уравнение, потом вычти</p><p class="st"><b>Заметим:</b> в (2) стоит группа b₂ + 2b₄, а в (3) все её множители вдвое больше ⇒ умножаем (2) на 2 и вычитаем (3).</p><p class="st"><b>Ходы:</b></p><pre class="sys st"><span class="pen2">2 · (2)</span>         2b₂ + 4b₄ + 6b₆ = 102
+<span class="pen2">2 · (2) − (3)</span>   5b₆ = 50    | : 5
+                b₆ = 10</pre></div><p class="st"><b>Система:</b> b₆ найдено, подставляется в (1) и (2).</p><pre class="sys st">(1) b₂ + b₄ + <span class="pen1">10</span> = 25
 (2) b₂ + 2b₄ + 3 · <span class="pen1">10</span> = 51
 b₆ = 10</pre><p class="st"><b>Система:</b></p><pre class="sys st">(4) <span class="pen3">b₂</span> + b₄ = 15
 (5) <span class="pen3">b₂</span> + 2b₄ = 21
-b₆ = 10</pre><p class="st"><b>Ходы:</b></p><pre class="sys st"><span class="pen3">(5) − (4)</span>   b₄ = 6
-(4)           b₂ = 15 − <span class="pen1">6</span> = 9</pre><p class="st"><b>Система решена:</b></p><pre class="sys st">b₂ = 9
+b₆ = 10</pre><div class="card priem st"><span class="tag">Приём</span><p class="hook">В двух уравнениях одна и та же группа букв ⇒ вычти уравнения</p><p class="st"><b>Заметим:</b> в (4) и (5) стоит одна и та же буква b₂ с одинаковыми множителями ⇒ вычитаем (4) из (5).</p><p class="st"><b>Ходы:</b></p><pre class="sys st"><span class="pen3">(5) − (4)</span>   b₄ = 6
+(4)         b₂ = 15 − <span class="pen1">6</span> = 9</pre></div><p class="st"><b>Система решена:</b></p><pre class="sys st">b₂ = 9
 b₄ = 6
-b₆ = 10</pre><p class="st"><b>Проверка</b> — подстановка в (2) и (3), и половина b₆ — целое число:</p><ul class="st"><li>(2): 18 + 24 + 60 = 102 ✓</li><li>(3): 9 + 12 + 5 = 26 ✓</li><li>10 : 2 = 5 ✓</li></ul><p class="st"><b>Ответ на задачу:</b> в пункте 9 двухместных лодок, 6 четырёхместных и 10 шестиместных.</p></details>
+b₆ = 10</pre><p class="st"><b>Проверка</b> — подстановка в (1), (2) и (3) до причёсывания, и половина b₆ должна быть целой:</p><ul class="st"><li>(1): 9 + 6 + 10 = 25 ✓</li><li>(2): 18 + 24 + 60 = 102 ✓</li><li>(3): 9 + 12 + 5 = 26 ✓</li><li>10 : 2 = 5 ✓</li></ul><p class="st"><b>Ответ на задачу:</b> в пункте 9 двухместных лодок, 6 четырёхместных и 10 шестиместных.</p></details>
 <div id="a1" data-art="1"><h3 class="st">T1-30-2 — коллекция марок</h3></div>
-<div class="card task st"><span class="tag">Условие</span><p>В коллекции Томаса марки трёх видов: с птицами, с цветами и с поездами. Известно:</p><ul class="st"><li>всего в коллекции 50 марок;</li><li>если не считать марки с поездами, то марок 44;</li><li>если не считать марки с цветами, то марок втрое больше, чем если не считать марки с птицами.</li></ul><p>Сколько в коллекции марок каждого вида?</p></div>
-<details class="card spoiler st"><summary>Решение и ответ</summary><h4 class="st">Часть 1 — запись системы</h4><p class="st">b, f, t — сколько в коллекции марок с птицами, с цветами, с поездами.</p><p class="st"><em>«Всего в коллекции 50 марок»</em> ⇒</p><div class="frm st">(1) b + f + t = 50</div><p class="st"><em>«Если не считать марки с поездами, то марок 44»</em> ⇒</p><div class="frm st">(2) b + f = 44</div><p class="st"><em>«Если не считать марки с цветами, то марок втрое больше, чем если не считать марки с птицами»</em> ⇒ приравняем число марок, кроме марок с цветами, и утроенное число марок, кроме марок с птицами:</p><div class="frm st">(3) b + t = 3(f + t)</div><p class="st">⚠ Без марок с цветами остаются марки с птицами и с поездами: слева в (3) стоят b и t, а не f.</p><h4 class="st">Часть 2 — решение системы</h4><p class="st"><b>Система:</b></p><pre class="sys st">(1) b + f + t = 50
+<div class="card task st"><span class="tag">Условие</span><p>В коллекции Томаса марки трёх видов: с птицами, с цветами и с поездами. Известно:</p><ul class="st"><li>всего в коллекции 50 марок;</li><li>марок с птицами и с цветами вместе 44;</li><li>марок с птицами и с поездами вместе втрое больше, чем марок с цветами и с поездами вместе.</li></ul><p>Сколько в коллекции марок каждого вида?</p></div>
+<details class="card spoiler st"><summary>Решение и ответ</summary><h4 class="st">Часть 1 — запись системы</h4><p class="st">b, f, t — сколько в коллекции марок с птицами, с цветами, с поездами.</p><p class="st"><em>«Всего в коллекции 50 марок»</em> ⇒</p><div class="frm st">(1) b + f + t = 50</div><p class="st"><em>«Марок с птицами и с цветами вместе 44»</em> ⇒</p><div class="frm st">(2) b + f = 44</div><div class="card priem st"><span class="tag">Приём</span><p class="hook">Две суммы сравнили ⇒ запиши обе через буквы и приравняй</p><p class="st"><em>«Марок с птицами и с поездами вместе втрое больше, чем марок с цветами и с поездами вместе»</em> ⇒ сравнили две суммы.</p><p class="st">Марок с птицами и с поездами вместе: b + t</p><p class="st">Марок с цветами и с поездами вместе: f + t</p><p class="st"><em>«Втрое больше»</em> ⇒ меньшую сумму f + t умножаем на 3 и приравниваем к b + t:</p><div class="frm st">(3) b + t = 3(f + t)</div></div><p class="st">⚠ На 3 умножаем f + t, а не b + t: марок с цветами и с поездами вместе меньше.</p><h4 class="st">Часть 2 — решение системы</h4><p class="st"><b>Система:</b></p><pre class="sys st">(1) b + f + t = 50
 (2) b + f = 44
-(3) b + t = 3(f + t)    | − 3(f + t)</pre><p class="st"><b>Причёсанная система:</b></p><pre class="sys st">(1) <span class="pen2">b + f</span> + t = 50
+(3) b + t = 3(f + t)    | − 3(f + t)</pre><div class="card priem st"><span class="tag">Приём</span><p class="hook">В уравнении скобки, дроби или общий множитель ⇒ сначала причеши его</p><p class="st"><b>Заметим:</b> в (3) стоят скобки, а буква t есть в обеих частях ⇒ раскрываем скобки и собираем все буквы слева.</p><p class="st"><b>Причёсанная система:</b></p><pre class="sys st">(1) <span class="pen2">b + f</span> + t = 50
 (2) <span class="pen2">b + f</span> = 44
-(3) b − 3f − 2t = 0</pre><p class="st"><b>Ходы:</b></p><pre class="sys st"><span class="pen2">(1) − (2)</span>   t = 6</pre><p class="st"><b>Система:</b> t найдено, подставляется в (3).</p><pre class="sys st">(2) b + f = 44
+(3) b − 3f − 2t = 0</pre></div><div class="card priem st"><span class="tag">Приём</span><p class="hook">В двух уравнениях одна и та же группа букв ⇒ вычти уравнения</p><p class="st"><b>Заметим:</b> в (1) и (2) стоит одна и та же группа b + f с одинаковыми множителями ⇒ вычитаем (2) из (1).</p><p class="st"><b>Ходы:</b></p><pre class="sys st"><span class="pen2">(1) − (2)</span>   t = 6</pre></div><p class="st"><b>Система:</b> t найдено, подставляется в (3).</p><pre class="sys st">(2) b + f = 44
 (3) b − 3f − 2 · <span class="pen1">6</span> = 0
 t = 6</pre><p class="st"><b>Система:</b></p><pre class="sys st">(2) <span class="pen3">b</span> + f = 44
 (4) <span class="pen3">b</span> − 3f = 12
 t = 6</pre><p class="st"><b>Ходы:</b></p><pre class="sys st"><span class="pen3">(2) − (4)</span>   4f = 32    | : 4
-              f = 8
-(2)           b = 44 − <span class="pen1">8</span> = 36</pre><p class="st"><b>Система решена:</b></p><pre class="sys st">b = 36
+            f = 8
+(2)         b = 44 − <span class="pen1">8</span> = 36</pre><p class="st"><b>Система решена:</b></p><pre class="sys st">b = 36
 f = 8
-t = 6</pre><p class="st"><b>Проверка</b> — подстановка в (1) и (3):</p><ul class="st"><li>(1): 36 + 8 + 6 = 50 ✓</li><li>(3): 36 + 6 = 42 и 3(8 + 6) = 3 · 14 = 42 ✓</li></ul><p class="st"><b>Ответ на задачу:</b> в коллекции 36 марок с птицами, 8 марок с цветами и 6 марок с поездами.</p></details>
+t = 6</pre><p class="st"><b>Проверка</b> — подстановка в (1), (2) и (3):</p><ul class="st"><li>(1): 36 + 8 + 6 = 50 ✓</li><li>(2): 36 + 8 = 44 ✓</li><li>(3): 36 + 6 = 42 и 3(8 + 6) = 3 · 14 = 42 ✓</li></ul><p class="st"><b>Ответ на задачу:</b> в коллекции 36 марок с птицами, 8 марок с цветами и 6 марок с поездами.</p></details>
 <div class="pager"></div>
 </main>
 </div>

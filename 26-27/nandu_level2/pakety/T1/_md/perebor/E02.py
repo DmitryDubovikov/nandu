@@ -1,10 +1,5 @@
-# s, l, c: цена метра шёлка, льна, хлопка (целые положительные)
-sols = []
-for s in range(1, 301):
-    for l in range(1, 301):
-        for c in range(1, 301):
-            if (12*s + 18*l + 30*c == 1032
-                    and 12*s + 30*l + 18*c == 1128
-                    and 15*s + 15*l + 30*c == 1095):
-                sols.append((s, l, c))
-print(len(sols), sols)
+from lin import check
+# r — прямой рельс, b — мост, t — туннель, см; короткий рельс r : 2
+from fractions import Fraction as F
+check('E02 игрушечная дорога', [((6,8,0),276), ((9,12,6),654), ((F(3,2),1,0),45)], (14,24,40))
+assert 4*(14+2*24)+2*14+20==296 and 3*(28+96+40)+42+120==654 and 3*7+24==45

@@ -1,10 +1,2 @@
-sols = []
-for r in range(0, 37):
-    for t in range(0, 37):
-        for c in range(0, 37):
-            if r + t + c != 36: continue
-            if r + c != 25: continue
-            if r % 2 != 0: continue  # половина роз - целое
-            if t + c + r - r // 2 != 28: continue
-            sols.append((r, t, c))
-print(len(sols), sols)
+sols=[(x,2*x,x+2*x+20) for x in range(1,400) if 10*x+20*2*x+50*(3*x+20)==4000]
+print('E08 точилки, линейки, пеналы:', sols); assert sols==[(15,30,65)]

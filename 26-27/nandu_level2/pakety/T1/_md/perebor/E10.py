@@ -1,7 +1,3 @@
-sols = []
-for a in range(0, 60):
-    for b in range(0, 60):
-        for c in range(0, 60):
-            if a + b + c == 19 and 20*a + 30*b + 50*c == 590 and 20*(2*a) + 30*b + 50*c == 710:
-                sols.append((a, b, c))
-print(len(sols), "решений (малых, средних, больших):", sols)
+from lin import check
+# s, b, m — катание с горки, заезд на машинках, деньги Тео
+check('E10 парк', [((3,2,-1),-45), ((5,2,-1),65), ((2,6,-1),0)], (55,25,260))
