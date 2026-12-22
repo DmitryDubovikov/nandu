@@ -110,7 +110,7 @@ def hide_solutions(t, lv):
     раздела уходит в <details>, который md2html рисует свёрнутым.
     """
     start = r'^\*\*(?:Выпиши(?: по порядку)?|Приём):\*\*' if lv == 'O' else r'^### '
-    summary = 'Список, приём и формула' if lv == 'O' else 'Решение и ответ'
+    summary = 'Решение и ответ' if lv != 'O' else 'Список, приём и формула' if '**Выпиши' in t or kod == 'T1' else 'Приём и формула'
     parts = re.split(r'(?m)^(?=## )', t)
     out = []
     for p in parts:
@@ -181,7 +181,7 @@ def po_glavam(title, rest):
         out[fn(n)] = (f'{n}. {name}', '[← оглавление учебника](index.html)\n\n' + body + '\n\n' + '\n\n'.join(nav) + '\n')
     zad = [s for s in prochee if s.startswith('## Задачи')]
     ostalnoe = [s for s in prochee if not s.startswith('## Задачи')]
-    idx = (head.rstrip() + '\n\n' + ''.join(ostalnoe).rstrip() + '\n\n## Ритуал и приёмы\n\n'
+    idx = (head.rstrip() + '\n\n' + ''.join(ostalnoe).rstrip() + ('\n\n## Ритуал и приёмы\n\n' if any(g[0] == '0' for g in glavy) else '\n\n## Приёмы\n\n')
            + '\n'.join(items) + '\n\n' + ''.join(zad))
     return {'index.html': (title, idx), **out}
 
