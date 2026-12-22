@@ -1,8 +1,8 @@
-# T3ppp-O-6: театр: 20 рядов, мест 5, 8, 11, ..., выбраны ряды целиком, вместе 100 мест
+# T3ppp-O-6: верёвка 30 м разрезана на пять кусков разной целой длины, порядок не важен
 from collections import Counter
 from itertools import combinations
-rows = [5 + 3 * i for i in range(20)]
-print('самые маленькие 8 рядов:', sum(rows[:8]))
-c = Counter(k for k in range(1, 9) for s in combinations(rows, k) if sum(s) == 100)
-print('миры по числу рядов:', dict(c))
-print('N =', sum(c.values()))
+for x in range(1, 6):
+    print('x1 =', x, 'наименьшая сумма', sum(range(x, x + 5)))
+sets = [s for s in combinations(range(1, 31), 5) if sum(s) == 30]
+print('миры по самому короткому куску:', dict(sorted(Counter(s[0] for s in sets).items())))
+print('N =', len(sets))

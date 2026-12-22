@@ -1,9 +1,19 @@
-# T3ppp-O-8: пиццы на 4, 5, 6, 7, 9 кусков, каждой хотя бы одна, на 4 куска меньше четырёх, вместе 63 куска
-from collections import Counter
-from itertools import product
-c = Counter()
-for a, b, d, e, f in product(range(1, 4), range(1, 13), range(1, 11), range(1, 10), range(1, 8)):
-    if 4*a + 5*b + 6*d + 7*e + 9*f == 63:
-        c[a - 1] += 1
-print('миры по числу лишних на 4 куска:', dict(c))
-print('N =', sum(c.values()))
+# T3ppp-O-8: десять горшков в ряд: 4 одинаковых кактуса, 3 одинаковые фиалки,
+# 3 орхидеи разной высоты (1 < 2 < 3), слева направо каждая следующая выше
+from itertools import permutations, product
+rows = set()
+for r in product('КФО', repeat=10):
+    if r.count('К') != 4 or r.count('Ф') != 3:
+        continue
+    for p in permutations((1, 2, 3)):
+        it = iter(p)
+        row = tuple(next(it) if c == 'О' else c for c in r)
+        h = [c for c in row if isinstance(c, int)]
+        if h == sorted(h):
+            rows.add(row)
+first = sorted((tuple(i + 1 for i in range(10) if r[i] == 'Ф'),
+                tuple(i + 1 for i in range(10) if isinstance(r[i], int)))
+               for r in rows if r[:4] == ('К',) * 4)
+print('кактусы на 1, 2, 3, 4: строк', len(first), 'первые пять:', first[:5])
+print('мест для кактусов:', len({tuple(i for i in range(10) if r[i] == 'К') for r in rows}))
+print('N =', len(rows))

@@ -1,19 +1,18 @@
-# E12: 12 карточек с числами 1–12 раздали двум игрокам; сумма Сони в 5 раз больше суммы Тимура. Сколько наборов у Сони?
+# E12: шесть судей, у каждого 7, 8 или 9, сумма 51.
+from itertools import product
 from collections import Counter
-from itertools import permutations
-ALL = set(range(1, 13))
-tim = []
-for m in range(1 << 12):                       # все способы раздать 12 карточек
-    t = [i + 1 for i in range(12) if m >> i & 1]
-    if sum(ALL - set(t)) == 5 * sum(t):
-        tim.append(t)
-tim.sort(key=lambda t: (len(t), t))
-print('ОТВЕТ N =', len(tim), ' разных наборов Сони:', len({tuple(sorted(ALL - set(t))) for t in tim}))
-print('суммы (Тимур, Соня):', {(sum(t), sum(ALL - set(t))) for t in tim})
-print('по числу карточек Тимура:', dict(Counter(len(t) for t in tim)))
-print('по (числу карточек, x1):', dict(Counter((len(t), t[0]) for t in tim)))
-for t in tim: print('  ', t, '| Соня', sorted(ALL - set(t)))
-# ловушки
-print('без набора из четырёх:', sum(len(t) < 4 for t in tim))
-print('Тимур + Соня сложены:', 2 * len(tim))
-print('порядок карточек Тимура важен:', sum(1 for n in range(1, 5) for p in permutations(ALL, n) if sum(p) == 13))
+
+worlds, sostav = Counter(), Counter()
+po_poryadku = 0
+for s in product((7, 8, 9), repeat=6):
+    d = s.count(9) - s.count(7)
+    assert sum(s) == 48 + d
+    if sum(s) != 51:
+        continue
+    worlds[s.count(7)] += 1
+    sostav[tuple(sorted(s))] += 1
+    po_poryadku += 6 if s.count(9) == 3 else 1
+print('N =', sum(worlds.values()), 'по числу 7:', dict(worlds))
+print('составы:', dict(sostav))
+print('ловушки: только без 7 =', worlds[0], '; только составы =', len(sostav),
+      '; трое с 9 по порядку =', po_poryadku)

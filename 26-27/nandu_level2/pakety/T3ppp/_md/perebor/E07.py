@@ -1,15 +1,10 @@
-# E07: номера от 100 до 599, сумма цифр 13.
+# E07: открытки по 10, марки по 3, наклейки по 2, потрачено ровно 50, какого-то вида может не быть.
 from collections import Counter
-S = lambda n: sum(map(int, str(n)))
-ok = [n for n in range(100, 600) if S(n) == 13]
-print("ответ:", len(ok), "по первой цифре:", dict(Counter(n // 100 for n in ok)))
-for f in range(1, 6):
-    print(f, "t =", 13 - f, [n for n in ok if n // 100 == f])
-for t in range(19):
-    p = sum(a + b == t for a in range(10) for b in range(10))
-    assert p == (t + 1 if t <= 9 else 19 - t)
-print("формулы t + 1 и 19 - t верны для t от 0 до 18")
-print("ловушка «везде t + 1»:", sum(13 - f + 1 for f in range(1, 6)))
-print("ловушка «без нулей»:", sum("0" not in str(n) for n in ok))
-print("ловушка «цифры 2 и 3 разные»:", sum(n // 10 % 10 != n % 10 for n in ok))
-print("ловушка «порядок не важен»:", len({(n // 100, tuple(sorted((n // 10 % 10, n % 10)))) for n in ok}))
+
+W = [(p, s, n) for p in range(6) for s in range(17) for n in range(26) if 10 * p + 3 * s + 2 * n == 50]
+print('N =', len(W))
+print('миры по открыткам:', sorted(Counter(x[0] for x in W).items()))
+print('значения s:', {p: [x[1] for x in W if x[0] == p] for p in range(6)})
+print('ловушка «остаток не делится на 2, а посчитан»:', sum(1 for p in range(6) for s in range(17) if 10 * p + 3 * s <= 50))
+print('ловушка «куплены все три вида»:', sum(1 for x in W if min(x) >= 1))
+print('ловушка «чётные s с 2, без s = 0»:', sum(1 for x in W if x[1] >= 1))

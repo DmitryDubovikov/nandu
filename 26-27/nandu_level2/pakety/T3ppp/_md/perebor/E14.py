@@ -1,18 +1,20 @@
-# E14: билеты в луна-парке, 13r + 9w + 2t + s = 52, каждого вида хотя бы один.
+# E14: очки бросков 2, 5, 6 записаны подряд, бросков от 1 до 6, сумма 21.
+from itertools import product, permutations
 from collections import Counter
 
+def run(maxlen, minlen=1):
+    return [t for L in range(minlen, maxlen + 1) for t in product((2, 5, 6), repeat=L) if sum(t) == 21]
 
-def ways(lo_r=1, lo_w=1, lo_t=1, lo_s=1, total=52):
-    return [(r, w, t, s) for r in range(lo_r, total + 1) for w in range(lo_w, total + 1)
-            for t in range(lo_t, total + 1) for s in range(lo_s, total + 1)
-            if 13 * r + 9 * w + 2 * t + s == total]
-
-
-W = ways()
-print('N =', len(W))
-print('миры по r:', sorted(Counter(x[0] for x in W).items()))
-print('миры по (r, w):', sorted(Counter(x[:2] for x in W).items()))
-print('t от и до:', {k: (min(x[2] for x in W if x[:2] == k), max(x[2] for x in W if x[:2] == k))
-                     for k in sorted({x[:2] for x in W})})
-print('ловушка «билетов в тир может быть 0»:', len(ways(lo_s=0)))
-print('ловушка «билетов любого вида может быть 0»:', len(ways(0, 0, 0, 0)))
+nums = run(6)
+print("ответ:", len(nums), "разных чисел:", len({''.join(map(str, t)) for t in nums}))
+print("миры по числу цифр 5:", dict(sorted(Counter(t.count(5) for t in nums).items())))
+print("миры (число 5, число 6):", dict(sorted(Counter((t.count(5), t.count(6)) for t in nums).items())))
+print("составы:", dict(sorted(Counter(''.join(map(str, sorted(t))) for t in nums).items())))
+print("5 на месте 1, одна 5:", [''.join(map(str, t)) for t in nums if t.count(5) == 1 and t[0] == 5])
+print("три 5, одна 6:", [''.join(map(str, t)) for t in nums if (t.count(5), t.count(6)) == (3, 1)])
+print("три 5 без 6 по месту левой 5:", Counter(t.index(5) + 1 for t in nums if t.count(5) == 3 and 6 not in t))
+print("ловушка «ровно шесть бросков»:", len(run(6, 6)))
+print("ловушка «забыли, что бросков не больше шести»:", len(run(10)))  # 2 · 10 = 20, 2 · 11 = 22 ⇒ больше десяти цифр не бывает
+print("ловушка «три 5 без варианта с 6»:", sum(1 for t in nums if (t.count(5), t.count(6)) != (3, 1)))
+print("ловушка «все три цифры обязательно»:", sum(1 for t in nums if len(set(t)) == 3))
+print("одинаковые как разные, цифры 2,2,5,6,6:", len(list(permutations(range(5)))))

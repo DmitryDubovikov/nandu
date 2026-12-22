@@ -1,17 +1,15 @@
-# E16: манго 1,75, персик 1,05, банан 0,35, потрачено ровно 14; манго не больше двух. Цены в сотых долях доллара.
+# E16: номера от 100 до 599, сумма цифр 13.
 from collections import Counter
-
-
-def ways(max_m, lo=0):
-    return [(m, p, b) for m in range(lo, max_m + 1) for p in range(lo, 14) for b in range(lo, 41)
-            if 175 * m + 105 * p + 35 * b == 1400]
-
-
-W = ways(2)
-print('N =', len(W))
-print('в ценах банана:', 175 / 35, 105 / 35, 35 / 35, 1400 / 35)
-print('миры по m:', sorted(Counter(x[0] for x in W).items()))
-print('p от и до:', {m: (min(x[1] for x in W if x[0] == m), max(x[1] for x in W if x[0] == m)) for m in range(3)})
-print('ловушка «манго сколько угодно»:', len(ways(8)))
-print('ловушка «куплены все три вида»:', len(ways(2, 1)))
-print('ловушка «мир без манго забыт»:', sum(1 for x in W if x[0] >= 1))
+S = lambda n: sum(map(int, str(n)))
+ok = [n for n in range(100, 600) if S(n) == 13]
+print("ответ:", len(ok), "по первой цифре:", dict(Counter(n // 100 for n in ok)))
+for f in range(1, 6):
+    print(f, "t =", 13 - f, [n for n in ok if n // 100 == f])
+for t in range(19):
+    p = sum(a + b == t for a in range(10) for b in range(10))
+    assert p == (t + 1 if t <= 9 else 19 - t)
+print("формулы t + 1 и 19 - t верны для t от 0 до 18")
+print("ловушка «везде t + 1»:", sum(13 - f + 1 for f in range(1, 6)))
+print("ловушка «без нулей»:", sum("0" not in str(n) for n in ok))
+print("ловушка «цифры 2 и 3 разные»:", sum(n // 10 % 10 != n % 10 for n in ok))
+print("ловушка «порядок не важен»:", len({(n // 100, tuple(sorted((n // 10 % 10, n % 10)))) for n in ok}))

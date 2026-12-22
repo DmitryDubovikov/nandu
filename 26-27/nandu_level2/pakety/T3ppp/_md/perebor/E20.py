@@ -1,15 +1,17 @@
-# E20: на озеро по одной прилетают 10 птиц (У — утка, Г — гусь), после пятой запись 3 : 2, последняя 6 : 4;
-# считаются дневники (запись уток : гусей после каждой птицы).
-from itertools import product
+# E20: манго 1,75, персик 1,05, банан 0,35, потрачено ровно 14; манго не больше двух. Цены в сотых долях доллара.
 from collections import Counter
-def dnev(s):
-    return tuple((s[:i].count('У'), s[:i].count('Г')) for i in range(1, len(s) + 1))
-A = [''.join(p) for p in product('УГ', repeat=10)]
-S = [s for s in A if dnev(s)[4] == (3, 2) and dnev(s)[9] == (6, 4)]
-N = len({dnev(s) for s in S}); f = {s[:5] for s in S}; q = {s[5:] for s in S}
-print('N =', N, 'части:', len(f), len(q)); assert N == 100 and len(f) == len(q) == 10 and f == q
-assert Counter(s.index('Г') + 1 for s in f) == {1: 4, 2: 3, 3: 2, 4: 1}
-T = {'ГГУУУ': '0:1 0:2 1:2 2:2 3:2', 'ГУГУУ': '0:1 1:1 1:2 2:2 3:2', 'ГУУГУ': '0:1 1:1 2:1 2:2 3:2', 'ГУУУГ': '0:1 1:1 2:1 3:1 3:2'}
-assert set(T) == {s for s in f if s[0] == 'Г'}
-for s, t in T.items(): assert ' '.join(f'{x}:{y}' for x, y in dnev(s)) == t, s
-t1 = sum(1 for s in A if dnev(s)[9] == (6, 4)); print('ловушки:', t1, len(f) + len(q), len(f)); assert (t1, len(f) + len(q)) == (210, 20)
+
+
+def ways(max_m, lo=0):
+    return [(m, p, b) for m in range(lo, max_m + 1) for p in range(lo, 14) for b in range(lo, 41)
+            if 175 * m + 105 * p + 35 * b == 1400]
+
+
+W = ways(2)
+print('N =', len(W))
+print('в ценах банана:', 175 / 35, 105 / 35, 35 / 35, 1400 / 35)
+print('миры по m:', sorted(Counter(x[0] for x in W).items()))
+print('p от и до:', {m: (min(x[1] for x in W if x[0] == m), max(x[1] for x in W if x[0] == m)) for m in range(3)})
+print('ловушка «манго сколько угодно»:', len(ways(8)))
+print('ловушка «куплены все три вида»:', len(ways(2, 1)))
+print('ловушка «мир без манго забыт»:', sum(1 for x in W if x[0] >= 1))

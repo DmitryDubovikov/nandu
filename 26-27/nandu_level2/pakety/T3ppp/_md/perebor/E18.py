@@ -1,18 +1,15 @@
-# E18: нитки бус. а) 9 бусин r, b: r = b + 5; б) 4 бусины r, b, g, w: r = b, g < w. Нитку читают от узелка.
-from itertools import product
+# E18: четыре матрёшки x1 < x2 < x3 < x4, целые см, x2 + x4 = 17, сумма всех 29.
+from itertools import combinations
 from collections import Counter
-L = [s for s in product('rb', repeat=9) if s.count('r') == s.count('b') + 5]
-assert {(s.count('r'), s.count('b')) for s in L} == {(7, 2)}
-gr = Counter(s.index('b') + 1 for s in L)
-assert [gr[i] for i in range(1, 9)] == [8, 7, 6, 5, 4, 3, 2, 1]
-print('а) N =', len(L)); assert len(L) == 36
-A = list(product('rbgw', repeat=4))
-S = [s for s in A if s.count('r') == s.count('b') and s.count('g') < s.count('w')]
-w = Counter((s.count('r'), s.count('g')) for s in S)
-print('б) N =', len(S), 'миры (r, g):', dict(w))
-assert len(S) == 17 and w == {(0, 0): 1, (0, 1): 4, (1, 0): 12}
-assert Counter(s.index('r') + 1 for s in S if 'r' in s) == {1: 3, 2: 3, 3: 3, 4: 3}
-t1 = sum(1 for s in product('rb', repeat=9) if s.count('r') == 5)
-t2 = len(S) + sum(1 for s in A if s.count('r') == s.count('b') == 2)
-t3 = sum(1 for s in S if 'r' in s)
-print('ловушки:', t1, t2, t3); assert (t1, t2, t3) == (126, 23, 12)
+
+sets = [s for s in combinations(range(1, 30), 4) if s[1] + s[3] == 17 and sum(s) == 29]
+w = Counter(s[0] for s in sets)
+print('N =', len(sets), '; по x1:', dict(sorted(w.items())))
+for x in sorted(w):
+    print('  x1 =', x, ':', [s for s in sets if s[0] == x])
+R = range(1, 30)
+allq = [(p, q, r, t) for p in R for r in [12 - p] if r > 0 for q in R for t in [17 - q] if t > 0]
+print('ловушки: забыли x4 > x3 =', sum(1 for p, q, r, t in allq if p < q < r),
+      '; забыли x2 < x3 =', sum(1 for p, q, r, t in allq if p < q and p < r < t),
+      '; забыли x2 > x1 =', sum(1 for p, q, r, t in allq if p < r and q < r < t),
+      '; только пары (x1, x3) =', len({(s[0], s[2]) for s in sets}))
