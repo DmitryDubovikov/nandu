@@ -329,64 +329,32 @@
 <p class="st"><small><b>Боевые задачи (1):</b> нац 2020 I №3</small></p>
 <div class="card task st"><span class="tag">Условие</span><p>После игры на табло игрового автомата загорается счёт A, целое число от 10 до 9999. Автомат даёт приз, если:</p><ul class="st"><li>у числа 2A столько же цифр, сколько у A;</li><li>у числа 3A больше цифр, чем у A;</li><li>сумма цифр числа A равна 9.</li></ul><p>При скольких разных счётах A автомат даёт приз? Объясни, как ты их считал.</p></div>
 <p class="st"><em>«целое число от 10 до 9999»</em> ⇒ в A две, три или четыре цифры.</p>
-<div class="card priem split st"><span class="tag">Приём</span><p class="hook">У 2A цифр столько же, у 3A больше ⇒ A начинается с 3 или 4</p><p class="st"><em>«у числа 2A столько же цифр»</em>, <em>«у числа 3A больше цифр»</em> ⇒ у двузначного A число 2A двузначное, а число 3A трёхзначное.</p><p class="st"><b>Выпишем по порядку</b> двузначные A: первая цифра 1, потом 2, 3 и так до 9.</p><div class="st"><div class="tw"><table>
+<details class="card spoiler st"><summary>Решение и ответ</summary><div class="card priem split st"><span class="tag">Приём</span><p class="hook">У 2A цифр столько же, у 3A больше ⇒ A начинается с 3 или 4</p><p class="st"><em>«у числа 2A столько же цифр»</em>, <em>«у числа 3A больше цифр»</em> ⇒ у двузначного A число 2A двузначное, а число 3A трёхзначное.</p><p class="st"><b>Выпишем по порядку</b> двузначные A: первая цифра 1, потом 2, 3 и так до 9.</p><div class="st"><div class="tw"><table>
 <tr><th>первая цифра</th><th>A</th><th>2A</th><th>3A</th><th>годится?</th></tr>
 <tr><td>1</td><td>от 10 до 19</td><td>от 20 до 38</td><td>от 30 до 57</td><td>нет: 3A двузначное</td></tr>
 <tr><td>2</td><td>от 20 до 29</td><td>от 40 до 58</td><td>от 60 до 87</td><td>нет: 3A двузначное</td></tr>
 <tr><td>3</td><td>от 30 до 39</td><td>от 60 до 78</td><td>от 90 до 117</td><td>не все: 3A бывает двузначным</td></tr>
 <tr><td>4</td><td>от 40 до 49</td><td>от 80 до 98</td><td>от 120 до 147</td><td>да</td></tr>
 <tr><td>5, 6, 7, 8, 9</td><td>от 50 до 99</td><td>от 100 до 198</td><td>от 150 до 297</td><td>нет: 2A трёхзначное</td></tr>
-</table></div></div><p class="st"><b>Как устроен список:</b> с первой цифрой 4 годятся все A, а с первой цифрой 3 только большие.</p><p class="st"><b>Вопрос: с какого A число 3A становится трёхзначным?</b></p><p class="st">3 · 33 = 99, а 3 · 34 = 102</p><p class="st"><b>Значит:</b> двузначные A идут от 34 до 49.</p><figure class='st'><svg viewBox='-6 -4 122 37' role='img' aria-label='Двузначные A: где 2A двузначное и где 3A трёхзначное' style='max-width:560px'><rect x='28.8' y='0' width='19.2' height='24' fill='#f0a83c' fill-opacity='0.25'/><rect x='0.0' y='3' width='48.0' height='7' rx='1' fill='#5ba8f5' fill-opacity='0.35' stroke='#5ba8f5' stroke-width='0.5'/><text x='14.4' y='7.8' fill='#e8eef6' font-size='3.4' text-anchor='middle'>2A двузначное</text><rect x='28.8' y='13' width='79.2' height='7' rx='1' fill='#5fd38d' fill-opacity='0.35' stroke='#5fd38d' stroke-width='0.5'/><text x='78.0' y='17.8' fill='#e8eef6' font-size='3.4' text-anchor='middle'>3A трёхзначное</text><line x1='0' y1='24' x2='108' y2='24' stroke='#cfdae6' stroke-width='0.5'/><line x1='0.6' y1='23' x2='0.6' y2='25' stroke='#cfdae6' stroke-width='0.5'/><text x='0.6' y='29.4' fill='#93a1b1' font-size='3.8' text-anchor='middle'>10</text><line x1='29.4' y1='23' x2='29.4' y2='25' stroke='#cfdae6' stroke-width='0.5'/><text x='29.4' y='29.4' fill='#f0a83c' font-size='3.8' text-anchor='middle'>34</text><line x1='47.4' y1='23' x2='47.4' y2='25' stroke='#cfdae6' stroke-width='0.5'/><text x='47.4' y='29.4' fill='#f0a83c' font-size='3.8' text-anchor='middle'>49</text><line x1='107.4' y1='23' x2='107.4' y2='25' stroke='#cfdae6' stroke-width='0.5'/><text x='107.4' y='29.4' fill='#93a1b1' font-size='3.8' text-anchor='middle'>99</text></svg><figcaption>Оба условия верны только для A от 34 до 49.</figcaption></figure><p class="st">У трёхзначного A число 2A меньше 1000, а число 3A не меньше 1000:</p><p class="st">2 · 499 = 998, а 2 · 500 = 1000</p><p class="st">3 · 333 = 999, а 3 · 334 = 1002</p><p class="st"><b>Значит:</b> трёхзначные A идут от 334 до 499.</p><p class="st">У четырёхзначного A число 2A меньше 10000, а число 3A не меньше 10000:</p><p class="st">2 · 4999 = 9998, а 2 · 5000 = 10000</p><p class="st">3 · 3333 = 9999, а 3 · 3334 = 10002</p><p class="st"><b>Значит:</b> четырёхзначные A идут от 3334 до 4999, и первая цифра любого подходящего A равна 3 или 4.</p><div class="frm st">N = N(A от 34 до 49) + N(A от 334 до 499) + N(A от 3334 до 4999)</div><p class="st">В каждом мире известны границы A ⇒ каждый мир считается гораздо проще, чем задача в целом.</p><p class="st">Цель приёма: разбить одну сложную задачу на несколько простых.</p></div>
-<p class="sec st"><b>1. N(A от 34 до 49).</b></p>
-<p class="st"><b>Дано:</b> <em>«сумма цифр числа A равна 9»</em> ⇒ первая цифра решает вторую.</p>
-<p class="st"><b>Выпишем по порядку:</b> первая цифра 3, потом 4.</p>
-<div class="st"><div class="tw"><table>
+</table></div></div><p class="st"><b>Как устроен список:</b> с первой цифрой 4 годятся все A, а с первой цифрой 3 только большие.</p><p class="st"><b>Вопрос: с какого A число 3A становится трёхзначным?</b></p><p class="st">3 · 33 = 99, а 3 · 34 = 102</p><p class="st"><b>Значит:</b> двузначные A идут от 34 до 49.</p><figure class='st'><svg viewBox='-6 -4 122 37' role='img' aria-label='Двузначные A: где 2A двузначное и где 3A трёхзначное' style='max-width:560px'><rect x='28.8' y='0' width='19.2' height='24' fill='#f0a83c' fill-opacity='0.25'/><rect x='0.0' y='3' width='48.0' height='7' rx='1' fill='#5ba8f5' fill-opacity='0.35' stroke='#5ba8f5' stroke-width='0.5'/><text x='14.4' y='7.8' fill='#e8eef6' font-size='3.4' text-anchor='middle'>2A двузначное</text><rect x='28.8' y='13' width='79.2' height='7' rx='1' fill='#5fd38d' fill-opacity='0.35' stroke='#5fd38d' stroke-width='0.5'/><text x='78.0' y='17.8' fill='#e8eef6' font-size='3.4' text-anchor='middle'>3A трёхзначное</text><line x1='0' y1='24' x2='108' y2='24' stroke='#cfdae6' stroke-width='0.5'/><line x1='0.6' y1='23' x2='0.6' y2='25' stroke='#cfdae6' stroke-width='0.5'/><text x='0.6' y='29.4' fill='#93a1b1' font-size='3.8' text-anchor='middle'>10</text><line x1='29.4' y1='23' x2='29.4' y2='25' stroke='#cfdae6' stroke-width='0.5'/><text x='29.4' y='29.4' fill='#f0a83c' font-size='3.8' text-anchor='middle'>34</text><line x1='47.4' y1='23' x2='47.4' y2='25' stroke='#cfdae6' stroke-width='0.5'/><text x='47.4' y='29.4' fill='#f0a83c' font-size='3.8' text-anchor='middle'>49</text><line x1='107.4' y1='23' x2='107.4' y2='25' stroke='#cfdae6' stroke-width='0.5'/><text x='107.4' y='29.4' fill='#93a1b1' font-size='3.8' text-anchor='middle'>99</text></svg><figcaption>Оба условия верны только для A от 34 до 49.</figcaption></figure><p class="st">У трёхзначного A число 2A меньше 1000, а число 3A не меньше 1000:</p><p class="st">2 · 499 = 998, а 2 · 500 = 1000</p><p class="st">3 · 333 = 999, а 3 · 334 = 1002</p><p class="st"><b>Значит:</b> трёхзначные A идут от 334 до 499.</p><p class="st">У четырёхзначного A число 2A меньше 10000, а число 3A не меньше 10000:</p><p class="st">2 · 4999 = 9998, а 2 · 5000 = 10000</p><p class="st">3 · 3333 = 9999, а 3 · 3334 = 10002</p><p class="st"><b>Значит:</b> четырёхзначные A идут от 3334 до 4999, и первая цифра любого подходящего A равна 3 или 4.</p><div class="frm st">N = N(A от 34 до 49) + N(A от 334 до 499) + N(A от 3334 до 4999)</div><p class="st">В каждом мире известны границы A ⇒ каждый мир считается гораздо проще, чем задача в целом.</p><p class="st">Цель приёма: разбить одну сложную задачу на несколько простых.</p></div><p class="sec st"><b>1. N(A от 34 до 49).</b></p><p class="st"><b>Дано:</b> <em>«сумма цифр числа A равна 9»</em> ⇒ первая цифра решает вторую.</p><p class="st"><b>Выпишем по порядку:</b> первая цифра 3, потом 4.</p><div class="st"><div class="tw"><table>
 <tr><th>первая цифра</th><th>вторая цифра</th><th>A</th><th>годится?</th></tr>
 <tr><td>3</td><td>9 − 3 = 6</td><td>36</td><td>да: 36 не меньше 34</td></tr>
 <tr><td>4</td><td>9 − 4 = 5</td><td>45</td><td>да</td></tr>
-</table></div></div>
-<div id="a0" data-art="0"><div class="frm st">N(A от 34 до 49) = 2</div></div>
-<p class="sec st"><b>2. N(A от 334 до 499).</b></p>
-<p class="st">С первой цифрой 4 годятся все числа от 400 до 499, а с первой цифрой 3 только числа от 334 до 399 ⇒ первая цифра задаёт миры.</p>
-<div id="a1" data-art="1"><div class="frm st">N(A от 334 до 499) = N(от 334 до 399) + N(от 400 до 499)</div></div>
-<p class="subsec st"><b>2.1. N(от 334 до 399).</b></p>
-<p class="st">Первая цифра 3 ⇒ на вторую и третью цифры остаётся сумма 9 − 3 = 6.</p>
-<p class="st"><b>Выпишем по порядку:</b> вторая цифра 0, потом 1, 2 и так до 6.</p>
-<div class="st"><div class="tw"><table>
+</table></div></div><div class="frm st">N(A от 34 до 49) = 2</div><p class="sec st"><b>2. N(A от 334 до 499).</b></p><p class="st">С первой цифрой 4 годятся все числа от 400 до 499, а с первой цифрой 3 только числа от 334 до 399 ⇒ первая цифра задаёт миры.</p><div class="frm st">N(A от 334 до 499) = N(от 334 до 399) + N(от 400 до 499)</div><p class="subsec st"><b>2.1. N(от 334 до 399).</b></p><p class="st">Первая цифра 3 ⇒ на вторую и третью цифры остаётся сумма 9 − 3 = 6.</p><p class="st"><b>Выпишем по порядку:</b> вторая цифра 0, потом 1, 2 и так до 6.</p><div class="st"><div class="tw"><table>
 <tr><th>вторая цифра</th><th>A</th><th>не меньше 334?</th><th>строк</th></tr>
 <tr><td>0, 1, 2, 3</td><td>306, 315, 324, 333</td><td>нет</td><td>0</td></tr>
 <tr><td>4, 5, 6</td><td>342, 351, 360</td><td>да</td><td>3</td></tr>
-</table></div></div>
-<div id="a2" data-art="2"><div class="frm st">N(от 334 до 399) = 3</div></div>
-<p class="subsec st"><b>2.2. N(от 400 до 499).</b></p>
-<p class="st">Первая цифра 4 ⇒ на вторую и третью цифры остаётся сумма 9 − 4 = 5.</p>
-<p class="st"><b>Выпишем по порядку:</b> вторая цифра 0, потом 1, 2 и так до 5.</p>
-<div class="st"><div class="tw"><table>
+</table></div></div><div class="frm st">N(от 334 до 399) = 3</div><p class="subsec st"><b>2.2. N(от 400 до 499).</b></p><p class="st">Первая цифра 4 ⇒ на вторую и третью цифры остаётся сумма 9 − 4 = 5.</p><p class="st"><b>Выпишем по порядку:</b> вторая цифра 0, потом 1, 2 и так до 5.</p><div class="st"><div class="tw"><table>
 <tr><th>вторая цифра</th><th>A</th><th>строк</th></tr>
 <tr><td>0, 1, 2, 3, 4, 5</td><td>405, 414, 423, 432, 441, 450</td><td>6</td></tr>
-</table></div></div>
-<div id="a3" data-art="3"><div class="frm st">N(от 400 до 499) = 6</div></div>
-<p class="subsec st"><b>2.3. Сборка мира.</b></p>
-<div id="a4" data-art="4"><div class="frm st">N(A от 334 до 499) = 3 + 6 = 9</div></div>
-<p class="sec st"><b>3. N(A от 3334 до 4999).</b></p>
-<p class="st">Первая цифра снова задаёт миры:</p>
-<div id="a5" data-art="5"><div class="frm st">N(A от 3334 до 4999) = N(от 3334 до 3999) + N(от 4000 до 4999)</div></div>
-<p class="subsec st"><b>3.1. N(от 3334 до 3999).</b></p>
-<p class="st">Первая цифра 3 ⇒ на остальные три цифры остаётся сумма 9 − 3 = 6.</p>
-<p class="st"><b>Выпишем по порядку:</b> вторая цифра 0, потом 1, 2 и так до 6.</p>
-<div class="st"><div class="tw"><table>
+</table></div></div><div class="frm st">N(от 400 до 499) = 6</div><p class="subsec st"><b>2.3. Сборка мира.</b></p><div class="frm st">N(A от 334 до 499) = 3 + 6 = 9</div><p class="sec st"><b>3. N(A от 3334 до 4999).</b></p><p class="st">Первая цифра снова задаёт миры:</p><div class="frm st">N(A от 3334 до 4999) = N(от 3334 до 3999) + N(от 4000 до 4999)</div><p class="subsec st"><b>3.1. N(от 3334 до 3999).</b></p><p class="st">Первая цифра 3 ⇒ на остальные три цифры остаётся сумма 9 − 3 = 6.</p><p class="st"><b>Выпишем по порядку:</b> вторая цифра 0, потом 1, 2 и так до 6.</p><div class="st"><div class="tw"><table>
 <tr><th>вторая цифра</th><th>A</th><th>не меньше 3334?</th><th>строк</th></tr>
 <tr><td>0, 1, 2</td><td>самое большое 3240</td><td>нет</td><td>0</td></tr>
 <tr><td>3</td><td>3303, 3312, 3321, 3330</td><td>нет</td><td>0</td></tr>
 <tr><td>4</td><td>3402, 3411, 3420</td><td>да</td><td>3</td></tr>
 <tr><td>5</td><td>3501, 3510</td><td>да</td><td>2</td></tr>
 <tr><td>6</td><td>3600</td><td>да</td><td>1</td></tr>
-</table></div></div>
-<div id="a6" data-art="6"><div class="frm st">N(от 3334 до 3999) = 3 + 2 + 1 = 6</div></div>
-<p class="subsec st"><b>3.2. N(от 4000 до 4999).</b></p>
-<p class="st">Первая цифра 4 ⇒ на остальные три цифры остаётся сумма 9 − 4 = 5.</p>
-<p class="st"><b>Выпишем по порядку:</b> вторая цифра 0, потом 1, 2 и так до 5.</p>
-<div class="st"><div class="tw"><table>
+</table></div></div><div class="frm st">N(от 3334 до 3999) = 3 + 2 + 1 = 6</div><p class="subsec st"><b>3.2. N(от 4000 до 4999).</b></p><p class="st">Первая цифра 4 ⇒ на остальные три цифры остаётся сумма 9 − 4 = 5.</p><p class="st"><b>Выпишем по порядку:</b> вторая цифра 0, потом 1, 2 и так до 5.</p><div class="st"><div class="tw"><table>
 <tr><th>вторая цифра</th><th>A</th><th>строк</th></tr>
 <tr><td>0</td><td>4005, 4014, 4023, 4032, 4041, 4050</td><td>6</td></tr>
 <tr><td>1</td><td>4104, 4113, 4122, 4131, 4140</td><td>5</td></tr>
@@ -394,16 +362,7 @@
 <tr><td>3</td><td>4302, 4311, 4320</td><td>3</td></tr>
 <tr><td>4</td><td>4401, 4410</td><td>2</td></tr>
 <tr><td>5</td><td>4500</td><td>1</td></tr>
-</table></div></div>
-<p class="st"><b>Как устроен список:</b> вторая цифра на 1 больше ⇒ на две последние остаётся сумма на 1 меньше ⇒ группа на 1 короче.</p>
-<div id="a7" data-art="7"><div class="frm st">N(от 4000 до 4999) = 6 + 5 + 4 + 3 + 2 + 1 = 21</div></div>
-<p class="subsec st"><b>3.3. Сборка мира.</b></p>
-<div id="a8" data-art="8"><div class="frm st">N(A от 3334 до 4999) = 6 + 21 = 27</div></div>
-<p class="sec st"><b>Сборка.</b></p>
-<div id="a9" data-art="9"><div class="frm st">N = 2 + 9 + 27 = 38</div></div>
-<p class="st"><b>Ответ на задачу:</b> автомат даёт приз при <b>38 разных счётах</b>.</p>
-<p class="st"><b>⚠ Ловушки.</b></p>
-<ul class="st"><li>Взять все числа с первой цифрой 3, забыв границы 334 и 3334: добавятся 306, 333, 3006, 3330 и другие, выйдет 64.</li><li>Забыть условие про 3A и брать все двузначные A меньше 50, все трёхзначные A меньше 500 и все четырёхзначные A меньше 5000: выйдет 164.</li><li>Считать только четырёхзначные A: выйдет 27.</li></ul>
+</table></div></div><p class="st"><b>Как устроен список:</b> вторая цифра на 1 больше ⇒ на две последние остаётся сумма на 1 меньше ⇒ группа на 1 короче.</p><div class="frm st">N(от 4000 до 4999) = 6 + 5 + 4 + 3 + 2 + 1 = 21</div><p class="subsec st"><b>3.3. Сборка мира.</b></p><div class="frm st">N(A от 3334 до 4999) = 6 + 21 = 27</div><p class="sec st"><b>Сборка.</b></p><div class="frm st">N = 2 + 9 + 27 = 38</div><p class="st"><b>Ответ на задачу:</b> автомат даёт приз при <b>38 разных счётах</b>.</p><p class="st"><b>⚠ Ловушки.</b></p><ul class="st"><li>Взять все числа с первой цифрой 3, забыв границы 334 и 3334: добавятся 306, 333, 3006, 3330 и другие, выйдет 64.</li><li>Забыть условие про 3A и брать все двузначные A меньше 50, все трёхзначные A меньше 500 и все четырёхзначные A меньше 5000: выйдет 164.</li><li>Считать только четырёхзначные A: выйдет 27.</li></ul></details>
 <p class="st"><a href="glava-07.html">← 7. Сумма двух цифр известна ⇒ пар t + 1 или 19 − t (новый)</a></p>
 <p class="st"><a href="glava-09.html">9. Числа растут ⇒ первое число маленькое (новый) →</a></p>
 <div class="pager"></div>
