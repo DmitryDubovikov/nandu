@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Т3″ — Счёт по цифрам чисел</title>
+<title>4. Данная цифра встречается ровно один раз ⇒ миры по её месту (новый)</title>
 <style>
   :root{
     --bg:#0d1117; --bg2:#131923; --ink:#e8eef6; --muted:#93a1b1; --dim:#5d6b7c;
@@ -91,6 +91,7 @@
 
   .frm{font:clamp(18px,1.7vw,22px)/1.6 var(--mono);color:var(--ink);margin:18px 0 0;
     padding-left:14px;border-left:2px solid var(--gold)}
+  .ascii.zam{display:none}
   .ascii{font:14.5px/1.55 var(--mono);color:var(--muted);background:var(--bg2);border-radius:10px;
     padding:16px 18px;margin:16px 0 0;overflow-x:auto}
 
@@ -179,6 +180,10 @@
   .cols2>.col>:first-child{margin-top:0}
   details.spoiler{background:var(--bg2);border-left:3px solid var(--muted);padding:12px 18px 14px} details.spoiler summary{cursor:pointer;color:var(--muted);font-weight:600} details.spoiler[open] summary{margin-bottom:8px}
   .card.box{background:var(--bg2);border-left:3px solid var(--muted);padding:14px 18px 16px} .card.box p,.card.box .frm{margin-top:10px} .card.box figure{background:transparent;padding:8px 0 0}
+  .card.priem{background:#10201a;border:1px solid #2f6b4a;border-left:4px solid var(--green);border-radius:12px;padding:14px 20px 18px}
+  .card.priem .tag{color:var(--green)} .card.priem .hook{font-size:clamp(20px,2.1vw,25px);line-height:1.3;font-weight:700;color:var(--green);margin-top:4px}
+  .card.priem p,.card.priem .frm{margin-top:10px} .card.priem .frm{border-left-color:var(--green)} .card.priem figure{background:transparent;padding:8px 0 0}
+  .card.priem.split~p.sec,.card.priem.split~p.sec b{color:var(--green)}
   @media (max-width:700px){.cols2{grid-template-columns:1fr}}
   .num{display:inline-flex;vertical-align:middle}
   ol.num{display:block}
@@ -316,11 +321,42 @@
 </aside>
 <main>
   
-  <h1>Т3″ — Счёт по цифрам чисел</h1>
+  <h1>4. Данная цифра встречается ровно один раз ⇒ миры по её месту (новый)</h1>
   <p class="sub">Учебник Т3″</p>
-<p class="st">Предмет — цифры в записи чисел: сколько чисел с условиями на цифры, какое место в упорядоченном списке, сколько цифр в выписанном ряду.</p>
-<p class="st"><small><b>Боевые задачи (17):</b> инт 2013 №3 · инт 2017 №3 · инт 2019 №3 · инт 2021 №5 · инт 2024 №3 · инт 2026 №3 · зон 2014 №3 · зон 2015 №3 · зон 2018 №3 · зон 2023 №3 · пров 2019 №3 · рег 2013 №3 · рег 2018 №3 — образец · рег 2020 №3 · рег 2021 №3 · нац 2015 №3 · нац 2026 I №1</small></p>
-<p class="st"><b>Образец решения:</b> <a href="../../idealnye_resheniya/faza1/06-t3-regional-2018-3-chetyrehznachnye-menshe-2018-.html">рег 2018 №3: &lt; 2018, ровно одна 7, кратно 3</a></p>
+<p class="st"><a href="index.html">← оглавление учебника</a></p>
+<p class="st">Если в задаче сказано, что данная цифра встречается в числе ровно один раз, раздели числа на миры по месту, на котором она стоит. В каждом мире на остальных местах этой цифры уже нет.</p>
+<p class="st"><small>Например, «все цифры разные, и среди них есть 4» ⇒ 4 встречается ровно один раз.</small> <small>На первом месте 0 не стоит: ни сама данная цифра, если она 0, ни другая цифра.</small></p>
+<p class="st"><small><b>Боевые задачи (5):</b> инт 2017 №3 · инт 2021 №5 · инт 2026 №3 · рег 2018 №3 · рег 2021 №3</small></p>
+<div class="card task st"><span class="tag">Условие</span><p>На вокзале ячейки камеры хранения подписаны числами:</p><ul class="st"><li>номер ячейки — трёхзначное чётное число;</li><li>цифра 8 встречается в номере ровно один раз;</li><li>подписаны все такие числа, и каждое один раз.</li></ul><p>Сколько ячеек в камере хранения? Объясни, как ты их считал.</p></div>
+<details class="card spoiler st"><summary>Решение и ответ</summary><p class="st"><b>Дано:</b> <em>«трёхзначное чётное число»</em> ⇒ в номере три места, и на месте 3 стоит 0, 2, 4, 6 или 8.</p><p class="st"><small>Места идут слева направо: на месте 1 стоит первая цифра числа, на месте 3 последняя.</small></p><div class="card priem split st"><span class="tag">Приём</span><p class="hook">Данная цифра встречается ровно один раз ⇒ миры по её месту</p><p class="st"><em>«цифра 8 встречается в номере ровно один раз»</em> ⇒ 8 стоит ровно на одном из трёх мест.</p><p class="st"><b>Вопрос: на каком месте стоит 8?</b></p><p class="st"><b>Выпишем по порядку:</b> 8 стоит на месте 1, потом на месте 2, потом на месте 3, а в каждой строке номера идут от меньшего к большему.</p><div class="st"><div class="tw"><table>
+<tr><th>где стоит 8</th><th>первые номера</th></tr>
+<tr><td>место 1</td><td>800, 802, 804, 806, 810, 812, …</td></tr>
+<tr><td>место 2</td><td>180, 182, 184, 186, 280, 282, …</td></tr>
+<tr><td>место 3</td><td>108, 118, 128, 138, 148, 158, …</td></tr>
+</table></div></div><p class="st"><b>Как устроен список:</b> 8 в номере только одна ⇒ каждый номер попадает ровно в одну строку ⇒ длины строк складываются.</p><div class="frm st">N = <span class="pen2">N(8 на месте 1)</span> + <span class="pen3">N(8 на месте 2)</span> + <span class="pen4">N(8 на месте 3)</span></div><p class="st">В каждом мире известно место 8, и на других местах 8 уже нет ⇒ каждый мир считается гораздо проще, чем задача в целом.</p><p class="st">Цель приёма: разбить одну сложную задачу на несколько простых.</p></div><p class="sec st"><b>1. N(8 на месте 1).</b></p><p class="st">8 уже стоит на месте 1 ⇒ на местах 2 и 3 стоят другие цифры.</p><div class="st"><div class="tw"><table>
+<tr><th>место</th><th>какие цифры годятся</th><th>сколько цифр</th></tr>
+<tr><td>1</td><td>8</td><td>1</td></tr>
+<tr><td>2</td><td>любая, кроме 8: 0, 1, 2, 3, 4, 5, 6, 7, 9</td><td>9</td></tr>
+<tr><td>3</td><td>чётная, кроме 8: 0, 2, 4, 6</td><td>4</td></tr>
+</table></div></div><p class="st"><b>Выпишем по порядку:</b> на месте 2 стоит 0, потом 1, 2 и так до 9.</p><div class="st"><div class="tw"><table>
+<tr><th>цифра на месте 2</th><th>номера</th><th>строк</th></tr>
+<tr><td>0</td><td>800, 802, 804, 806</td><td>4</td></tr>
+<tr><td>1</td><td>810, 812, 814, 816</td><td>4</td></tr>
+<tr><td>2</td><td>820, 822, 824, 826</td><td>4</td></tr>
+<tr><td>3, 4, 5, 6, 7, 9</td><td>так же: 0, 2, 4 или 6 в конце</td><td>по 4</td></tr>
+</table></div></div><p class="st"><b>Как устроен список:</b> какая бы цифра ни стояла на месте 2, для места 3 годятся те же четыре цифры ⇒ девять групп одной длины ⇒ умножение.</p><div class="frm st"><span class="pen2">N(8 на месте 1)</span> = 1 · 9 · 4 = <span class="pen2">36</span></div><p class="sec st"><b>2. N(8 на месте 2).</b></p><p class="st">Теперь свободно место 1; <em>«трёхзначное чётное число»</em> ⇒ 0 на месте 1 не стоит.</p><div class="st"><div class="tw"><table>
+<tr><th>место</th><th>какие цифры годятся</th><th>сколько цифр</th></tr>
+<tr><td>1</td><td>любая, кроме 0 и 8: 1, 2, 3, 4, 5, 6, 7, 9</td><td>8</td></tr>
+<tr><td>2</td><td>8</td><td>1</td></tr>
+<tr><td>3</td><td>чётная, кроме 8: 0, 2, 4, 6</td><td>4</td></tr>
+</table></div></div><p class="st">После любой цифры на месте 1 для места 3 годятся те же четыре цифры ⇒ умножение:</p><div class="frm st"><span class="pen3">N(8 на месте 2)</span> = 8 · 1 · 4 = <span class="pen3">32</span></div><p class="sec st"><b>3. N(8 на месте 3).</b></p><p class="st">8 чётная ⇒ номер с 8 в конце уже чётный, и для мест 1 и 2 чётность ничего не запрещает.</p><div class="st"><div class="tw"><table>
+<tr><th>место</th><th>какие цифры годятся</th><th>сколько цифр</th></tr>
+<tr><td>1</td><td>любая, кроме 0 и 8: 1, 2, 3, 4, 5, 6, 7, 9</td><td>8</td></tr>
+<tr><td>2</td><td>любая, кроме 8: 0, 1, 2, 3, 4, 5, 6, 7, 9</td><td>9</td></tr>
+<tr><td>3</td><td>8</td><td>1</td></tr>
+</table></div></div><p class="st">После любой цифры на месте 1 для места 2 годятся те же девять цифр ⇒ умножение:</p><div class="frm st"><span class="pen4">N(8 на месте 3)</span> = 8 · 9 · 1 = <span class="pen4">72</span></div><p class="sec st"><b>Сборка.</b></p><div class="frm st">N = <span class="pen2">36</span> + <span class="pen3">32</span> + <span class="pen4">72</span> = 140</div><p class="st"><b>Ответ на задачу:</b> в камере хранения <b>140 ячеек</b>.</p><p class="st"><b>⚠ Ловушки.</b></p><ul class="st"><li>Посчитать только первый мир и умножить на три, хотя миры неравные: выйдет 36 · 3 = 108.</li><li>Поставить 0 на место 1: выйдет 36 + 36 + 81 = 153.</li><li>Прочитать «ровно один раз» как «хотя бы один раз» и взять номера вроде 188: выйдет 162.</li></ul></details>
+<p class="st"><a href="glava-03.html">← 3. Спрашивают место числа в списке ⇒ блоки по первой цифре (новый)</a></p>
+<p class="st"><a href="glava-05.html">5. Цифры идут по возрастанию или по убыванию ⇒ выбирай только набор цифр (новый) →</a></p>
 <div class="pager"></div>
 </main>
 </div>
@@ -334,6 +370,13 @@
       });
     },{threshold:0.05,rootMargin:'0px 0px -4% 0px'});
     document.querySelectorAll('.st').forEach(function(el){io.observe(el);});
+    // анимированная иллюстрация играет, когда видна почти целиком (без этого .fi оставались невидимыми до «ещё раз»)
+    var io3=new IntersectionObserver(function(es){
+      es.forEach(function(e){
+        if(e.isIntersecting){e.target.classList.add('seen');io3.unobserve(e.target);}
+      });
+    },{threshold:0.5});
+    document.querySelectorAll('figure.fx').forEach(function(f){io3.observe(f);});
 
     var arts=[].slice.call(document.querySelectorAll('.art'));
     var secs=[].slice.call(document.querySelectorAll('[data-art]'));
