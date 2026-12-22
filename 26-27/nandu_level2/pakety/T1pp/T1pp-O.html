@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Т1″ · условия на опознание</title>
+<style>
+  :root{
+    --bg:#0d1117; --bg2:#131923; --ink:#e8eef6; --muted:#93a1b1; --dim:#5d6b7c;
+    --blue:#5ba8f5; --gold:#f0a83c; --green:#5fd38d; --red:#f2686c; --line:#243040;
+    --mono:ui-monospace,Menlo,Consolas,monospace;
+    --sans:ui-sans-serif,-apple-system,"Helvetica Neue",sans-serif;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+    -webkit-font-smoothing:antialiased}
+  .wrap{display:grid;grid-template-columns:minmax(300px,340px) 1fr;align-items:start}
+  /* колонка боевой записи шире учебниковой: там формулы, а не короткие фразы остатка */
+  .wrap.battle{grid-template-columns:minmax(400px,470px) 1fr}
+  .wrap.single{display:block} .wrap.single aside{display:none} .wrap.single main{margin:0 auto}
+  .wrap.single figure>svg{max-width:460px}
+
+  /* ——— левая четверть: оглавление + сухой остаток главы ——— */
+  aside{position:sticky;top:0;height:100vh;overflow-y:auto;padding:24px 20px 40px;
+    border-right:1px solid var(--line);background:#0b0f16}
+  .rtitle{font-family:var(--sans);font-size:11px;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--dim);margin:0 0 16px}
+  .chapnav{font-family:var(--sans);font-size:12px;color:var(--dim);margin:0 0 20px}
+  .chapnav a{color:var(--blue);text-decoration:none}
+  .chapnav a:hover{text-decoration:underline}
+  .xlink{margin:52px 0 0;font-family:var(--sans);font-size:15.5px;
+    border:1px solid #3d5a82;border-radius:12px;background:#0f1725;padding:14px 20px;
+    display:inline-block}
+  .xlink a{color:var(--blue);text-decoration:none}
+  p a,li a{color:var(--blue);text-decoration:none} p a:hover,li a:hover{text-decoration:underline}
+  .xlink a:hover{text-decoration:underline}
+  .xlink b{color:var(--ink);font-weight:600}
+  .pager{display:flex;justify-content:space-between;gap:20px;margin:34px 0 0;
+    border-top:1px solid var(--line);padding-top:20px;font-family:var(--sans);font-size:15px}
+  .pager a{color:var(--blue);text-decoration:none;max-width:45%}
+  .pager a:hover{text-decoration:underline}
+  .art{display:block;width:100%;text-align:left;background:transparent;color:inherit;border:none;
+    border-left:2px solid var(--line);padding:9px 0 11px 14px;margin:0 0 7px;cursor:pointer;
+    transition:border-color .3s ease}
+  /* Боевая колонка. Ярлык не повторяется, поэтому подряд идущие строки записи
+     сливались бы в один поток: группы разводим воздухом, а пункты внутри группы
+     прижимаем друг к другу и метим точкой — иначе перенос длинной формулы
+     не отличить от начала следующей строки. */
+  .wrap.battle .art{margin:0 0 15px}
+  .wrap.battle .art.cont{margin-top:-13px;padding-top:3px}
+  /* Маркера у продолжения нет намеренно: «·» уже занят умножением
+     (`4 · 1 = 4`), и третий смысл того же значка сделал строки нечитаемыми.
+     Границу пункта показывает висячий отступ .val.f — первая строка стоит
+     у левого края, перенос сдвинут вправо. */
+  .wrap.battle .art .val.ph{font-size:12.5px;line-height:1.45}
+  .wrap.battle .art .val.ph em{color:var(--dim);font-style:normal}
+  .art.cur{border-left-color:var(--gold)}
+  .art .lbl{font-family:var(--sans);font-size:11px;letter-spacing:.08em;text-transform:uppercase;
+    color:var(--dim);display:block;margin-bottom:4px}
+  .art.cur .lbl{color:var(--gold)}
+  .art .val{font-family:var(--sans);font-size:13.5px;color:#cfdae6;line-height:1.5;display:block}
+  .art .val code,.art .val b{color:#fff}
+  .art .val.f{font:13px/1.65 var(--mono);color:var(--green);
+    padding-left:1.2em;text-indent:-1.2em}
+
+  /* ——— правая часть ——— */
+  main{padding:28px 60px 60vh;max-width:1200px}
+  h1{font-size:clamp(26px,3vw,34px);line-height:1.2;margin:0 0 4px;letter-spacing:-.01em}
+  .sub{font-family:var(--sans);font-size:14px;color:var(--dim);margin:0 0 8px}
+  .partlab{font-family:var(--sans);font-size:12px;letter-spacing:.12em;text-transform:uppercase;
+    color:var(--gold);margin:0 0 10px}
+  .part{margin:clamp(50px,8vh,90px) 0 30px;border-top:1px solid var(--line);padding-top:26px}
+  .part h1{font-size:clamp(22px,2.6vw,28px);color:var(--gold)}
+  section{margin:0 0 clamp(44px,6vh,80px);scroll-margin-top:20px}
+  h2{font-size:clamp(21px,2.6vw,28px);line-height:1.25;margin:0 0 14px}
+  /* h3 внутри разбора — переход к новой подзадаче (вопрос а), б)…, часть решения): крупно и с чертой */
+  h3{font-size:clamp(21px,2.4vw,26px);line-height:1.25;color:var(--gold);font-weight:600;
+    margin:clamp(40px,6vh,64px) 0 4px;padding-top:22px;border-top:1px solid var(--line)}
+  h4{font-size:18px;margin:22px 0 0}
+  p{font-size:18px;line-height:1.62;color:#cfdae6;margin:14px 0 0;max-width:none}
+  b{color:#fff;font-weight:600} em{color:var(--muted)}
+  code{font:14.5px var(--mono);color:var(--blue);background:#151c27;padding:1px 5px;border-radius:4px}
+  ul,ol{max-width:none;padding-left:1.3em;margin:12px 0 0}
+  ol.num{list-style:none;padding-left:0}
+  ol.num>li{padding-left:2em;text-indent:-2em}
+  li .lip{display:block;margin-top:8px;text-indent:0}
+  ol.num .lin{color:var(--gold);font-family:var(--sans);font-size:14px;margin-right:8px;display:inline-block;width:1.2em;text-indent:0}
+  li{font-size:17.5px;line-height:1.62;color:#cfdae6;margin:9px 0}
+  hr{border:none;border-top:1px solid var(--line);margin:34px 0 0;max-width:none}
+
+  .frm{font:clamp(18px,1.7vw,22px)/1.6 var(--mono);color:var(--ink);margin:18px 0 0;
+    padding-left:14px;border-left:2px solid var(--gold)}
+  .ascii.zam{display:none}
+  .ascii{font:14.5px/1.55 var(--mono);color:var(--muted);background:var(--bg2);border-radius:10px;
+    padding:16px 18px;margin:16px 0 0;overflow-x:auto}
+
+  .sys{font:clamp(16px,1.6vw,20px)/1.75 var(--mono);color:var(--ink);background:var(--bg2);border-radius:10px;
+    border-left:2px solid var(--gold);padding:12px 18px;margin:16px 0 0;overflow-x:auto}
+  .pen1{color:var(--red);font-weight:700} .pen2{color:var(--blue);font-weight:700}
+  .pen3{color:var(--gold);font-weight:700} .pen4{color:var(--green);font-weight:700} .pen5{color:#c39bff;font-weight:700}
+  .sys .found{color:var(--muted);font-size:.85em}
+
+  .card{border-radius:0 12px 12px 0;padding:15px 20px;margin:18px 0 0;max-width:none}
+  .card .tag{font-family:var(--sans);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;
+    display:block;margin-bottom:7px}
+  .card p{margin:0}
+  .key{border-left:3px solid var(--gold);background:#1a1408}
+  .key .tag{color:var(--gold)}
+  .wrong{border-left:3px solid var(--red);background:#1c1114}
+  .wrong .tag{color:var(--red)}
+  .idea{border-left:3px solid var(--blue);background:#0f1725}
+  .idea .tag{color:var(--blue)}
+  .arsenal{border-left:3px solid var(--green);background:#0f1a14}
+  .arsenal .tag{color:var(--green)}
+
+  /* Постановка задачи примера: замкнутая рамка со всех сторон — у условия
+     должны быть видимые начало и конец, иначе оно растворяется в потоке. */
+  .task{border:1px solid #4a5a70;border-radius:12px;background:#141a24;padding:15px 20px}
+  .task .tag{color:var(--ink)}
+  .task p{font-size:17.5px;color:var(--ink)}
+  .task ul{font-size:17.5px;color:var(--ink);margin:6px 0 10px}
+
+  p.exam{font-size:19px;color:#fff;margin-top:30px}
+  p.step{font-size:17.5px;margin-top:22px}
+  .frm .imp{margin:0 1.8em}
+  p.sec{font-size:clamp(24px,2.3vw,29px);line-height:1.3;margin-top:38px;color:var(--ink)}
+  p.subsec{font-size:clamp(21px,1.95vw,24px);line-height:1.3;margin-top:28px;color:var(--ink)}
+  p.step b:first-child{color:var(--gold)}
+  p.ritual{margin-top:20px}
+  p.ritual b:first-child{color:var(--gold)}
+
+  .plan{border:1px solid #3d5a82;border-radius:12px;background:#0f1725;padding:14px 20px;
+    margin:18px 0 0;max-width:none}
+  .plan p{font-size:16.5px} .plan .frm{border-left-color:var(--blue)}
+  .tldr{border:1px solid #2b5c3d;border-radius:12px;background:#0e1712;padding:14px 20px 16px;
+    margin:22px 0 0;max-width:none}
+  .tldr .tag{display:block;font-family:var(--sans);font-size:11.5px;letter-spacing:.1em;
+    text-transform:uppercase;color:var(--green);margin:0 0 4px}
+  .tldr p{font-size:16.5px} .tldr .frm{border-left-color:var(--green)}
+  .tldr figure{margin-top:14px}
+  .tldr p.res{border-left:3px solid var(--green);padding:3px 0 3px 12px;margin:10px 0 18px;background:#13261a}
+  .tldr details.stp{border-top:1px solid #1f3a29;padding:2px 0}
+  .tldr details.stp:last-of-type{border-bottom:1px solid #1f3a29}
+  .tldr summary{cursor:pointer;list-style:none;padding:9px 0 9px 22px;position:relative}
+  .tldr summary::-webkit-details-marker{display:none}
+  .tldr summary::before{content:"▸";position:absolute;left:2px;top:9px;color:var(--green)}
+  .tldr details[open]>summary::before{content:"▾"}
+  .tldr summary .tl-h{display:block;font-family:var(--serif,inherit);font-size:16.5px}
+  .tldr summary .tl-r{display:block;margin-top:4px;padding:2px 0 2px 10px;border-left:3px solid var(--green);font-size:16px}
+  .tldr summary .tl-r::before{content:"→ ";color:var(--green)}
+  .tldr .tl-b{padding:0 0 10px 22px}
+  .tldr .openall{display:block;margin:2px 0 10px;background:none;border:1px solid #2b5c3d;color:var(--green);border-radius:8px;padding:4px 10px;font-size:13px;cursor:pointer}
+  .tldr p.src{font-size:14.5px;margin:14px 0 -8px} .tldr p.src em{color:var(--muted)}
+  .res{border-left:3px solid var(--green);background:rgba(88,178,120,.10);border-radius:0 10px 10px 0;padding:8px 18px 10px;margin:18px 0 0}
+  .res .frm{border-left:none;padding-left:0;margin-top:4px} .res p{margin-top:4px} .res table{margin-top:6px} .res > .st:first-child{margin-top:0}
+  .note{border-left:2px solid var(--line);padding:2px 0 2px 18px;margin:18px 0 0;max-width:none}
+  .note p{color:var(--muted);font-size:16px}
+
+  .tw{overflow-x:auto;margin:18px 0 0}
+  table{border-collapse:collapse;font-family:var(--sans);font-size:15.5px}
+  th,td{border:1px solid var(--line);padding:9px 14px;text-align:left;color:#cfdae6;
+    line-height:1.45;vertical-align:top}
+  th{color:var(--dim);font-weight:500;font-size:13.5px;background:#101620}
+  tr.t-red td{background:#24161a} tr.t-red td:first-child{color:var(--red)}
+  tr.t-yellow td{background:#221e10} tr.t-yellow td:first-child{color:#f2d24b}
+  tr.t-green td{background:#122019} tr.t-green td:first-child{color:var(--green)}
+  tr.t-orange td{background:#251a10} tr.t-orange td:first-child{color:#f39a4a}
+  table.grow th:not(:first-child),table.grow td:not(:first-child){width:190px}
+  table.grow th:first-child,table.grow td:first-child{width:140px}
+  td.new{outline:2px solid var(--ink);outline-offset:-2px} td.new b{color:var(--ink)}
+  th.inp,td.inp{background:#2a2312;color:var(--gold);font-weight:600}
+
+  /* ——— визуальный слой ——— */
+  figure{margin:20px 0 0;background:var(--bg2);border-radius:12px;padding:20px}
+  figcaption{font-family:var(--sans);font-size:13.5px;color:var(--muted);margin-top:12px;line-height:1.5}
+  p small{font-family:var(--sans);font-size:13.5px;color:var(--muted);line-height:1.5}
+  p:has(>small)+p:has(>small){margin-top:2px}
+  .cols2{display:grid;grid-template-columns:1fr 1fr;gap:0 28px;margin-top:14px}
+  .cols2>.col>:first-child{margin-top:0}
+  details.spoiler{background:var(--bg2);border-left:3px solid var(--muted);padding:12px 18px 14px} details.spoiler summary{cursor:pointer;color:var(--muted);font-weight:600} details.spoiler[open] summary{margin-bottom:8px}
+  .card.box{background:var(--bg2);border-left:3px solid var(--muted);padding:14px 18px 16px} .card.box p,.card.box .frm{margin-top:10px} .card.box figure{background:transparent;padding:8px 0 0}
+  .card.priem{background:#10201a;border:1px solid #2f6b4a;border-left:4px solid var(--green);border-radius:12px;padding:14px 20px 18px}
+  .card.priem .tag{color:var(--green)} .card.priem .hook{font-size:clamp(20px,2.1vw,25px);line-height:1.3;font-weight:700;color:var(--green);margin-top:4px}
+  .card.priem p,.card.priem .frm{margin-top:10px} .card.priem .frm{border-left-color:var(--green)} .card.priem figure{background:transparent;padding:8px 0 0}
+  .card.priem.split~p.sec,.card.priem.split~p.sec b{color:var(--green)}
+  @media (max-width:700px){.cols2{grid-template-columns:1fr}}
+  .num{display:inline-flex;vertical-align:middle}
+  ol.num{display:block}
+  .d{width:28px;height:36px;line-height:34px;text-align:center;font:18px var(--mono);
+    color:var(--ink);background:#1a2230;border:1px solid #2c394c}
+  .d+.d{border-left:none}
+  .d:first-child{border-radius:6px 0 0 6px} .d:last-child{border-radius:0 6px 6px 0}
+  .d.sp{background:#3a2f18;border-color:#6b5320;color:var(--gold)}
+  .d.zr{background:#3a2228;border-color:#5a3540;color:var(--red)}
+  .d.dm{color:var(--dim)}
+  .d.gr{background:#12281c;border-color:#2b5c3d;color:var(--green)}
+  .fgrid{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:flex-start}
+  .fcol{display:flex;flex-direction:column;gap:8px}
+  .flab{font-family:var(--sans);font-size:13px;color:var(--muted);line-height:1.5}
+
+
+  /* ——— примитивы иллюстраций ——— */
+  .dot{width:13px;height:13px;border-radius:50%;background:var(--blue);display:inline-block;margin:2px}
+  .dot.gold{background:var(--gold)}
+  .cbox{border:1px solid #2c394c;border-radius:10px;padding:12px 10px 8px;background:#151d29;
+    display:flex;flex-direction:column;align-items:center;gap:6px;max-width:104px}
+  .cbox.open{border-style:dashed;border-color:#6b5320;background:#1d1810}
+  .clab{font-family:var(--sans);font-size:12px;color:var(--muted)}
+  .prow{display:flex;gap:7px;align-items:center;margin:5px 0}
+  .pair{width:30px;height:15px;border-radius:8px;background:#24405e;border:1px solid #37587c}
+  .dot.solo{width:15px;height:15px;box-shadow:0 0 0 3px #3a2f18}
+  .packrow{display:flex;gap:6px;align-items:flex-end;flex-wrap:wrap}
+  .pack{width:30px;height:38px;border:1px solid #2c394c;border-radius:6px;background:#151d29;
+    display:flex;align-items:center;justify-content:center;font:13px var(--mono);color:var(--muted);
+    position:relative}
+  .pack.full{background:#16263a;border-color:#3d5a82;color:var(--blue)}
+  .pack.cur{width:auto;padding:6px 9px;flex-direction:column;gap:6px;border-color:var(--gold);
+    color:var(--gold);height:auto}
+  .inpack{display:grid;grid-template-columns:repeat(6,1fr);gap:3px}
+  .slot{width:11px;height:11px;border:1px solid #2c394c;border-radius:2px}
+  .slot.pre{background:#3a2f18;border-color:#6b5320}
+  .slot.hit{background:var(--gold);border-color:var(--gold)}
+  .shrow{display:flex;gap:4px}
+  .sh{width:34px;height:30px;line-height:28px;text-align:center;font:14px var(--mono);
+    border:1px solid #2c394c;border-radius:5px}
+  .sh0{background:#16263a;border-color:#3d5a82;color:var(--blue)}
+  .sh1{background:#3a2f18;border-color:#6b5320;color:var(--gold)}
+  .sh2{background:#12281c;border-color:#2b5c3d;color:var(--green)}
+  .shelf{font-family:var(--sans);font-size:14px;padding:7px 12px;border-radius:7px;margin:3px 0;
+    border:1px solid #2c394c}
+  .shelf b{font-size:12px;letter-spacing:.04em;margin-right:8px}
+  .shelf.sh0{color:var(--blue)} .shelf.sh0 b{color:var(--blue)}
+  .shelf.sh1{color:var(--gold)} .shelf.sh1 b{color:var(--gold)}
+  .shelf.sh2{color:var(--green)} .shelf.sh2 b{color:var(--green)}
+  .rcol{display:flex;flex-direction:column;align-items:center;gap:7px}
+  .rcol .d.big{width:44px;height:54px;line-height:52px;font-size:28px;border-radius:8px}
+  .wgt{font-family:var(--sans);font-size:12px;color:var(--muted)}
+  .rcol .val{font:16px var(--mono);color:var(--green)}
+  .rcol .val.tot{font-size:22px} .eq{font:26px var(--mono);color:var(--muted)}
+  .stolb{display:inline-block;font:22px var(--mono);line-height:1.35;text-align:right}
+  .stolb .srow,.stolb .carry{display:grid;grid-template-columns:repeat(3,32px)}
+  .stolb .carry{font-size:13px;color:var(--gold);height:18px;line-height:18px}
+  .stolb .sum{border-top:1px solid var(--muted);padding-top:4px;color:var(--green)}
+  .ruler{display:flex;gap:4px;align-items:stretch;flex-wrap:wrap}
+  .seg{border:1px solid #2c394c;border-radius:8px;padding:11px 14px;position:relative;
+    font-family:var(--sans);font-size:13px;color:var(--muted);display:flex;flex-direction:column;gap:5px}
+  .seg.one{background:#151d29}
+  .seg.two{background:#16263a;border-color:#3d5a82;flex:1;min-width:260px}
+  .segn{color:var(--gold);font-size:13px}
+  .mark{position:absolute;right:16px;top:0;bottom:0;width:2px;background:var(--gold)}
+
+
+  /* ——— анимированные чертежи (иллюстрации из .vis.json) ———
+     Движение оправдано только там, где показывает ход: как отрезок переезжает,
+     как змейка обходит контур. Рисунок условия рисуется сразу и статично. */
+  figure svg{display:block;width:100%;height:auto;max-width:640px;margin:0 auto;overflow:visible}
+  figure svg.narrow{max-width:520px}
+  figure{position:relative}
+  .taskfig{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start;margin-top:14px}
+  .taskfig>.card,.taskfig>div>.card{margin-top:0} .taskfig .tf-fig figure{margin-top:0}
+  @media (max-width:900px){.taskfig{display:block} .taskfig .tf-fig figure{margin-top:20px}}
+  figure text{font-family:var(--sans)}
+  .fgrid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px 22px;
+    max-width:760px;margin:0 auto}
+  .fgrid2 .cell svg{max-width:none}
+  .ccap{font-family:var(--sans);font-size:13px;line-height:1.45;color:var(--muted);
+    margin:6px 0 0;text-align:center}
+  .ccap b{color:#e8eef6;font-weight:600}
+  .replay{position:absolute;top:10px;right:12px;background:#1a2230;border:1px solid #2c394c;
+    color:var(--dim);border-radius:7px;font-family:var(--sans);font-size:12px;padding:4px 9px;
+    cursor:pointer;line-height:1}
+  .replay:hover{color:var(--gold);border-color:#6b5320}
+  /* Куда переезжает отрезок, задаёт сама иллюстрация: --to на элементе.
+     Без анимации он сразу лежит на месте назначения. */
+  .sl{transform-box:view-box;transform-origin:0 0;transform:var(--to)}
+  @keyframes drw{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}
+  @keyframes fin{from{opacity:0}to{opacity:1}}
+  @keyframes sld{from{transform:none}to{transform:var(--to)}}
+  /* Гаснет то, что выбыло: --o — с какой яркостью остаётся (0 — исчезает совсем) */
+  .fo{opacity:var(--o,0)}
+  @keyframes fout{from{opacity:1}to{opacity:var(--o,0)}}
+  @media (prefers-reduced-motion:no-preference){
+    html.anim figure.fx:not(.seen) .fo{opacity:1}
+    html.anim figure.fx.seen .fo{animation:fout .6s ease var(--d,0s) both}
+    html.anim figure.fx:not(.seen) .dr{stroke-dasharray:100;stroke-dashoffset:100}
+    html.anim figure.fx:not(.seen) .fi{opacity:0}
+    html.anim figure.fx:not(.seen) .sl{transform:none}
+    html.anim figure.fx.seen .dr{stroke-dasharray:100;animation:drw var(--dur,2.2s) ease var(--d,0s) both}
+    html.anim figure.fx.seen .fi{animation:fin .55s ease var(--d,0s) both}
+    html.anim figure.fx.seen .sl{animation:sld 1.3s cubic-bezier(.55,0,.35,1) var(--d,0s) both}
+  }
+
+  html.anim .st{opacity:0;transform:translateY(8px);transition:opacity .5s ease,transform .5s ease}
+  html.anim .st.seen,html.anim .seen .st{opacity:1;transform:none}
+
+  @media (max-width:900px){
+    .wrap{grid-template-columns:1fr}
+    aside{position:static;height:auto;border-right:none;border-bottom:1px solid var(--line)}
+    .art .val{display:block}
+    main{padding:20px 18px 40vh}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{transition:none!important;animation:none!important}
+    /* вес обязателен: иначе html.anim .st{opacity:0} перебивает и страница пуста */
+    .st,html.anim .st{opacity:1;transform:none}
+  }
+  @media print{
+    aside{display:none} .wrap{display:block} main{max-width:none;padding:0}
+    body{background:#fff;color:#000} .st{opacity:1;transform:none}
+    p,li,td,th{color:#000} b{color:#000}
+  }
+</style>
+</head>
+<body>
+<div class="wrap single">
+<aside>
+  <p class="chapnav"><a href="index.html">все главы</a> · 1 из 1</p>
+  
+  
+</aside>
+<main>
+  
+  <h1>Т1″ · условия на опознание</h1>
+  <p class="sub">Учебник Т1″</p>
+<p class="st"><a href="index.html">← учебник Т1″</a></p>
+<p class="st">Прочитай условие и, не решая, назови приём и запиши первую таблицу, первую формулу или первый ход.</p>
+<div id="a0" data-art="0"><h3 class="st">T1pp-O-1 — леденцы в трёх банках</h3></div>
+<div class="card task st"><span class="tag">Условие</span><p>В кондитерской стоят три банки с леденцами: большая, средняя и маленькая. За день продавец Кира сделала четыре действия, а вечером пересчитала леденцы:</p><ul class="st"><li>сначала Кира пересыпала 8 леденцов из большой банки в среднюю;</li><li>потом досыпала в маленькую банку 10 новых леденцов;</li><li>потом пересыпала 6 леденцов из средней банки в маленькую;</li><li>потом продала 5 леденцов из маленькой банки;</li><li>вечером в большой банке 20 леденцов, в средней 23, в маленькой 19.</li></ul><p>Вопросы:</p><ul class="st"><li>Сколько леденцов было в каждой банке утром, до первого действия?</li><li>После какого действия в маленькой банке было больше леденцов, чем в средней?</li></ul></div>
+<details class="card spoiler st"><summary>Список, приём и формула</summary><p class="st"><b>Приём:</b> предметы перекладывают, добавляют или забирают ⇒ нарисуй таблицу моментов.</p><p class="st">Четыре действия ⇒ пять моментов: один до первого действия и по одному после каждого действия.</p><p class="st">b, m, s — сколько леденцов в момент 1 в большой (big), средней (middle) и маленькой (small) банках.</p><p class="st"><b>Первая таблица:</b></p><div class="st"><div class="tw"><table>
+<tr><th>момент</th><th>большая</th><th>средняя</th><th>маленькая</th></tr>
+<tr><td>момент 1: утро</td><td>b</td><td>m</td><td>s</td></tr>
+<tr><td>момент 2: пересыпали 8 леденцов</td><td>b − 8</td><td>m + 8</td><td>s</td></tr>
+<tr><td>момент 3: досыпали 10 новых леденцов</td><td>b − 8</td><td>m + 8</td><td>s + 10</td></tr>
+<tr><td>момент 4: пересыпали 6 леденцов</td><td>b − 8</td><td>m + 2</td><td>s + 16</td></tr>
+<tr><td>момент 5: продали 5 леденцов</td><td>b − 8</td><td>m + 2</td><td>s + 11</td></tr>
+</table></div></div></details>
+<div id="a1" data-art="1"><h3 class="st">T1pp-O-2 — деньги в трёх конвертах</h3></div>
+<div class="card task st"><span class="tag">Условие</span><p>Семья копит деньги на поездку в трёх конвертах с надписями «еда», «билеты» и «подарки». Известно:</p><ul class="st"><li>папа перекладывает $50 из конверта «билеты» в конверт «еда»;</li><li>теперь в конвертах «еда» и «билеты» денег поровну;</li><li>потом мама тратит $35 из конверта «подарки»;</li><li>теперь в конверте «подарки» на $20 меньше, чем в конверте «еда»;</li><li>потом папа тратит $70 из конверта «еда»;</li><li>теперь в конверте «подарки» вдвое больше денег, чем в конверте «еда».</li></ul><p>Сколько денег было сначала в каждом конверте?</p></div>
+<details class="card spoiler st"><summary>Список, приём и формула</summary><p class="st"><b>Приём:</b> сказано «теперь …», «стало …» или «осталось …» ⇒ запиши уравнение по строке этого момента.</p><p class="st">f, t, g — сколько денег в момент 1 в конвертах «еда» (food), «билеты» (tickets) и «подарки» (gifts).</p><div class="st"><div class="tw"><table>
+<tr><th>момент</th><th>еда</th><th>билеты</th><th>подарки</th></tr>
+<tr><td>момент 1: сначала</td><td>f</td><td>t</td><td>g</td></tr>
+<tr><td>момент 2: переложили $50</td><td>f + 50</td><td>t − 50</td><td>g</td></tr>
+<tr><td>момент 3: потратили $35</td><td>f + 50</td><td>t − 50</td><td>g − 35</td></tr>
+<tr><td>момент 4: потратили $70</td><td>f − 20</td><td>t − 50</td><td>g − 35</td></tr>
+</table></div></div><p class="st"><em>«теперь … денег поровну»</em> ⇒ «теперь» сказано сразу после того, как переложили $50 ⇒ это момент 2.</p><p class="st"><b>Первая формула:</b> приравниваем количества в конвертах «еда» и «билеты» из строки момента 2.</p><div class="frm st">f + 50 = t − 50</div></details>
+<div id="a2" data-art="2"><h3 class="st">T1pp-O-3 — покупатели в трёх отделах</h3></div>
+<div class="card task st"><span class="tag">Условие</span><p>В магазине три отдела: книжный, игрушечный и спортивный. По отделам ходят покупатели:</p><ul class="st"><li>сначала 9 покупателей переходят из книжного отдела в игрушечный;</li><li>потом треть покупателей игрушечного отдела переходит в спортивный;</li><li>потом половина покупателей спортивного отдела выходит на улицу;</li><li>после этого в книжном отделе 28 покупателей, в игрушечном 36, в спортивном 25;</li><li>других перемещений не было.</li></ul><p>Сколько покупателей было сначала в каждом отделе?</p></div>
+<details class="card spoiler st"><summary>Список, приём и формула</summary><p class="st"><b>Приём:</b> действие перекладывает или забирает долю ⇒ бери долю от того, что лежит перед этим действием.</p><p class="st">b, t, s — сколько покупателей в момент 1 в книжном (books), игрушечном (toys) и спортивном (sport) отделах.</p><p class="st"><em>«треть покупателей игрушечного отдела переходит в спортивный»</em> ⇒ перед этим действием, в момент 2, в игрушечном отделе ходит t + 9 покупателей ⇒ треть берём от t + 9, а не от t.</p><p class="st">В игрушечном отделе остаётся 1 − 1/3 = 2/3 от t + 9.</p><div class="st"><div class="tw"><table>
+<tr><th>момент</th><th>книжный</th><th>игрушечный</th><th>спортивный</th></tr>
+<tr><td>момент 1: сначала</td><td>b</td><td>t</td><td>s</td></tr>
+<tr><td>момент 2: перешли 9 покупателей</td><td>b − 9</td><td>t + 9</td><td>s</td></tr>
+<tr><td>момент 3: перешла треть игрушечного отдела</td><td>b − 9</td><td>(t + 9) · 2/3</td><td>s + (t + 9) · 1/3</td></tr>
+<tr><td>момент 4: вышла половина спортивного отдела</td><td>b − 9</td><td>(t + 9) · 2/3</td><td>(s + (t + 9) · 1/3) · 1/2</td></tr>
+</table></div></div><p class="st"><b>Первая формула:</b> то, что осталось в игрушечном отделе, равно 36.</p><div class="frm st">(t + 9) · 2/3 = 36</div></details>
+<div id="a3" data-art="3"><h3 class="st">T1pp-O-4 — пирожки на подносах</h3></div>
+<div class="card task st"><span class="tag">Условие</span><p>В кафе пирожки лежат на трёх подносах: красном, белом и зелёном. Известно:</p><ul class="st"><li>повар перекладывает 8 пирожков с красного подноса на белый;</li><li>теперь на трёх подносах всего 78 пирожков;</li><li>потом повар приносит из печи новые пирожки и кладёт их на зелёный поднос: столько же, сколько там уже лежит;</li><li>теперь на трёх подносах всего 99 пирожков;</li><li>теперь на белом подносе на 15 пирожков больше, чем на красном.</li></ul><p>Вопросы:</p><ul class="st"><li>а) Сколько пирожков было сначала на каждом подносе?</li><li>б) Сколько новых пирожков повар принёс из печи?</li></ul></div>
+<details class="card spoiler st"><summary>Список, приём и формула</summary><p class="st"><b>Приём:</b> дано «всего» ⇒ проверь действие: переложили — общее число то же, продали или принесли — другое.</p><p class="st">r, w, g — сколько пирожков в момент 1 на красном (red), белом (white), зелёном (green) подносе.</p><div class="st"><div class="tw"><table>
+<tr><th>момент</th><th>на красном</th><th>на белом</th><th>на зелёном</th><th>всего</th></tr>
+<tr><td>момент 1: сначала</td><td>r</td><td>w</td><td>g</td><td></td></tr>
+<tr><td>момент 2: 8 пирожков переложили</td><td>r − 8</td><td>w + 8</td><td>g</td><td>78</td></tr>
+<tr><td>момент 3: новые пирожки принесли</td><td>r − 8</td><td>w + 8</td><td>2g</td><td>99</td></tr>
+</table></div></div><p class="st"><em>«теперь на трёх подносах всего 78 пирожков»</em> ⇒ 78 пирожков лежат на подносах в момент 2.</p><p class="st"><b>Первая формула:</b> пирожки только переложили ⇒ в момент 1 их тоже было 78, и слагаемые в этой строке проще.</p><div class="frm st">(1) r + w + g = 78</div><p class="st">Новые пирожки принесли ⇒ общее число стало другим, и «всего 99» пишем только по строке момента 3.</p><div class="frm st">(2) (r − 8) + (w + 8) + 2g = 99</div></details>
+<div id="a4" data-art="4"><h3 class="st">T1pp-O-5 — два спортивных зала</h3></div>
+<div class="card task st"><span class="tag">Условие</span><p>В спортивной школе дети занимаются в двух залах: баскетбольном и теннисном. Известно:</p><ul class="st"><li>сначала в баскетбольном зале 40 детей, а в теннисном 11 детей;</li><li>потом в каждый из двух залов приходит несколько новых детей, в оба зала поровну;</li><li>теперь в баскетбольном зале вдвое больше детей, чем в теннисном;</li><li>потом несколько детей уходят из баскетбольного зала домой;</li><li>теперь в баскетбольном зале на 5 детей больше, чем в теннисном.</li></ul><p>Вопросы:</p><ul class="st"><li>а) Сколько новых детей пришло в каждый зал?</li><li>б) Сколько детей ушло домой?</li></ul></div>
+<details class="card spoiler st"><summary>Список, приём и формула</summary><p class="st"><b>Приём:</b> число в действии не названо ⇒ обозначь его буквой.</p><p class="st"><em>«приходит несколько новых детей, в оба зала поровну»</em> ⇒ это число не названо:</p><p class="st">n — сколько новых (new) детей пришло в каждый зал.</p><p class="st"><em>«несколько детей уходят из баскетбольного зала домой»</em> ⇒ это число тоже не названо:</p><p class="st">h — сколько детей ушло домой (home).</p><div class="st"><div class="tw"><table>
+<tr><th>момент</th><th>в баскетбольном</th><th>в теннисном</th></tr>
+<tr><td>момент 1: сначала</td><td>40</td><td>11</td></tr>
+<tr><td>момент 2: новые дети пришли</td><td>40 + n</td><td>11 + n</td></tr>
+<tr><td>момент 3: часть детей ушла домой</td><td>40 + n − h</td><td>11 + n</td></tr>
+</table></div></div><p class="st">Букв две ⇒ нужны два уравнения.</p><p class="st"><b>Первая формула:</b> в момент 2 число детей в баскетбольном зале равно удвоенному числу детей в теннисном.</p><div class="frm st">(1) 40 + n = 2(11 + n)</div><p class="st">В момент 3 в баскетбольном зале на 5 детей больше, чем в теннисном.</p><div class="frm st">(2) 40 + n − h = 11 + n + 5</div></details>
+<div id="a5" data-art="5"><h3 class="st">T1pp-O-6 — гвозди в вёдрах</h3></div>
+<div class="card task st"><span class="tag">Условие</span><p>В столярной мастерской гвозди лежат в двух вёдрах: красном и синем. Известно:</p><ul class="st"><li>сначала в двух вёдрах вместе 90 гвоздей;</li><li>столяр перекладывает 10 гвоздей из красного ведра в синее;</li><li>потом он перекладывает в синее ведро половину гвоздей, оставшихся в красном;</li><li>теперь в синем ведре впятеро больше гвоздей, чем в красном.</li></ul></div>
+<p class="st">r, b — сколько гвоздей было сначала в красном (red), синем (blue) ведре.</p>
+<pre class="sys st">(1) r + b = 90
+(2) (b + 10) + (r − 10) : 2 = 5 · (r − 10) : 2</pre>
+<p class="st">Система по условию уже записана.</p>
+<p class="st">Какой ход в ней сделать первым?</p>
+<details class="card spoiler st"><summary>Список, приём и формула</summary><p class="st"><b>Приём:</b> в уравнении скобки, дроби или общий множитель ⇒ сначала причеши его.</p><div class="st"><div class="tw"><table>
+<tr><th>момент</th><th>в красном</th><th>в синем</th></tr>
+<tr><td>момент 1: сначала</td><td>r</td><td>b</td></tr>
+<tr><td>момент 2: 10 гвоздей переложили</td><td>r − 10</td><td>b + 10</td></tr>
+<tr><td>момент 3: половину красного ведра переложили</td><td>(r − 10) : 2</td><td>(b + 10) + (r − 10) : 2</td></tr>
+</table></div></div><p class="st"><em>«теперь в синем ведре впятеро больше гвоздей, чем в красном»</em> ⇒ уравнение (2) записано по строке момента 3.</p><p class="st"><b>Первый ход:</b> в (2) стоят скобки и деление на 2 ⇒ умножаем обе части на 2, раскрываем скобки, собираем буквы слева, а числа справа, и делим обе части на общий множитель.</p><pre class="sys st">(2)   (b + 10) + (r − 10) : 2 = 5 · (r − 10) : 2    | · 2
+      2(b + 10) + (r − 10) = 5(r − 10)
+      2b + 20 + r − 10 = 5r − 50
+      2b + r + 10 = 5r − 50
+      5r − 50 = 2b + r + 10    | − 2b − r + 50
+      4r − 2b = 60    | : 2</pre><p class="st"><b>Причёсанное уравнение:</b></p><pre class="sys st">(2) 2r − b = 30</pre></details>
+<div id="a6" data-art="6"><h3 class="st">T1pp-O-7 — кисточки в трёх стаканах</h3></div>
+<div class="card task st"><span class="tag">Условие</span><p>В кружке рисования кисточки стоят в трёх стаканах: у окна, у доски и у двери. Известно:</p><ul class="st"><li>сначала в стаканах у окна и у доски вместе 45 кисточек;</li><li>из стакана у окна в стакан у доски переставляют столько кисточек, сколько уже стоит в стакане у доски;</li><li>теперь в стакане у окна на 22 кисточки больше, чем в стакане у двери;</li><li>потом из стакана у окна в стакан у двери переставляют 5 кисточек;</li><li>теперь в стакане у окна вдвое больше кисточек, чем в стакане у двери.</li></ul></div>
+<p class="st">w, b, d — сколько кисточек сначала в стакане у окна (window), у доски (board), у двери (door).</p>
+<div class="st"><div class="tw"><table>
+<tr><th>момент</th><th>у окна</th><th>у доски</th><th>у двери</th></tr>
+<tr><td>момент 1</td><td>w</td><td>b</td><td>d</td></tr>
+<tr><td>момент 2</td><td>w − b</td><td>2b</td><td>d</td></tr>
+<tr><td>момент 3</td><td>w − b − 5</td><td>2b</td><td>d + 5</td></tr>
+</table></div></div>
+<pre class="sys st">(1) w + b = 45
+(2) w − b − d = 22
+(3) w − b − 2d = 15</pre>
+<p class="st">Таблица моментов и система по условию уже записаны, система причёсана.</p>
+<p class="st">Какой ход в системе сделать первым?</p>
+<details class="card spoiler st"><summary>Список, приём и формула</summary><p class="st"><b>Приём:</b> в двух уравнениях одна и та же группа букв ⇒ вычти или сложи уравнения.</p><p class="st"><b>Первый ход:</b> в (2) и (3) стоит одна и та же группа w − b с одинаковыми множителями ⇒ вычитаем (3) из (2), группа исчезает.</p><pre class="sys st">(2) − (3)   −d + 2d = 22 − 15</pre></details>
+<div id="a7" data-art="7"><h3 class="st">T1pp-O-8 — кусты голубики и малины</h3></div>
+<div class="card task st"><span class="tag">Условие</span><p>На ягодном участке растут кусты голубики и малины. Известно:</p><ul class="st"><li>летом кустов малины было втрое больше, чем кустов голубики;</li><li>осенью на участке посадили ещё 14 кустов голубики;</li><li>зимой замёрзли 8 кустов малины, и их выкопали;</li><li>весной на участке растут 70 кустов: голубика и малина вместе.</li></ul><p>Сколько кустов голубики и сколько кустов малины росло на участке летом?</p></div>
+<details class="card spoiler st"><summary>Список, приём и формула</summary><p class="st"><b>Приём:</b> сказано «вдвое больше» или «на 5 больше» ⇒ запиши одно количество через другое.</p><p class="st">b — сколько кустов голубики (blueberry) росло на участке летом.</p><p class="st"><em>«летом кустов малины было втрое больше, чем кустов голубики»</em> ⇒ кустов малины летом 3b.</p><p class="st">В первой строке таблицы моментов одна буква вместо двух:</p><div class="st"><div class="tw"><table>
+<tr><th>момент</th><th>голубика</th><th>малина</th></tr>
+<tr><td>момент 1: лето</td><td>b</td><td>3b</td></tr>
+<tr><td>момент 2: посадили 14 кустов голубики</td><td>b + 14</td><td>3b</td></tr>
+<tr><td>момент 3: выкопали 8 кустов малины</td><td>b + 14</td><td>3b − 8</td></tr>
+</table></div></div><p class="st"><b>Первая формула:</b> сумма количеств в строке момента 3 равна 70.</p><div class="frm st">(b + 14) + (3b − 8) = 70</div></details>
+<div id="a8" data-art="8"><h3 class="st">T1pp-O-9 — туристы на причале</h3></div>
+<div class="card task st"><span class="tag">Условие</span><p>Катер возит туристов с причала на остров:</p><ul class="st"><li>утром на причале стоит 281 турист;</li><li>в каждый рейс катер увозит с причала ровно 15 туристов, и обратно на причал никто не возвращается;</li><li>перед рейсом 4 на причал приходит автобус и привозит ещё 18 туристов;</li><li>потом такой же автобус с 18 туристами приходит перед рейсом 7, перед рейсом 10, перед рейсом 13 и так далее;</li><li>катер ходит, пока на причале хватает туристов на рейс, а потом рейсы прекращаются.</li></ul><p>Вопросы:</p><ul class="st"><li>а) Сколько рейсов сделал катер?</li><li>б) Сколько туристов не попало на остров?</li><li>в) Сколько раз приходил автобус?</li></ul></div>
+<details class="card spoiler st"><summary>Список, приём и формула</summary><p class="st"><b>Выпиши по порядку:</b> сколько туристов на причале после рейса 1, рейса 2, рейса 3 и так далее.</p><div class="st"><div class="tw"><table>
+<tr><th>рейс</th><th>привёз автобус</th><th>увёз катер</th><th>туристов на причале</th></tr>
+<tr><td>утро</td><td>0</td><td>0</td><td>281</td></tr>
+<tr><td>1</td><td>0</td><td>15</td><td>266</td></tr>
+<tr><td>2</td><td>0</td><td>15</td><td>251</td></tr>
+<tr><td>3</td><td>0</td><td>15</td><td>236</td></tr>
+<tr><td>4</td><td>18</td><td>15</td><td>239</td></tr>
+<tr><td>5</td><td>0</td><td>15</td><td>224</td></tr>
+<tr><td>6</td><td>0</td><td>15</td><td>209</td></tr>
+<tr><td>7</td><td>18</td><td>15</td><td>212</td></tr>
+<tr><td>8</td><td>0</td><td>15</td><td>197</td></tr>
+<tr><td>9</td><td>0</td><td>15</td><td>182</td></tr>
+</table></div></div><p class="st"><b>Как устроен список:</b> с рейса 4 строки идут одинаковыми тройками: рейс с автобусом, рейс без автобуса, рейс без автобуса; рейсы 7, 8, 9 меняют число туристов точно так же, как рейсы 4, 5, 6 ⇒ круг здесь три рейса, и первый из них с автобусом, а рейсы 1, 2, 3 прошли без автобуса и в такие круги не входят.</p><p class="st"><b>Приём:</b> действия повторяются по кругу ⇒ посчитай изменение за один круг и раздели на него с остатком.</p><p class="st"><b>Первая формула:</b> изменение за один круг, потом деление с остатком числа туристов после рейса 3.</p><div class="frm st">Изменение за один круг: 18 − 15 − 15 − 15 = −27</div><div class="frm st">236 : 27 = 8 (ост. 20)</div><p class="st">⚠ Считать круги «три рейса, потом автобус» от 281 туриста нельзя: 281 : 27 = 10 (ост. 11) обещает 30 рейсов, а рейс 30 невыполним, потому что перед ним на причале 8 туристов.</p><p class="st">Восемь целых кругов, потом неполный круг: он начинается с 20 туристов, и перед каждым его рейсом проверяем, хватает ли туристов.</p></details>
+<div class="pager"></div>
+</main>
+</div>
+<script>
+(function(){
+  var root=document.documentElement;
+  try{
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(e){
+        if(e.isIntersecting){e.target.classList.add('seen');io.unobserve(e.target);}
+      });
+    },{threshold:0.05,rootMargin:'0px 0px -4% 0px'});
+    document.querySelectorAll('.st').forEach(function(el){io.observe(el);});
+    // анимированная иллюстрация играет, когда видна почти целиком (без этого .fi оставались невидимыми до «ещё раз»)
+    var io3=new IntersectionObserver(function(es){
+      es.forEach(function(e){
+        if(e.isIntersecting){e.target.classList.add('seen');io3.unobserve(e.target);}
+      });
+    },{threshold:0.5});
+    document.querySelectorAll('figure.fx').forEach(function(f){io3.observe(f);});
+
+    var arts=[].slice.call(document.querySelectorAll('.art'));
+    var secs=[].slice.call(document.querySelectorAll('[data-art]'));
+    var io2=new IntersectionObserver(function(es){
+      es.forEach(function(e){
+        if(!e.isIntersecting)return;
+        var n=+e.target.dataset.art;
+        arts.forEach(function(a){
+          var i=+a.dataset.art;
+          a.classList.toggle('cur',i===n);
+          if(i<=n)a.classList.add('on');
+        });
+        var cur=arts.filter(function(a){return a.classList.contains('cur');})[0];
+        if(cur)cur.scrollIntoView({block:'nearest'});
+      });
+    },{rootMargin:'-20% 0px -55% 0px'});
+    secs.forEach(function(s){io2.observe(s);});
+
+    arts.forEach(function(a){
+      a.addEventListener('click',function(){
+        var t=document.getElementById('a'+a.dataset.art);
+        if(t)t.scrollIntoView({behavior:'smooth',block:'start'});
+      });
+    });
+
+    // кнопка перезапуска — только у иллюстраций, где движение что-то показывает
+    document.querySelectorAll('figure.fx').forEach(function(f){
+      var b=document.createElement('button');
+      b.className='replay';b.type='button';b.textContent='↻ ещё раз';
+      b.addEventListener('click',function(){
+        f.classList.remove('seen');void f.offsetWidth;f.classList.add('seen');
+      });
+      f.appendChild(b);
+    });
+
+    root.classList.add('anim');          // проявление включаем, только если всё живо
+  }catch(err){
+    root.classList.remove('anim');       // JS сломался — текст всё равно виден
+    console.error(err);
+  }
+})();
+</script>
+</body>
+</html>
