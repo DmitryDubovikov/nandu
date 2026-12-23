@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Т1‴ · условия на опознание</title>
+<style>
+  :root{
+    --bg:#0d1117; --bg2:#131923; --ink:#e8eef6; --muted:#93a1b1; --dim:#5d6b7c;
+    --blue:#5ba8f5; --gold:#f0a83c; --green:#5fd38d; --red:#f2686c; --line:#243040;
+    --mono:ui-monospace,Menlo,Consolas,monospace;
+    --sans:ui-sans-serif,-apple-system,"Helvetica Neue",sans-serif;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+    -webkit-font-smoothing:antialiased}
+  .wrap{display:grid;grid-template-columns:minmax(300px,340px) 1fr;align-items:start}
+  /* колонка боевой записи шире учебниковой: там формулы, а не короткие фразы остатка */
+  .wrap.battle{grid-template-columns:minmax(400px,470px) 1fr}
+  .wrap.single{display:block} .wrap.single aside{display:none} .wrap.single main{margin:0 auto}
+  .wrap.single figure>svg{max-width:460px}
+
+  /* ——— левая четверть: оглавление + сухой остаток главы ——— */
+  aside{position:sticky;top:0;height:100vh;overflow-y:auto;padding:24px 20px 40px;
+    border-right:1px solid var(--line);background:#0b0f16}
+  .rtitle{font-family:var(--sans);font-size:11px;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--dim);margin:0 0 16px}
+  .chapnav{font-family:var(--sans);font-size:12px;color:var(--dim);margin:0 0 20px}
+  .chapnav a{color:var(--blue);text-decoration:none}
+  .chapnav a:hover{text-decoration:underline}
+  .xlink{margin:52px 0 0;font-family:var(--sans);font-size:15.5px;
+    border:1px solid #3d5a82;border-radius:12px;background:#0f1725;padding:14px 20px;
+    display:inline-block}
+  .xlink a{color:var(--blue);text-decoration:none}
+  p a,li a{color:var(--blue);text-decoration:none} p a:hover,li a:hover{text-decoration:underline}
+  .xlink a:hover{text-decoration:underline}
+  .xlink b{color:var(--ink);font-weight:600}
+  .pager{display:flex;justify-content:space-between;gap:20px;margin:34px 0 0;
+    border-top:1px solid var(--line);padding-top:20px;font-family:var(--sans);font-size:15px}
+  .pager a{color:var(--blue);text-decoration:none;max-width:45%}
+  .pager a:hover{text-decoration:underline}
+  .art{display:block;width:100%;text-align:left;background:transparent;color:inherit;border:none;
+    border-left:2px solid var(--line);padding:9px 0 11px 14px;margin:0 0 7px;cursor:pointer;
+    transition:border-color .3s ease}
+  /* Боевая колонка. Ярлык не повторяется, поэтому подряд идущие строки записи
+     сливались бы в один поток: группы разводим воздухом, а пункты внутри группы
+     прижимаем друг к другу и метим точкой — иначе перенос длинной формулы
+     не отличить от начала следующей строки. */
+  .wrap.battle .art{margin:0 0 15px}
+  .wrap.battle .art.cont{margin-top:-13px;padding-top:3px}
+  /* Маркера у продолжения нет намеренно: «·» уже занят умножением
+     (`4 · 1 = 4`), и третий смысл того же значка сделал строки нечитаемыми.
+     Границу пункта показывает висячий отступ .val.f — первая строка стоит
+     у левого края, перенос сдвинут вправо. */
+  .wrap.battle .art .val.ph{font-size:12.5px;line-height:1.45}
+  .wrap.battle .art .val.ph em{color:var(--dim);font-style:normal}
+  .art.cur{border-left-color:var(--gold)}
+  .art .lbl{font-family:var(--sans);font-size:11px;letter-spacing:.08em;text-transform:uppercase;
+    color:var(--dim);display:block;margin-bottom:4px}
+  .art.cur .lbl{color:var(--gold)}
+  .art .val{font-family:var(--sans);font-size:13.5px;color:#cfdae6;line-height:1.5;display:block}
+  .art .val code,.art .val b{color:#fff}
+  .art .val.f{font:13px/1.65 var(--mono);color:var(--green);
+    padding-left:1.2em;text-indent:-1.2em}
+
+  /* ——— правая часть ——— */
+  main{padding:28px 60px 60vh;max-width:1200px}
+  h1{font-size:clamp(26px,3vw,34px);line-height:1.2;margin:0 0 4px;letter-spacing:-.01em}
+  .sub{font-family:var(--sans);font-size:14px;color:var(--dim);margin:0 0 8px}
+  .partlab{font-family:var(--sans);font-size:12px;letter-spacing:.12em;text-transform:uppercase;
+    color:var(--gold);margin:0 0 10px}
+  .part{margin:clamp(50px,8vh,90px) 0 30px;border-top:1px solid var(--line);padding-top:26px}
+  .part h1{font-size:clamp(22px,2.6vw,28px);color:var(--gold)}
+  section{margin:0 0 clamp(44px,6vh,80px);scroll-margin-top:20px}
+  h2{font-size:clamp(21px,2.6vw,28px);line-height:1.25;margin:0 0 14px}
+  /* h3 внутри разбора — переход к новой подзадаче (вопрос а), б)…, часть решения): крупно и с чертой */
+  h3{font-size:clamp(21px,2.4vw,26px);line-height:1.25;color:var(--gold);font-weight:600;
+    margin:clamp(40px,6vh,64px) 0 4px;padding-top:22px;border-top:1px solid var(--line)}
+  h4{font-size:18px;margin:22px 0 0}
+  p{font-size:18px;line-height:1.62;color:#cfdae6;margin:14px 0 0;max-width:none}
+  b{color:#fff;font-weight:600} em{color:var(--muted)}
+  code{font:14.5px var(--mono);color:var(--blue);background:#151c27;padding:1px 5px;border-radius:4px}
+  ul,ol{max-width:none;padding-left:1.3em;margin:12px 0 0}
+  ol.num{list-style:none;padding-left:0}
+  ol.num>li{padding-left:2em;text-indent:-2em}
+  li .lip{display:block;margin-top:8px;text-indent:0}
+  ol.num .lin{color:var(--gold);font-family:var(--sans);font-size:14px;margin-right:8px;display:inline-block;width:1.2em;text-indent:0}
+  li{font-size:17.5px;line-height:1.62;color:#cfdae6;margin:9px 0}
+  hr{border:none;border-top:1px solid var(--line);margin:34px 0 0;max-width:none}
+
+  .frm{font:clamp(18px,1.7vw,22px)/1.6 var(--mono);color:var(--ink);margin:18px 0 0;
+    padding-left:14px;border-left:2px solid var(--gold)}
+  .ascii.zam{display:none}
+  .ascii{font:14.5px/1.55 var(--mono);color:var(--muted);background:var(--bg2);border-radius:10px;
+    padding:16px 18px;margin:16px 0 0;overflow-x:auto}
+
+  .sys{font:clamp(16px,1.6vw,20px)/1.75 var(--mono);color:var(--ink);background:var(--bg2);border-radius:10px;
+    border-left:2px solid var(--gold);padding:12px 18px;margin:16px 0 0;overflow-x:auto}
+  .pen1{color:var(--red);font-weight:700} .pen2{color:var(--blue);font-weight:700}
+  .pen3{color:var(--gold);font-weight:700} .pen4{color:var(--green);font-weight:700} .pen5{color:#c39bff;font-weight:700}
+  .sys .found{color:var(--muted);font-size:.85em}
+
+  .card{border-radius:0 12px 12px 0;padding:15px 20px;margin:18px 0 0;max-width:none}
+  .card .tag{font-family:var(--sans);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;
+    display:block;margin-bottom:7px}
+  .card p{margin:0}
+  .key{border-left:3px solid var(--gold);background:#1a1408}
+  .key .tag{color:var(--gold)}
+  .wrong{border-left:3px solid var(--red);background:#1c1114}
+  .wrong .tag{color:var(--red)}
+  .idea{border-left:3px solid var(--blue);background:#0f1725}
+  .idea .tag{color:var(--blue)}
+  .arsenal{border-left:3px solid var(--green);background:#0f1a14}
+  .arsenal .tag{color:var(--green)}
+
+  /* Постановка задачи примера: замкнутая рамка со всех сторон — у условия
+     должны быть видимые начало и конец, иначе оно растворяется в потоке. */
+  .task{border:1px solid #4a5a70;border-radius:12px;background:#141a24;padding:15px 20px}
+  .task .tag{color:var(--ink)}
+  .task p{font-size:17.5px;color:var(--ink)}
+  .task ul{font-size:17.5px;color:var(--ink);margin:6px 0 10px}
+
+  p.exam{font-size:19px;color:#fff;margin-top:30px}
+  p.step{font-size:17.5px;margin-top:22px}
+  .frm .imp{margin:0 1.8em}
+  p.sec{font-size:clamp(24px,2.3vw,29px);line-height:1.3;margin-top:38px;color:var(--ink)}
+  p.subsec{font-size:clamp(21px,1.95vw,24px);line-height:1.3;margin-top:28px;color:var(--ink)}
+  p.step b:first-child{color:var(--gold)}
+  p.ritual{margin-top:20px}
+  p.ritual b:first-child{color:var(--gold)}
+
+  .plan{border:1px solid #3d5a82;border-radius:12px;background:#0f1725;padding:14px 20px;
+    margin:18px 0 0;max-width:none}
+  .plan p{font-size:16.5px} .plan .frm{border-left-color:var(--blue)}
+  .tldr{border:1px solid #2b5c3d;border-radius:12px;background:#0e1712;padding:14px 20px 16px;
+    margin:22px 0 0;max-width:none}
+  .tldr .tag{display:block;font-family:var(--sans);font-size:11.5px;letter-spacing:.1em;
+    text-transform:uppercase;color:var(--green);margin:0 0 4px}
+  .tldr p{font-size:16.5px} .tldr .frm{border-left-color:var(--green)}
+  .tldr figure{margin-top:14px}
+  .tldr p.res{border-left:3px solid var(--green);padding:3px 0 3px 12px;margin:10px 0 18px;background:#13261a}
+  .tldr details.stp{border-top:1px solid #1f3a29;padding:2px 0}
+  .tldr details.stp:last-of-type{border-bottom:1px solid #1f3a29}
+  .tldr summary{cursor:pointer;list-style:none;padding:9px 0 9px 22px;position:relative}
+  .tldr summary::-webkit-details-marker{display:none}
+  .tldr summary::before{content:"▸";position:absolute;left:2px;top:9px;color:var(--green)}
+  .tldr details[open]>summary::before{content:"▾"}
+  .tldr summary .tl-h{display:block;font-family:var(--serif,inherit);font-size:16.5px}
+  .tldr summary .tl-r{display:block;margin-top:4px;padding:2px 0 2px 10px;border-left:3px solid var(--green);font-size:16px}
+  .tldr summary .tl-r::before{content:"→ ";color:var(--green)}
+  .tldr .tl-b{padding:0 0 10px 22px}
+  .tldr .openall{display:block;margin:2px 0 10px;background:none;border:1px solid #2b5c3d;color:var(--green);border-radius:8px;padding:4px 10px;font-size:13px;cursor:pointer}
+  .tldr p.src{font-size:14.5px;margin:14px 0 -8px} .tldr p.src em{color:var(--muted)}
+  .res{border-left:3px solid var(--green);background:rgba(88,178,120,.10);border-radius:0 10px 10px 0;padding:8px 18px 10px;margin:18px 0 0}
+  .res .frm{border-left:none;padding-left:0;margin-top:4px} .res p{margin-top:4px} .res table{margin-top:6px} .res > .st:first-child{margin-top:0}
+  .note{border-left:2px solid var(--line);padding:2px 0 2px 18px;margin:18px 0 0;max-width:none}
+  .note p{color:var(--muted);font-size:16px}
+
+  .tw{overflow-x:auto;margin:18px 0 0}
+  table{border-collapse:collapse;font-family:var(--sans);font-size:15.5px}
+  th,td{border:1px solid var(--line);padding:9px 14px;text-align:left;color:#cfdae6;
+    line-height:1.45;vertical-align:top}
+  th{color:var(--dim);font-weight:500;font-size:13.5px;background:#101620}
+  tr.t-red td{background:#24161a} tr.t-red td:first-child{color:var(--red)}
+  tr.t-yellow td{background:#221e10} tr.t-yellow td:first-child{color:#f2d24b}
+  tr.t-green td{background:#122019} tr.t-green td:first-child{color:var(--green)}
+  tr.t-orange td{background:#251a10} tr.t-orange td:first-child{color:#f39a4a}
+  table.grow th:not(:first-child),table.grow td:not(:first-child){width:190px}
+  table.grow th:first-child,table.grow td:first-child{width:140px}
+  td.new{outline:2px solid var(--ink);outline-offset:-2px} td.new b{color:var(--ink)}
+  th.inp,td.inp{background:#2a2312;color:var(--gold);font-weight:600}
+
+  /* ——— визуальный слой ——— */
+  figure{margin:20px 0 0;background:var(--bg2);border-radius:12px;padding:20px}
+  figcaption{font-family:var(--sans);font-size:13.5px;color:var(--muted);margin-top:12px;line-height:1.5}
+  p small{font-family:var(--sans);font-size:13.5px;color:var(--muted);line-height:1.5}
+  p:has(>small)+p:has(>small){margin-top:2px}
+  .cols2{display:grid;grid-template-columns:1fr 1fr;gap:0 28px;margin-top:14px}
+  .cols2>.col>:first-child{margin-top:0}
+  details.spoiler{background:var(--bg2);border-left:3px solid var(--muted);padding:12px 18px 14px} details.spoiler summary{cursor:pointer;color:var(--muted);font-weight:600} details.spoiler[open] summary{margin-bottom:8px}
+  .card.box{background:var(--bg2);border-left:3px solid var(--muted);padding:14px 18px 16px} .card.box p,.card.box .frm{margin-top:10px} .card.box figure{background:transparent;padding:8px 0 0}
+  .card.priem{background:#10201a;border:1px solid #2f6b4a;border-left:4px solid var(--green);border-radius:12px;padding:14px 20px 18px}
+  .card.priem .tag{color:var(--green)} .card.priem .hook{font-size:clamp(20px,2.1vw,25px);line-height:1.3;font-weight:700;color:var(--green);margin-top:4px}
+  .card.priem p,.card.priem .frm{margin-top:10px} .card.priem .frm{border-left-color:var(--green)} .card.priem figure{background:transparent;padding:8px 0 0}
+  .card.priem.split~p.sec,.card.priem.split~p.sec b{color:var(--green)}
+  @media (max-width:700px){.cols2{grid-template-columns:1fr}}
+  .num{display:inline-flex;vertical-align:middle}
+  ol.num{display:block}
+  .d{width:28px;height:36px;line-height:34px;text-align:center;font:18px var(--mono);
+    color:var(--ink);background:#1a2230;border:1px solid #2c394c}
+  .d+.d{border-left:none}
+  .d:first-child{border-radius:6px 0 0 6px} .d:last-child{border-radius:0 6px 6px 0}
+  .d.sp{background:#3a2f18;border-color:#6b5320;color:var(--gold)}
+  .d.zr{background:#3a2228;border-color:#5a3540;color:var(--red)}
+  .d.dm{color:var(--dim)}
+  .d.gr{background:#12281c;border-color:#2b5c3d;color:var(--green)}
+  .fgrid{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:flex-start}
+  .fcol{display:flex;flex-direction:column;gap:8px}
+  .flab{font-family:var(--sans);font-size:13px;color:var(--muted);line-height:1.5}
+
+
+  /* ——— примитивы иллюстраций ——— */
+  .dot{width:13px;height:13px;border-radius:50%;background:var(--blue);display:inline-block;margin:2px}
+  .dot.gold{background:var(--gold)}
+  .cbox{border:1px solid #2c394c;border-radius:10px;padding:12px 10px 8px;background:#151d29;
+    display:flex;flex-direction:column;align-items:center;gap:6px;max-width:104px}
+  .cbox.open{border-style:dashed;border-color:#6b5320;background:#1d1810}
+  .clab{font-family:var(--sans);font-size:12px;color:var(--muted)}
+  .prow{display:flex;gap:7px;align-items:center;margin:5px 0}
+  .pair{width:30px;height:15px;border-radius:8px;background:#24405e;border:1px solid #37587c}
+  .dot.solo{width:15px;height:15px;box-shadow:0 0 0 3px #3a2f18}
+  .packrow{display:flex;gap:6px;align-items:flex-end;flex-wrap:wrap}
+  .pack{width:30px;height:38px;border:1px solid #2c394c;border-radius:6px;background:#151d29;
+    display:flex;align-items:center;justify-content:center;font:13px var(--mono);color:var(--muted);
+    position:relative}
+  .pack.full{background:#16263a;border-color:#3d5a82;color:var(--blue)}
+  .pack.cur{width:auto;padding:6px 9px;flex-direction:column;gap:6px;border-color:var(--gold);
+    color:var(--gold);height:auto}
+  .inpack{display:grid;grid-template-columns:repeat(6,1fr);gap:3px}
+  .slot{width:11px;height:11px;border:1px solid #2c394c;border-radius:2px}
+  .slot.pre{background:#3a2f18;border-color:#6b5320}
+  .slot.hit{background:var(--gold);border-color:var(--gold)}
+  .shrow{display:flex;gap:4px}
+  .sh{width:34px;height:30px;line-height:28px;text-align:center;font:14px var(--mono);
+    border:1px solid #2c394c;border-radius:5px}
+  .sh0{background:#16263a;border-color:#3d5a82;color:var(--blue)}
+  .sh1{background:#3a2f18;border-color:#6b5320;color:var(--gold)}
+  .sh2{background:#12281c;border-color:#2b5c3d;color:var(--green)}
+  .shelf{font-family:var(--sans);font-size:14px;padding:7px 12px;border-radius:7px;margin:3px 0;
+    border:1px solid #2c394c}
+  .shelf b{font-size:12px;letter-spacing:.04em;margin-right:8px}
+  .shelf.sh0{color:var(--blue)} .shelf.sh0 b{color:var(--blue)}
+  .shelf.sh1{color:var(--gold)} .shelf.sh1 b{color:var(--gold)}
+  .shelf.sh2{color:var(--green)} .shelf.sh2 b{color:var(--green)}
+  .rcol{display:flex;flex-direction:column;align-items:center;gap:7px}
+  .rcol .d.big{width:44px;height:54px;line-height:52px;font-size:28px;border-radius:8px}
+  .wgt{font-family:var(--sans);font-size:12px;color:var(--muted)}
+  .rcol .val{font:16px var(--mono);color:var(--green)}
+  .rcol .val.tot{font-size:22px} .eq{font:26px var(--mono);color:var(--muted)}
+  .stolb{display:inline-block;font:22px var(--mono);line-height:1.35;text-align:right}
+  .stolb .srow,.stolb .carry{display:grid;grid-template-columns:repeat(3,32px)}
+  .stolb .carry{font-size:13px;color:var(--gold);height:18px;line-height:18px}
+  .stolb .sum{border-top:1px solid var(--muted);padding-top:4px;color:var(--green)}
+  .ruler{display:flex;gap:4px;align-items:stretch;flex-wrap:wrap}
+  .seg{border:1px solid #2c394c;border-radius:8px;padding:11px 14px;position:relative;
+    font-family:var(--sans);font-size:13px;color:var(--muted);display:flex;flex-direction:column;gap:5px}
+  .seg.one{background:#151d29}
+  .seg.two{background:#16263a;border-color:#3d5a82;flex:1;min-width:260px}
+  .segn{color:var(--gold);font-size:13px}
+  .mark{position:absolute;right:16px;top:0;bottom:0;width:2px;background:var(--gold)}
+
+
+  /* ——— анимированные чертежи (иллюстрации из .vis.json) ———
+     Движение оправдано только там, где показывает ход: как отрезок переезжает,
+     как змейка обходит контур. Рисунок условия рисуется сразу и статично. */
+  figure svg{display:block;width:100%;height:auto;max-width:640px;margin:0 auto;overflow:visible}
+  figure svg.narrow{max-width:520px}
+  figure{position:relative}
+  .taskfig{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start;margin-top:14px}
+  .taskfig>.card,.taskfig>div>.card{margin-top:0} .taskfig .tf-fig figure{margin-top:0}
+  @media (max-width:900px){.taskfig{display:block} .taskfig .tf-fig figure{margin-top:20px}}
+  figure text{font-family:var(--sans)}
+  .fgrid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px 22px;
+    max-width:760px;margin:0 auto}
+  .fgrid2 .cell svg{max-width:none}
+  .ccap{font-family:var(--sans);font-size:13px;line-height:1.45;color:var(--muted);
+    margin:6px 0 0;text-align:center}
+  .ccap b{color:#e8eef6;font-weight:600}
+  .replay{position:absolute;top:10px;right:12px;background:#1a2230;border:1px solid #2c394c;
+    color:var(--dim);border-radius:7px;font-family:var(--sans);font-size:12px;padding:4px 9px;
+    cursor:pointer;line-height:1}
+  .replay:hover{color:var(--gold);border-color:#6b5320}
+  /* Куда переезжает отрезок, задаёт сама иллюстрация: --to на элементе.
+     Без анимации он сразу лежит на месте назначения. */
+  .sl{transform-box:view-box;transform-origin:0 0;transform:var(--to)}
+  @keyframes drw{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}
+  @keyframes fin{from{opacity:0}to{opacity:1}}
+  @keyframes sld{from{transform:none}to{transform:var(--to)}}
+  /* Гаснет то, что выбыло: --o — с какой яркостью остаётся (0 — исчезает совсем) */
+  .fo{opacity:var(--o,0)}
+  @keyframes fout{from{opacity:1}to{opacity:var(--o,0)}}
+  @media (prefers-reduced-motion:no-preference){
+    html.anim figure.fx:not(.seen) .fo{opacity:1}
+    html.anim figure.fx.seen .fo{animation:fout .6s ease var(--d,0s) both}
+    html.anim figure.fx:not(.seen) .dr{stroke-dasharray:100;stroke-dashoffset:100}
+    html.anim figure.fx:not(.seen) .fi{opacity:0}
+    html.anim figure.fx:not(.seen) .sl{transform:none}
+    html.anim figure.fx.seen .dr{stroke-dasharray:100;animation:drw var(--dur,2.2s) ease var(--d,0s) both}
+    html.anim figure.fx.seen .fi{animation:fin .55s ease var(--d,0s) both}
+    html.anim figure.fx.seen .sl{animation:sld 1.3s cubic-bezier(.55,0,.35,1) var(--d,0s) both}
+  }
+
+  html.anim .st{opacity:0;transform:translateY(8px);transition:opacity .5s ease,transform .5s ease}
+  html.anim .st.seen,html.anim .seen .st{opacity:1;transform:none}
+
+  @media (max-width:900px){
+    .wrap{grid-template-columns:1fr}
+    aside{position:static;height:auto;border-right:none;border-bottom:1px solid var(--line)}
+    .art .val{display:block}
+    main{padding:20px 18px 40vh}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{transition:none!important;animation:none!important}
+    /* вес обязателен: иначе html.anim .st{opacity:0} перебивает и страница пуста */
+    .st,html.anim .st{opacity:1;transform:none}
+  }
+  @media print{
+    aside{display:none} .wrap{display:block} main{max-width:none;padding:0}
+    body{background:#fff;color:#000} .st{opacity:1;transform:none}
+    p,li,td,th{color:#000} b{color:#000}
+  }
+</style>
+</head>
+<body>
+<div class="wrap single">
+<aside>
+  <p class="chapnav"><a href="index.html">все главы</a> · 1 из 1</p>
+  
+  
+</aside>
+<main>
+  
+  <h1>Т1‴ · условия на опознание</h1>
+  <p class="sub">Учебник Т1‴</p>
+<p class="st"><a href="index.html">← учебник Т1‴</a></p>
+<p class="st">Прочитай условие и, не решая, выпиши первые 3–5 строк по порядку, назови приём и запиши первую формулу.</p>
+<div id="a0" data-art="0"><h3 class="st">T1ppp-O-1 — фонари на островах и мостах</h3></div>
+<div class="card task st"><span class="tag">Условие</span><p>Пять островов A, B, C, D, E стоят по кругу, и соседние острова соединены мостами:</p><ul class="st"><li>мостов пять: AB, BC, CD, DE и EA;</li><li>на каждом острове и на каждом мосту стоят фонари, всего таких мест десять;</li><li>на одном из десяти мест стоит 1 фонарь, на другом 2, на третьем 3 и так далее до 10, все числа от 1 до 10 встречаются по одному разу;</li><li>для каждого моста сложили фонари на нём и фонари на двух островах, которые он соединяет, и все пять сумм получились одинаковыми;</li><li>на острове A стоит 4 фонаря, на острове C стоит 7 фонарей.</li></ul><p>Сколько фонарей может стоять на каждом острове и на каждом мосту? Найди все возможности и объясни, почему других нет.</p></div>
+<details class="card spoiler st"><summary>Список, приём и формула</summary><p class="st"><b>Выпиши по порядку:</b> мосты AB, BC, CD, DE, EA, и для каждого — какие фонари входят в его сумму.</p><div class="st"><div class="tw"><table>
+<tr><th>мост</th><th>острова</th><th>сумма</th></tr>
+<tr><td>AB</td><td>A и B</td><td>мост AB + A + B</td></tr>
+<tr><td>BC</td><td>B и C</td><td>мост BC + B + C</td></tr>
+<tr><td>CD</td><td>C и D</td><td>мост CD + C + D</td></tr>
+<tr><td>DE</td><td>D и E</td><td>мост DE + D + E</td></tr>
+<tr><td>EA</td><td>E и A</td><td>мост EA + E + A</td></tr>
+</table></div></div><p class="st"><b>Вопрос: сколько раз каждый остров и каждый мост встречается в последнем столбце?</b></p><p class="st"><b>Как устроен список:</b> каждый мост стоит в одной строке, а каждый остров в двух ⇒ если сложить все пять сумм, фонари островов посчитаны два раза.</p><p class="st"><b>Приём:</b> Сложил несколько равных сумм ⇒ их общая сумма делится на их количество.</p><p class="st"><b>Дано:</b> <em>«все пять сумм получились одинаковыми»</em> ⇒ пять сумм вместе равны 5 · S.</p><p class="st"><em>«все числа от 1 до 10 встречаются по одному разу»</em> ⇒ известно, сколько всего фонарей:</p><div class="frm st">1 + 2 + … + 10 = 55</div><p class="st"><b>Первая формула:</b> S — сумма для одного моста; N<sub>B</sub>, N<sub>D</sub>, N<sub>E</sub> — сколько фонарей на островах B, D и E.</p><pre class="sys st">5 · S = N(всех фонарей) + N(фонарей на островах)
+5 · S = 55 + (4 + N<sub>B</sub> + 7 + N<sub>D</sub> + N<sub>E</sub>)</pre></details>
+<div id="a1" data-art="1"><h3 class="st">T1ppp-O-2 — пассажиры в пяти вагонах</h3></div>
+<div class="card task st"><span class="tag">Условие</span><p>В поезде пять вагонов с номерами 1, 2, 3, 4, 5, и в них едут 190 пассажиров:</p><ul class="st"><li>на ходу 15 пассажиров ушли из вагона 1 и 9 пассажиров ушли из вагона 5;</li><li>все они перешли в вагоны 2, 3 и 4, в каждый из этих трёх вагонов хотя бы один;</li><li>больше никто из вагона в вагон не переходил, в поезд никто не входил и из поезда никто не выходил;</li><li>после этого во всех пяти вагонах стало поровну пассажиров;</li><li>сначала в вагоне 2 было больше пассажиров, чем в вагоне 4;</li><li>сначала число пассажиров в вагоне 2 было чётным, в вагоне 3 делилось на 5, а в вагоне 4 делилось на 3.</li></ul><p>Сколько пассажиров было в каждом вагоне сначала? Найди все возможности и объясни, почему других нет.</p></div>
+<details class="card spoiler st"><summary>Список, приём и формула</summary><p class="st"><b>Приём:</b> Переложили, и стало поровну ⇒ найди, сколько стало в каждой коробке.</p><p class="st"><b>Дано:</b> <em>«в поезд никто не входил и из поезда никто не выходил»</em> ⇒ в конце пассажиров тоже 190.</p><p class="st"><em>«во всех пяти вагонах стало поровну пассажиров»</em> ⇒ в конце в каждом вагоне пятая часть от 190.</p><p class="st"><b>Первая формула:</b> N₁, N₂, N₃, N₄, N₅ — сколько пассажиров было сначала в вагонах 1, 2, 3, 4, 5; x₂, x₃, x₄ — сколько пассажиров пришло в вагоны 2, 3 и 4.</p><p class="st">В каждом вагоне стало</p><div class="frm st">190 : 5 = 38</div><pre class="sys st">N₁ = 38 + 15
+N₂ = 38 − x₂
+N₃ = 38 − x₃
+N₄ = 38 − x₄
+N₅ = 38 + 9</pre></details>
+<div id="a2" data-art="2"><h3 class="st">T1ppp-O-3 — возраст внуков</h3></div>
+<div class="card task st"><span class="tag">Условие</span><p>У бабушки пять внуков, и она сложила их возрасты:</p><ul class="st"><li>возраст каждого внука — целое число лет;</li><li>все внуки разного возраста;</li><li>самому младшему не меньше 5 лет, самому старшему не больше 13 лет;</li><li>сумма пяти возрастов равна 50.</li></ul><p>Сколько лет может быть каждому из пяти внуков? Найди все возможности, от младшего к старшему, и объясни, почему других нет.</p></div>
+<details class="card spoiler st"><summary>Список, приём и формула</summary><p class="st"><b>Выпиши по порядку:</b> самому младшему 5 лет, потом 6, 7, 8, 9, и для каждой строки — наименьшую сумму пяти разных возрастов.</p><div class="st"><div class="tw"><table>
+<tr><th>самый младший</th><th>наименьшая сумма</th><th>не больше 50?</th></tr>
+<tr><td>5</td><td>5 + 6 + 7 + 8 + 9 = 35</td><td>да</td></tr>
+<tr><td>6</td><td>6 + 7 + 8 + 9 + 10 = 40</td><td>да</td></tr>
+<tr><td>7</td><td>7 + 8 + 9 + 10 + 11 = 45</td><td>да</td></tr>
+<tr><td>8</td><td>8 + 9 + 10 + 11 + 12 = 50</td><td>да</td></tr>
+<tr><td>9</td><td>9 + 10 + 11 + 12 + 13 = 55</td><td>нет</td></tr>
+</table></div></div><p class="st"><b>Вопрос: каким может быть возраст самого младшего?</b></p><p class="st"><b>Как устроен список:</b> младший на 1 год старше ⇒ наименьшая сумма больше на 5 ⇒ начиная с 9 лет сумма 50 не получится.</p><p class="st"><b>Приём:</b> Известна сумма разных чисел ⇒ миры по наименьшему числу.</p><p class="st"><b>Дано:</b> <em>«все внуки разного возраста»</em> ⇒ запишем возрасты по возрастанию, и каждый следующий хотя бы на 1 больше предыдущего.</p><p class="st"><b>Первая формула:</b> x₁ &lt; x₂ &lt; x₃ &lt; x₄ &lt; x₅ — возрасты внуков от младшего к старшему.</p><div class="frm st">x₁ + x₂ + x₃ + x₄ + x₅ = 50</div><div class="frm st">x₁ + (x₁ + 1) + (x₁ + 2) + (x₁ + 3) + (x₁ + 4) ≤ 50</div><p class="st">Все возможности = <span class="pen2">возможности с x₁ = 5</span> и <span class="pen3">возможности с x₁ = 6</span> и <span class="pen4">возможности с x₁ = 7</span> и <span class="pen5">возможности с x₁ = 8</span></p></details>
+<div id="a3" data-art="3"><h3 class="st">T1ppp-O-4 — игрушки на колёсах</h3></div>
+<div class="card task st"><span class="tag">Условие</span><p>В магазине на полке стоят игрушки четырёх видов — самокаты, трёхколёсные велосипеды, машины и грузовики:</p><ul class="st"><li>у самоката 2 колеса, у трёхколёсного велосипеда 3, у машины 4, у грузовика 6;</li><li>всего на полке 45 игрушек;</li><li>у всех 45 игрушек вместе 137 колёс;</li><li>игрушек каждого вида хотя бы одна;</li><li>грузовиков столько же, сколько трёхколёсных велосипедов.</li></ul><p>Сколько игрушек каждого вида стоит на полке? Найди все возможности и объясни, почему других нет.</p></div>
+<details class="card spoiler st"><summary>Список, приём и формула</summary><p class="st"><b>Выпиши по порядку:</b> все 45 игрушек — самокаты, потом один самокат заменили велосипедом, машиной, грузовиком.</p><div class="st"><div class="tw"><table>
+<tr><th>игрушки на полке</th><th>всего колёс</th></tr>
+<tr><td>45 самокатов</td><td>90</td></tr>
+<tr><td>44 самоката и велосипед</td><td>91</td></tr>
+<tr><td>44 самоката и машина</td><td>92</td></tr>
+<tr><td>44 самоката и грузовик</td><td>94</td></tr>
+</table></div></div><p class="st"><b>Вопрос: сколько колёс добавляет каждая замена?</b></p><p class="st"><b>Как устроен список:</b> велосипед вместо самоката добавляет к 90 колёсам 1, машина 2, грузовик 4.</p><p class="st"><b>Приём:</b> Число предметов и сумма очков известны ⇒ дай каждому наименьшее и вычти.</p><p class="st"><b>Дано:</b> <em>«всего на полке 45 игрушек»</em>, <em>«вместе 137 колёс»</em> ⇒ известны число игрушек и сумма колёс.</p><p class="st"><em>«у самоката 2 колеса»</em>: меньше не бывает ⇒ у любой игрушки не меньше 2 колёс.</p><p class="st"><b>Первая формула:</b> N₂, N₃, N₄, N₆ — сколько на полке самокатов, трёхколёсных велосипедов, машин и грузовиков (по 2, 3, 4 и 6 колёс).</p><pre class="sys st">(2 · 45) + (1 · N₃) + (2 · N₄) + (4 · N₆) = 137   | − 2 · 45
+N₃ + 2 · N₄ + 4 · N₆ = 47</pre></details>
+<div id="a4" data-art="4"><h3 class="st">T1ppp-O-5 — ошибка кассира</h3></div>
+<div class="card task st"><span class="tag">Условие</span><p>Кассир набирал на кассе цену рюкзака и перепутал порядок цифр:</p><ul class="st"><li>настоящая цена — трёхзначное число ABC песо;</li><li>кассир набрал трёхзначное число BCA;</li><li>одинаковые буквы обозначают одну и ту же цифру, а разные буквы могут обозначать и разные цифры, и одинаковые;</li><li>набранное число на 234 больше настоящей цены.</li></ul><p>Какой могла быть настоящая цена рюкзака? Найди все возможности и объясни, почему других нет.</p></div>
+<details class="card spoiler st"><summary>Список, приём и формула</summary><p class="st"><b>Приём:</b> Цифры числа обозначены буквами, а числа складывают или умножают ⇒ запиши числа по разрядам.</p><p class="st"><b>Дано:</b> <em>«набранное число на 234 больше настоящей цены»</em> ⇒</p><div class="frm st">BCA = ABC + 234</div><p class="st"><em>«трёхзначное число ABC»</em>, <em>«трёхзначное число BCA»</em> ⇒ A и B не 0.</p><p class="st"><b>Первая формула:</b></p><div class="frm st">ABC = 100 · A + 10 · B + C</div><div class="frm st">BCA = 100 · B + 10 · C + A</div><p class="st">Все возможности = все тройки цифр (A, B, C), для которых</p><pre class="sys st">100 · B + 10 · C + A = 100 · A + 10 · B + C + 234</pre></details>
+<div id="a5" data-art="5"><h3 class="st">T1ppp-O-6 — светящийся танцпол</h3></div>
+<div class="card task st"><span class="tag">Условие</span><p>На площади города сложили танцпол из светящихся плиток:</p><ul class="st"><li>танцпол — прямоугольник площадью 360 м², его длина больше ширины;</li><li>каждая плитка — квадрат со стороной 1 м, плитки не разрезали, поэтому длина и ширина танцпола — целые числа метров;</li><li>все плитки у края танцпола синие, угловые тоже, а все остальные плитки жёлтые;</li><li>жёлтая плитка есть хотя бы одна;</li><li>синие плитки привезли в коробках по 8 штук, все коробки были полные, и ни одной синей плитки не осталось;</li><li>коробок с синими плитками было не больше 12.</li></ul><p>Какими могли быть длина и ширина танцпола, и сколько привезли коробок с синими плитками? Найди все возможности и объясни, почему других нет.</p></div>
+<details class="card spoiler st"><summary>Список, приём и формула</summary><p class="st"><b>Выпиши по порядку:</b> ширина 1 м, потом 2, 3, 4, 5, 6, 7, и для каждой ширины — длина.</p><div class="st"><div class="tw"><table>
+<tr><th>ширина, м</th><th>длина, м</th></tr>
+<tr><td>1</td><td>360</td></tr>
+<tr><td>2</td><td>180</td></tr>
+<tr><td>3</td><td>120</td></tr>
+<tr><td>4</td><td>90</td></tr>
+<tr><td>5</td><td>72</td></tr>
+<tr><td>6</td><td>60</td></tr>
+<tr><td>7</td><td>нет: 360 не делится на 7</td></tr>
+</table></div></div><p class="st"><b>Вопрос: на какой ширине список закончится?</b></p><p class="st"><b>Как устроен список:</b> ширина растёт, длина уменьшается, а длина должна быть больше ширины. 18 · 18 = 324, а 19 · 19 = 361 уже больше 360 ⇒ последняя ширина в списке 18.</p><p class="st"><b>Приём:</b> Стороны — целые числа, дана площадь ⇒ выпиши все пары сторон.</p><p class="st"><b>Дано:</b> <em>«прямоугольник площадью 360 м²»</em> ⇒ произведение длины и ширины равно 360.</p><p class="st"><em>«квадрат со стороной 1 м, плитки не разрезали»</em> ⇒ длина и ширина — целые числа метров.</p><p class="st"><b>Первая формула:</b> l и w — длина и ширина танцпола в метрах.</p><div class="frm st">l · w = 360</div><p class="st">Все возможности = те пары (l, w), для которых число синих плиток делится на 8 и не больше 12 · 8</p></details>
+<div id="a6" data-art="6"><h3 class="st">T1ppp-O-7 — праздничный фейерверк</h3></div>
+<div class="card task st"><span class="tag">Условие</span><p>На празднике города запускают фейерверк из залпов трёх видов:</p><ul class="st"><li>короткий залп длится 8 секунд, средний 11 секунд, долгий 15 секунд;</li><li>залпы идут один за другим, без пауз и не одновременно;</li><li>весь фейерверк длится ровно 200 секунд;</li><li>коротких залпов не меньше 5, средних не меньше 4, долгих не меньше 4.</li></ul><p>Вопросы:</p><ul class="st"><li>а) Могло ли в фейерверке быть 8 долгих залпов?</li><li>б) Сколько залпов каждого вида могло быть? Найди все возможности.</li></ul></div>
+<p class="st">Объясни свои ответы.</p>
+<details class="card spoiler st"><summary>Список, приём и формула</summary><p class="st"><b>Выпиши по порядку:</b> 4 долгих залпа, потом 5, 6, 7, 8, и для каждой строки — сколько секунд самое меньшее длится весь фейерверк.</p><div class="st"><div class="tw"><table>
+<tr><th>долгих залпов</th><th>самое меньшее на короткие и средние</th><th>самое меньшее на весь фейерверк</th></tr>
+<tr><td>4</td><td>8 · 5 + 11 · 4 = 84</td><td>84 + 60 = 144</td></tr>
+<tr><td>5</td><td>84</td><td>84 + 75 = 159</td></tr>
+<tr><td>6</td><td>84</td><td>84 + 90 = 174</td></tr>
+<tr><td>7</td><td>84</td><td>84 + 105 = 189</td></tr>
+<tr><td>8</td><td>84</td><td>84 + 120 = 204</td></tr>
+</table></div></div><p class="st"><b>Вопрос: в какой строке фейерверк уже не помещается в 200 секунд?</b></p><p class="st"><b>Как устроен список:</b> с каждой строкой фейерверк длиннее на 15 секунд, и в строке 8 он уже длиннее 200 секунд ⇒ на этой строке список обрывается.</p><p class="st"><b>Приём:</b> Сумма известна, слагаемые неизвестны ⇒ граница одного слагаемого — при наименьших остальных.</p><p class="st"><b>Дано:</b> <em>«весь фейерверк длится ровно 200 секунд»</em> ⇒ сумма трёх слагаемых известна: это секунды коротких, средних и долгих залпов.</p><p class="st"><em>«коротких залпов не меньше 5, средних не меньше 4»</em> ⇒ наименьшие значения остальных слагаемых 8 · 5 и 11 · 4.</p><p class="st"><b>Первая формула:</b> N₈, N₁₁, N₁₅ — сколько залпов по 8, 11 и 15 секунд.</p><pre class="sys st">8 · N₈ + 11 · N₁₁ + 15 · N₁₅ = 200   | − 8 · N₈ − 11 · N₁₁
+15 · N₁₅ = 200 − 8 · N₈ − 11 · N₁₁</pre><div class="frm st">15 · N₁₅ ≤ 200 − 8 · 5 − 11 · 4</div></details>
+<div id="a7" data-art="7"><h3 class="st">T1ppp-O-8 — прыжки кенгуру</h3></div>
+<div class="card task st"><span class="tag">Условие</span><p>Кенгуру проскакал по прямой дорожке ровно 95 м прыжками трёх видов — на 2 м, на 5 м и на 7 м:</p><ul class="st"><li>все прыжки вперёд;</li><li>прыжки каждого вида были;</li><li>прыжков на 2 м чётное число, и их не больше 14;</li><li>прыжков на 5 м не меньше 4 и не больше 14;</li><li>число прыжков на 7 м кратно 3, и их не больше 10.</li></ul><p>Сколько прыжков каждого вида сделал кенгуру? Найди все возможности и объясни, почему других нет.</p></div>
+<details class="card spoiler st"><summary>Список, приём и формула</summary><p class="st"><b>Выпиши по порядку:</b> для каждого вида прыжков — все числа, которые разрешает условие, от меньшего к большему.</p><div class="st"><div class="tw"><table>
+<tr><th>прыжки</th><th>сколько их может быть</th><th>сколько чисел в списке</th></tr>
+<tr><td>на 2 м</td><td>2, 4, 6, 8, 10, 12, 14</td><td>7</td></tr>
+<tr><td>на 5 м</td><td>4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14</td><td>11</td></tr>
+<tr><td>на 7 м</td><td>3, 6, 9</td><td>3</td></tr>
+</table></div></div><p class="st"><b>Вопрос: какой из трёх списков самый короткий?</b></p><p class="st"><b>Как устроен список:</b> прыжков на 7 м может быть только 3, 6 или 9 ⇒ если начать с них, надо разобрать всего три случая, а не семь и не одиннадцать.</p><p class="st"><b>Приём:</b> Спрошены все возможности ⇒ миры по неизвестной, у которой меньше всего значений.</p><p class="st"><b>Дано:</b> <em>«ровно 95 м»</em>, <em>«все прыжки вперёд»</em> ⇒ одно уравнение на три неизвестных.</p><p class="st"><em>«число прыжков на 7 м кратно 3, и их не больше 10»</em> ⇒ у этой неизвестной всего три значения.</p><p class="st"><b>Первая формула:</b> N₂, N₅, N₇ — сколько прыжков на 2, 5 и 7 м.</p><div class="frm st">2 · N₂ + 5 · N₅ + 7 · N₇ = 95</div><div class="frm st">Все возможности = <span class="pen2">возможности с N₇ = 3</span> и <span class="pen3">возможности с N₇ = 6</span> и <span class="pen4">возможности с N₇ = 9</span></div></details>
+<div id="a8" data-art="8"><h3 class="st">T1ppp-O-9 — мячи для теннисного клуба</h3></div>
+<div class="card task st"><span class="tag">Условие</span><p>Теннисный клуб купил ровно 100 мячей:</p><ul class="st"><li>мячи продаются в коробках по 9 штук, в коробках по 15 штук и в тубусах по 4 штуки;</li><li>клуб купил хотя бы одну коробку по 9 мячей, хотя бы одну коробку по 15 мячей и хотя бы один тубус;</li><li>все коробки и тубусы полные, отдельно мячи не продаются;</li><li>в тубусах вместе меньше мячей, чем в коробках вместе.</li></ul><p>Вопросы:</p><ul class="st"><li>а) Мог ли клуб купить ровно 9 тубусов?</li><li>б) Сколько коробок по 9 мячей, коробок по 15 мячей и тубусов мог купить клуб? Найди все возможности.</li></ul></div>
+<p class="st">Объясни свои ответы.</p>
+<details class="card spoiler st"><summary>Список, приём и формула</summary><p class="st"><b>Выпиши по порядку:</b> 1 тубус, потом 2, 3, 4, 5, и для каждой строки — сколько мячей остаётся на коробки.</p><div class="st"><div class="tw"><table>
+<tr><th>тубусов</th><th>мячей в тубусах</th><th>мячей в коробках</th><th>можно ли набрать коробками по 9 и по 15?</th></tr>
+<tr><td>1</td><td>4</td><td>96</td><td>да: 9 · 4 + 15 · 4</td></tr>
+<tr><td>2</td><td>8</td><td>92</td><td>нет</td></tr>
+<tr><td>3</td><td>12</td><td>88</td><td>нет</td></tr>
+<tr><td>4</td><td>16</td><td>84</td><td>да: 9 · 1 + 15 · 5</td></tr>
+<tr><td>5</td><td>20</td><td>80</td><td>нет</td></tr>
+</table></div></div><p class="st"><b>Вопрос: чем числа 96 и 84 отличаются от чисел 92, 88 и 80?</b></p><p class="st"><b>Как устроен список:</b> 96 и 84 делятся на 3, а 92, 88 и 80 не делятся.</p><p class="st">В коробках по 9 и по 15 мячей число мячей всегда делится на 3 ⇒ годными могут быть только строки 1, 4, 7, …</p><p class="st"><b>Приём:</b> Все слагаемые, кроме одного, делятся на число ⇒ оставшееся слагаемое и сумма дают один остаток.</p><p class="st"><b>Дано:</b> <em>«в коробках по 9 штук, в коробках по 15 штук»</em> ⇒ два слагаемых делятся на 3.</p><p class="st"><em>«в тубусах по 4 штуки»</em> ⇒ только это слагаемое может не делиться на 3.</p><p class="st"><em>«ровно 100 мячей»</em> ⇒ сумма известна.</p><p class="st"><b>Первая формула:</b> N₉, N₁₅ — сколько коробок по 9 и по 15 мячей, N₄ — сколько тубусов.</p><div class="frm st">9 · N₉ + 15 · N₁₅ + 4 · N₄ = 100</div><div class="frm st">100 = 3 · 33 + 1<span class="imp">⇒</span>4 · N₄ при делении на 3 даёт остаток 1</div></details>
+<div class="pager"></div>
+</main>
+</div>
+<script>
+(function(){
+  var root=document.documentElement;
+  try{
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(e){
+        if(e.isIntersecting){e.target.classList.add('seen');io.unobserve(e.target);}
+      });
+    },{threshold:0.05,rootMargin:'0px 0px -4% 0px'});
+    document.querySelectorAll('.st').forEach(function(el){io.observe(el);});
+    // анимированная иллюстрация играет, когда видна почти целиком (без этого .fi оставались невидимыми до «ещё раз»)
+    var io3=new IntersectionObserver(function(es){
+      es.forEach(function(e){
+        if(e.isIntersecting){e.target.classList.add('seen');io3.unobserve(e.target);}
+      });
+    },{threshold:0.5});
+    document.querySelectorAll('figure.fx').forEach(function(f){io3.observe(f);});
+
+    var arts=[].slice.call(document.querySelectorAll('.art'));
+    var secs=[].slice.call(document.querySelectorAll('[data-art]'));
+    var io2=new IntersectionObserver(function(es){
+      es.forEach(function(e){
+        if(!e.isIntersecting)return;
+        var n=+e.target.dataset.art;
+        arts.forEach(function(a){
+          var i=+a.dataset.art;
+          a.classList.toggle('cur',i===n);
+          if(i<=n)a.classList.add('on');
+        });
+        var cur=arts.filter(function(a){return a.classList.contains('cur');})[0];
+        if(cur)cur.scrollIntoView({block:'nearest'});
+      });
+    },{rootMargin:'-20% 0px -55% 0px'});
+    secs.forEach(function(s){io2.observe(s);});
+
+    arts.forEach(function(a){
+      a.addEventListener('click',function(){
+        var t=document.getElementById('a'+a.dataset.art);
+        if(t)t.scrollIntoView({behavior:'smooth',block:'start'});
+      });
+    });
+
+    // кнопка перезапуска — только у иллюстраций, где движение что-то показывает
+    document.querySelectorAll('figure.fx').forEach(function(f){
+      var b=document.createElement('button');
+      b.className='replay';b.type='button';b.textContent='↻ ещё раз';
+      b.addEventListener('click',function(){
+        f.classList.remove('seen');void f.offsetWidth;f.classList.add('seen');
+      });
+      f.appendChild(b);
+    });
+
+    root.classList.add('anim');          // проявление включаем, только если всё живо
+  }catch(err){
+    root.classList.remove('anim');       // JS сломался — текст всё равно виден
+    console.error(err);
+  }
+})();
+</script>
+</body>
+</html>

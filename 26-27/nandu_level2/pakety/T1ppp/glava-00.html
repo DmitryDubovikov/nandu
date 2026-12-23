@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Т1‴ — Целые решения</title>
+<title>0. Ритуал: выпиши возможности по порядку</title>
 <style>
   :root{
     --bg:#0d1117; --bg2:#131923; --ink:#e8eef6; --muted:#93a1b1; --dim:#5d6b7c;
@@ -91,6 +91,7 @@
 
   .frm{font:clamp(18px,1.7vw,22px)/1.6 var(--mono);color:var(--ink);margin:18px 0 0;
     padding-left:14px;border-left:2px solid var(--gold)}
+  .ascii.zam{display:none}
   .ascii{font:14.5px/1.55 var(--mono);color:var(--muted);background:var(--bg2);border-radius:10px;
     padding:16px 18px;margin:16px 0 0;overflow-x:auto}
 
@@ -179,6 +180,10 @@
   .cols2>.col>:first-child{margin-top:0}
   details.spoiler{background:var(--bg2);border-left:3px solid var(--muted);padding:12px 18px 14px} details.spoiler summary{cursor:pointer;color:var(--muted);font-weight:600} details.spoiler[open] summary{margin-bottom:8px}
   .card.box{background:var(--bg2);border-left:3px solid var(--muted);padding:14px 18px 16px} .card.box p,.card.box .frm{margin-top:10px} .card.box figure{background:transparent;padding:8px 0 0}
+  .card.priem{background:#10201a;border:1px solid #2f6b4a;border-left:4px solid var(--green);border-radius:12px;padding:14px 20px 18px}
+  .card.priem .tag{color:var(--green)} .card.priem .hook{font-size:clamp(20px,2.1vw,25px);line-height:1.3;font-weight:700;color:var(--green);margin-top:4px}
+  .card.priem p,.card.priem .frm{margin-top:10px} .card.priem .frm{border-left-color:var(--green)} .card.priem figure{background:transparent;padding:8px 0 0}
+  .card.priem.split~p.sec,.card.priem.split~p.sec b{color:var(--green)}
   @media (max-width:700px){.cols2{grid-template-columns:1fr}}
   .num{display:inline-flex;vertical-align:middle}
   ol.num{display:block}
@@ -316,11 +321,100 @@
 </aside>
 <main>
   
-  <h1>Т1‴ — Целые решения</h1>
+  <h1>0. Ритуал: выпиши возможности по порядку</h1>
   <p class="sub">Учебник Т1‴</p>
-<p class="st">Соотношений не хватает на единственный ответ; его отбирает только то, что неизвестные целые и в границах; выписать все решения.</p>
-<p class="st"><small><b>Боевые задачи (7):</b> пров 2023 №1 (+Т5) · нац 2013 №1 (+Т5) · нац 2017 I №3 · нац 2018 II №4 · нац 2024 I №1 — образец · нац 2026 I №2 (+Т2′) · нац 2026 II №4 (+Т5)</small></p>
-<p class="st"><b>Образец решения:</b> <a href="../../idealnye_resheniya/faza2/04-t1-nacional-2024-den-i-1-ocenki-30-uchenikov-sum.html">нац 2024 I №1: 30 оценок, сумма 93</a></p>
+<p class="st"><a href="index.html">← оглавление учебника</a></p>
+<p class="st">Не видно, с чего начать ⇒ выписывай возможности в строгом порядке: сначала все возможности с наименьшим первым выбором, потом со следующим, и так до конца. Возможности с одинаковым первым выбором составляют группу.</p>
+<p class="st"><small>Первый выбор: значение неизвестной, у которой меньше всего значений; наименьшее из нескольких разных чисел; меньшая сторона прямоугольника.</small></p>
+<p class="st">Если есть уравнение, первой бери неизвестную, у которой меньше всего значений.</p>
+<p class="st">Других условий на неизвестные нет ⇒ это неизвестная с самым большим множителем. Для каждого её значения найди остальные неизвестные из уравнения.</p>
+<p class="st">Выписывай, пока другая неизвестная не станет меньше своего наименьшего значения; если числа строки идут по возрастанию — пока следующее число не станет меньше предыдущего или равно ему.</p>
+<p class="st">Строгий порядок нужен для двух вещей: ни одна возможность не пропущена, и список сам показывает, почему других возможностей нет.</p>
+<div class="st"><div class="tw"><table>
+<tr><th>что видно в списке</th><th>что это значит</th></tr>
+<tr><td>с какого-то значения первой неизвестной вторая меньше своего наименьшего значения, и дальше она только убывает</td><td>у первой неизвестной есть граница: дальше выписывать незачем</td></tr>
+<tr><td>вторая неизвестная получается целой не каждый раз, а через одно значение первой или через два</td><td>годятся только значения первой неизвестной с одним и тем же остатком</td></tr>
+<tr><td>у каждого значения первой неизвестной свой короткий список</td><td>миры по первой неизвестной: возможности каждого мира выписываются отдельно</td></tr>
+<tr><td>группа пустая</td><td>такого первого выбора не бывает, мира нет</td></tr>
+<tr><td>две строки списка отличаются только порядком чисел</td><td>выписывай числа строки по возрастанию: каждая возможность встретится один раз</td></tr>
+</table></div></div>
+<h4 class="st">Пример 1. Скамейки в парке</h4>
+<div class="card task st"><span class="tag">Условие</span><p>В парке стоят скамейки двух видов:</p><ul class="st"><li>на одних скамейках 6 мест, на других 2 места;</li><li>скамеек каждого вида хотя бы одна;</li><li>всего на скамейках 36 мест.</li></ul><p>Сколько в парке скамеек каждого вида? Найди все возможности.</p></div>
+<p class="st">N₆, N₂ — сколько скамеек на 6 мест и на 2 места.</p>
+<div id="a0" data-art="0"><div class="frm st">6 · N₆ + 2 · N₂ = 36</div></div>
+<details class="card spoiler st"><summary>Решение и ответ</summary><p class="st"><b>Выпишем по порядку:</b> N₆ = 1, потом 2, 3 и так далее, и для каждого значения — N₂ из уравнения.</p><div class="st"><div class="tw"><table>
+<tr><th>N₆</th><th>мест на остальных скамейках</th><th>N₂</th><th>годится?</th></tr>
+<tr><td>1</td><td>30</td><td>15</td><td>да</td></tr>
+<tr><td>2</td><td>24</td><td>12</td><td>да</td></tr>
+<tr><td>3</td><td>18</td><td>9</td><td>да</td></tr>
+<tr><td>4</td><td>12</td><td>6</td><td>да</td></tr>
+<tr><td>5</td><td>6</td><td>3</td><td>да</td></tr>
+<tr><td>6</td><td>0</td><td>0</td><td>нет: скамеек на 2 места хотя бы одна</td></tr>
+</table></div></div><p class="st"><b>Как устроен список:</b> ещё одна скамейка на 6 мест ⇒ скамеек на 2 места становится на 3 меньше ⇒ при N₆ = 6 их уже меньше одной, а дальше мест не хватит и на сами скамейки по 6 мест.</p><p class="st">Последнее годное значение N₆ можно найти и без списка: на скамейках по 2 места не меньше 2 · 1 мест, остальные места — на скамейках по 6 мест.</p><div class="frm st">6 · N₆ ≤ 36 − 2 · 1 = 34</div><p class="st">6 · 5 = 30, а 6 · 6 = 36 уже больше 34 ⇒</p><div class="frm st">N₆ ≤ 5</div><p class="st">Возможностей пять:</p><div class="frm st">(N₆, N₂) = (1, 15), (2, 12), (3, 9), (4, 6), (5, 3)</div><p class="st">Это приём «Сумма известна, слагаемые неизвестны ⇒ граница одного слагаемого — при наименьших остальных»: он сразу находит, на каком значении N₆ список кончится.</p></details>
+<h4 class="st">Пример 2. Кольца на колышках</h4>
+<div class="card task st"><span class="tag">Условие</span><p>Тео бросает кольца на колышки:</p><ul class="st"><li>за дальний колышек дают 7 очков, за ближний 3 очка, других колышков нет;</li><li>Тео попал хотя бы один раз на дальний колышек и хотя бы один раз на ближний;</li><li>всего он набрал 52 очка.</li></ul><p>Сколько раз Тео попал на дальний колышек и сколько на ближний? Найди все возможности.</p></div>
+<p class="st">N₇, N₃ — сколько раз Тео попал на дальний колышек и на ближний.</p>
+<div id="a1" data-art="1"><div class="frm st">7 · N₇ + 3 · N₃ = 52</div></div>
+<details class="card spoiler st"><summary>Решение и ответ</summary><p class="st"><b>Выпишем по порядку:</b> N₇ = 1, потом 2, 3 и так далее, и для каждого значения — N₃ из уравнения.</p><div class="st"><div class="tw"><table>
+<tr><th>N₇</th><th>очков за дальний</th><th>очков за ближний</th><th>N₃</th></tr>
+<tr><td>1</td><td>7</td><td>45</td><td>15</td></tr>
+<tr><td>2</td><td>14</td><td>38</td><td>38 на 3 не делится</td></tr>
+<tr><td>3</td><td>21</td><td>31</td><td>31 на 3 не делится</td></tr>
+<tr><td>4</td><td>28</td><td>24</td><td>8</td></tr>
+<tr><td>5</td><td>35</td><td>17</td><td>17 на 3 не делится</td></tr>
+<tr><td>6</td><td>42</td><td>10</td><td>10 на 3 не делится</td></tr>
+<tr><td>7</td><td>49</td><td>3</td><td>1</td></tr>
+<tr><td>8</td><td>56</td><td>—</td><td>56 уже больше 52, а дальше очков за дальний ещё больше</td></tr>
+</table></div></div><p class="st"><b>Как устроен список:</b> N₃ получается целым при N₇ = 1, 4 и 7, то есть через два значения.</p><p class="st"><b>Вопрос: чем похожи очки за дальний колышек в годных строках: 7, 28 и 49?</b></p><p class="st">Очки за ближний колышек делятся на 3 ⇒ разделим на 3 очки за дальний и всю сумму 52:</p><div class="frm st">7 = 3 · 2 + 1</div><div class="frm st">28 = 3 · 9 + 1</div><div class="frm st">49 = 3 · 16 + 1</div><div class="frm st">52 = 3 · 17 + 1</div><p class="st">У очков за дальний колышек и у 52 один и тот же остаток 1.</p><p class="st">Возможностей три:</p><div class="st"><div class="tw"><table>
+<tr><th></th><th>N₇</th><th>N₃</th></tr>
+<tr><td>1</td><td>1</td><td>15</td></tr>
+<tr><td>2</td><td>4</td><td>8</td></tr>
+<tr><td>3</td><td>7</td><td>1</td></tr>
+</table></div></div><p class="st">Это приём «Все слагаемые, кроме одного, делятся на число ⇒ оставшееся слагаемое и сумма дают один остаток»: по остатку видно, какие строки списка годятся, и остальные можно не считать.</p></details>
+<h4 class="st">Пример 3. Наклейки</h4>
+<div class="card task st"><span class="tag">Условие</span><p>Ирма купила наклейки на листах трёх видов:</p><ul class="st"><li>на листе 10, 4 или 2 наклейки;</li><li>листов каждого вида хотя бы один;</li><li>всего у Ирмы 26 наклеек.</li></ul><p>Сколько листов каждого вида купила Ирма? Найди все возможности.</p></div>
+<p class="st">N₁₀, N₄, N₂ — сколько листов по 10, по 4 и по 2 наклейки.</p>
+<div id="a2" data-art="2"><div class="frm st">10 · N₁₀ + 4 · N₄ + 2 · N₂ = 26</div></div>
+<details class="card spoiler st"><summary>Решение и ответ</summary><p class="st"><b>Выпишем по порядку:</b> N₁₀ = 1, потом 2, 3, и для каждого значения — N₄ по возрастанию и N₂ из уравнения.</p><div class="st"><div class="tw"><table>
+<tr><th>N₁₀</th><th>наклеек на остальных листах</th><th>N₄</th><th>N₂</th><th>годится?</th></tr>
+<tr><td>1</td><td>16</td><td>1</td><td>6</td><td>да</td></tr>
+<tr><td>1</td><td>16</td><td>2</td><td>4</td><td>да</td></tr>
+<tr><td>1</td><td>16</td><td>3</td><td>2</td><td>да</td></tr>
+<tr><td>1</td><td>16</td><td>4</td><td>0</td><td>нет: листов по 2 хотя бы один</td></tr>
+<tr><td>2</td><td>6</td><td>1</td><td>1</td><td>да</td></tr>
+<tr><td>2</td><td>6</td><td>2</td><td>—</td><td>нет: на двух листах по 4 уже 8 наклеек, а осталось 6</td></tr>
+<tr><td>3</td><td>—</td><td>—</td><td>—</td><td>нет: на трёх листах по 10 уже 30 наклеек</td></tr>
+</table></div></div><p class="st"><b>Как устроен список:</b></p><ul class="st"><li>при N₁₀ = 1 на остальных листах 16 наклеек, и годных строк три;</li><li>при N₁₀ = 2 на остальных листах 6 наклеек, и годная строка одна;</li><li>при N₁₀ = 3 группа пустая ⇒ миров два.</li></ul><div class="frm st">Все возможности = возможности с N₁₀ = 1 и возможности с N₁₀ = 2</div><p class="st">Возможностей четыре:</p><div class="st"><div class="tw"><table>
+<tr><th></th><th>N₁₀</th><th>N₄</th><th>N₂</th></tr>
+<tr><td>1</td><td>1</td><td>1</td><td>6</td></tr>
+<tr><td>2</td><td>1</td><td>2</td><td>4</td></tr>
+<tr><td>3</td><td>1</td><td>3</td><td>2</td></tr>
+<tr><td>4</td><td>2</td><td>1</td><td>1</td></tr>
+</table></div></div><p class="st">Это приём «Спрошены все возможности ⇒ миры по неизвестной, у которой меньше всего значений»: у N₁₀ всего два значения, и в каждом мире остаются две неизвестные вместо трёх.</p></details>
+<h4 class="st">Пример 4. Ступеньки лестницы</h4>
+<div class="card task st"><span class="tag">Условие</span><p>Лестница на маяк состоит из трёх пролётов:</p><ul class="st"><li>во всех трёх пролётах вместе 16 ступенек;</li><li>в каждом пролёте не меньше 3 ступенек;</li><li>во всех пролётах разное число ступенек;</li><li>в каком порядке идут пролёты, не важно.</li></ul><p>Сколько ступенек в каждом пролёте? Найди все возможности.</p></div>
+<details class="card spoiler st"><summary>Решение и ответ</summary><p class="st"><b>Выпишем по порядку:</b> порядок пролётов не важен ⇒ числа в строке пишем по возрастанию; наименьшее число 3, потом 4, 5, и для каждого — среднее по возрастанию.</p><div class="st"><div class="tw"><table>
+<tr><th>наименьшее</th><th>среднее</th><th>наибольшее</th><th>годится?</th></tr>
+<tr><td>3</td><td>4</td><td>9</td><td>да</td></tr>
+<tr><td>3</td><td>5</td><td>8</td><td>да</td></tr>
+<tr><td>3</td><td>6</td><td>7</td><td>да</td></tr>
+<tr><td>3</td><td>7</td><td>6</td><td>нет: наибольшее меньше среднего</td></tr>
+<tr><td>4</td><td>5</td><td>7</td><td>да</td></tr>
+<tr><td>4</td><td>6</td><td>6</td><td>нет: числа одинаковые</td></tr>
+<tr><td>5</td><td>6</td><td>5</td><td>нет: наибольшее меньше среднего</td></tr>
+</table></div></div><p class="st"><b>Как устроен список:</b> чем больше наименьшее число, тем короче группа: три годные строки, потом одна, потом ни одной.</p><p class="st"><b>Вопрос: почему группа с наименьшим числом 5 пустая?</b></p><p class="st">Числа разные ⇒ среднее не меньше 6, наибольшее не меньше 7:</p><div class="frm st">5 + 6 + 7 = 18</div><p class="st">18 больше 16 ⇒ наименьшее число не может быть 5, а с числом больше 5 сумма ещё больше.</p><p class="st">Возможностей четыре: 3, 4 и 9; 3, 5 и 8; 3, 6 и 7; 4, 5 и 7 ступенек.</p><p class="st">Это приём «Известна сумма разных чисел ⇒ миры по наименьшему числу»: здесь миров два, с наименьшим числом 3 и с наименьшим числом 4.</p></details>
+<h4 class="st">Пример 5. Плитки шоколада</h4>
+<div class="card task st"><span class="tag">Условие</span><p>На фабрике делают прямоугольные плитки шоколада из одинаковых квадратных долек:</p><ul class="st"><li>в каждой плитке 30 долек;</li><li>плитка может быть любой ширины, даже в одну дольку;</li><li>повёрнутая плитка считается той же самой.</li></ul><p>Сколько долек может быть вдоль каждой стороны плитки? Найди все возможности.</p></div>
+<details class="card spoiler st"><summary>Решение и ответ</summary><p class="st"><b>Выпишем по порядку:</b> <em>«повёрнутая плитка считается той же самой»</em> ⇒ первой пишем меньшую сторону: 1, потом 2, 3 и так далее, а другую сторону находим делением.</p><div class="st"><div class="tw"><table>
+<tr><th>первая сторона</th><th>другая сторона</th><th>годится?</th></tr>
+<tr><td>1</td><td>30</td><td>да</td></tr>
+<tr><td>2</td><td>15</td><td>да</td></tr>
+<tr><td>3</td><td>10</td><td>да</td></tr>
+<tr><td>4</td><td>—</td><td>нет: 30 на 4 не делится</td></tr>
+<tr><td>5</td><td>6</td><td>да</td></tr>
+<tr><td>6</td><td>5</td><td>нет: это снова плитка 5 на 6</td></tr>
+</table></div></div><p class="st"><b>Как устроен список:</b> первая сторона растёт ⇒ другая убывает ⇒ в строке с числом 6 другая сторона уже меньше первой, и дальше будут только те же плитки, повёрнутые на бок.</p><p class="st">Возможностей четыре: 1 на 30, 2 на 15, 3 на 10 и 5 на 6 долек.</p><p class="st">Это приём «Стороны — целые числа, дана площадь ⇒ выпиши все пары сторон»: число долек — это площадь плитки, если сторона дольки равна 1.</p></details>
+<p class="st"><a href="glava-01.html">1. Сложил несколько равных сумм ⇒ их общая сумма делится на их количество →</a></p>
 <div class="pager"></div>
 </main>
 </div>
@@ -334,6 +428,13 @@
       });
     },{threshold:0.05,rootMargin:'0px 0px -4% 0px'});
     document.querySelectorAll('.st').forEach(function(el){io.observe(el);});
+    // анимированная иллюстрация играет, когда видна почти целиком (без этого .fi оставались невидимыми до «ещё раз»)
+    var io3=new IntersectionObserver(function(es){
+      es.forEach(function(e){
+        if(e.isIntersecting){e.target.classList.add('seen');io3.unobserve(e.target);}
+      });
+    },{threshold:0.5});
+    document.querySelectorAll('figure.fx').forEach(function(f){io3.observe(f);});
 
     var arts=[].slice.call(document.querySelectorAll('.art'));
     var secs=[].slice.call(document.querySelectorAll('[data-art]'));
