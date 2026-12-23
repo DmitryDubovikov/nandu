@@ -18,6 +18,8 @@ def inline(s):
     # <small>…</small> — мелкая расшифровка под формулой (какие именно варианты стоят за слагаемыми)
     s = re.sub(r'&lt;small&gt;(.+?)&lt;/small&gt;', r'<small>\1</small>', s)
     s = subs(s)
+    # показатель-буква «2ˣ»: сам значок вдвое мельче степени-цифры, в строке его не разобрать
+    s = s.replace('ˣ', '<span style="font-size:1.5em;line-height:0">ˣ</span>')
     s = re.sub(r'`([^`]+)`', r'<code>\1</code>', s)
     # ссылка [текст](файл.html) — на соседнюю страницу или другой собранный HTML (пакеты этапа Г → образец типа)
     s = re.sub(r'\[([^\]]+)\]\(([^)\s]+\.html(?:#[^)\s]*)?)\)', r'<a href="\2">\1</a>', s)
@@ -840,6 +842,9 @@ def crosslinks(src_path, chapters, names):
     _, _, ochaps, _ = split_chapters(open(other).read())
     onames = page_names(ochaps)
     odir = os.path.basename(other)[:-3]
+    # напарник не собран в HTML (решебники 5–6 класса) — ссылка вела бы в никуда
+    if not os.path.isdir(os.path.join(os.path.dirname(src_path), odir)):
+        return {}
     by_chapter, by_block = {}, {}
     for oc, on in zip(ochaps, onames):
         m = re.match(r'^Глава (\d+)', oc['title'])

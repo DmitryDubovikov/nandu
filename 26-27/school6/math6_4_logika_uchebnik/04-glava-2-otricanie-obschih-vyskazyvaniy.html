@@ -180,6 +180,10 @@
   .cols2>.col>:first-child{margin-top:0}
   details.spoiler{background:var(--bg2);border-left:3px solid var(--muted);padding:12px 18px 14px} details.spoiler summary{cursor:pointer;color:var(--muted);font-weight:600} details.spoiler[open] summary{margin-bottom:8px}
   .card.box{background:var(--bg2);border-left:3px solid var(--muted);padding:14px 18px 16px} .card.box p,.card.box .frm{margin-top:10px} .card.box figure{background:transparent;padding:8px 0 0}
+  .card.priem{background:#10201a;border:1px solid #2f6b4a;border-left:4px solid var(--green);border-radius:12px;padding:14px 20px 18px}
+  .card.priem .tag{color:var(--green)} .card.priem .hook{font-size:clamp(20px,2.1vw,25px);line-height:1.3;font-weight:700;color:var(--green);margin-top:4px}
+  .card.priem p,.card.priem .frm{margin-top:10px} .card.priem .frm{border-left-color:var(--green)} .card.priem figure{background:transparent;padding:8px 0 0}
+  .card.priem.split~p.sec,.card.priem.split~p.sec b{color:var(--green)}
   @media (max-width:700px){.cols2{grid-template-columns:1fr}}
   .num{display:inline-flex;vertical-align:middle}
   ol.num{display:block}
@@ -349,7 +353,7 @@
 <figure><svg viewBox='0 0 400 260' width='400' height='260' font-family='inherit' font-size='15'><rect x='10' y='30' width='380' height='170' rx='10' fill='none' stroke='var(--muted)' stroke-width='1.4'/><line x1='200' y1='30' x2='200' y2='200' stroke='var(--muted)' stroke-width='1.6'/><text x='105' y='54' text-anchor='middle' fill='var(--muted)' font-size='15' font-weight='600'>чётные</text><text x='295' y='54' text-anchor='middle' fill='var(--muted)' font-size='15' font-weight='600'>нечётные</text><ellipse cx='200' cy='125' rx='120' ry='52' fill='#4fd1d9' fill-opacity='0.10' stroke='#4fd1d9' stroke-width='2'/><text x='150' y='102' text-anchor='middle' fill='#4fd1d9' font-size='14' font-weight='600'>простые</text><text x='145' y='141.6' text-anchor='middle' fill='#f2686c' font-size='16' font-weight='700'>2</text><text x='255' y='141.6' text-anchor='middle' fill='#f2686c' font-size='16' font-weight='700'>3</text><text x='105' y='222' text-anchor='middle' fill='var(--ink)' font-size='14'>«все простые нечётные»</text><text x='105' y='242' text-anchor='middle' fill='var(--ink)' font-size='14' font-weight='600'><tspan fill='#f2686c'>ложно: 2</tspan></text><text x='295' y='222' text-anchor='middle' fill='var(--ink)' font-size='14'>«все простые чётные»</text><text x='295' y='242' text-anchor='middle' fill='var(--ink)' font-size='14' font-weight='600'><tspan fill='#f2686c'>ложно: 3</tspan></text></svg><figcaption>Овал «простые» лежит поперёк черты: в нём есть и чётное 2, и нечётное 3. Поэтому «все A — B» и «все A — не B» могут быть ложны вместе — вторая фраза не отрицание первой.</figcaption></figure>
 <div class="card wrong st"><span class="tag">Типичная ошибка 2</span><p>проверить несколько примеров и объявить «все» доказанным. Несколько примеров могут только опровергнуть «все». Подтвердить «все» может лишь проверка всех объектов до последнего или общая причина.</p></div>
 <hr>
-<p class="xlink"><a href="../math6_4_logika_reshebnik/02-blok-2-otricanie-obschih-vyskazyvaniy-glava-2.html">→ Задачи к этой главе: <b>Блок 2 — Отрицание общих высказываний</b></a></p><div class="pager"><a href="03-glava-1-ponyatie-otricaniya.html">← Глава 1. Понятие отрицания</a><a href="05-glava-3-otricanie-vyskazyvaniy-o-suschestvovanii.html">Глава 3. Отрицание высказываний о существовании →</a></div>
+<div class="pager"><a href="03-glava-1-ponyatie-otricaniya.html">← Глава 1. Понятие отрицания</a><a href="05-glava-3-otricanie-vyskazyvaniy-o-suschestvovanii.html">Глава 3. Отрицание высказываний о существовании →</a></div>
 </main>
 </div>
 <script>
