@@ -55,7 +55,7 @@ for X in (A, B):
     X = {**X, **GIV}
     assert sorted(X.values()) == list(range(1, 9)) and all(sum(X[n] for n in ON[k]) == S[k] for k in C)
 norm = lambda s: re.sub(r'\s+', ' ', re.sub(r'[*`>#|]', '', s)).strip()
-src = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'glavy', 'glava_07.md')).read()
+src = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'T4_stranica.md')).read()
 par = [norm(p) for p in re.sub(r'```.*?```', '', src, flags=re.S).split('\n\n') if p[:1] not in '|#-']
 for k in V:
     assert norm(k) == k and sum(p.count(k) for p in par) == 1 and norm(src).count(k) == 1, k

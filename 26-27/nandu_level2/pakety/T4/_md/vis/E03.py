@@ -35,7 +35,7 @@ V['Как устроен список: годится одна тройка: 2, 
 save(V, 'T4_glava_03')
 
 # проверки: ключи и расстояния
-p = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'glavy', 'glava_03.md')
+p = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'T4_stranica.md')
 par = [re.sub(r'\s+', ' ', re.sub(r'[*`>#|]', '', x)).strip() for x in open(p).read().split('\n')]
 for key in V:
     assert sum(key in x for x in par) == 1, key

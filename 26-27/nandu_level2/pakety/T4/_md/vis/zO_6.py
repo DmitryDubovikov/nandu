@@ -24,7 +24,7 @@ for x, y in P:
     assert vb[0] < x - RR and x + RR < vb[0] + vb[2] and vb[1] < y - RR and y + RR < yb
 assert yb + 4 < vb[1] + vb[3]
 norm = lambda s: re.sub(r'\s+', ' ', re.sub(r'[*`>#|]', '', s)).strip()
-src = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'glavy', 'T4-O-6.md')).read()
+src = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'T4-O.md')).read()
 par = [norm(p) for p in re.sub(r'```.*?```', '', src, flags=re.S).split('\n\n') if p[:1] not in '|#-']
 for k in V:
     assert norm(k) == k and sum(p.count(k) for p in par) == 1 and norm(src).count(k) == 1, k

@@ -22,7 +22,7 @@ P = list(PT.values())
 dmin = min(math.dist(p, q) for i, p in enumerate(P) for q in P[:i])
 assert len(P) == 6 and dmin >= 2 * R + 4, dmin
 assert VB[0] + VB[2] >= max(p[0] for p in P) + R + 4 and VB[1] + VB[3] >= R + 22
-md = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'glavy', 'T4-O-7.md')).read()
+md = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'T4-O.md')).read()
 par = [re.sub(r'\s+', ' ', re.sub(r'[*`]', '', b)).strip() for b in re.split(r'\n\s*\n', md)
        if not b.lstrip().startswith(('#', '|', '-', '>', '```', ':::'))]
 for k in V:

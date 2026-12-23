@@ -14,7 +14,7 @@ V = {'Сколькими способами Хулиан может написа
 
 if __name__ == '__main__':
     import re
-    md = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'glavy', 'T4-O-5.md')).read()
+    md = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'T4-O.md')).read()
     pars = [re.sub(r'\s+', ' ', re.sub(r'[*`>#|]', '', p)) for p in md.split('\n\n')
             if not p.startswith(('|', '```', '#'))]
     for k in V:

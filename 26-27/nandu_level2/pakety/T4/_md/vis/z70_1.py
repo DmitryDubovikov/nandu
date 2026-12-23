@@ -62,7 +62,7 @@ for a, b in (('b1', 'b2'), ('l2', 'l1')):       # дуги обмена внут
     for X, Y in zip(q[::2], q[1::2]):
         assert VB[0] < X < VB[0] + VB[2] and VB[1] < Y < VB[1] + VB[3], (a, b, X, Y)
 norm = lambda s: re.sub(r'\s+', ' ', re.sub(r'[*`>#|]', '', s)).strip()
-src = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'glavy', 'T4-70-1.md')).read()
+src = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'T4-70.md')).read()
 par = [norm(p) for p in re.sub(r'```.*?```', '', src, flags=re.S).split('\n\n') if p[:1] not in '|#-']
 for k in V:
     assert norm(k) == k and sum(p.count(k) for p in par) == 1 and norm(src).count(k) == 1, k

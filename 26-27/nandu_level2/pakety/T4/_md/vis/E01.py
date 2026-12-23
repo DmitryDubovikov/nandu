@@ -38,7 +38,7 @@ V['Для мест x, r₁, r₃ остались банки 2, 3, 6.'] = fig(
 V['список устроен так же: x = 2, 3, 6, в каждой группе две строки'] = fig(
     grid(7, 4, 5, [2, 3, 6]), 'Шесть расстановок при l₂ = 7, r₂ = 5.')
 
-md = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'glavy', 'glava_01.md')).read()
+md = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'T4_stranica.md')).read()
 paras = [' '.join(re_p.replace('*', '').replace('`', '').split()) for re_p in md.split('\n\n')
          if not re_p.startswith(('|', '```', '#', '>', '<small>', '- '))]
 for k in V:

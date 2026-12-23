@@ -30,7 +30,7 @@ V['Номера 8, 7, 2, 3 разные'] = one(
 
 if __name__ == '__main__':
     import re
-    md = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'glavy', 'glava_02.md')).read()
+    md = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'T4_stranica.md')).read()
     pars = [re.sub(r'\s+', ' ', re.sub(r'[*`>#|]', '', p)) for p in md.split('\n\n')
             if not p.startswith(('|', '```', '#'))]
     for k in V:

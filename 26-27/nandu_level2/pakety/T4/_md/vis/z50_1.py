@@ -87,7 +87,7 @@ for p in SETS:
         v = vals(q).values()
         assert len(set(v)) == 8 and min(v) >= 4 and max(v) <= 32
 norm = lambda s: re.sub(r'\s+', ' ', re.sub(r'[*`>#|]', '', s)).strip()
-src = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'glavy', 'T4-50-1.md')).read()
+src = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'T4-50.md')).read()
 par = [norm(p) for p in re.sub(r'```.*?```', '', src, flags=re.S).split('\n\n') if p[:1] not in '|#-']
 lists = [norm(p) for p in src.split('\n\n') if p[:2] == '- ']
 for k in V:

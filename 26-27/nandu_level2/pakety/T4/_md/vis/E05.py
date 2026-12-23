@@ -44,7 +44,7 @@ for key, w, b2s in (
 P = list(PT.values())
 assert min(math.dist(p, q) for i, p in enumerate(P) for q in P[:i]) >= 2 * 7 + 4
 norm = lambda s: re.sub(r'\s+', ' ', re.sub(r'[*`>#|]', '', s)).strip()
-src = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'glavy', 'glava_05.md')).read()
+src = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'T4_stranica.md')).read()
 par = [norm(p) for p in re.sub(r'```.*?```', '', src, flags=re.S).split('\n\n') if p[:1] not in '|#-']
 for k in V:
     assert norm(k) == k and sum(p.count(k) for p in par) == 1 and norm(src).count(k) == 1, k

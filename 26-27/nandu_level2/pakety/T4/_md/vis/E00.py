@@ -42,7 +42,7 @@ save(V, 'T4_glava_00')
 
 # проверки: ключи и расстояния
 here = os.path.dirname(os.path.abspath(__file__))
-md = open(os.path.join(here, '../glavy/glava_00.md')).read()
+md = open(os.path.join(here, '../../T4_stranica.md')).read()
 par = [' '.join(p.split()) for p in re.split(r'\n\s*\n', re.sub(r'```.*?```', '', md, flags=re.S))]
 for k in V:
     hit = [p for p in par if k in p]

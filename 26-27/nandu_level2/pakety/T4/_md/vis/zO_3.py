@@ -38,7 +38,7 @@ wmin = min(math.dist(p, q) for p in P for q in wall + mouth)
 print('между центрами', round(dmin, 2), '| от центра до стенки', round(wmin, 2), '| рамка', [round(v, 1) for v in vb])
 assert dmin >= 2 * RR + 4 and wmin >= RR + 1.5
 norm = lambda s: re.sub(r'\s+', ' ', re.sub(r'[*`>#|]', '', s)).strip()
-src = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'glavy', 'T4-O-3.md')).read()
+src = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'T4-O.md')).read()
 par = [norm(p) for p in re.sub(r'```.*?```', '', src, flags=re.S).split('\n\n') if p[:1] not in '|#-']
 for k in V:
     assert norm(k) == k and sum(p.count(k) for p in par) == 1 and norm(src).count(k) == 1, k

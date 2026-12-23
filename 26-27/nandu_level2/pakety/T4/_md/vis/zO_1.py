@@ -17,7 +17,7 @@ V['Сколькими способами Абриль может разложи�
 P = list(PT.values())
 dmin = min(math.dist(p, q) for i, p in enumerate(P) for q in P[:i])
 assert len(P) == 10 and len(ED) == 10 and dmin >= 2 * R + 4, dmin
-md = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'glavy', 'T4-O-1.md')).read()
+md = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'T4-O.md')).read()
 par = [re.sub(r'\s+', ' ', re.sub(r'[*`]', '', b)).strip() for b in re.split(r'\n\s*\n', md)
        if not b.lstrip().startswith(('#', '|', '-', '>', '```', ':::'))]
 for k in V:
