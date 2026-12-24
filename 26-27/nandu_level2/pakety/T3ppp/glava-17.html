@@ -310,6 +310,32 @@
     body{background:#fff;color:#000} .st{opacity:1;transform:none}
     p,li,td,th{color:#000} b{color:#000}
   }
+  /* Необязательный опыт перед решением */
+  details.spoiler.opyt{border-left-color:var(--blue)}
+  details.opyt>summary{color:#8fc5ff}
+  .lab{font:16px/1.5 var(--sans);color:var(--ink);margin:15px auto 0;max-width:830px}
+  .lab .row,.lab .foot{display:flex;align-items:center;justify-content:center;gap:9px;flex-wrap:wrap;margin-top:12px}
+  .lab button,.lab input{accent-color:var(--blue);font:inherit;cursor:pointer}
+  .lab button{border-radius:8px;background:#1a2738;color:var(--ink);border:1px solid #405672;min-width:42px;min-height:39px;padding:6px 12px}
+  .lab button:not(:disabled):hover{border-color:#9fcfff;background:#243a56}
+  .lab button[aria-pressed=true],.lab .blue{background:#183856;border-color:var(--blue);color:#a6d6ff}
+  .lab button:disabled{opacity:.5;cursor:default}
+  .lab :focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+  .lab .row>b{min-width:78px}
+  .lab input[type=range]{width:min(350px,50%)}
+  .lab .foot{border-top:1px solid #304053;padding-top:12px;margin-top:17px;justify-content:space-between}
+  .lab output{flex:1;color:#cddcec;font-size:16px}
+  .lab .ok,.lab .foot .ok{color:var(--green)}
+  .lab .gold,.lab button.gold[aria-pressed=true]{background:#372a15;border-color:var(--gold);color:#ffc367}
+  .lab .reset{color:#c0cfde;background:none;font-size:14px;min-height:34px}
+  .lab .notelet{font-size:14px;color:#b6c6d6;text-align:center;margin-top:8px}
+  .lab .math{text-align:center;margin-top:12px;font:19px/1.55 var(--mono);font-variant-numeric:tabular-nums}
+  .lab .tile{display:inline-grid;place-items:center;border:1px solid #59728a;border-radius:7px;min-width:46px;padding:7px 12px;font:20px var(--mono)}
+  .lab svg{display:block;margin:12px auto 0;width:100%;max-width:570px}
+  .lab svg text{font-family:var(--sans);fill:var(--ink)}
+  @media (prefers-reduced-motion:no-preference){
+    .lab button,.lab rect,.lab g{transition:background-color .16s,transform .32s,opacity .25s,height .32s,width .32s,y .32s,x .32s}
+  }
 </style>
 </head>
 <body>
@@ -324,22 +350,24 @@
   <h1>17. Число умножили, и сказано, сколько стало цифр ⇒ найди границы числа (новый)</h1>
   <p class="sub">Учебник Т3‴</p>
 <p class="st"><a href="index.html">← оглавление учебника</a></p>
-<p class="st">Если в задаче число A умножают и сказано, что цифр стало больше или осталось столько же, сравни произведение с числом 100…0: это наименьшее число, в котором на одну цифру больше, чем в A. Цифр столько же ⇒ произведение меньше 100…0; цифр больше ⇒ произведение не меньше 100…0. Раздели 100…0 на множитель ⇒ получится граница для A.</p>
-<p class="st"><small>Например, у 2A цифр столько же, у 3A больше, A пятизначное ⇒ A меньше 100000 : 2 = 50000 и не меньше 33334 (33333 · 3 = 99999 — ещё пять цифр) ⇒ A начинается с 3 или 4.</small></p>
+<p class="st">Если положительное целое число A умножили на целое число больше 1, найди порог, с которого появляется новая цифра. У двузначных чисел порог равен 100, у трёхзначных он равен 1000.</p>
+<p class="st">Пока произведение меньше порога, длина прежняя. Раздели порог на множитель. Если есть остаток, увеличь частное на 1. Получишь первое A, при котором произведение достигает порога или превышает его.</p>
 <p class="st"><small><b>Боевые задачи (1):</b> нац 2020 I №3</small></p>
 <div class="card task st"><span class="tag">Условие</span><p>После игры на табло игрового автомата загорается счёт A, целое число от 10 до 9999. Автомат даёт приз, если:</p><ul class="st"><li>у числа 2A столько же цифр, сколько у A;</li><li>у числа 3A больше цифр, чем у A;</li><li>сумма цифр числа A равна 9.</li></ul><p>При скольких разных счётах A автомат даёт приз? Объясни, как ты их считал.</p></div>
-<details class="card spoiler st"><summary>Решение и ответ</summary><p class="st"><b>Дано:</b> <em>«целое число от 10 до 9999»</em> ⇒ в A две, три или четыре цифры.</p><div class="card priem split st"><span class="tag">Приём</span><p class="hook">Число умножили, и сказано, сколько стало цифр ⇒ найди границы числа</p><p class="st"><em>«у числа 2A столько же цифр»</em>, <em>«у числа 3A больше цифр»</em> ⇒ у двузначного A число 2A двузначное, а число 3A трёхзначное.</p><p class="st"><b>Выпишем по порядку</b> двузначные A: первая цифра 1, потом 2, 3 и так до 9.</p><div class="st"><div class="tw"><table>
-<tr><th>первая цифра</th><th>A</th><th>2A</th><th>3A</th><th>годится?</th></tr>
+<details class="card spoiler st"><summary>Подсказка</summary><p class="st">Возьми двузначный счёт. Какую границу должно перейти утроенное число? А удвоенное?</p></details>
+<details class="card spoiler st"><summary>Опыт · Поймай границы</summary><p class="st">Сравни 33 и 34, затем 49 и 50. Сначала следи только за длиной записи, потом проверь сумму цифр.</p></details>
+<details class="card spoiler st"><summary>Решение и ответ</summary><p class="st"><b>Дано:</b> <em>«целое число от 10 до 9999»</em> ⇒ в A две, три или четыре цифры.</p><div class="card priem split st"><span class="tag">Приём</span><p class="hook">Число умножили, и сказано, сколько стало цифр ⇒ найди границы числа</p><p class="st"><em>«у числа 2A столько же цифр»</em>, <em>«у числа 3A больше цифр»</em> ⇒ у двузначного A число 2A двузначное, а число 3A трёхзначное.</p><p class="st"><b>Выпишем по порядку</b> двузначные A по первой цифре. Пока проверяем только длины, сумму цифр учтём потом.</p><div class="st"><div class="tw"><table>
+<tr><th>первая цифра</th><th>A</th><th>2A</th><th>3A</th><th>обе длины подходят?</th></tr>
 <tr><td>1</td><td>от 10 до 19</td><td>от 20 до 38</td><td>от 30 до 57</td><td>нет: 3A двузначное</td></tr>
 <tr><td>2</td><td>от 20 до 29</td><td>от 40 до 58</td><td>от 60 до 87</td><td>нет: 3A двузначное</td></tr>
 <tr><td>3</td><td>от 30 до 39</td><td>от 60 до 78</td><td>от 90 до 117</td><td>не все: 3A бывает двузначным</td></tr>
 <tr><td>4</td><td>от 40 до 49</td><td>от 80 до 98</td><td>от 120 до 147</td><td>да</td></tr>
 <tr><td>5, 6, 7, 8, 9</td><td>от 50 до 99</td><td>от 100 до 198</td><td>от 150 до 297</td><td>нет: 2A трёхзначное</td></tr>
-</table></div></div><p class="st"><b>Как устроен список:</b> с первой цифрой 4 годятся все A, а с первой цифрой 3 только большие.</p><p class="st"><b>Вопрос: с какого A число 3A становится трёхзначным?</b></p><p class="st">100 : 3 = 33 (ост. 1) ⇒ 3 · 33 = 99, а 3 · 34 = 102</p><p class="st"><b>Значит:</b> двузначные A идут от 34 до 49.</p><figure class='st'><svg viewBox='-6 -4 122 37' role='img' aria-label='Двузначные A: где 2A двузначное и где 3A трёхзначное' style='max-width:560px'><rect x='28.8' y='0' width='19.2' height='24' fill='#f0a83c' fill-opacity='0.25'/><rect x='0.0' y='3' width='48.0' height='7' rx='1' fill='#5ba8f5' fill-opacity='0.35' stroke='#5ba8f5' stroke-width='0.5'/><text x='14.4' y='7.8' fill='#e8eef6' font-size='3.4' text-anchor='middle'>2A двузначное</text><rect x='28.8' y='13' width='79.2' height='7' rx='1' fill='#5fd38d' fill-opacity='0.35' stroke='#5fd38d' stroke-width='0.5'/><text x='78.0' y='17.8' fill='#e8eef6' font-size='3.4' text-anchor='middle'>3A трёхзначное</text><line x1='0' y1='24' x2='108' y2='24' stroke='#cfdae6' stroke-width='0.5'/><line x1='0.6' y1='23' x2='0.6' y2='25' stroke='#cfdae6' stroke-width='0.5'/><text x='0.6' y='29.4' fill='#93a1b1' font-size='3.8' text-anchor='middle'>10</text><line x1='29.4' y1='23' x2='29.4' y2='25' stroke='#cfdae6' stroke-width='0.5'/><text x='29.4' y='29.4' fill='#f0a83c' font-size='3.8' text-anchor='middle'>34</text><line x1='47.4' y1='23' x2='47.4' y2='25' stroke='#cfdae6' stroke-width='0.5'/><text x='47.4' y='29.4' fill='#f0a83c' font-size='3.8' text-anchor='middle'>49</text><line x1='107.4' y1='23' x2='107.4' y2='25' stroke='#cfdae6' stroke-width='0.5'/><text x='107.4' y='29.4' fill='#93a1b1' font-size='3.8' text-anchor='middle'>99</text></svg><figcaption>Оба условия верны только для A от 34 до 49.</figcaption></figure><p class="st">У трёхзначного A число 2A меньше 1000, а число 3A не меньше 1000:</p><p class="st">1000 : 2 = 500 ⇒ 2 · 499 = 998, а 2 · 500 = 1000</p><p class="st">3 · 333 = 999, а 3 · 334 = 1002</p><p class="st"><b>Значит:</b> трёхзначные A идут от 334 до 499.</p><p class="st">У четырёхзначного A число 2A меньше 10000, а число 3A не меньше 10000:</p><p class="st">2 · 4999 = 9998, а 2 · 5000 = 10000</p><p class="st">3 · 3333 = 9999, а 3 · 3334 = 10002</p><p class="st"><b>Значит:</b> четырёхзначные A идут от 3334 до 4999, и первая цифра любого подходящего A равна 3 или 4.</p><div class="frm st">N = N(A от 34 до 49) + N(A от 334 до 499) + N(A от 3334 до 4999)</div><p class="st">В каждом мире известны границы A ⇒ каждый мир считается гораздо проще, чем задача в целом.</p><p class="st">Цель приёма: разбить одну сложную задачу на несколько простых.</p></div><p class="sec st"><b>1. N(A от 34 до 49).</b></p><p class="st"><b>Дано:</b> <em>«сумма цифр числа A равна 9»</em> ⇒ первая цифра решает вторую.</p><p class="st"><b>Выпишем по порядку:</b> первая цифра 3, потом 4.</p><div class="st"><div class="tw"><table>
+</table></div></div><p class="st"><b>Как устроен список:</b> по длинам с первой цифрой 4 годятся все A, а с первой цифрой 3 надо найти нижнюю границу.</p><p class="st"><b>Вопрос: с какого A число 3A становится трёхзначным?</b></p><p class="st">100 : 3 = 33 (ост. 1) ⇒ 3 · 33 = 99, а 3 · 34 = 102</p><p class="st"><b>Значит:</b> двузначные A идут от 34 до 49.</p><figure class='st'><svg viewBox='-6 -4 122 37' role='img' aria-label='Двузначные A: где 2A двузначное и где 3A трёхзначное' style='max-width:560px'><rect x='28.8' y='0' width='19.2' height='24' fill='#f0a83c' fill-opacity='0.25'/><rect x='0.0' y='3' width='48.0' height='7' rx='1' fill='#5ba8f5' fill-opacity='0.35' stroke='#5ba8f5' stroke-width='0.5'/><text x='14.4' y='7.8' fill='#e8eef6' font-size='3.4' text-anchor='middle'>2A двузначное</text><rect x='28.8' y='13' width='79.2' height='7' rx='1' fill='#5fd38d' fill-opacity='0.35' stroke='#5fd38d' stroke-width='0.5'/><text x='78.0' y='17.8' fill='#e8eef6' font-size='3.4' text-anchor='middle'>3A трёхзначное</text><line x1='0' y1='24' x2='108' y2='24' stroke='#cfdae6' stroke-width='0.5'/><line x1='0.6' y1='23' x2='0.6' y2='25' stroke='#cfdae6' stroke-width='0.5'/><text x='0.6' y='29.4' fill='#93a1b1' font-size='3.8' text-anchor='middle'>10</text><line x1='29.4' y1='23' x2='29.4' y2='25' stroke='#cfdae6' stroke-width='0.5'/><text x='29.4' y='29.4' fill='#f0a83c' font-size='3.8' text-anchor='middle'>34</text><line x1='47.4' y1='23' x2='47.4' y2='25' stroke='#cfdae6' stroke-width='0.5'/><text x='47.4' y='29.4' fill='#f0a83c' font-size='3.8' text-anchor='middle'>49</text><line x1='107.4' y1='23' x2='107.4' y2='25' stroke='#cfdae6' stroke-width='0.5'/><text x='107.4' y='29.4' fill='#93a1b1' font-size='3.8' text-anchor='middle'>99</text></svg><figcaption>Оба условия верны только для A от 34 до 49.</figcaption></figure><p class="st">У трёхзначного A число 2A меньше 1000, а число 3A не меньше 1000:</p><p class="st">1000 : 2 = 500 ⇒ 2 · 499 = 998, а 2 · 500 = 1000</p><p class="st">3 · 333 = 999, а 3 · 334 = 1002</p><p class="st"><b>Значит:</b> трёхзначные A идут от 334 до 499.</p><p class="st">У четырёхзначного A число 2A меньше 10000, а число 3A не меньше 10000:</p><p class="st">2 · 4999 = 9998, а 2 · 5000 = 10000</p><p class="st">3 · 3333 = 9999, а 3 · 3334 = 10002</p><p class="st"><b>Значит:</b> четырёхзначные A идут от 3334 до 4999, и первая цифра любого подходящего A равна 3 или 4.</p><div class="frm st">N = N(A от 34 до 49) + N(A от 334 до 499) + N(A от 3334 до 4999)</div><p class="st">Цель приёма: сузить поиск до трёх промежутков. Внутри них осталось проверить сумму цифр.</p></div><p class="sec st"><b>1. N(A от 34 до 49).</b></p><p class="st"><b>Дано:</b> <em>«сумма цифр числа A равна 9»</em> ⇒ первая цифра решает вторую.</p><p class="st"><b>Выпишем по порядку:</b> первая цифра 3, потом 4.</p><div class="st"><div class="tw"><table>
 <tr><th>первая цифра</th><th>вторая цифра</th><th>A</th><th>годится?</th></tr>
 <tr><td>3</td><td>9 − 3 = 6</td><td>36</td><td>да: 36 не меньше 34</td></tr>
 <tr><td>4</td><td>9 − 4 = 5</td><td>45</td><td>да</td></tr>
-</table></div></div><div class="frm st">N(A от 34 до 49) = 2</div><p class="sec st"><b>2. N(A от 334 до 499).</b></p><p class="st">С первой цифрой 4 годятся все числа от 400 до 499, а с первой цифрой 3 только числа от 334 до 399 ⇒ первая цифра задаёт миры.</p><div class="frm st">N(A от 334 до 499) = N(от 334 до 399) + N(от 400 до 499)</div><p class="subsec st"><b>2.1. N(от 334 до 399).</b></p><p class="st">Первая цифра 3 ⇒ на вторую и третью цифры остаётся сумма 9 − 3 = 6.</p><p class="st"><b>Выпишем по порядку:</b> вторая цифра 0, потом 1, 2 и так до 6.</p><div class="st"><div class="tw"><table>
+</table></div></div><div class="frm st">N(A от 34 до 49) = 2</div><p class="sec st"><b>2. N(A от 334 до 499).</b></p><p class="st">По первой цифре отрезок делится на две части — от 334 до 399 и от 400 до 499.</p><div class="frm st">N(A от 334 до 499) = N(от 334 до 399) + N(от 400 до 499)</div><p class="subsec st"><b>2.1. N(от 334 до 399).</b></p><p class="st">Первая цифра 3 ⇒ на вторую и третью цифры остаётся сумма 9 − 3 = 6.</p><p class="st"><b>Выпишем по порядку:</b> вторая цифра 0, потом 1, 2 и так до 6.</p><div class="st"><div class="tw"><table>
 <tr><th>вторая цифра</th><th>A</th><th>не меньше 334?</th><th>строк</th></tr>
 <tr><td>0, 1, 2, 3</td><td>306, 315, 324, 333</td><td>нет</td><td>0</td></tr>
 <tr><td>4, 5, 6</td><td>342, 351, 360</td><td>да</td><td>3</td></tr>
@@ -424,6 +452,101 @@
     root.classList.remove('anim');       // JS сломался — текст всё равно виден
     console.error(err);
   }
+})();
+</script>
+<script>
+(function () {
+'use strict';
+// Все опыты работают локально и не зависят от порядка других подсказок.
+const tab = Array.from(document.querySelectorAll('details > summary'))
+  .find(el => el.textContent.startsWith('Опыт · '));
+const panel = tab.parentElement;
+panel.classList.add('opyt');
+const lab = document.createElement('div');
+lab.className = 'lab';
+panel.append(lab);
+
+function setup(markup, reset) {
+  lab.innerHTML = markup + '<div class="foot"><output aria-live="polite" aria-atomic="true"></output>' +
+    '<button type="button" class="reset">Сначала</button></div>';
+  lab.querySelector('.reset').onclick = reset;
+  reset();
+}
+const get = selector => lab.querySelector(selector);
+const all = selector => Array.from(lab.querySelectorAll(selector));
+function say(message, correct = false) {
+  const out = get('output');
+  out.textContent = message;
+  out.classList.toggle('ok', correct);
+}
+function buttons(values, label, click) {
+  const row = document.createElement('div');
+  row.className = 'row';
+  row.setAttribute('role', 'group');
+  row.setAttribute('aria-label', label);
+  values.forEach((value, i) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.textContent = value;
+    b.onclick = () => click(i, b);
+    row.append(b);
+  });
+  return row;
+}
+function slider(label, min, max, update) {
+  const wrap = document.createElement('div');
+  wrap.className = 'row';
+  wrap.innerHTML = '<b></b><button type="button" aria-label="Уменьшить">−</button>' +
+    '<input type="range"><button type="button" aria-label="Увеличить">+</button>';
+  const bar = wrap.querySelector('input');
+  bar.setAttribute('aria-label', label);
+  bar.min = min;
+  bar.max = max;
+  function set(n) {
+    bar.value = n;
+    const value = bar.valueAsNumber;
+    wrap.querySelector('b').textContent = label + ' = ' + value;
+    wrap.querySelector('button').disabled = value === min;
+    wrap.lastChild.disabled = value === max;
+    update(value);
+  }
+  bar.oninput = () => set(bar.value);
+  wrap.querySelector('button').onclick = () => set(bar.valueAsNumber - 1);
+  wrap.lastChild.onclick = () => set(bar.valueAsNumber + 1);
+  lab.prepend(wrap);
+  return set;
+}
+function mark(b, active) {
+  b.setAttribute('aria-pressed', String(active));
+}
+
+let change;
+setup(`<svg viewBox="0 0 570 150" role="img" aria-label="Синий отрезок для двузначного удвоенного числа, зелёный для трёхзначного утроенного">
+  <rect x="167.53" y="15" width="85.95" height="95" fill="#f0a83c" opacity=".14"/>
+  <rect x="30" y="24" width="223.48" height="30" rx="5" fill="#204265" stroke="#5ba8f5"/>
+  <rect x="167.53" y="65" width="372.47" height="30" rx="5" fill="#1a4735" stroke="#5fd38d"/>
+  <text x="65" y="45">2A двузначное</text><text x="270" y="86">3A трёхзначное</text>
+  <path d="M30 113H540" stroke="#b6c6d6"/>
+  <g text-anchor="middle"><text x="30" y="137">10</text><text x="167.53" y="137">34</text>
+    <text x="253.48" y="137">49</text><text x="540" y="137">99</text></g>
+  <g class="pointer"><path d="M0 6V22M0 56V63M0 97V115" stroke="#ffc367" stroke-width="2"/><circle cy="113" r="5" fill="#ffc367"/></g>
+</svg><div class="math"></div><div class="jumps"></div>`,()=>{
+  if(!change){
+    change=slider('Число A',10,99,draw);
+    const values=[33,34,49,50];
+    get('.jumps').append(buttons(values,'Пограничные значения',i=>change(values[i])));
+  }
+  change(33);
+});
+function draw(n){
+  get('.pointer').style.transform='translateX('+(30+510*(n-10)/89)+'px)';
+  const sum=Math.floor(n/10)+n%10;
+  get('.math').textContent='2A = '+(2*n)+'    ·    3A = '+(3*n)+'    ·    сумма цифр A = '+sum;
+  const ok=3*n>=100&&2*n<100;
+  say(!ok ? (3*n<100?'У 3A пока две цифры.':'У 2A уже три цифры.') :
+    sum===9?'Подходят и длины, и сумма цифр. Приз!':'Обе длины подходят. Для приза нужна ещё сумма цифр 9.',ok&&sum===9);
+}
+
 })();
 </script>
 </body>

@@ -310,6 +310,32 @@
     body{background:#fff;color:#000} .st{opacity:1;transform:none}
     p,li,td,th{color:#000} b{color:#000}
   }
+  /* Необязательный опыт перед решением */
+  details.spoiler.opyt{border-left-color:var(--blue)}
+  details.opyt>summary{color:#8fc5ff}
+  .lab{font:16px/1.5 var(--sans);color:var(--ink);margin:15px auto 0;max-width:830px}
+  .lab .row,.lab .foot{display:flex;align-items:center;justify-content:center;gap:9px;flex-wrap:wrap;margin-top:12px}
+  .lab button,.lab input{accent-color:var(--blue);font:inherit;cursor:pointer}
+  .lab button{border-radius:8px;background:#1a2738;color:var(--ink);border:1px solid #405672;min-width:42px;min-height:39px;padding:6px 12px}
+  .lab button:not(:disabled):hover{border-color:#9fcfff;background:#243a56}
+  .lab button[aria-pressed=true],.lab .blue{background:#183856;border-color:var(--blue);color:#a6d6ff}
+  .lab button:disabled{opacity:.5;cursor:default}
+  .lab :focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+  .lab .row>b{min-width:78px}
+  .lab input[type=range]{width:min(350px,50%)}
+  .lab .foot{border-top:1px solid #304053;padding-top:12px;margin-top:17px;justify-content:space-between}
+  .lab output{flex:1;color:#cddcec;font-size:16px}
+  .lab .ok,.lab .foot .ok{color:var(--green)}
+  .lab .gold,.lab button.gold[aria-pressed=true]{background:#372a15;border-color:var(--gold);color:#ffc367}
+  .lab .reset{color:#c0cfde;background:none;font-size:14px;min-height:34px}
+  .lab .notelet{font-size:14px;color:#b6c6d6;text-align:center;margin-top:8px}
+  .lab .math{text-align:center;margin-top:12px;font:19px/1.55 var(--mono);font-variant-numeric:tabular-nums}
+  .lab .tile{display:inline-grid;place-items:center;border:1px solid #59728a;border-radius:7px;min-width:46px;padding:7px 12px;font:20px var(--mono)}
+  .lab svg{display:block;margin:12px auto 0;width:100%;max-width:570px}
+  .lab svg text{font-family:var(--sans);fill:var(--ink)}
+  @media (prefers-reduced-motion:no-preference){
+    .lab button,.lab rect,.lab g{transition:background-color .16s,transform .32s,opacity .25s,height .32s,width .32s,y .32s,x .32s}
+  }
 </style>
 </head>
 <body>
@@ -324,11 +350,13 @@
   <h1>18. Одна сумма целиком входит в другую ⇒ вычти её из большей (новый)</h1>
   <p class="sub">Учебник Т3‴</p>
 <p class="st"><a href="index.html">← оглавление учебника</a></p>
-<p class="st">Если в задаче известны две суммы и все слагаемые меньшей суммы стоят и в большей, вычти меньшую сумму из большей: общие слагаемые уходят, остаётся короткая сумма. В короткой сумме два числа ⇒ первое решает второе и задаёт мир. Числа идут по возрастанию ⇒ последнее число суммы больше числа, которое стоит прямо перед ним по возрастанию ⇒ получается граница для остальных чисел той же суммы.</p>
+<p class="st">Когда слагаемые одной суммы входят в другую, вычти первую сумму из второй. Узнаешь сумму оставшихся чисел.</p>
+<p class="st">Если осталось два слагаемых, выбери одно, а второе найди вычитанием. Проверь их место среди остальных чисел.</p>
 <p class="st"><small><b>Боевые задачи (1):</b> рег 2015 №3</small></p>
 <div class="card task st"><span class="tag">Условие</span><p>Катя ставит в ряд четыре матрёшки:</p><ul class="st"><li>рост каждой матрёшки выражается целым числом сантиметров;</li><li>каждая следующая матрёшка выше предыдущей;</li><li>рост второй и четвёртой матрёшек вместе равен 17 см;</li><li>рост всех четырёх матрёшек вместе равен 29 см.</li></ul><p>Сколько существует таких наборов из четырёх матрёшек? Объясни, как ты их считал.</p></div>
+<details class="card spoiler st"><summary>Опыт · Какая пара останется?</summary><p class="st">Из суммы ростов четырёх матрёшек убери рост второй и четвёртой. Какая сумма станет известна?</p></details>
 <details class="card spoiler st"><summary>Решение и ответ</summary><p class="st"><b>Способ</b> — рост четырёх матрёшек слева направо:</p><p class="st">x₁ &lt; x₂ &lt; x₃ &lt; x₄</p><div class="card priem split st"><span class="tag">Приём</span><p class="hook">Одна сумма целиком входит в другую ⇒ вычти её из большей</p><p class="st"><em>«рост второй и четвёртой матрёшек вместе равен 17 см»</em> (1) и <em>«рост всех четырёх матрёшек вместе равен 29 см»</em> (2) ⇒</p><pre class="sys st">x₂ + x₄ = 17                    (1)
-x₁ + x₂ + x₃ + x₄ = 29          (2)</pre><p class="st">x₂ и x₄ стоят в обеих суммах ⇒ при вычитании они уходят:</p><pre class="sys st"><span class="pen2">(2) − (1)</span>:  x₁ + x₃ = 29 − 17 = 12</pre><p class="st"><b>Вопрос: при каких x₁ есть подходящее x₃?</b></p><p class="st">Между x₁ и x₃ стоит x₂ ⇒ x₃ больше x₁ хотя бы на 2.</p><figure class='st'><svg viewBox='0 8 112 83' role='img' aria-label='Четыре матрёшки по росту' style='max-width:400px'><ellipse cx='14' cy='55.97688' rx='4.8' ry='4.0' fill='#5fd38d' fill-opacity='0.25' stroke='#5fd38d' stroke-width='0.6'/><circle cx='14' cy='50.2' r='3.4' fill='#5fd38d' fill-opacity='0.25' stroke='#5fd38d' stroke-width='0.6'/><text x='14' y='68' fill='#5fd38d' font-size='6' text-anchor='middle' font-weight='700'>x₁</text><ellipse cx='41' cy='50.87376' rx='7.5' ry='9.1' fill='#5ba8f5' fill-opacity='0.25' stroke='#5ba8f5' stroke-width='0.6'/><circle cx='41' cy='39.0' r='5.4' fill='#5ba8f5' fill-opacity='0.25' stroke='#5ba8f5' stroke-width='0.6'/><text x='41' y='68' fill='#5ba8f5' font-size='6' text-anchor='middle' font-weight='700'>x₂</text><ellipse cx='68' cy='45.77064' rx='10.3' ry='14.2' fill='#5fd38d' fill-opacity='0.25' stroke='#5fd38d' stroke-width='0.6'/><circle cx='68' cy='27.8' r='7.4' fill='#5fd38d' fill-opacity='0.25' stroke='#5fd38d' stroke-width='0.6'/><text x='68' y='68' fill='#5fd38d' font-size='6' text-anchor='middle' font-weight='700'>x₃</text><ellipse cx='95' cy='42.36856' rx='12.2' ry='17.6' fill='#5ba8f5' fill-opacity='0.25' stroke='#5ba8f5' stroke-width='0.6'/><circle cx='95' cy='20.4' r='8.8' fill='#5ba8f5' fill-opacity='0.25' stroke='#5ba8f5' stroke-width='0.6'/><text x='95' y='68' fill='#5ba8f5' font-size='6' text-anchor='middle' font-weight='700'>x₄</text><text x='55' y='79' fill='#5ba8f5' font-size='5.5' text-anchor='middle'>x₂ + x₄ = 17</text><text x='55' y='88' fill='#5fd38d' font-size='5.5' text-anchor='middle'>x₁ + x₃ = 12</text></svg><figcaption>Две пары матрёшек.</figcaption></figure><p class="st"><b>Выпишем по порядку:</b> x₁ = 1, потом 2, 3, 4, 5, 6, и для каждого x₃ = 12 − x₁.</p><div class="st"><div class="tw"><table>
+x₁ + x₂ + x₃ + x₄ = 29          (2)</pre><p class="st">x₂ и x₄ стоят в обеих суммах ⇒ при вычитании они уходят:</p><pre class="sys st"><span class="pen2">(2) − (1)</span>:  x₁ + x₃ = 29 − 17 = 12</pre><p class="st"><b>Вопрос: какие x₁ и x₃ оставляют место для второй матрёшки?</b></p><p class="st">Между x₁ и x₃ стоит x₂ ⇒ x₃ больше x₁ хотя бы на 2.</p><figure class='st'><svg viewBox='0 8 112 83' role='img' aria-label='Четыре матрёшки по росту' style='max-width:400px'><ellipse cx='14' cy='55.97688' rx='4.8' ry='4.0' fill='#5fd38d' fill-opacity='0.25' stroke='#5fd38d' stroke-width='0.6'/><circle cx='14' cy='50.2' r='3.4' fill='#5fd38d' fill-opacity='0.25' stroke='#5fd38d' stroke-width='0.6'/><text x='14' y='68' fill='#5fd38d' font-size='6' text-anchor='middle' font-weight='700'>x₁</text><ellipse cx='41' cy='50.87376' rx='7.5' ry='9.1' fill='#5ba8f5' fill-opacity='0.25' stroke='#5ba8f5' stroke-width='0.6'/><circle cx='41' cy='39.0' r='5.4' fill='#5ba8f5' fill-opacity='0.25' stroke='#5ba8f5' stroke-width='0.6'/><text x='41' y='68' fill='#5ba8f5' font-size='6' text-anchor='middle' font-weight='700'>x₂</text><ellipse cx='68' cy='45.77064' rx='10.3' ry='14.2' fill='#5fd38d' fill-opacity='0.25' stroke='#5fd38d' stroke-width='0.6'/><circle cx='68' cy='27.8' r='7.4' fill='#5fd38d' fill-opacity='0.25' stroke='#5fd38d' stroke-width='0.6'/><text x='68' y='68' fill='#5fd38d' font-size='6' text-anchor='middle' font-weight='700'>x₃</text><ellipse cx='95' cy='42.36856' rx='12.2' ry='17.6' fill='#5ba8f5' fill-opacity='0.25' stroke='#5ba8f5' stroke-width='0.6'/><circle cx='95' cy='20.4' r='8.8' fill='#5ba8f5' fill-opacity='0.25' stroke='#5ba8f5' stroke-width='0.6'/><text x='95' y='68' fill='#5ba8f5' font-size='6' text-anchor='middle' font-weight='700'>x₄</text><text x='55' y='79' fill='#5ba8f5' font-size='5.5' text-anchor='middle'>x₂ + x₄ = 17</text><text x='55' y='88' fill='#5fd38d' font-size='5.5' text-anchor='middle'>x₁ + x₃ = 12</text></svg><figcaption>Две пары матрёшек.</figcaption></figure><p class="st"><b>Выпишем по порядку:</b> x₁ = 1, потом 2, 3, 4, 5, 6, и для каждого x₃ = 12 − x₁.</p><div class="st"><div class="tw"><table>
 <tr><th>x₁</th><th>x₃</th><th>x₃ больше x₁ хотя бы на 2?</th></tr>
 <tr><td>1</td><td>11</td><td>да</td></tr>
 <tr><td>2</td><td>10</td><td>да</td></tr>
@@ -336,7 +364,7 @@ x₁ + x₂ + x₃ + x₄ = 29          (2)</pre><p class="st">x₂ и x₄ ст
 <tr><td>4</td><td>8</td><td>да</td></tr>
 <tr><td>5</td><td>7</td><td>да</td></tr>
 <tr><td>6</td><td>6</td><td>нет</td></tr>
-</table></div></div><p class="st"><b>Как устроен список:</b> x₁ растёт, x₃ уменьшается ⇒ после x₁ = 6 подходящих строк тоже нет, миров пять.</p><div class="frm st">N = N(1, 11) + N(2, 10) + N(3, 9) + N(4, 8) + N(5, 7)</div><p class="st"><small>в скобках (x₁, x₃)</small></p><p class="st">В каждом мире известны x₁ и x₃ ⇒ каждый мир считается гораздо проще, чем задача в целом.</p><p class="st">Цель приёма: разбить одну сложную задачу на несколько простых.</p></div><p class="sec st"><b>1. N(1, 11).</b></p><p class="st">x₂ стоит между x₁ = 1 и x₃ = 11 ⇒ x₂ от 2 до 10.</p><p class="st">Из (1) каждое x₂ даёт ровно одно x₄ = 17 − x₂, а x₄ должно быть больше x₃ = 11.</p><p class="st"><b>Выпишем по порядку:</b> x₂ = 2, потом 3, 4, …, 10.</p><div class="st"><div class="tw"><table>
+</table></div></div><p class="st"><b>Как устроен список:</b> x₁ растёт, x₃ уменьшается ⇒ после x₁ = 6 подходящих строк тоже нет, миров пять.</p><div class="frm st">N = N(1, 11) + N(2, 10) + N(3, 9) + N(4, 8) + N(5, 7)</div><p class="st"><small>в скобках (x₁, x₃)</small></p><p class="st">Цель приёма: узнать рост первой и третьей матрёшек в каждом мире. Тогда рост второй можно ограничить с обеих сторон.</p></div><p class="sec st"><b>1. N(1, 11).</b></p><p class="st">x₂ стоит между x₁ = 1 и x₃ = 11 ⇒ x₂ от 2 до 10.</p><p class="st">Из (1) каждое x₂ даёт ровно одно x₄ = 17 − x₂, а x₄ должно быть больше x₃ = 11.</p><p class="st"><b>Выпишем по порядку:</b> x₂ = 2, потом 3, 4, …, 10.</p><div class="st"><div class="tw"><table>
 <tr><th>x₂</th><th>x₄</th><th>x₄ больше 11?</th></tr>
 <tr><td>2</td><td>15</td><td>да</td></tr>
 <tr><td>3</td><td>14</td><td>да</td></tr>
@@ -412,6 +440,112 @@ x₁ + x₂ + x₃ + x₄ = 29          (2)</pre><p class="st">x₂ и x₄ ст
     root.classList.remove('anim');       // JS сломался — текст всё равно виден
     console.error(err);
   }
+})();
+</script>
+<script>
+(function () {
+'use strict';
+// Все опыты работают локально и не зависят от порядка других подсказок.
+const tab = Array.from(document.querySelectorAll('details > summary'))
+  .find(el => el.textContent.startsWith('Опыт · '));
+const panel = tab.parentElement;
+panel.classList.add('opyt');
+const lab = document.createElement('div');
+lab.className = 'lab';
+panel.append(lab);
+
+function setup(markup, reset) {
+  lab.innerHTML = markup + '<div class="foot"><output aria-live="polite" aria-atomic="true"></output>' +
+    '<button type="button" class="reset">Сначала</button></div>';
+  lab.querySelector('.reset').onclick = reset;
+  reset();
+}
+const get = selector => lab.querySelector(selector);
+const all = selector => Array.from(lab.querySelectorAll(selector));
+function say(message, correct = false) {
+  const out = get('output');
+  out.textContent = message;
+  out.classList.toggle('ok', correct);
+}
+function buttons(values, label, click) {
+  const row = document.createElement('div');
+  row.className = 'row';
+  row.setAttribute('role', 'group');
+  row.setAttribute('aria-label', label);
+  values.forEach((value, i) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.textContent = value;
+    b.onclick = () => click(i, b);
+    row.append(b);
+  });
+  return row;
+}
+function slider(label, min, max, update) {
+  const wrap = document.createElement('div');
+  wrap.className = 'row';
+  wrap.innerHTML = '<b></b><button type="button" aria-label="Уменьшить">−</button>' +
+    '<input type="range"><button type="button" aria-label="Увеличить">+</button>';
+  const bar = wrap.querySelector('input');
+  bar.setAttribute('aria-label', label);
+  bar.min = min;
+  bar.max = max;
+  function set(n) {
+    bar.value = n;
+    const value = bar.valueAsNumber;
+    wrap.querySelector('b').textContent = label + ' = ' + value;
+    wrap.querySelector('button').disabled = value === min;
+    wrap.lastChild.disabled = value === max;
+    update(value);
+  }
+  bar.oninput = () => set(bar.value);
+  wrap.querySelector('button').onclick = () => set(bar.valueAsNumber - 1);
+  wrap.lastChild.onclick = () => set(bar.valueAsNumber + 1);
+  lab.prepend(wrap);
+  return set;
+}
+function mark(b, active) {
+  b.setAttribute('aria-pressed', String(active));
+}
+
+let hidden;
+function draw(){
+  all('.row button').forEach((b,i)=>{
+    mark(b,hidden.has(i));
+    b.style.opacity=hidden.has(i) ? '0.3':'1';
+    b.style.textDecoration=hidden.has(i) ? 'line-through':'none';
+  });
+  const ok=hidden.has(1)&&hidden.has(3);
+  get('.math').textContent=ok?'x₁ + x₃ = 29 − 17 = 12':'x₁ + x₂ + x₃ + x₄ = 29';
+  say(ok?'Общие слагаемые ушли. Рост первой и третьей вместе равен 12 см.':
+    hidden.size===2?'Для этой пары сумма не дана. Верни лишнюю матрёшку нажатием.':
+    'Нажми на две матрёшки, рост которых вместе равен 17 см.',ok);
+}
+function reset(){hidden=new Set();draw();}
+setup('<div class="math"></div>',reset);
+const group=buttons(['x₁','x₂','x₃','x₄'],'Матрёшки слева направо',i=>{
+  if(hidden.has(i))hidden.delete(i);
+  else if(hidden.size<2)hidden.add(i);
+  else {say('Сначала верни одну из двух убранных матрёшек.');return;}
+  draw();
+});
+Array.from(group.children).forEach((b,i)=>{
+  const color=i%2?'#73bafa':'#65d79c';
+  b.style.cssText='border:0;background:transparent;color:'+color+';font:20px var(--mono);padding:0 8px';
+  b.insertAdjacentHTML('afterbegin',`<svg viewBox="0 0 80 125" style="width:${52+i*15}px;margin:0 auto 6px" aria-hidden="true">
+    <g stroke="currentColor" stroke-width="2" fill="currentColor" fill-opacity=".18">
+    <path d="M22 43A25 25 0 1 1 58 43C91 86 78 122 58 122H22C2 122 -11 86 22 43Z"/>
+    <path d="M17 52L40 68L63 52M12 104Q39 116 68 104" fill="none"/>
+    <circle cx="40" cy="28" r="16" fill="#152030" fill-opacity="1"/>
+    <circle cx="34" cy="26" r="1"/><circle cx="46" cy="26" r="1"/>
+    <path d="M35 33Q40 38 45 33" fill="none"/>
+    <path d="M40 77L50 87L40 97L30 87Z"/></g>
+  </svg>`);
+});
+group.style.alignItems='end';
+lab.prepend(group);
+draw();
+
 })();
 </script>
 </body>

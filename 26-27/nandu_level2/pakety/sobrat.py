@@ -106,10 +106,10 @@ def title_and_rest(t, fallback):
 def hide_solutions(t, lv):
     """Наборы: условие видно, решение и ответ — под свёрнутым блоком (решение родителя 4.11.2026).
 
-    Раздел задачи «## <номер> — <сюжет>»: всё от первого «### …» (у опознания — от «**Выпиши по порядку:**» или «**Приём:**») до конца
+    Раздел задачи «## <номер> — <сюжет>»: всё от первого «### …» (у опознания — от «**Дано:**», «**Выпиши по порядку:**» или «**Приём:**») до конца
     раздела уходит в <details>, который md2html рисует свёрнутым.
     """
-    start = r'^\*\*(?:Выпиши(?: по порядку)?|Приём):\*\*' if lv == 'O' else r'^### '
+    start = r'^\*\*(?:Выпиши(?: по порядку)?|Приём|Дано):\*\*' if lv == 'O' else r'^### '
     summary = 'Решение и ответ' if lv != 'O' else 'Список, приём и формула' if '**Выпиши' in t else 'Приём и формула'
     parts = re.split(r'(?m)^(?=## )', t)
     out = []
@@ -126,7 +126,7 @@ def hide_chapter_solutions(body):
     """Главы учебника: условие видно, решение примера — под свёрнутым «Решение и ответ» (решение родителя 16.11.2026).
 
     Решение начинается с первой строки после «**Условие.**», которая открывается «**» или «:::» (Способ, Выпишем,
-    Дано, рамка приёма), и идёт до следующего заголовка / «**Условие.**» или до конца главы.
+    Дано, рамка приёма), и идёт до следующего примера, вопроса ★ или конца главы.
     """
     lines = body.split('\n')
     out, i, n = [], 0, len(lines)
@@ -136,11 +136,19 @@ def hide_chapter_solutions(body):
             i += 1; continue
         j = i + 1
         while j < n and not (lines[j].startswith('**') or lines[j].startswith(':::') or lines[j].startswith('#')):
+            if lines[j].startswith('<details'):
+                end = lines.index('</details>', j + 1) + 1
+                out.extend(lines[j:end])
+                j = end
+                continue
             out.append(lines[j]); j += 1
         if j >= n or lines[j].startswith('#') or lines[j].startswith('**Условие.**'):
             print(f'  ⚠ у условия «{lines[i][13:60]}» не найдено решение'); i = j; continue
         k = j
-        while k < n and not (lines[k].startswith('#') or lines[k].startswith('**Условие.**')):
+        # Подзаголовки «а) …», «б) …» относятся к одному решению.
+        while k < n and not lines[k].startswith(('**Условие.**', '**★**')):
+            if lines[k].startswith('#') and not re.match(r'^#+ [а-яё]\) ', lines[k]):
+                break
             k += 1
         sol = '\n'.join(lines[j:k]).rstrip()
         out += ['<details>', '<summary>Решение и ответ</summary>', '', sol, '', '</details>', '']
@@ -197,6 +205,23 @@ for lv, name in LEVELS.items():
         title, rest = title_and_rest(src[lv], f'{kod_ru} · {name}')
         pages[f'{kod}-{lv}.html'] = (title, f'[← учебник {kod_ru}](index.html)\n\n' + hide_solutions(rest, lv))
 
+
+def with_experiment(html, tag):
+    """Один необязательный опыт на страницу. Страница работает и без сервера."""
+    directory = os.path.join(M, 'opyty')
+    script = os.path.join(directory, tag + '.js')
+    count = html.count('<summary>Опыт · ')
+    if not count and not os.path.isfile(script):
+        return html
+    if count != 1:
+        raise ValueError(f'{tag}: нужен один блок опыта в исходнике')
+    css = open(os.path.join(directory, 'opyty.css')).read()
+    common = open(os.path.join(directory, 'common.js')).read()
+    js = '(function () {\n' + common + '\n' + open(script).read() + '\n})();'
+    html = html.replace('</style>', css + '</style>', 1)
+    return html.replace('</body>', '<script>\n' + js + '\n</script>\n</body>')
+
+
 for stale in glob.glob(os.path.join(P, '*.html')):
     os.remove(stale)
 vis_all = {}
@@ -237,6 +262,7 @@ for out, (title, rest) in pages.items():
         if len(made) != 1:
             print(f'  ⚠ {out}: md2html дал {len(made)} страниц вместо одной')
         html = open(os.path.join(tmp, made[0])).read()
+        html = with_experiment(html, tag)
         open(os.path.join(P, out), 'w').write(html)
         c = subprocess.run([sys.executable, TOOL, '--check', md, os.path.join(P, out)],
                            capture_output=True, text=True)

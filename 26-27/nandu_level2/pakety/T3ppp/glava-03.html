@@ -310,6 +310,32 @@
     body{background:#fff;color:#000} .st{opacity:1;transform:none}
     p,li,td,th{color:#000} b{color:#000}
   }
+  /* Необязательный опыт перед решением */
+  details.spoiler.opyt{border-left-color:var(--blue)}
+  details.opyt>summary{color:#8fc5ff}
+  .lab{font:16px/1.5 var(--sans);color:var(--ink);margin:15px auto 0;max-width:830px}
+  .lab .row,.lab .foot{display:flex;align-items:center;justify-content:center;gap:9px;flex-wrap:wrap;margin-top:12px}
+  .lab button,.lab input{accent-color:var(--blue);font:inherit;cursor:pointer}
+  .lab button{border-radius:8px;background:#1a2738;color:var(--ink);border:1px solid #405672;min-width:42px;min-height:39px;padding:6px 12px}
+  .lab button:not(:disabled):hover{border-color:#9fcfff;background:#243a56}
+  .lab button[aria-pressed=true],.lab .blue{background:#183856;border-color:var(--blue);color:#a6d6ff}
+  .lab button:disabled{opacity:.5;cursor:default}
+  .lab :focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+  .lab .row>b{min-width:78px}
+  .lab input[type=range]{width:min(350px,50%)}
+  .lab .foot{border-top:1px solid #304053;padding-top:12px;margin-top:17px;justify-content:space-between}
+  .lab output{flex:1;color:#cddcec;font-size:16px}
+  .lab .ok,.lab .foot .ok{color:var(--green)}
+  .lab .gold,.lab button.gold[aria-pressed=true]{background:#372a15;border-color:var(--gold);color:#ffc367}
+  .lab .reset{color:#c0cfde;background:none;font-size:14px;min-height:34px}
+  .lab .notelet{font-size:14px;color:#b6c6d6;text-align:center;margin-top:8px}
+  .lab .math{text-align:center;margin-top:12px;font:19px/1.55 var(--mono);font-variant-numeric:tabular-nums}
+  .lab .tile{display:inline-grid;place-items:center;border:1px solid #59728a;border-radius:7px;min-width:46px;padding:7px 12px;font:20px var(--mono)}
+  .lab svg{display:block;margin:12px auto 0;width:100%;max-width:570px}
+  .lab svg text{font-family:var(--sans);fill:var(--ink)}
+  @media (prefers-reduced-motion:no-preference){
+    .lab button,.lab rect,.lab g{transition:background-color .16s,transform .32s,opacity .25s,height .32s,width .32s,y .32s,x .32s}
+  }
 </style>
 </head>
 <body>
@@ -324,9 +350,11 @@
   <h1>3. Известна сумма разных чисел ⇒ миры по наименьшему числу (новый)</h1>
   <p class="sub">Учебник Т3‴</p>
 <p class="st"><a href="index.html">← оглавление учебника</a></p>
-<p class="st">Если в задаче известна сумма нескольких разных целых чисел, запиши их по возрастанию и найди, каким может быть наименьшее число x: сумма не меньше x + (x + 1) + (x + 2) + … Каждое подходящее наименьшее число задаёт свой мир, а в нём так же ограничь второе число. Когда осталось два числа, меньшее из них решает большее; если есть наибольшее разрешённое число, оно даёт меньшему числу границу снизу.</p>
+<p class="st">Запиши разные целые числа по возрастанию. Если первое равно x, то второе не меньше x + 1, третье не меньше x + 2 и так далее.</p>
+<p class="st">Сравни сумму этих нижних границ с заданной. В каждом оставшемся мире вычти первое число и повтори тот же ход для второго.</p>
 <p class="st"><small><b>Боевые задачи (4):</b> пров 2015 №3 · рег 2015 №3 · рег 2017 №3 · нац 2026 II №6</small></p>
 <div class="card task st"><span class="tag">Условие</span><p>Томас строит башню из кубов:</p><ul class="st"><li>у Томаса десять кубов, их рёбра 1, 2, 3, …, 10 см;</li><li>в башне ровно четыре куба, они стоят один на другом;</li><li>каждый куб меньше куба, на котором он стоит;</li><li>высота башни 22 см.</li></ul><p>Сколько разных башен может построить Томас? Объясни, как ты их считал.</p></div>
+<details class="card spoiler st"><summary>Опыт · Самая низкая башня</summary><p class="st">Увеличь ребро верхнего куба на 1 см. На сколько вырастет минимальная высота башни?</p></details>
 <details class="card spoiler st"><summary>Решение и ответ</summary><p class="st"><b>Способ</b> — набор рёбер четырёх кубов башни x₁, x₂, x₃, x₄ сверху вниз.</p><figure class='st'><svg viewBox='0 -2 70 70' role='img' aria-label='Башня из четырёх кубов' style='max-width:260px'><rect x='11.5' y='39' width='27' height='27' fill='none' stroke='#cfdae6' stroke-width='0.5'/><text x='25' y='54.3' fill='#f0a83c' font-size='5' text-anchor='middle' font-weight='700'>x₄</text><rect x='16.0' y='21' width='18' height='18' fill='none' stroke='#cfdae6' stroke-width='0.5'/><text x='25' y='31.8' fill='#f0a83c' font-size='5' text-anchor='middle' font-weight='700'>x₃</text><rect x='19.0' y='9' width='12' height='12' fill='none' stroke='#cfdae6' stroke-width='0.5'/><text x='25' y='16.8' fill='#f0a83c' font-size='5' text-anchor='middle' font-weight='700'>x₂</text><rect x='20.5' y='0' width='9' height='9' fill='none' stroke='#cfdae6' stroke-width='0.5'/><text x='25' y='6.3' fill='#f0a83c' font-size='5' text-anchor='middle' font-weight='700'>x₁</text><line x1='46' y1='0' x2='46' y2='66' stroke='#93a1b1' stroke-width='0.6'/><line x1='44' y1='0' x2='48' y2='0' stroke='#93a1b1' stroke-width='0.6'/><line x1='44' y1='66' x2='48' y2='66' stroke='#93a1b1' stroke-width='0.6'/><text x='50' y='35' fill='#93a1b1' font-size='5' text-anchor='start'>22 см</text></svg><figcaption>Рёбра кубов башни.</figcaption></figure><div class="card priem split st"><span class="tag">Приём</span><p class="hook">Известна сумма разных чисел ⇒ миры по наименьшему числу</p><p class="st"><em>«каждый куб меньше куба, на котором он стоит»</em> и <em>«высота башни 22 см»</em> ⇒ рёбра растут сверху вниз, и их сумма известна:</p><p class="st">x₁ &lt; x₂ &lt; x₃ &lt; x₄</p><div class="frm st">x₁ + x₂ + x₃ + x₄ = 22</div><p class="st"><b>Вопрос: каким может быть наименьшее ребро x₁, ребро верхнего куба?</b></p><p class="st">Рёбра целые и растут ⇒ каждое следующее ребро хотя бы на 1 больше предыдущего.</p><p class="st"><b>Выпишем по порядку:</b> x₁ = 1, потом 2, 3, 4, 5, и для каждого x₁ — самую низкую башню.</p><div class="st"><div class="tw"><table>
 <tr><th>x₁</th><th>самая низкая башня</th><th>её высота</th><th>не выше 22?</th></tr>
 <tr><td>1</td><td>1 + 2 + 3 + 4</td><td>10</td><td>да</td></tr>
@@ -334,7 +362,7 @@
 <tr><td>3</td><td>3 + 4 + 5 + 6</td><td>18</td><td>да</td></tr>
 <tr><td>4</td><td>4 + 5 + 6 + 7</td><td>22</td><td>да</td></tr>
 <tr><td>5</td><td>5 + 6 + 7 + 8</td><td>26</td><td>нет</td></tr>
-</table></div></div><p class="st"><b>Как устроен список:</b> x₁ больше на 1 ⇒ самая низкая башня выше на 4 см ⇒ при x₁ = 5 и больше высота 22 см не получится.</p><figure class='st'><svg viewBox='0 0 112 93' role='img' aria-label='Самые низкие башни при x₁ = 4 и x₁ = 5' style='max-width:400px'><rect x='13.5' y='61' width='21' height='21' fill='#5fd38d' fill-opacity='0.22'/><rect x='13.5' y='61' width='21' height='21' fill='none' stroke='#cfdae6' stroke-width='0.5'/><text x='24' y='73.3' fill='#f0a83c' font-size='5' text-anchor='middle' font-weight='700'>7</text><rect x='15.0' y='43' width='18' height='18' fill='#5fd38d' fill-opacity='0.22'/><rect x='15.0' y='43' width='18' height='18' fill='none' stroke='#cfdae6' stroke-width='0.5'/><text x='24' y='53.8' fill='#f0a83c' font-size='5' text-anchor='middle' font-weight='700'>6</text><rect x='16.5' y='28' width='15' height='15' fill='#5fd38d' fill-opacity='0.22'/><rect x='16.5' y='28' width='15' height='15' fill='none' stroke='#cfdae6' stroke-width='0.5'/><text x='24' y='37.3' fill='#f0a83c' font-size='5' text-anchor='middle' font-weight='700'>5</text><rect x='18.0' y='16' width='12' height='12' fill='#5fd38d' fill-opacity='0.22'/><rect x='18.0' y='16' width='12' height='12' fill='none' stroke='#cfdae6' stroke-width='0.5'/><text x='24' y='23.8' fill='#f0a83c' font-size='5' text-anchor='middle' font-weight='700'>4</text><rect x='60.0' y='58' width='24' height='24' fill='#f0a83c' fill-opacity='0.22'/><rect x='60.0' y='58' width='24' height='24' fill='none' stroke='#cfdae6' stroke-width='0.5'/><text x='72' y='71.8' fill='#f0a83c' font-size='5' text-anchor='middle' font-weight='700'>8</text><rect x='61.5' y='37' width='21' height='21' fill='#f0a83c' fill-opacity='0.22'/><rect x='61.5' y='37' width='21' height='21' fill='none' stroke='#cfdae6' stroke-width='0.5'/><text x='72' y='49.3' fill='#f0a83c' font-size='5' text-anchor='middle' font-weight='700'>7</text><rect x='63.0' y='19' width='18' height='18' fill='#f0a83c' fill-opacity='0.22'/><rect x='63.0' y='19' width='18' height='18' fill='none' stroke='#cfdae6' stroke-width='0.5'/><text x='72' y='29.8' fill='#f0a83c' font-size='5' text-anchor='middle' font-weight='700'>6</text><rect x='64.5' y='4' width='15' height='15' fill='#f0a83c' fill-opacity='0.22'/><rect x='64.5' y='4' width='15' height='15' fill='none' stroke='#cfdae6' stroke-width='0.5'/><text x='72' y='13.3' fill='#f0a83c' font-size='5' text-anchor='middle' font-weight='700'>5</text><line x1='4' y1='16' x2='92' y2='16' stroke='#5ba8f5' stroke-width='0.7' stroke-dasharray='2 1.5'/><text x='94' y='17.7' fill='#5ba8f5' font-size='5' text-anchor='start'>22 см</text><text x='24' y='90' fill='#e8eef6' font-size='5' text-anchor='middle'>x₁ = 4: 22 см</text><text x='72' y='90' fill='#e8eef6' font-size='5' text-anchor='middle'>x₁ = 5: 26 см</text></svg><figcaption>Самые низкие башни при x₁ = 4 и x₁ = 5.</figcaption></figure><div class="frm st">N = N(x₁ = 1) + N(x₁ = 2) + N(x₁ = 3) + N(x₁ = 4)</div><p class="st">В каждом мире известно x₁ ⇒ каждый мир считается гораздо проще, чем задача в целом.</p><p class="st">Цель приёма: разбить одну сложную задачу на несколько простых.</p></div><p class="sec st"><b>1. N(x₁ = 1).</b></p><div class="frm st">x₁ = 1<span class="imp">⇒</span>x₂ + x₃ + x₄ = 22 − 1 = 21</div><p class="st"><b>Заметим:</b> x₂, x₃, x₄ тоже растут, и их сумма известна ⇒ x₂ ограничено так же, как x₁.</p><div class="card box st"><span class="tag">Общий факт</span><p class="st">Целые числа растут ⇒ каждое хотя бы на 1 больше предыдущего.</p><p class="st">Если наименьшее число равно x, то сумма всех чисел не меньше наименьшей суммы:</p><p class="st">x + (x + 1) + (x + 2) + …</p><p class="st">Если наименьшая сумма больше данной, то наименьшее число меньше x.</p><p class="st">Пример на числах, не из задачи: три растущих числа с суммой 16.</p><p class="st">x = 5 ⇒ сумма ≥ 5 + 6 + 7 = 18 &gt; 16 ⇒ наименьшее число меньше 5.</p></div><p class="st">В частности, для трёх чисел x₂, x₃, x₄ с суммой 21:</p><div class="frm st">x₂ = 6<span class="imp">⇒</span>x₂ + x₃ + x₄ ≥ 6 + 7 + 8 = 21<span class="imp">⇒</span>x₂ = 6 ещё годится</div><div class="frm st">x₂ = 7<span class="imp">⇒</span>x₂ + x₃ + x₄ ≥ 7 + 8 + 9 = 24 &gt; 21<span class="imp">⇒</span>x₂ = 7 уже не годится</div><p class="st">x₂ больше x₁ = 1 ⇒ x₂ от 2 до 6:</p><div class="frm st">N(x₁ = 1) = N(1, 2) + N(1, 3) + N(1, 4) + N(1, 5) + N(1, 6)</div><p class="st"><small>в скобках (x₁, x₂)</small></p><p class="subsec st"><b>1.1. N(1, 2).</b></p><p class="st">x₃ + x₄ = 21 − 2 = 19 ⇒ x₃ решает x₄.</p><p class="st"><b>Выпишем по порядку:</b> x₃ = 3, потом 4, 5, …, 10, и для каждого x₄ = 19 − x₃.</p><div class="st"><div class="tw"><table>
+</table></div></div><p class="st"><b>Как устроен список:</b> x₁ больше на 1 ⇒ самая низкая башня выше на 4 см ⇒ при x₁ = 5 и больше высота 22 см не получится.</p><figure class='st'><svg viewBox='0 0 112 93' role='img' aria-label='Самые низкие башни при x₁ = 4 и x₁ = 5' style='max-width:400px'><rect x='13.5' y='61' width='21' height='21' fill='#5fd38d' fill-opacity='0.22'/><rect x='13.5' y='61' width='21' height='21' fill='none' stroke='#cfdae6' stroke-width='0.5'/><text x='24' y='73.3' fill='#f0a83c' font-size='5' text-anchor='middle' font-weight='700'>7</text><rect x='15.0' y='43' width='18' height='18' fill='#5fd38d' fill-opacity='0.22'/><rect x='15.0' y='43' width='18' height='18' fill='none' stroke='#cfdae6' stroke-width='0.5'/><text x='24' y='53.8' fill='#f0a83c' font-size='5' text-anchor='middle' font-weight='700'>6</text><rect x='16.5' y='28' width='15' height='15' fill='#5fd38d' fill-opacity='0.22'/><rect x='16.5' y='28' width='15' height='15' fill='none' stroke='#cfdae6' stroke-width='0.5'/><text x='24' y='37.3' fill='#f0a83c' font-size='5' text-anchor='middle' font-weight='700'>5</text><rect x='18.0' y='16' width='12' height='12' fill='#5fd38d' fill-opacity='0.22'/><rect x='18.0' y='16' width='12' height='12' fill='none' stroke='#cfdae6' stroke-width='0.5'/><text x='24' y='23.8' fill='#f0a83c' font-size='5' text-anchor='middle' font-weight='700'>4</text><rect x='60.0' y='58' width='24' height='24' fill='#f0a83c' fill-opacity='0.22'/><rect x='60.0' y='58' width='24' height='24' fill='none' stroke='#cfdae6' stroke-width='0.5'/><text x='72' y='71.8' fill='#f0a83c' font-size='5' text-anchor='middle' font-weight='700'>8</text><rect x='61.5' y='37' width='21' height='21' fill='#f0a83c' fill-opacity='0.22'/><rect x='61.5' y='37' width='21' height='21' fill='none' stroke='#cfdae6' stroke-width='0.5'/><text x='72' y='49.3' fill='#f0a83c' font-size='5' text-anchor='middle' font-weight='700'>7</text><rect x='63.0' y='19' width='18' height='18' fill='#f0a83c' fill-opacity='0.22'/><rect x='63.0' y='19' width='18' height='18' fill='none' stroke='#cfdae6' stroke-width='0.5'/><text x='72' y='29.8' fill='#f0a83c' font-size='5' text-anchor='middle' font-weight='700'>6</text><rect x='64.5' y='4' width='15' height='15' fill='#f0a83c' fill-opacity='0.22'/><rect x='64.5' y='4' width='15' height='15' fill='none' stroke='#cfdae6' stroke-width='0.5'/><text x='72' y='13.3' fill='#f0a83c' font-size='5' text-anchor='middle' font-weight='700'>5</text><line x1='4' y1='16' x2='92' y2='16' stroke='#5ba8f5' stroke-width='0.7' stroke-dasharray='2 1.5'/><text x='94' y='17.7' fill='#5ba8f5' font-size='5' text-anchor='start'>22 см</text><text x='24' y='90' fill='#e8eef6' font-size='5' text-anchor='middle'>x₁ = 4: 22 см</text><text x='72' y='90' fill='#e8eef6' font-size='5' text-anchor='middle'>x₁ = 5: 26 см</text></svg><figcaption>Самые низкие башни при x₁ = 4 и x₁ = 5.</figcaption></figure><div class="frm st">N = N(x₁ = 1) + N(x₁ = 2) + N(x₁ = 3) + N(x₁ = 4)</div><p class="st">Цель приёма: вместо четырёх рёбер подобрать три с известной суммой.</p></div><p class="sec st"><b>1. N(x₁ = 1).</b></p><div class="frm st">x₁ = 1<span class="imp">⇒</span>x₂ + x₃ + x₄ = 22 − 1 = 21</div><p class="st"><b>Заметим:</b> x₂, x₃, x₄ тоже растут, и их сумма известна ⇒ x₂ ограничено так же, как x₁.</p><div class="card box st"><span class="tag">Почему можно остановиться</span><p class="st">Когда верхнее ребро растёт на 1 см, в самой низкой башне все четыре ребра растут на 1 см. Значит, минимальная высота растёт на 4 см.</p><p class="st">Для трёх оставшихся кубов минимальная высота точно так же растёт на 3 см.</p></div><p class="st">В частности, для трёх чисел x₂, x₃, x₄ с суммой 21:</p><div class="frm st">x₂ = 6<span class="imp">⇒</span>6 + 7 + 8 = 21<span class="imp">⇒</span>подходит тройка (6, 7, 8)</div><div class="frm st">x₂ = 7<span class="imp">⇒</span>x₂ + x₃ + x₄ ≥ 7 + 8 + 9 = 24 &gt; 21<span class="imp">⇒</span>x₂ = 7 уже не годится</div><p class="st">x₂ больше x₁ = 1 ⇒ x₂ от 2 до 6:</p><div class="frm st">N(x₁ = 1) = N(1, 2) + N(1, 3) + N(1, 4) + N(1, 5) + N(1, 6)</div><p class="st"><small>в скобках (x₁, x₂)</small></p><p class="subsec st"><b>1.1. N(1, 2).</b></p><p class="st">x₃ + x₄ = 21 − 2 = 19 ⇒ x₃ решает x₄.</p><p class="st"><b>Выпишем по порядку:</b> x₃ = 3, потом 4, 5, …, 10, и для каждого x₄ = 19 − x₃.</p><div class="st"><div class="tw"><table>
 <tr><th>x₃</th><th>x₄</th><th>годится?</th></tr>
 <tr><td>3, 4, 5, 6, 7, 8</td><td>16, 15, 14, 13, 12, 11</td><td>нет: самое большое ребро 10</td></tr>
 <tr><td>9</td><td>10</td><td>да</td></tr>
@@ -345,7 +373,7 @@
 <tr><td>4</td><td>17</td><td>x₃ ≥ 7</td><td>x₃ ≥ 5</td><td>(7, 10), (8, 9)</td><td>2</td></tr>
 <tr><td>5</td><td>16</td><td>x₃ ≥ 6</td><td>x₃ ≥ 6</td><td>(6, 10), (7, 9)</td><td>2</td></tr>
 <tr><td>6</td><td>15</td><td>x₃ ≥ 5</td><td>x₃ ≥ 7</td><td>(7, 8)</td><td>1</td></tr>
-</table></div></div><p class="st"><b>Как устроен список:</b> пары начинаются с большей из двух границ и идут, пока x₃ меньше x₄.</p><div class="frm st">N(1, 3) = 1</div><div class="frm st">N(1, 4) = 2</div><div class="frm st">N(1, 5) = 2</div><div class="frm st">N(1, 6) = 1</div><p class="subsec st"><b>1.3. Сборка мира.</b></p><div class="frm st">N(x₁ = 1) = 1 + 1 + 2 + 2 + 1 = 7</div><p class="sec st"><b>2. N(x₁ = 2).</b></p><p class="st">x₁ = 2 ⇒ x₂ + x₃ + x₄ = 22 − 2 = 20, а x₂ ≥ 3</p><div class="frm st">x₂ = 6<span class="imp">⇒</span>x₂ + x₃ + x₄ ≥ 6 + 7 + 8 = 21 &gt; 20<span class="imp">⇒</span>x₂ от 3 до 5</div><div class="frm st">N(x₁ = 2) = N(2, 3) + N(2, 4) + N(2, 5)</div><p class="st"><b>Выпишем по порядку:</b> x₂ = 3, потом 4, 5.</p><div class="st"><div class="tw"><table>
+</table></div></div><p class="st"><b>Как устроен список:</b> начинаем с большей из двух нижних границ. Например, при x₂ = 6 ограничение x₄ ≤ 10 разрешает x₃ от 5, а порядок рёбер требует x₃ от 7. Меньше половины от 15 и не меньше 7 ⇒ подходит только 7.</p><figure class='st'><svg viewBox='0 0 512 152' style='max-width:590px' role='img' aria-label='При сумме 15 третье ребро не меньше 5, больше 6 и меньше 7 с половиной. Подходит только 7.'><rect x='299' y='1' width='34' height='144' rx='5' fill='#f0a83c' opacity='.13'/><text x='21' y='27' fill='#5ba8f5' font-size='16'>x₄ ≤ 10</text><path d='M112 22H418' stroke='#425065' stroke-width='1.5'/><line x1='248' y1='22' x2='418' y2='22' stroke='#5ba8f5' stroke-width='3'/><circle cx='112' cy='22' r='4.5' fill='#46536a'/><circle cx='146' cy='22' r='4.5' fill='#46536a'/><circle cx='180' cy='22' r='4.5' fill='#46536a'/><circle cx='214' cy='22' r='4.5' fill='#46536a'/><circle cx='248' cy='22' r='4.5' fill='#5ba8f5'/><circle cx='282' cy='22' r='4.5' fill='#5ba8f5'/><circle cx='316' cy='22' r='4.5' fill='#5ba8f5'/><circle cx='350' cy='22' r='4.5' fill='#5ba8f5'/><circle cx='384' cy='22' r='4.5' fill='#5ba8f5'/><circle cx='418' cy='22' r='4.5' fill='#5ba8f5'/><text x='21' y='62' fill='#5fd38d' font-size='16'>x₃ > 6</text><path d='M112 57H418' stroke='#425065' stroke-width='1.5'/><line x1='316' y1='57' x2='418' y2='57' stroke='#5fd38d' stroke-width='3'/><circle cx='112' cy='57' r='4.5' fill='#46536a'/><circle cx='146' cy='57' r='4.5' fill='#46536a'/><circle cx='180' cy='57' r='4.5' fill='#46536a'/><circle cx='214' cy='57' r='4.5' fill='#46536a'/><circle cx='248' cy='57' r='4.5' fill='#46536a'/><circle cx='282' cy='57' r='4.5' fill='#46536a'/><circle cx='316' cy='57' r='4.5' fill='#5fd38d'/><circle cx='350' cy='57' r='4.5' fill='#5fd38d'/><circle cx='384' cy='57' r='4.5' fill='#5fd38d'/><circle cx='418' cy='57' r='4.5' fill='#5fd38d'/><text x='21' y='97' fill='#cfdae6' font-size='16'>x₃ &lt; x₄</text><path d='M112 92H418' stroke='#425065' stroke-width='1.5'/><line x1='112' y1='92' x2='316' y2='92' stroke='#cfdae6' stroke-width='3'/><circle cx='112' cy='92' r='4.5' fill='#cfdae6'/><circle cx='146' cy='92' r='4.5' fill='#cfdae6'/><circle cx='180' cy='92' r='4.5' fill='#cfdae6'/><circle cx='214' cy='92' r='4.5' fill='#cfdae6'/><circle cx='248' cy='92' r='4.5' fill='#cfdae6'/><circle cx='282' cy='92' r='4.5' fill='#cfdae6'/><circle cx='316' cy='92' r='4.5' fill='#cfdae6'/><circle cx='350' cy='92' r='4.5' fill='#46536a'/><circle cx='384' cy='92' r='4.5' fill='#46536a'/><circle cx='418' cy='92' r='4.5' fill='#46536a'/><text x='112' y='133' text-anchor='middle' font-size='17' fill='#adbbce'>1</text><text x='146' y='133' text-anchor='middle' font-size='17' fill='#adbbce'>2</text><text x='180' y='133' text-anchor='middle' font-size='17' fill='#adbbce'>3</text><text x='214' y='133' text-anchor='middle' font-size='17' fill='#adbbce'>4</text><text x='248' y='133' text-anchor='middle' font-size='17' fill='#adbbce'>5</text><text x='282' y='133' text-anchor='middle' font-size='17' fill='#adbbce'>6</text><text x='316' y='133' text-anchor='middle' font-size='17' fill='#f0a83c'>7</text><text x='350' y='133' text-anchor='middle' font-size='17' fill='#adbbce'>8</text><text x='384' y='133' text-anchor='middle' font-size='17' fill='#adbbce'>9</text><text x='418' y='133' text-anchor='middle' font-size='17' fill='#adbbce'>10</text><text x='450' y='133' font-size='17' fill='#cbd8e5'>x₃</text></svg><figcaption>При x₂ = 6 и x₃ + x₄ = 15 только семёрка подходит по всем трём условиям.</figcaption></figure><div class="frm st">N(1, 3) = 1, N(1, 4) = 2, N(1, 5) = 2, N(1, 6) = 1</div><p class="subsec st"><b>1.3. Сборка мира.</b></p><div class="frm st">N(x₁ = 1) = 1 + 1 + 2 + 2 + 1 = 7</div><p class="sec st"><b>2. N(x₁ = 2).</b></p><p class="st">x₁ = 2 ⇒ x₂ + x₃ + x₄ = 22 − 2 = 20, а x₂ ≥ 3</p><div class="frm st">x₂ = 6<span class="imp">⇒</span>x₂ + x₃ + x₄ ≥ 6 + 7 + 8 = 21 &gt; 20<span class="imp">⇒</span>x₂ от 3 до 5</div><div class="frm st">N(x₁ = 2) = N(2, 3) + N(2, 4) + N(2, 5)</div><p class="st"><b>Выпишем по порядку:</b> x₂ = 3, потом 4, 5.</p><div class="st"><div class="tw"><table>
 <tr><th>x₂</th><th>x₃ + x₄</th><th>x₄ не больше 10 ⇒</th><th>x₃ больше x₂ ⇒</th><th>пары (x₃, x₄)</th><th>пар</th></tr>
 <tr><td>3</td><td>17</td><td>x₃ ≥ 7</td><td>x₃ ≥ 4</td><td>(7, 10), (8, 9)</td><td>2</td></tr>
 <tr><td>4</td><td>16</td><td>x₃ ≥ 6</td><td>x₃ ≥ 5</td><td>(6, 10), (7, 9)</td><td>2</td></tr>
@@ -417,6 +445,112 @@
     root.classList.remove('anim');       // JS сломался — текст всё равно виден
     console.error(err);
   }
+})();
+</script>
+<script>
+(function () {
+'use strict';
+// Все опыты работают локально и не зависят от порядка других подсказок.
+const tab = Array.from(document.querySelectorAll('details > summary'))
+  .find(el => el.textContent.startsWith('Опыт · '));
+const panel = tab.parentElement;
+panel.classList.add('opyt');
+const lab = document.createElement('div');
+lab.className = 'lab';
+panel.append(lab);
+
+function setup(markup, reset) {
+  lab.innerHTML = markup + '<div class="foot"><output aria-live="polite" aria-atomic="true"></output>' +
+    '<button type="button" class="reset">Сначала</button></div>';
+  lab.querySelector('.reset').onclick = reset;
+  reset();
+}
+const get = selector => lab.querySelector(selector);
+const all = selector => Array.from(lab.querySelectorAll(selector));
+function say(message, correct = false) {
+  const out = get('output');
+  out.textContent = message;
+  out.classList.toggle('ok', correct);
+}
+function buttons(values, label, click) {
+  const row = document.createElement('div');
+  row.className = 'row';
+  row.setAttribute('role', 'group');
+  row.setAttribute('aria-label', label);
+  values.forEach((value, i) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.textContent = value;
+    b.onclick = () => click(i, b);
+    row.append(b);
+  });
+  return row;
+}
+function slider(label, min, max, update) {
+  const wrap = document.createElement('div');
+  wrap.className = 'row';
+  wrap.innerHTML = '<b></b><button type="button" aria-label="Уменьшить">−</button>' +
+    '<input type="range"><button type="button" aria-label="Увеличить">+</button>';
+  const bar = wrap.querySelector('input');
+  bar.setAttribute('aria-label', label);
+  bar.min = min;
+  bar.max = max;
+  function set(n) {
+    bar.value = n;
+    const value = bar.valueAsNumber;
+    wrap.querySelector('b').textContent = label + ' = ' + value;
+    wrap.querySelector('button').disabled = value === min;
+    wrap.lastChild.disabled = value === max;
+    update(value);
+  }
+  bar.oninput = () => set(bar.value);
+  wrap.querySelector('button').onclick = () => set(bar.valueAsNumber - 1);
+  wrap.lastChild.onclick = () => set(bar.valueAsNumber + 1);
+  lab.prepend(wrap);
+  return set;
+}
+function mark(b, active) {
+  b.setAttribute('aria-pressed', String(active));
+}
+
+let change;
+const cubes = Array.from({length:4},() =>
+  '<g><rect stroke-width="1.5" fill-opacity=".22"/><text text-anchor="middle" y="5" font-size="15"></text></g>').join('');
+setup(`<svg viewBox="0 0 495 280" role="img" aria-label="Две самые низкие башни">
+  <g class="left" fill="#5ba8f5">${cubes}</g><g class="right" fill="#5fd38d">${cubes}</g>
+  <path d="M35 87H420" stroke="#f0a83c" stroke-dasharray="5 4"/>
+  <text x="427" y="92" font-size="15">22 см</text>
+  <g text-anchor="middle" font-size="16"><text x="136" y="268">4 + 5 + 6 + 7 = 22</text><text class="sum" x="350" y="268"></text></g>
+  </svg>`, () => {
+  if (!change) change = slider('Верхнее ребро, см',1,7,draw);
+  change(4);
+});
+function tower(selector, x, first, color) {
+  let bottom = 241;
+  all(selector + ' > g').reverse().forEach((g,i) => {
+    const edge = first+3-i, w = edge*7;
+    g.style.transform = 'translate('+x+'px,'+(bottom-w/2)+'px)';
+    const rect = g.firstChild;
+    for (const [key,val] of Object.entries({x:-w/2,y:-w/2,width:w,height:w,stroke:color,fill:color}))
+      rect.setAttribute(key,val);
+    const t = g.lastChild;
+    t.textContent = edge;
+    t.setAttribute('x',edge < 3 ? 24 : 0);
+    if (edge < 3) t.setAttribute('y', edge === 1 ? -1 : 9);
+    else t.setAttribute('y',5);
+    bottom -= w;
+  });
+}
+function draw(n) {
+  const total = 4*n + 6;
+  tower('.left',136,4,'#5ba8f5');
+  tower('.right',350,n,total>22 ? '#f0a83c' : '#5fd38d');
+  get('.sum').textContent = [n,n+1,n+2,n+3].join(' + ')+' = '+total;
+  say(n===4 ? 'Слева образец. Измени верхний куб справа на 1 см.' :
+    'Изменились все четыре ребра. Высота меняется на 4 см за шаг. '+
+    (total>22 ? 'Даже самая низкая башня выше 22 см.' : 'До 22 см не хватает '+(22-total)+' см.'));
+}
+
 })();
 </script>
 </body>

@@ -310,6 +310,32 @@
     body{background:#fff;color:#000} .st{opacity:1;transform:none}
     p,li,td,th{color:#000} b{color:#000}
   }
+  /* Необязательный опыт перед решением */
+  details.spoiler.opyt{border-left-color:var(--blue)}
+  details.opyt>summary{color:#8fc5ff}
+  .lab{font:16px/1.5 var(--sans);color:var(--ink);margin:15px auto 0;max-width:830px}
+  .lab .row,.lab .foot{display:flex;align-items:center;justify-content:center;gap:9px;flex-wrap:wrap;margin-top:12px}
+  .lab button,.lab input{accent-color:var(--blue);font:inherit;cursor:pointer}
+  .lab button{border-radius:8px;background:#1a2738;color:var(--ink);border:1px solid #405672;min-width:42px;min-height:39px;padding:6px 12px}
+  .lab button:not(:disabled):hover{border-color:#9fcfff;background:#243a56}
+  .lab button[aria-pressed=true],.lab .blue{background:#183856;border-color:var(--blue);color:#a6d6ff}
+  .lab button:disabled{opacity:.5;cursor:default}
+  .lab :focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+  .lab .row>b{min-width:78px}
+  .lab input[type=range]{width:min(350px,50%)}
+  .lab .foot{border-top:1px solid #304053;padding-top:12px;margin-top:17px;justify-content:space-between}
+  .lab output{flex:1;color:#cddcec;font-size:16px}
+  .lab .ok,.lab .foot .ok{color:var(--green)}
+  .lab .gold,.lab button.gold[aria-pressed=true]{background:#372a15;border-color:var(--gold);color:#ffc367}
+  .lab .reset{color:#c0cfde;background:none;font-size:14px;min-height:34px}
+  .lab .notelet{font-size:14px;color:#b6c6d6;text-align:center;margin-top:8px}
+  .lab .math{text-align:center;margin-top:12px;font:19px/1.55 var(--mono);font-variant-numeric:tabular-nums}
+  .lab .tile{display:inline-grid;place-items:center;border:1px solid #59728a;border-radius:7px;min-width:46px;padding:7px 12px;font:20px var(--mono)}
+  .lab svg{display:block;margin:12px auto 0;width:100%;max-width:570px}
+  .lab svg text{font-family:var(--sans);fill:var(--ink)}
+  @media (prefers-reduced-motion:no-preference){
+    .lab button,.lab rect,.lab g{transition:background-color .16s,transform .32s,opacity .25s,height .32s,width .32s,y .32s,x .32s}
+  }
 </style>
 </head>
 <body>
@@ -324,23 +350,27 @@
   <h1>15. Произведение цифр задано ⇒ раздай цифрам простые множители (новый)</h1>
   <p class="sub">Учебник Т3‴</p>
 <p class="st"><a href="index.html">← оглавление учебника</a></p>
-<p class="st">Если в задаче задано произведение цифр (не 0), разложи его на простые множители: каждая цифра больше 1 равна произведению своей группы множителей. Множитель 5 всегда стоит отдельной цифрой: уже 5 · 2 = 10 не цифра. Множитель 3 забирает цифра 3, 6 или 9 ⇒ миры по тому, какие цифры забирают множители 3.</p>
-<p class="st"><small>Множитель 7 тоже стоит отдельной цифрой: 7 · 2 = 14 не цифра.</small></p>
+<p class="st">Если произведение цифр не равно 0, разложи его на простые множители и собери из них цифры. Каждой цифре больше 1 нужен хотя бы один множитель.</p>
+<p class="st">Сравни число множителей с числом мест. Какие множители придётся объединить? Произведение в каждой группе не должно превышать 9.</p>
+<p class="st"><small>Пятёрку и семёрку придётся оставить поодиночке, ведь даже 5 · 2 = 10. Если цифра 1 разрешена, она не забирает ни одного множителя.</small></p>
 <p class="st"><small><b>Боевые задачи (1):</b> нац 2013 №3</small></p>
 <div class="card task st"><span class="tag">Условие</span><p>Сейф открывается кодом, про который известно:</p><ul class="st"><li>в коде ровно четыре цифры;</li><li>ни одна цифра кода не равна 1;</li><li>цифры могут повторяться;</li><li>произведение всех цифр кода равно 180.</li></ul><p>Сколько разных кодов подходит под это описание? Объясни, как ты их считал.</p></div>
-<details class="card spoiler st"><summary>Решение и ответ</summary><p class="st"><b>Способ</b> — расстановка цифр по четырём местам кода: 2259 и 9522 — разные коды.</p><div class="card priem split st"><span class="tag">Приём</span><p class="hook">Произведение цифр задано ⇒ раздай цифрам простые множители</p><p class="st"><em>«произведение всех цифр кода равно 180»</em> ⇒ разложим 180 на простые множители:</p><div class="frm st">180 = 2 · 2 · 3 · 3 · 5</div><p class="st">Каждая цифра кода равна произведению своей группы множителей, а цифры 0 в коде нет: с ней произведение равно 0.</p><p class="st"><small>например, в коде 2365 цифра 6 забрала множители 2 и 3, а цифры 2, 3 и 5 — по одному множителю</small></p><p class="st">5 · 2 = 10 уже не цифра ⇒ множитель 5 забирает цифра 5, и больше она ничего не забирает.</p><p class="st">Множители 2, 2, 3, 3 делят остальные три цифры кода.</p><p class="st"><b>Дано:</b> <em>«ни одна цифра кода не равна 1»</em> ⇒ каждой цифре достаётся хотя бы один множитель.</p><p class="st"><b>Вопрос: какие цифры забирают два множителя 3?</b></p><p class="st">Множитель 3 есть только в цифрах 3, 6 и 9:</p><div class="frm st">6 = 2 · 3</div><div class="frm st">9 = 3 · 3</div><p class="st"><b>Выпишем по порядку:</b> множители 3 забирают две цифры 3, потом 3 и 6, потом две цифры 6, потом одна цифра 9.</p><div class="st"><div class="tw"><table>
-<tr><th>какие цифры забирают множители 3</th><th>что остаётся другим цифрам</th><th>цифры кода</th><th>годится?</th></tr>
-<tr><td>3 и 3</td><td>2 · 2 на одну цифру</td><td>3, 3, 4, 5</td><td>да</td></tr>
-<tr><td>3 и 6</td><td>2 на одну цифру</td><td>2, 3, 5, 6</td><td>да</td></tr>
-<tr><td>6 и 6</td><td>ничего на одну цифру</td><td>1, 5, 6, 6</td><td>нет: цифре не досталось множителя</td></tr>
-<tr><td>9</td><td>2 · 2 на две цифры, каждой по одному множителю 2</td><td>2, 2, 5, 9</td><td>да</td></tr>
-</table></div></div><p class="st"><b>Как устроен список:</b> годятся три строки, и в каждой известны все цифры кода ⇒ миров три.</p><figure class='st'><div class='fgrid2'><div class='cell'><svg viewBox='-1 0 67 27' role='img' aria-label='множители 3 забирают 3 и 3: какие множители забирает каждая цифра'><circle cx='7.0' cy='4' r='2.9' fill='#f0a83c' fill-opacity='0.22' stroke='#f0a83c' stroke-width='0.4'/><text x='7.0' y='5.4' fill='#f0a83c' font-size='4' text-anchor='middle'>3</text><line x1='7' y1='8' x2='7' y2='12' stroke='#93a1b1' stroke-width='0.5'/><path d='M5.8 11 L7 13 L8.2 11' fill='none' stroke='#93a1b1' stroke-width='0.5'/><rect x='0' y='14' width='14' height='12' fill='none' stroke='#cfdae6' stroke-width='0.5'/><text x='7' y='22.2' fill='#cfdae6' font-size='6' text-anchor='middle' font-weight='700'>3</text><circle cx='24.0' cy='4' r='2.9' fill='#f0a83c' fill-opacity='0.22' stroke='#f0a83c' stroke-width='0.4'/><text x='24.0' y='5.4' fill='#f0a83c' font-size='4' text-anchor='middle'>3</text><line x1='24' y1='8' x2='24' y2='12' stroke='#93a1b1' stroke-width='0.5'/><path d='M22.8 11 L24 13 L25.2 11' fill='none' stroke='#93a1b1' stroke-width='0.5'/><rect x='17' y='14' width='14' height='12' fill='none' stroke='#cfdae6' stroke-width='0.5'/><text x='24' y='22.2' fill='#cfdae6' font-size='6' text-anchor='middle' font-weight='700'>3</text><circle cx='37.8' cy='4' r='2.9' fill='#4a90d9' fill-opacity='0.22' stroke='#4a90d9' stroke-width='0.4'/><text x='37.8' y='5.4' fill='#4a90d9' font-size='4' text-anchor='middle'>2</text><circle cx='44.2' cy='4' r='2.9' fill='#4a90d9' fill-opacity='0.22' stroke='#4a90d9' stroke-width='0.4'/><text x='44.2' y='5.4' fill='#4a90d9' font-size='4' text-anchor='middle'>2</text><line x1='41' y1='8' x2='41' y2='12' stroke='#93a1b1' stroke-width='0.5'/><path d='M39.8 11 L41 13 L42.2 11' fill='none' stroke='#93a1b1' stroke-width='0.5'/><rect x='34' y='14' width='14' height='12' fill='none' stroke='#cfdae6' stroke-width='0.5'/><text x='41' y='22.2' fill='#cfdae6' font-size='6' text-anchor='middle' font-weight='700'>4</text><circle cx='58.0' cy='4' r='2.9' fill='#5fd38d' fill-opacity='0.22' stroke='#5fd38d' stroke-width='0.4'/><text x='58.0' y='5.4' fill='#5fd38d' font-size='4' text-anchor='middle'>5</text><line x1='58' y1='8' x2='58' y2='12' stroke='#93a1b1' stroke-width='0.5'/><path d='M56.8 11 L58 13 L59.2 11' fill='none' stroke='#93a1b1' stroke-width='0.5'/><rect x='51' y='14' width='14' height='12' fill='none' stroke='#cfdae6' stroke-width='0.5'/><text x='58' y='22.2' fill='#cfdae6' font-size='6' text-anchor='middle' font-weight='700'>5</text></svg><p class='ccap'>множители 3 забирают 3 и 3</p></div><div class='cell'><svg viewBox='-1 0 67 27' role='img' aria-label='множители 3 забирают 3 и 6: какие множители забирает каждая цифра'><circle cx='7.0' cy='4' r='2.9' fill='#f0a83c' fill-opacity='0.22' stroke='#f0a83c' stroke-width='0.4'/><text x='7.0' y='5.4' fill='#f0a83c' font-size='4' text-anchor='middle'>3</text><line x1='7' y1='8' x2='7' y2='12' stroke='#93a1b1' stroke-width='0.5'/><path d='M5.8 11 L7 13 L8.2 11' fill='none' stroke='#93a1b1' stroke-width='0.5'/><rect x='0' y='14' width='14' height='12' fill='none' stroke='#cfdae6' stroke-width='0.5'/><text x='7' y='22.2' fill='#cfdae6' font-size='6' text-anchor='middle' font-weight='700'>3</text><circle cx='20.8' cy='4' r='2.9' fill='#4a90d9' fill-opacity='0.22' stroke='#4a90d9' stroke-width='0.4'/><text x='20.8' y='5.4' fill='#4a90d9' font-size='4' text-anchor='middle'>2</text><circle cx='27.2' cy='4' r='2.9' fill='#f0a83c' fill-opacity='0.22' stroke='#f0a83c' stroke-width='0.4'/><text x='27.2' y='5.4' fill='#f0a83c' font-size='4' text-anchor='middle'>3</text><line x1='24' y1='8' x2='24' y2='12' stroke='#93a1b1' stroke-width='0.5'/><path d='M22.8 11 L24 13 L25.2 11' fill='none' stroke='#93a1b1' stroke-width='0.5'/><rect x='17' y='14' width='14' height='12' fill='none' stroke='#cfdae6' stroke-width='0.5'/><text x='24' y='22.2' fill='#cfdae6' font-size='6' text-anchor='middle' font-weight='700'>6</text><circle cx='41.0' cy='4' r='2.9' fill='#4a90d9' fill-opacity='0.22' stroke='#4a90d9' stroke-width='0.4'/><text x='41.0' y='5.4' fill='#4a90d9' font-size='4' text-anchor='middle'>2</text><line x1='41' y1='8' x2='41' y2='12' stroke='#93a1b1' stroke-width='0.5'/><path d='M39.8 11 L41 13 L42.2 11' fill='none' stroke='#93a1b1' stroke-width='0.5'/><rect x='34' y='14' width='14' height='12' fill='none' stroke='#cfdae6' stroke-width='0.5'/><text x='41' y='22.2' fill='#cfdae6' font-size='6' text-anchor='middle' font-weight='700'>2</text><circle cx='58.0' cy='4' r='2.9' fill='#5fd38d' fill-opacity='0.22' stroke='#5fd38d' stroke-width='0.4'/><text x='58.0' y='5.4' fill='#5fd38d' font-size='4' text-anchor='middle'>5</text><line x1='58' y1='8' x2='58' y2='12' stroke='#93a1b1' stroke-width='0.5'/><path d='M56.8 11 L58 13 L59.2 11' fill='none' stroke='#93a1b1' stroke-width='0.5'/><rect x='51' y='14' width='14' height='12' fill='none' stroke='#cfdae6' stroke-width='0.5'/><text x='58' y='22.2' fill='#cfdae6' font-size='6' text-anchor='middle' font-weight='700'>5</text></svg><p class='ccap'>множители 3 забирают 3 и 6</p></div><div class='cell'><svg viewBox='-1 0 67 27' role='img' aria-label='множители 3 забирает 9: какие множители забирает каждая цифра'><circle cx='3.8' cy='4' r='2.9' fill='#f0a83c' fill-opacity='0.22' stroke='#f0a83c' stroke-width='0.4'/><text x='3.8' y='5.4' fill='#f0a83c' font-size='4' text-anchor='middle'>3</text><circle cx='10.2' cy='4' r='2.9' fill='#f0a83c' fill-opacity='0.22' stroke='#f0a83c' stroke-width='0.4'/><text x='10.2' y='5.4' fill='#f0a83c' font-size='4' text-anchor='middle'>3</text><line x1='7' y1='8' x2='7' y2='12' stroke='#93a1b1' stroke-width='0.5'/><path d='M5.8 11 L7 13 L8.2 11' fill='none' stroke='#93a1b1' stroke-width='0.5'/><rect x='0' y='14' width='14' height='12' fill='none' stroke='#cfdae6' stroke-width='0.5'/><text x='7' y='22.2' fill='#cfdae6' font-size='6' text-anchor='middle' font-weight='700'>9</text><circle cx='24.0' cy='4' r='2.9' fill='#4a90d9' fill-opacity='0.22' stroke='#4a90d9' stroke-width='0.4'/><text x='24.0' y='5.4' fill='#4a90d9' font-size='4' text-anchor='middle'>2</text><line x1='24' y1='8' x2='24' y2='12' stroke='#93a1b1' stroke-width='0.5'/><path d='M22.8 11 L24 13 L25.2 11' fill='none' stroke='#93a1b1' stroke-width='0.5'/><rect x='17' y='14' width='14' height='12' fill='none' stroke='#cfdae6' stroke-width='0.5'/><text x='24' y='22.2' fill='#cfdae6' font-size='6' text-anchor='middle' font-weight='700'>2</text><circle cx='41.0' cy='4' r='2.9' fill='#4a90d9' fill-opacity='0.22' stroke='#4a90d9' stroke-width='0.4'/><text x='41.0' y='5.4' fill='#4a90d9' font-size='4' text-anchor='middle'>2</text><line x1='41' y1='8' x2='41' y2='12' stroke='#93a1b1' stroke-width='0.5'/><path d='M39.8 11 L41 13 L42.2 11' fill='none' stroke='#93a1b1' stroke-width='0.5'/><rect x='34' y='14' width='14' height='12' fill='none' stroke='#cfdae6' stroke-width='0.5'/><text x='41' y='22.2' fill='#cfdae6' font-size='6' text-anchor='middle' font-weight='700'>2</text><circle cx='58.0' cy='4' r='2.9' fill='#5fd38d' fill-opacity='0.22' stroke='#5fd38d' stroke-width='0.4'/><text x='58.0' y='5.4' fill='#5fd38d' font-size='4' text-anchor='middle'>5</text><line x1='58' y1='8' x2='58' y2='12' stroke='#93a1b1' stroke-width='0.5'/><path d='M56.8 11 L58 13 L59.2 11' fill='none' stroke='#93a1b1' stroke-width='0.5'/><rect x='51' y='14' width='14' height='12' fill='none' stroke='#cfdae6' stroke-width='0.5'/><text x='58' y='22.2' fill='#cfdae6' font-size='6' text-anchor='middle' font-weight='700'>5</text></svg><p class='ccap'>множители 3 забирает 9</p></div></div><figcaption>Какие множители забирает каждая цифра.</figcaption></figure><div class="frm st">N = <span class="pen2">N(3 и 3)</span> + <span class="pen3">N(3 и 6)</span> + <span class="pen4">N(9)</span></div><p class="st"><small>в скобках — цифры, которые забирают множители 3</small></p><p class="st">Цель приёма: разбить одну сложную задачу на несколько простых.</p></div><p class="sec st"><b>1. N(3 и 3).</b></p><p class="st">Цифры кода: 3, 3, 4, 5.</p><p class="st"><b>Выпишем по порядку:</b> 5 на месте 1, потом на месте 2, 3, 4, а внутри группы 4 идёт по свободным местам слева направо.</p><div class="st"><div class="tw"><table>
+<details class="card spoiler st"><summary>Подсказка</summary><p class="st">Сравни число простых множителей числа 180 с числом мест в коде. Может ли какое-нибудь место остаться без множителя?</p></details>
+<details class="card spoiler st"><summary>Опыт · Собери четыре цифры</summary><p class="st">Выбери два множителя, которые станут одной цифрой. Остальные останутся по одному. Сколько разных составов получится?</p></details>
+<details class="card spoiler st"><summary>Решение и ответ</summary><p class="st"><b>Способ</b> — расстановка цифр по четырём местам кода: 2259 и 9522 — разные коды.</p><div class="card priem split st"><span class="tag">Приём</span><p class="hook">Произведение цифр задано ⇒ раздай цифрам простые множители</p><p class="st"><em>«произведение всех цифр кода равно 180»</em> ⇒ разложим 180 на простые множители:</p><div class="frm st">180 = 2 · 2 · 3 · 3 · 5</div><p class="st">Цифра 0 обнулила бы произведение, а 1 запрещена. Значит, каждой из четырёх цифр достался хотя бы один простой множитель.</p><p class="st"><b>Вопрос: как разделить пять множителей на четыре непустые группы?</b></p><p class="st">Дадим каждой цифре по одному множителю. Оставшийся пятый множитель присоединится к одному из четырёх, так что пара будет ровно одна.</p><p class="st">Пятёрка в пару не войдёт, ведь 5 · 2 = 10. Остались две двойки и две тройки. Менять одинаковые множители местами бесполезно.</p><p class="st"><b>Выпишем пары по порядку:</b> сначала с двойкой, потом без неё.</p><div class="st"><div class="tw"><table>
+<tr><th>пара</th><th>новая цифра</th><th>остальные множители</th><th>состав кода</th></tr>
+<tr><td>2 · 2</td><td>4</td><td>3, 3, 5</td><td>3, 3, 4, 5</td></tr>
+<tr><td>2 · 3</td><td>6</td><td>2, 3, 5</td><td>2, 3, 5, 6</td></tr>
+<tr><td>3 · 3</td><td>9</td><td>2, 2, 5</td><td>2, 2, 5, 9</td></tr>
+</table></div></div><p class="st"><b>Как устроен список:</b> новая цифра отличает один состав от другого.</p><figure class='st'><div class='fgrid2' style='max-width:980px;grid-template-columns:repeat(auto-fit,minmax(235px,1fr))'><div class='cell'><svg viewBox='-1 0 67 27' role='img' aria-label='2 · 2 = 4: какие множители забирает каждая цифра'><g transform='translate(0 0)'><circle cx='7.0' cy='4' r='2.9' fill='#f0a83c' fill-opacity='0.22' stroke='#f0a83c' stroke-width='0.4'/><text x='7.0' y='5.4' fill='#f0a83c' font-size='4' text-anchor='middle'>3</text><line x1='7' y1='8' x2='7' y2='12' stroke='#93a1b1' stroke-width='0.5'/><path d='M5.8 11 L7 13 L8.2 11' fill='none' stroke='#93a1b1' stroke-width='0.5'/><rect x='0' y='14' width='14' height='12' fill='none' stroke='#cfdae6' stroke-width='0.5'/><text x='7' y='22.2' fill='#cfdae6' font-size='6' text-anchor='middle' font-weight='700'>3</text></g><g transform='translate(0 0)'><circle cx='24.0' cy='4' r='2.9' fill='#f0a83c' fill-opacity='0.22' stroke='#f0a83c' stroke-width='0.4'/><text x='24.0' y='5.4' fill='#f0a83c' font-size='4' text-anchor='middle'>3</text><line x1='24' y1='8' x2='24' y2='12' stroke='#93a1b1' stroke-width='0.5'/><path d='M22.8 11 L24 13 L25.2 11' fill='none' stroke='#93a1b1' stroke-width='0.5'/><rect x='17' y='14' width='14' height='12' fill='none' stroke='#cfdae6' stroke-width='0.5'/><text x='24' y='22.2' fill='#cfdae6' font-size='6' text-anchor='middle' font-weight='700'>3</text></g><g transform='translate(0 0)'><circle cx='37.8' cy='4' r='2.9' fill='#4a90d9' fill-opacity='0.22' stroke='#4a90d9' stroke-width='0.4'/><text x='37.8' y='5.4' fill='#4a90d9' font-size='4' text-anchor='middle'>2</text><circle cx='44.2' cy='4' r='2.9' fill='#4a90d9' fill-opacity='0.22' stroke='#4a90d9' stroke-width='0.4'/><text x='44.2' y='5.4' fill='#4a90d9' font-size='4' text-anchor='middle'>2</text><line x1='41' y1='8' x2='41' y2='12' stroke='#93a1b1' stroke-width='0.5'/><path d='M39.8 11 L41 13 L42.2 11' fill='none' stroke='#93a1b1' stroke-width='0.5'/><rect x='34' y='14' width='14' height='12' fill='none' stroke='#cfdae6' stroke-width='0.5'/><text x='41' y='22.2' fill='#cfdae6' font-size='6' text-anchor='middle' font-weight='700'>4</text></g><g transform='translate(0 0)'><circle cx='58.0' cy='4' r='2.9' fill='#5fd38d' fill-opacity='0.22' stroke='#5fd38d' stroke-width='0.4'/><text x='58.0' y='5.4' fill='#5fd38d' font-size='4' text-anchor='middle'>5</text><line x1='58' y1='8' x2='58' y2='12' stroke='#93a1b1' stroke-width='0.5'/><path d='M56.8 11 L58 13 L59.2 11' fill='none' stroke='#93a1b1' stroke-width='0.5'/><rect x='51' y='14' width='14' height='12' fill='none' stroke='#cfdae6' stroke-width='0.5'/><text x='58' y='22.2' fill='#cfdae6' font-size='6' text-anchor='middle' font-weight='700'>5</text></g></svg><p class='ccap'>2 · 2 = 4</p></div><div class='cell'><svg viewBox='-1 0 67 27' role='img' aria-label='2 · 3 = 6: какие множители забирает каждая цифра'><g transform='translate(-34 0)'><circle cx='41.0' cy='4' r='2.9' fill='#4a90d9' fill-opacity='0.22' stroke='#4a90d9' stroke-width='0.4'/><text x='41.0' y='5.4' fill='#4a90d9' font-size='4' text-anchor='middle'>2</text><line x1='41' y1='8' x2='41' y2='12' stroke='#93a1b1' stroke-width='0.5'/><path d='M39.8 11 L41 13 L42.2 11' fill='none' stroke='#93a1b1' stroke-width='0.5'/><rect x='34' y='14' width='14' height='12' fill='none' stroke='#cfdae6' stroke-width='0.5'/><text x='41' y='22.2' fill='#cfdae6' font-size='6' text-anchor='middle' font-weight='700'>2</text></g><g transform='translate(17 0)'><circle cx='7.0' cy='4' r='2.9' fill='#f0a83c' fill-opacity='0.22' stroke='#f0a83c' stroke-width='0.4'/><text x='7.0' y='5.4' fill='#f0a83c' font-size='4' text-anchor='middle'>3</text><line x1='7' y1='8' x2='7' y2='12' stroke='#93a1b1' stroke-width='0.5'/><path d='M5.8 11 L7 13 L8.2 11' fill='none' stroke='#93a1b1' stroke-width='0.5'/><rect x='0' y='14' width='14' height='12' fill='none' stroke='#cfdae6' stroke-width='0.5'/><text x='7' y='22.2' fill='#cfdae6' font-size='6' text-anchor='middle' font-weight='700'>3</text></g><g transform='translate(-17 0)'><circle cx='58.0' cy='4' r='2.9' fill='#5fd38d' fill-opacity='0.22' stroke='#5fd38d' stroke-width='0.4'/><text x='58.0' y='5.4' fill='#5fd38d' font-size='4' text-anchor='middle'>5</text><line x1='58' y1='8' x2='58' y2='12' stroke='#93a1b1' stroke-width='0.5'/><path d='M56.8 11 L58 13 L59.2 11' fill='none' stroke='#93a1b1' stroke-width='0.5'/><rect x='51' y='14' width='14' height='12' fill='none' stroke='#cfdae6' stroke-width='0.5'/><text x='58' y='22.2' fill='#cfdae6' font-size='6' text-anchor='middle' font-weight='700'>5</text></g><g transform='translate(34 0)'><circle cx='20.8' cy='4' r='2.9' fill='#4a90d9' fill-opacity='0.22' stroke='#4a90d9' stroke-width='0.4'/><text x='20.8' y='5.4' fill='#4a90d9' font-size='4' text-anchor='middle'>2</text><circle cx='27.2' cy='4' r='2.9' fill='#f0a83c' fill-opacity='0.22' stroke='#f0a83c' stroke-width='0.4'/><text x='27.2' y='5.4' fill='#f0a83c' font-size='4' text-anchor='middle'>3</text><line x1='24' y1='8' x2='24' y2='12' stroke='#93a1b1' stroke-width='0.5'/><path d='M22.8 11 L24 13 L25.2 11' fill='none' stroke='#93a1b1' stroke-width='0.5'/><rect x='17' y='14' width='14' height='12' fill='none' stroke='#cfdae6' stroke-width='0.5'/><text x='24' y='22.2' fill='#cfdae6' font-size='6' text-anchor='middle' font-weight='700'>6</text></g></svg><p class='ccap'>2 · 3 = 6</p></div><div class='cell'><svg viewBox='-1 0 67 27' role='img' aria-label='3 · 3 = 9: какие множители забирает каждая цифра'><g transform='translate(-17 0)'><circle cx='24.0' cy='4' r='2.9' fill='#4a90d9' fill-opacity='0.22' stroke='#4a90d9' stroke-width='0.4'/><text x='24.0' y='5.4' fill='#4a90d9' font-size='4' text-anchor='middle'>2</text><line x1='24' y1='8' x2='24' y2='12' stroke='#93a1b1' stroke-width='0.5'/><path d='M22.8 11 L24 13 L25.2 11' fill='none' stroke='#93a1b1' stroke-width='0.5'/><rect x='17' y='14' width='14' height='12' fill='none' stroke='#cfdae6' stroke-width='0.5'/><text x='24' y='22.2' fill='#cfdae6' font-size='6' text-anchor='middle' font-weight='700'>2</text></g><g transform='translate(-17 0)'><circle cx='41.0' cy='4' r='2.9' fill='#4a90d9' fill-opacity='0.22' stroke='#4a90d9' stroke-width='0.4'/><text x='41.0' y='5.4' fill='#4a90d9' font-size='4' text-anchor='middle'>2</text><line x1='41' y1='8' x2='41' y2='12' stroke='#93a1b1' stroke-width='0.5'/><path d='M39.8 11 L41 13 L42.2 11' fill='none' stroke='#93a1b1' stroke-width='0.5'/><rect x='34' y='14' width='14' height='12' fill='none' stroke='#cfdae6' stroke-width='0.5'/><text x='41' y='22.2' fill='#cfdae6' font-size='6' text-anchor='middle' font-weight='700'>2</text></g><g transform='translate(-17 0)'><circle cx='58.0' cy='4' r='2.9' fill='#5fd38d' fill-opacity='0.22' stroke='#5fd38d' stroke-width='0.4'/><text x='58.0' y='5.4' fill='#5fd38d' font-size='4' text-anchor='middle'>5</text><line x1='58' y1='8' x2='58' y2='12' stroke='#93a1b1' stroke-width='0.5'/><path d='M56.8 11 L58 13 L59.2 11' fill='none' stroke='#93a1b1' stroke-width='0.5'/><rect x='51' y='14' width='14' height='12' fill='none' stroke='#cfdae6' stroke-width='0.5'/><text x='58' y='22.2' fill='#cfdae6' font-size='6' text-anchor='middle' font-weight='700'>5</text></g><g transform='translate(51 0)'><circle cx='3.8' cy='4' r='2.9' fill='#f0a83c' fill-opacity='0.22' stroke='#f0a83c' stroke-width='0.4'/><text x='3.8' y='5.4' fill='#f0a83c' font-size='4' text-anchor='middle'>3</text><circle cx='10.2' cy='4' r='2.9' fill='#f0a83c' fill-opacity='0.22' stroke='#f0a83c' stroke-width='0.4'/><text x='10.2' y='5.4' fill='#f0a83c' font-size='4' text-anchor='middle'>3</text><line x1='7' y1='8' x2='7' y2='12' stroke='#93a1b1' stroke-width='0.5'/><path d='M5.8 11 L7 13 L8.2 11' fill='none' stroke='#93a1b1' stroke-width='0.5'/><rect x='0' y='14' width='14' height='12' fill='none' stroke='#cfdae6' stroke-width='0.5'/><text x='7' y='22.2' fill='#cfdae6' font-size='6' text-anchor='middle' font-weight='700'>9</text></g></svg><p class='ccap'>3 · 3 = 9</p></div></div><figcaption>В каждой группе четыре цифры. Только одна из них получилась из пары множителей.</figcaption></figure><div class="frm st">N = <span class="pen2">N(пара 2 · 2)</span> + <span class="pen3">N(пара 2 · 3)</span> + <span class="pen4">N(пара 3 · 3)</span></div><p class="st">Цель приёма: найти все составы, а затем расставить цифры каждого состава.</p></div><p class="sec st"><b>1. N(пара 2 · 2).</b></p><p class="st">Цифры кода: 3, 3, 4, 5.</p><p class="st"><b>Выпишем по порядку:</b> 5 на месте 1, потом на месте 2, 3, 4, а внутри группы 4 идёт по свободным местам слева направо.</p><div class="st"><div class="tw"><table>
 <tr><th>место цифры 5</th><th>коды</th><th>строк</th></tr>
 <tr><td>1</td><td>5433, 5343, 5334</td><td>3</td></tr>
 <tr><td>2</td><td>4533, 3543, 3534</td><td>3</td></tr>
 <tr><td>3</td><td>4353, 3453, 3354</td><td>3</td></tr>
 <tr><td>4</td><td>4335, 3435, 3345</td><td>3</td></tr>
-</table></div></div><p class="st"><b>Как устроен список:</b> групп четыре, в каждой три строки, а две цифры 3 встают на оставшиеся два места сами ⇒ умножение.</p><div class="frm st"><span class="pen2">N(3 и 3)</span> = N(мест для 5) · N(мест для 4)</div><div class="frm st"><span class="pen2">N(3 и 3)</span> = 4 · 3 = <span class="pen2">12</span></div><p class="sec st"><b>2. N(3 и 6).</b></p><p class="st">Цифры кода: 2, 3, 5, 6.</p><p class="st">Все четыре цифры разные ⇒ для 5 есть четыре места, для 6 остаются три, для 3 остаются два, а 2 встаёт на последнее место.</p><div class="frm st"><span class="pen3">N(3 и 6)</span> = N(мест для 5) · N(мест для 6) · N(мест для 3)</div><div class="frm st"><span class="pen3">N(3 и 6)</span> = 4 · 3 · 2 = <span class="pen3">24</span></div><p class="sec st"><b>3. N(9).</b></p><p class="st">Цифры кода: 2, 2, 5, 9.</p><p class="st">Здесь тоже две одинаковые цифры и две разные ⇒ список устроен так же, как в мире N(3 и 3): вместо 4 стоит 9, вместо двух цифр 3 — две цифры 2.</p><div class="frm st"><span class="pen4">N(9)</span> = N(мест для 5) · N(мест для 9)</div><div class="frm st"><span class="pen4">N(9)</span> = 4 · 3 = <span class="pen4">12</span></div><p class="sec st"><b>Сборка.</b></p><div class="frm st">N = <span class="pen2">12</span> + <span class="pen3">24</span> + <span class="pen4">12</span> = 48</div><p class="st"><b>Ответ на задачу:</b> под описание подходит <b>48 кодов</b>.</p><p class="st"><b>⚠ Ловушки.</b></p><ul class="st"><li>Пропустить <em>«ни одна цифра кода не равна 1»</em>: добавятся коды из цифр 1, 5, 6, 6 и из цифр 1, 4, 5, 9, выйдет 84.</li><li>Забыть, что множитель 3 может забрать цифра 6: останутся только миры N(3 и 3) и N(9), выйдет 24.</li><li>Переставлять одинаковые цифры как разные: в каждом мире выйдет 24, всего 72.</li></ul></details>
+</table></div></div><p class="st"><b>Как устроен список:</b> групп четыре, в каждой три строки, а две цифры 3 встают на оставшиеся два места сами ⇒ умножение.</p><div class="frm st"><span class="pen2">N(пара 2 · 2)</span> = N(мест для 5) · N(мест для 4)</div><div class="frm st"><span class="pen2">N(пара 2 · 2)</span> = 4 · 3 = <span class="pen2">12</span></div><p class="sec st"><b>2. N(пара 2 · 3).</b></p><p class="st">Цифры кода: 2, 3, 5, 6.</p><p class="st">Все четыре цифры разные ⇒ для 5 есть четыре места, для 6 остаются три, для 3 остаются два, а 2 встаёт на последнее место.</p><div class="frm st"><span class="pen3">N(пара 2 · 3)</span> = N(мест для 5) · N(мест для 6) · N(мест для 3)</div><div class="frm st"><span class="pen3">N(пара 2 · 3)</span> = 4 · 3 · 2 = <span class="pen3">24</span></div><p class="sec st"><b>3. N(пара 3 · 3).</b></p><p class="st">Цифры кода: 2, 2, 5, 9.</p><p class="st">Снова одна пара одинаковых цифр и две другие цифры. В списке первого мира заменим 4 на 9 и обе тройки на двойки. Получим все коды третьего мира без повторов.</p><div class="frm st"><span class="pen4">N(пара 3 · 3)</span> = N(мест для 5) · N(мест для 9)</div><div class="frm st"><span class="pen4">N(пара 3 · 3)</span> = 4 · 3 = <span class="pen4">12</span></div><p class="sec st"><b>Сборка.</b></p><div class="frm st">N = <span class="pen2">12</span> + <span class="pen3">24</span> + <span class="pen4">12</span> = 48</div><p class="st"><b>Ответ на задачу:</b> под описание подходит <b>48 кодов</b>.</p><p class="st"><small>Проверим по-другому. Две тройки в разложении 180 попадают в цифры 3 и 3, 3 и 6, 6 и 6 или в одну 9. Две шестёрки вместе с пятёркой забирают все множители. На четвёртом месте пришлось бы поставить запрещённую единицу.</small></p><p class="st"><b>⚠ Ловушки.</b></p><ul class="st"><li>Пропустить <em>«ни одна цифра кода не равна 1»</em>: добавятся коды из цифр 1, 5, 6, 6 и из цифр 1, 4, 5, 9, выйдет 84.</li><li>Забыть, что множитель 3 может забрать цифра 6: останутся только миры N(пара 2 · 2) и N(пара 3 · 3), выйдет 24.</li><li>Переставлять одинаковые цифры как разные: в каждом мире выйдет 24, всего 72.</li></ul></details>
+<p class="st"><b>★</b> Почему произведение цифр не может равняться 11?</p>
+<details class="card spoiler st"><summary>Ответ к ★</summary><p class="st">Число 11 простое. Чтобы получить его, один из множителей должен делиться на 11. Среди цифр от 1 до 9 таких нет, а ноль дал бы произведение 0.</p></details>
 <p class="st"><a href="glava-14.html">← 14. Известна сумма цифр ⇒ миры по числу нечётных цифр (новый)</a></p>
 <p class="st"><a href="glava-16.html">16. Известна сумма двух цифр ⇒ одна решает другую, считай только одну (новый) →</a></p>
 <div class="pager"></div>
@@ -403,6 +433,112 @@
     root.classList.remove('anim');       // JS сломался — текст всё равно виден
     console.error(err);
   }
+})();
+</script>
+<script>
+(function () {
+'use strict';
+// Все опыты работают локально и не зависят от порядка других подсказок.
+const tab = Array.from(document.querySelectorAll('details > summary'))
+  .find(el => el.textContent.startsWith('Опыт · '));
+const panel = tab.parentElement;
+panel.classList.add('opyt');
+const lab = document.createElement('div');
+lab.className = 'lab';
+panel.append(lab);
+
+function setup(markup, reset) {
+  lab.innerHTML = markup + '<div class="foot"><output aria-live="polite" aria-atomic="true"></output>' +
+    '<button type="button" class="reset">Сначала</button></div>';
+  lab.querySelector('.reset').onclick = reset;
+  reset();
+}
+const get = selector => lab.querySelector(selector);
+const all = selector => Array.from(lab.querySelectorAll(selector));
+function say(message, correct = false) {
+  const out = get('output');
+  out.textContent = message;
+  out.classList.toggle('ok', correct);
+}
+function buttons(values, label, click) {
+  const row = document.createElement('div');
+  row.className = 'row';
+  row.setAttribute('role', 'group');
+  row.setAttribute('aria-label', label);
+  values.forEach((value, i) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.textContent = value;
+    b.onclick = () => click(i, b);
+    row.append(b);
+  });
+  return row;
+}
+function slider(label, min, max, update) {
+  const wrap = document.createElement('div');
+  wrap.className = 'row';
+  wrap.innerHTML = '<b></b><button type="button" aria-label="Уменьшить">−</button>' +
+    '<input type="range"><button type="button" aria-label="Увеличить">+</button>';
+  const bar = wrap.querySelector('input');
+  bar.setAttribute('aria-label', label);
+  bar.min = min;
+  bar.max = max;
+  function set(n) {
+    bar.value = n;
+    const value = bar.valueAsNumber;
+    wrap.querySelector('b').textContent = label + ' = ' + value;
+    wrap.querySelector('button').disabled = value === min;
+    wrap.lastChild.disabled = value === max;
+    update(value);
+  }
+  bar.oninput = () => set(bar.value);
+  wrap.querySelector('button').onclick = () => set(bar.valueAsNumber - 1);
+  wrap.lastChild.onclick = () => set(bar.valueAsNumber + 1);
+  lab.prepend(wrap);
+  return set;
+}
+function mark(b, active) {
+  b.setAttribute('aria-pressed', String(active));
+}
+
+const factors=[2,2,3,3,5];
+let picked, found;
+function draw(){
+  all('.row button').forEach((b,i)=>{mark(b,picked.includes(i));b.classList.toggle('gold',picked.includes(i));});
+  const area=get('.math');
+  area.textContent='Два множителя дадут одну цифру';
+  if(picked.length<2) say(picked.length?'Добавь второй множитель.':'Выбери пару. Две одинаковые двойки можно выбрать вместе.');
+  else {
+    const [a,b]=picked.map(i=>factors[i]).sort();
+    const p=a*b;
+    area.textContent=a+' · '+b+' = '+p;
+    if(p>9) say('Получилось двузначное число. Выбери новую пару.');
+    else {
+      const digits=factors.filter((_,i)=>!picked.includes(i)).concat(p).sort().join(' ');
+      const repeat=found.has(digits);
+      found.add(digits);
+      area.textContent+='   →   '+digits;
+      say(repeat?'Этот состав уже есть. Перестановка одинаковых множителей его не меняет.':
+        found.size===3?'Найдены все три состава! С пятёркой даже самая маленькая пара даёт 10.':
+        'Есть новый состав! Выбери следующую пару.',true);
+    }
+  }
+  get('.notelet').textContent=found.size?'Найденные составы: '+Array.from(found).join('   ·   '):'Составов пока нет';
+}
+function reset(){picked=[];found=new Set();draw();}
+setup('<div class="math"></div><div class="notelet"></div>',reset);
+const picks=buttons(factors,'Простые множители числа 180',i=>{
+  if(picked.length===2)picked=[];
+  if(picked.includes(i))picked=[];else picked.push(i);
+  draw();
+});
+Array.from(picks.children).forEach((b,i)=>{
+  b.style.cssText='height:54px;width:54px;border-radius:50%;font:22px var(--mono)';
+  b.setAttribute('aria-label','Множитель '+factors[i]+', место '+(i+1));
+});
+lab.prepend(picks);
+draw();
+
 })();
 </script>
 </body>
