@@ -1,11 +1,11 @@
-const items = [['плащ', 4, 5, '#bd9cf7'], ['шляпа', 1, 10, '#5fd38d'], ['дракон', 6, 8, '#78bdff']];
+const items = [['плащ', 4, 5, '#bd9cf7'], ['шляпа', 1, 10, '#5fd38d'], ['костюм дракона', 6, 8, '#78bdff']];
 let order;
 function draw(previous) {
   let days = 0, chart = '';
   const waits = [], delays = [];
   const label = (x,y,v,fill='#e8eef6') => `<text x="${x}" y="${y}" text-anchor="middle" fill="${fill}">${v}</text>`;
   ['Очередь','Дней работы','Срок','Готово','Опоздание'].forEach((s,i) => {
-    chart += label([67,190,299,395,495][i],20,s,'#b6c6d6');
+    chart += label([86,222,312,400,497][i],20,s,'#b6c6d6');
   });
   order.forEach((index,i) => {
     const [name,time,due,color] = items[index], y = 54 + 34*i;
@@ -13,8 +13,8 @@ function draw(previous) {
     waits.push(days);
     const late = Math.max(0, days-due);
     delays.push(late);
-    chart += label(67,y,(i+1)+'. '+name,color) + label(190,y,time) + label(299,y,due) +
-      label(395,y,days) + label(495,y,late,late ? '#ff9396' : '#5fd38d');
+    chart += label(86,y,(i+1)+'. '+name,color) + label(222,y,time) + label(312,y,due) +
+      label(400,y,days) + label(497,y,late,late ? '#ff9396' : '#5fd38d');
   });
   get('svg').innerHTML = chart;
   const sum = waits.reduce((a,b) => a+b), worst = Math.max(...delays);

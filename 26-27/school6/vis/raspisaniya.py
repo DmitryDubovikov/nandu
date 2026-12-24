@@ -31,10 +31,10 @@ def need(*ss):
         assert s in MD, f'нет в MD: {s!r}'
 
 
-def bar(x, y, w, h, col, s='', size=16, op=0.4, fill=INK, mid=None):
+def bar(x, y, w, h, col, s='', size=16, op=0.4, fill=INK):
     """Полоска работы: длина — время, подпись внутри."""
     b = rect(round(x + 1, 1), y, round(w - 2, 1), h, col, col, 1.5, 4, extra=f" fill-opacity='{op}'")
-    return b + (t(x + w * (mid or (0.25 if s == 'дракон' else 0.5)), y + h / 2 + 6, s, fill, size) if s != '' else '')
+    return b + (t(x + w / 2, y + h / 2 + 6, s, fill, size) if s != '' else '')
 
 
 def axis(x0, y, u, marks, top=None, unit=''):
@@ -121,7 +121,8 @@ def v_zavtrak():
 
 
 def v_odin():
-    need('замес с 0 до 5, чистка с 5 до 13, чай с 13 до 20, блины с 20 до 32, завернуть с 32 до 36')
+    need('За первые 5 минут повар замесит тесто', 'С 5-й до 13-й минуты', 'С 13-й до 20-й',
+         'с 20-й до 32-й минуты', 'к 27-й минуте', 'с 32-й до 36-й')
     u, x0 = 10.4, 62
     b = axis(x0, 116, u, [0, 5, 13, 20, 27, 32, 36], top=20, unit='минуты')
     for a, z, s, c in ((0, 5, 'замес', GOLD), (5, 13, 'чистка', VIOLET), (13, 20, 'чай', BLUE), (20, 32, 'блины', GOLD), (32, 36, '', GOLD)):
@@ -187,27 +188,33 @@ def v_obmen():
 
 # ——— глава 3 ———
 
-SEW = {'шляпа': (1, 10, GREEN), 'плащ': (4, 5, VIOLET), 'дракон': (6, 8, BLUE)}
+SEW = {'шляпа': (1, 10, GREEN), 'плащ': (4, 5, VIOLET), 'костюм дракона': (6, 8, BLUE)}
+
+
+def deadline_mark(x, y, h, color):
+    # Пунктир над и под строкой оставляет подпись читаемой во время обмена.
+    return ''.join(line(x, a, x, b, color, 2.4, " stroke-dasharray='5 3'")
+                   for a, b in ((y - 8, y + 7), (y + h - 6, y + h + 6)))
 
 
 def v_sroki():
     u, x0, b = 34, 34, ''
-    for m, p in enumerate((('шляпа', 'плащ', 'дракон'), ('плащ', 'дракон', 'шляпа'))):
+    for m, p in enumerate((('шляпа', 'плащ', 'костюм дракона'), ('плащ', 'костюм дракона', 'шляпа'))):
         y = 58 + 150 * m
         b += t(x0, y - 38, ('сначала короткие', 'по срокам')[m], MUTED, 16, anchor='start')
         E = ends([SEW[k][0] for k in p])
         worst = 0
         for k, e in zip(p, E):
             d, s, c = SEW[k]
-            b += bar(x0 + (e - d) * u, y, d * u, 36, c, k if d > 1 else 'ш', mid=0.42 if k == 'дракон' and e - d == 4 else None)
-            b += line(x0 + s * u, y - 8, x0 + s * u, y + 42, c, 2.5, " stroke-dasharray='5 4'") + t(x0 + s * u, y - 13, f'срок {s}', c, 15)
+            b += bar(x0 + (e - d) * u, y, d * u, 36, c, k if d > 1 else 'ш')
+            b += deadline_mark(x0 + s * u, y, 36, c) + t(x0 + s * u, y - 13, f'срок {s}', c, 15)
             worst = max(worst, e - s)
             if e > s:
-                yy = y + 48 + (0 if k == 'дракон' else 9)
+                yy = y + 48 + (0 if k == 'костюм дракона' else 9)
                 b += line(x0 + s * u, yy, x0 + e * u, yy, RED, 4)
         b += t(x0, y + 72, f'самое большое опоздание — {worst}', (RED, GREEN)[m], 16, anchor='start', weight=700)
         assert worst == (3, 2)[m]
-    return fig(svg(438, 290, b, maxw=440), 'Пунктир — срок костюма того же цвета, красная черта — опоздание; «ш» — шляпа.')
+    return fig(svg(438, 290, b, maxw=440), 'Пунктир отмечает срок заказа того же цвета, красная черта — опоздание. Буквой «ш» обозначена шляпа.')
 
 
 def v_obmen_sroki():
@@ -216,14 +223,92 @@ def v_obmen_sroki():
     for k, y in (('было', 43), ('стало', 207)):
         b += t(x0, y - 14, k, MUTED, 16, anchor='start') + bar(x0, y, 4 * u, 34, VIOLET, 'плащ')
         for s, c in ((8, BLUE), (10, GREEN)):
-            b += line(x0 + s * u, y - 8, x0 + s * u, y + 42, c, 2, " stroke-dasharray='5 4'")
+            b += deadline_mark(x0 + s * u, y, 34, c)
             b += t(x0 + s * u, y - (13 if k == 'было' else 55), f'срок {s}', c, 15)
-    b += bar(x0 + 4 * u, 43, u, 34, GREEN, 'ш') + bar(x0 + 5 * u, 43, 6 * u, 34, BLUE, 'дракон')
+    b += bar(x0 + 4 * u, 43, u, 34, GREEN, 'ш') + bar(x0 + 5 * u, 43, 6 * u, 34, BLUE, 'костюм дракона')
     b += line(x0 + 8 * u, 91, x0 + 11 * u, 91, RED, 4) + t(x0 + 9.5 * u, 111, 'опоздание 3', RED, 15)
-    b += swap(x0, u, 207, 34, 4, (1, 'ш', GREEN), (6, 'дракон', BLUE))
+    b += swap(x0, u, 207, 34, 4, (1, 'ш', GREEN), (6, 'костюм дракона', BLUE))
     b += g('fi', 4.0, line(x0 + 8 * u, 253, x0 + 10 * u, 253, BLUE, 4) + line(x0 + 10 * u, 262, x0 + 11 * u, 262, GREEN, 4)
            + t(x0 + 10 * u, 286, 'опоздание 2', BLUE, 15, anchor='end') + t(x0 + 11 * u, 286, 'и 1', GREEN, 15, anchor='end'))
-    return fig(svg(438, 298, b, maxw=440), 'Дракон и шляпа поменялись местами, а сроки остались на месте. Пару по-прежнему заканчивают на 11-й день.', fx=True)
+    return fig(svg(438, 298, b, maxw=440), 'Костюм дракона и шляпу шьют в другом порядке. Сроки остались прежними, и оба заказа по-прежнему готовы к концу 11-го дня.', fx=True)
+
+
+def sroki(order):
+    """День сдачи и опоздание каждого заказа при пошиве без перерывов."""
+    end, result = 0, {}
+    for item in order:
+        duration, due, _ = SEW[item]
+        end += duration
+        result[item] = (end, max(0, end - due))
+    return result
+
+
+def v_sravnenie():
+    """Что осталось от трёх дней опоздания после обмена двух заказов."""
+    before = sroki(('плащ', 'шляпа', 'костюм дракона'))
+    after = sroki(('плащ', 'костюм дракона', 'шляпа'))
+    rows = [(before, 'костюм дракона'), (after, 'костюм дракона'), (after, 'шляпа')]
+    assert [r[k][1] for r, k in rows] == [3, 2, 1]
+    need('костюм дракона опаздывал на 3 дня', 'она опоздала всего на день')
+    def x(day):
+        return 163 + 65 * (day - 8)
+    b = t(7, 19, 'ДО ОБМЕНА', MUTED, 15, anchor='start')
+    b += t(7, 104, 'ПОСЛЕ ОБМЕНА', MUTED, 15, anchor='start')
+    b += t(410, 19, 'всего', MUTED, 15)
+    for day in range(8, 12):
+        b += t(x(day), 19, day, INK, 16)
+        b += line(x(day), 26, x(day), 195, MUTED, 1, " stroke-opacity='0.6' stroke-dasharray='3 4'")
+    for i, (schedule, key) in enumerate(rows):
+        y = (50, 130, 174)[i]
+        due, color = SEW[key][1:]
+        end, late = schedule[key]
+        b += t(7, y+5, key, color, 16, anchor='start')
+        for d in range(due, end):
+            b += rect(x(d)+2, y-12, 61, 24, RED, RED, 1.5, 4, extra=" fill-opacity='0.32'")
+        unit = 'день' if late == 1 else 'дня'
+        b += t(410, y+6, f'{late} {unit}', INK, 17, weight=700)
+    b += line(7, 78, 449, 78, GREY, 1.3)
+    return fig(svg(456, 200, b, maxw=456),
+               'Каждая клетка — день после срока сдачи. У костюма дракона убрали один день справа. Для шляпы отсчёт начался на два дня позже. Сравни каждую нижнюю полоску с верхней.')
+
+
+def v_poryadok():
+    """Отмечаем все перепутанные пары, меняем только соседей."""
+    order = ['шляпа', 'костюм дракона', 'плащ']
+    need('10, 8, 5', '10, 5, 8', 'Остались две перепутанные пары')
+    centers = [41, 121, 201]
+    b = ''
+    for name, x in [('плащ', 60), ('костюм дракона', 226), ('шляпа', 399)]:
+        _, deadline, color = SEW[name]
+        b += t(x, 18, f'{deadline} — {name}', color, 16)
+    b += line(7, 32, 449, 32, GREY, 1.3)
+    b += t(121, 61, 'Сроки по порядку шитья', MUTED, 16)
+    for x, a, z in [(290, 'Перепутано', 'пар'), (404, 'Наибольшее', 'опоздание')]:
+        b += t(x, 52, a, MUTED, 15) + t(x, 70, z, MUTED, 15)
+    for i, swap_at in enumerate([1, 0, 1, None]):
+        y = 97 + i*69
+        days = [SEW[k][1] for k in order]
+        count = sum(left > right for j, left in enumerate(days) for right in days[j+1:])
+        worst = max(late for _, late in sroki(order).values())
+        assert count == 3-i and worst == (6, 3, 3, 2)[i]
+        b += t(290, y+6, count, GREEN if not count else GOLD, 19, weight=700)
+        b += t(404, y+6, f'{worst} ' + ('дней' if worst == 6 else 'дня'), INK, 17)
+        for j, name in enumerate(order):
+            x = centers[j]
+            _, day, color = SEW[name]
+            b += rect(x-31, y-16, 62, 32, color, color, 1.5, 6, extra=" fill-opacity='0.18'")
+            b += t(x, y+6, day, INK, 18, weight=700)
+        if swap_at is None:
+            break
+        j = swap_at
+        assert days[j] > days[j+1]
+        for src, dest in ((j, j+1), (j+1, j)):
+            if src > dest:
+                b += line(centers[src], y+17, centers[dest], y+52, DARK, 7)
+            b += line(centers[src], y+17, centers[dest], y+52, SEW[order[src]][2], 2.8)
+        order[j], order[j+1] = order[j+1], order[j]
+    return fig(svg(456, 330, b, maxw=456),
+               'Читай сверху вниз. Цветные линии показывают, какие два заказа поменялись местами. В первой строке плащ готов лишь на 11-й день вместо 5-го. Отсюда 6 дней опоздания.')
 
 
 # ——— глава 4 ———
@@ -376,9 +461,11 @@ FIGS = {
     'Чтобы начать заворачивать': v_zavtrak,
     'Всё сходится, и один повар': v_odin,
     'А сумма ожиданий меняется почти вдвое': v_dva_poryadka,
-    'Тост ничего не заметил': v_obmen,
-    'Опоздавших стало двое': v_sroki,
-    'Оба новых опоздания не больше': v_obmen_sroki,
+    'Любитель тоста ничего не заметил': v_obmen,
+    'Теперь портниха задержала два заказа': v_sroki,
+    'готов на 10-й, опоздание 2': v_obmen_sroki,
+    'она опоздала всего на день': v_sravnenie,
+    'Сейчас перепутаны все три': v_poryadok,
     'если один кончился в 14': v_filmy,
     'Итого 3 фильма': v_pravila,
     'Число фильмов не изменилось': v_zamena,
