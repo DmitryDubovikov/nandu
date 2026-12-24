@@ -19,7 +19,7 @@ def inline(s):
     s = re.sub(r'&lt;small&gt;(.+?)&lt;/small&gt;', r'<small>\1</small>', s)
     s = subs(s)
     # показатель-буква «2ˣ»: сам значок вдвое мельче степени-цифры, в строке его не разобрать
-    s = s.replace('ˣ', '<span style="font-size:1.5em;line-height:0">ˣ</span>')
+    s = re.sub('[ˣⁿᵏ]', r'<span style="font-size:1.5em;line-height:0">\g<0></span>', s)
     s = re.sub(r'`([^`]+)`', r'<code>\1</code>', s)
     # ссылка [текст](файл.html) — на соседнюю страницу или другой собранный HTML (пакеты этапа Г → образец типа)
     s = re.sub(r'\[([^\]]+)\]\(([^)\s]+\.html(?:#[^)\s]*)?)\)', r'<a href="\2">\1</a>', s)
@@ -32,7 +32,7 @@ def inline(s):
         s = pens(s)
     return s
 
-STACK_FRACTIONS = False     # включается для школьных учебников (math5_*, math6_*): см. build_pages
+STACK_FRACTIONS = False     # включается для школьных учебников (math5_*, math6_*, math7_*): см. build_pages
 VULGAR = {'½': '1/2', '⅓': '1/3', '⅔': '2/3', '¼': '1/4', '¾': '3/4', '⅕': '1/5', '⅖': '2/5', '⅗': '3/5',
           '⅘': '4/5', '⅙': '1/6', '⅚': '5/6', '⅛': '1/8', '⅜': '3/8', '⅝': '5/8', '⅞': '7/8'}
 
@@ -577,8 +577,8 @@ def doc_kind(src_path):
         return 'single'     # пакеты этапа Г: сплошная страница без левой колонки (решение родителя 3.11.2026)
     if '_kombinatorika_' in name:
         return 'single'     # учебник комбинаторики: одна колонка, без сухого остатка (решение родителя 24.10.2026)
-    if name.startswith(('math5_', 'math6_')) and '_uchebnik' in name:
-        return 'single'     # школьные учебники 5–6 класса: одна колонка, как учебник комбинаторики (решение родителя 25.10.2026)
+    if name.startswith(('math5_', 'math6_', 'math7_')) and '_uchebnik' in name:
+        return 'single'     # школьные учебники 5–7 класса: одна колонка, как учебник комбинаторики (решение родителя 25.10.2026)
     if '_uchebnik' in name:
         return 'uchebnik'
     if re.search(r'_(resheniya|reshebnik|klyuch|podskazki)', name):
@@ -921,7 +921,7 @@ def build_pages(md, visuals=None, src_path=None):
     global STACK_FRACTIONS
     visuals = visuals or {}
     kind = doc_kind(src_path)
-    STACK_FRACTIONS = os.path.basename(src_path or '').startswith(('math5_', 'math6_'))
+    STACK_FRACTIONS = os.path.basename(src_path or '').startswith(('math5_', 'math6_', 'math7_'))
     page_tpl = TEMPLATE.replace('</style>', FRAC_CSS + '</style>', 1) if STACK_FRACTIONS else TEMPLATE
     title, sub, chapters, pre = split_chapters(md)
     files, used, shown_part = {}, set(), None
