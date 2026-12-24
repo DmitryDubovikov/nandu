@@ -172,10 +172,10 @@ chk("5.2", s1 and s2 and not exists(NAT, lambda n: (10 * n) % 5 != 0))
 chk("5.3", 25 * 5 == 125)
 # блок 6
 chk("6.1", impl(NAT, d(15), d(5)) and impl(NAT, last(4), even) and cex(NAT, d(3), odd)[:3] == [6, 12, 18])
-runs = {"Лена": (110, True), "Гоша": (130, True), "Ира": (120, False), "Олег": (118, False)}
-chk("6.2", [k for k, (t, took) in runs.items() if t < 120 and not took] == ["Олег"])
+runs = {"Лепёшка": (110, True), "Гоша": (130, True), "Ириска": (120, False), "Огурчик": (118, False)}
+chk("6.2", [k for k, (t, took) in runs.items() if t < 120 and not took] == ["Огурчик"])
 # 6.2-2: обещание сдержано и не взяли => t >= 120
-chk("6.2 Тимур", all(not (t < 120) for t in range(60, 300) if not (t < 120 and not False)))
+chk("6.2 Торпеда", all(not (t < 120) for t in range(60, 300) if not (t < 120 and not False)))
 # блок 7
 chk("7.1а первый 5", cex(NAT, d(5), d(10))[:3] == [5, 15, 25])
 chk("7.1б", cex(NAT, d(8), even) == [])
@@ -187,9 +187,9 @@ chk("7.3", [w for w in W if w[0] and not w[1]] == [(True, False)])
 chk("8.1а", cex(NAT, d(7), d(14))[:3] == [7, 21, 35] and impl(NAT, d(14), d(7)))
 chk("8.1б", impl(NAT, d(20), d(10)) and cex(NAT, d(10), d(20))[:3] == [10, 30, 50])
 chk("8.2", impl(NAT, d(12), d(3)) and cex(NAT, d(3), d(12))[:4] == [3, 6, 9, 15])
-# 8.3: гость (суп?, хлеб?) = (нет, да)
-soup, bread = False, True
-chk("8.3", (not soup or bread) and not (not bread or soup))
+# 8.3: гость (суп?, бесплатная косточка?) = (нет, да)
+soup, bone = False, True
+chk("8.3", (not soup or bone) and not (not bone or soup))
 # блок 9
 tw = lambda n: any(n == m + m for m in range(2, n, 2))
 chk("9.1а", forall(NAT, lambda n: (n % 4 == 0) == tw(n)) and 12 == 6 + 6 and 8 + 8 == 16 and [m + m for m in (2, 4, 6, 8)] == [4, 8, 12, 16])
@@ -197,9 +197,9 @@ chk("9.1б (14 / 2)", impl(NAT, d(14), even) and 14 == 2 * 7 and cex(NAT, even, 
 chk("9.1в", forall(NAT, lambda n: (n > 10) == (not n < 11)))
 a36 = lambda n: n % 3 == 0 and n % 6 == 0
 chk("9.2", not a36(9) and impl(NAT, d(18), a36) and cex(NAT, a36, d(18))[:4] == [6, 12, 24, 30])
-# 9.3: Петя (все решил, пятёрка) = (да, нет)
-allsolved, five = True, False
-chk("9.3", not (not allsolved or five) and (not five or allsolved))
+# 9.3: Петя (всё сварил, пятёрка) = (да, нет)
+all_brewed, five = True, False
+chk("9.3", not (not all_brewed or five) and (not five or all_brewed))
 # блок 10
 T = d(10)
 chk("10.1а", impl(NAT, d(20), T) and cex(NAT, T, d(20))[0] == 10)
@@ -207,7 +207,7 @@ chk("10.1б первый 2", impl(NAT, T, even) and cex(NAT, even, T)[:2] == [2,
 chk("10.1в", forall(NAT, lambda n: last(0)(n) == T(n)))
 chk("10.1г", 3 in cex(NAT, d(3), T) and 10 in cex(NAT, T, d(3)))
 chk("10.2", impl(NAT, d(100), last(0)) and 340 % 10 == 0 and 340 % 100 != 0)
-# 10.3: правило «допущен -> есть справка»
+# 10.3: правило «допущен -> есть сапоги»
 rule = lambda dop, spr: (not dop) or spr
 chk("10.3", rule(False, True) and not rule(True, False))
 
@@ -242,4 +242,32 @@ chk("8.1в: 3,5,5 — треугольник", 3 + 5 > 5)
 chk("9.1б: наименьший контрпример 2", min(n for n in NAT if n % 2 == 0 and n % 14) == 2)
 chk("10.1г", 3 % 10 != 0 and 10 % 3 != 0)
 chk("5.3/3.3: 10 сумм", len(range(1, 11)) == 10)
+# Дополнительные примеры, границы и опыты
+chk("гл1: единица", divs(1) == [1] and not prime(1))
+chk("гл1: опыт с границей", [x for x in range(2, 9) if not x > 5] == [2, 3, 4, 5]
+    and [x for x in range(2, 9) if not x >= 5] == [2, 3, 4])
+chk("гл2: 4 — не контрпример", even(4) and not prime(4))
+sets = [[n for n in r16 if bits & (1 << (n - 1))] for bits in range(1, 64)]
+chk("гл4: возможны ровно три пары ответов", {(all(12 % n == 0 for n in group),
+    any(12 % n == 0 for n in group)) for group in sets} == {(True, True), (False, False), (False, True)})
+chk("гл5: две полки", all([{1}, {2}]) and not ({1} & {2}))
+chk("гл6: таблица дюжин", [12*k for k in range(1,5)] == [6*j for j in [2,4,6,8]] == [12,24,36,48])
+chk("гл6: условие не выполняется", impl(range(1,6), d(6), lambda n: n>100)
+    and cex(r16, d(6), lambda n: n>100) == [6])
+days = list(product([True, False], repeat=2))
+bad = lambda day: day[0] and not day[1]
+chk("гл6: три разных дня и одно нарушение", sum(len(set(w))==3 and sum(map(bad,w))==1
+    for w in product(days, repeat=3)) == 18 and bad((True, False)) and not bad((False, False)))
+chk("гл7: две проверки условия", not a7(2) and a7(12) and not d(12)(6))
+chk("гл8: признак на 5", forall(NAT, lambda n: d(5)(n) == (n % 10 in [0, 5])))
+chk("гл9: обратное 8 -> 16", impl(NAT, d(16), d(8)) and cex(NAT,d(8),d(16))[0]==8)
+chk("гл10: контрпримеры при условии делимости на 5", 5 in cex(NAT,d(5),d(12))
+    and 12 in cex(NAT,d(12),d(5)) and d(5)(60) and d(12)(60))
+chk("гл10: все положения движка", all((impl(NAT, d(k), d(12)), impl(NAT, d(12), d(k)))
+    == (k % 12 == 0, 12 % k == 0) for k in range(2,25)))
+chk("1.1в: соседние кратные", 8 * 12 == 96 < 100 < 104 == 8 * 13)
+chk("3.1б: исключение делителей", all(n<25 and all(n%k for k in (2,3,4)) for n in (11,13,17,19)))
+chk("5.3: последняя задача", 25*5-1 == 124)
+chk("10.2: неполные сотни", divmod(340,100)==(3,40))
+
 print("OK: проверок пройдено", ok)

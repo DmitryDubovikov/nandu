@@ -8,6 +8,7 @@
 Запуск: python3 26-27/school6/vis/drobi_dvizhenie_srednee.py
 """
 import json, os, re
+from math import prod
 from fractions import Fraction as F
 
 from common import (svg, fig, row, t, g, rect, line, path, dot, NumLine, brace, arrow_defs_p,
@@ -100,7 +101,7 @@ def r2_chips():
         return ''.join(t(X0 + i * S + C + (S - C) / 2, y + C / 2 + 5, '×', MUTED, 16) for i in range(n - 1))
 
     def panel(den, fac, ok):
-        assert eval(' * '.join(map(str, fac))) == den
+        assert prod(fac) == den
         out = t(X0 - 12, Y1 + C / 2 + 6, '1000 =', INK, 17, anchor='end', weight=600)
         out += ''.join(chip(i, Y1, k) for i, k in enumerate(top)) + times(6, Y1)
         out += t(X0 - 12, Y3 + C / 2 + 6, f'{den} =', INK, 17, anchor='end', weight=600)
@@ -127,8 +128,8 @@ def r2_chips():
                                   anchor='start', weight=600))
         return svg(X0 + 6 * S + 4, Y3 + C + 10, out, maxw=X0 + 6 * S + 4)
 
-    cap = ('Перевести дробь в десятичную — достроить множители знаменателя до множителей 1000. '
-           'Недостающие фишки и есть домножитель; тройке среди двоек и пятёрок встать некуда.')
+    cap = ('Пробуем получить в знаменателе 1000. У восьмёрки нашлись все три двойки. '
+           'Оставшиеся пятёрки показывают, на что домножить дробь. Для шестёрки не хватает тройки.')
     return fig(row(panel(8, [2, 2, 2], True), panel(6, [2, 3], False)), cap, fx=True)
 
 
@@ -174,7 +175,7 @@ def c1_check():
     out += nl.point(F(1, 2), None, MUTED, r=4)
     out += t(nl.x(F(1, 2)), nl.y + 26, '15/30', MUTED, 16) + t(nl.x(F(1, 2)) - 12, nl.y + 46, 'половина', MUTED, 16)
     return fig(svg(420, 152, out),
-               'Деления — тридцатые. Ответ на одно деление правее прикидки и на два левее половины: «чуть меньше половины».')
+               'Одно деление — одна тридцатая. Ответ на одно деление правее прикидки и на два левее половины.')
 
 
 def c1_halves():
@@ -187,58 +188,60 @@ def c1_halves():
     out += nl.seg(0, a, GOLD, 6)
     out += nl.point(a, None, GOLD) + t(nl.x(a), nl.y + 46, '1,25', GOLD, 17, weight=600)
     out += brace(nl.x(0), nl.x(1), nl.y + 34, 'в единице — две', up=False, size=16)
-    jumps = [(0, m, '1'), (m, 2 * m, '2'), (2 * m, a, '½')]
+    jumps = [(0, m, '1'), (m, 2 * m, '+ 1'), (2 * m, a, '+ ½')]
     for k, (p, q, s) in enumerate(jumps):
         out += g('fi', 0.4 + 0.9 * k, nl.jump(p, q, BLUE, s, h=24, marker='d5c1h0', size=18))
     ghost = nl.jump(a, 3 * m, GREY, None, h=24).replace("stroke-width='2'", "stroke-width='2' stroke-dasharray='4 4'")
     out += g('fi', 2.2, ghost)
-    out += g('fi', 3.0, t(nl.x(F(3, 2)) + 14, nl.y - 30, '= 2,5', GREEN, 19, anchor='start', weight=700))
+    out += g('fi', 3.0, t(nl.x(3 * m / 2), 21, '1 + 1 + ½ = 2,5', GREEN, 18, weight=700))
     return fig(svg(420, 176, out),
-               'Сколько раз мерка 0,5 уложилась в 1,25 — таково и частное: две целые мерки и ещё половина третьей.', fx=True)
+               'В 1,25 укладываются две целые мерки по 0,5 и ещё половина третьей. Серым показано, сколько до неё не хватает.', fx=True)
 
 
 # ——— Глава 2 ———
 
 def boat(x, y, col=BLUE):
-    return path([(x - 13, y - 5), (x + 13, y - 5), (x + 8, y + 5), (x - 8, y + 5)], col, 1.8, fill=col,
+    return path([(x - 13, y - 5), (x + 13, y - 5), (x + 5, y + 5), (x - 11, y + 5)], col, 1.8, fill=col,
                 extra=" fill-opacity='0.8'")
 
 
 def c2_hour():
-    need('Своим ходом лодка отходит по воде на 8 км', 'сносит лодку вниз по реке на 2 км',
+    need('лодка проходит относительно воды 8 км', 'сносит лодку вниз по реке на 2 км',
          '8 + 2 = 10 км за час', '8 − 2 = 6 км за час')
     own, cur = 8, 2
     out = ''
     rows = [('по течению', +1, own + cur, f'8 + 2 = {own + cur}'), ('против течения', -1, own - cur, f'8 − 2 = {own - cur}')]
     assert rows[0][2] == 10 and rows[1][2] == 6
     for r, (name, sgn, res, formula) in enumerate(rows):
-        y0 = 6 + r * 156
-        nl = NL(30, 366, 0, 10, y0 + 118)
+        y0 = 6 + r * 172
+        nl = NL(30, 366, 0, 10, y0 + 132)
         out += t(14, y0 + 16, name, INK, 17, anchor='start', weight=600)
         out += t(406, y0 + 16, f'с берега: {formula}', GREEN, 16, anchor='end', weight=600, cls='fi', d=4.0)
-        out += rect(14, y0 + 28, 392, 70, CYAN, 'none', 0, extra=" fill-opacity='0.10'")
-        out += chevrons(46 if sgn > 0 else 50, 390, y0 + 88, sgn)
+        out += rect(14, y0 + 28, 392, 90, CYAN, 'none', 0, extra=" fill-opacity='0.10'")
+        out += chevrons(46 if sgn > 0 else 50, 390, y0 + 108, sgn)
         out += nl.axis(step=1, labels=[0, 2, 4, 6, 8, 10], arrow=False, size=16)
         out += t(nl.x(10) + 14, nl.y + 5, 'км', MUTED, 16, anchor='start')
-        yb, yc = y0 + 52, y0 + 70                       # стрелка своего хода и стрелка сноса
+        yb, yc = y0 + 73, y0 + 91                       # стрелка своего хода и стрелка сноса
         x0, x8, xr = nl.x(0), nl.x(own), nl.x(res)
         out += line(x0, yb, x8, yb, BLUE, 3, " class='dr' pathLength='100' style='--d:0.3s;--dur:1.3s'")
         out += g('fi', 1.6, head(x8, yb, 1, BLUE) + t(nl.x(3), yb - 9, 'своим ходом 8', BLUE, 16, weight=600))
         out += line(x8, yc, xr, yc, CYAN, 3, " class='dr' pathLength='100' style='--d:2.2s;--dur:1.2s'")
         lx, anc = (x8 - 10, 'end') if sgn > 0 else (x8 + 10, 'start')   # подпись — по другую сторону от 8
         out += g('fi', 3.4, head(xr, yc, sgn, CYAN) + t(lx, yc + 6, 'снос 2', CYAN, 16, anchor=anc, weight=600))
-        out += sl(0.3, x8 - x0, 0, sl(2.2, xr - x8, 0, boat(x0, y0 + 36)))
-        out += g('fi', 4.0, line(xr, y0 + 28, xr, nl.y - 6, GREEN, 1.5, " stroke-dasharray='4 3'"))
-    return fig(svg(420, 310, out),
-               'Синяя стрелка в обеих строках одна и та же — лодка своим ходом проходит 8 км. '
-               'Течение лишь добавляет к ней свои 2 км или отнимает их.', fx=True)
+        # Две расчётные стрелки видны по очереди, но лодка идёт прямо к итоговой отметке.
+        out += sl(2.2, xr - x0, 0, boat(x0, y0 + 39))
+        out += g('fi', 4.0, line(xr, y0 + 46, xr, nl.y - 6, GREEN, 1.5, " stroke-dasharray='4 3'"))
+    return fig(svg(420, 350, out),
+               'В обеих строках нос лодки направлен вправо. Синяя стрелка показывает ход относительно воды, бирюзовая — снос. '
+               'Лодка движется под действием мотора и течения одновременно.', fx=True)
 
 
 def c2_fan():
-    need('в ряду 6, 8, 10', 'на два течения')
+    need('В ряду 6, 8, 10', 'на два течения')
     own = 8
     nl = NL(24, 356, 4, 12, 92)
     out = nl.axis(step=1, labels=range(4, 13), arrow=False, size=16)
+    out += t(nl.x(own), 20, 'Скорости в км/ч', MUTED, 16)
     out += t(nl.x(own), nl.y + 66, 'собственная', GOLD, 16, weight=600)
     u = nl.x(1) - nl.x(0)
     for sgn in (-1, 1):
@@ -246,11 +249,11 @@ def c2_fan():
     out += nl.point(own, None, GOLD, r=6)
     out += g('fi', 3.4, t(nl.x(6), nl.y + 46, 'против течения', GREEN, 16, weight=600)
              + t(nl.x(10), nl.y + 46, 'по течению', GREEN, 16, weight=600))
-    arcs = ''.join(nl.jump(own, q, CYAN, 'течение', h=26, size=16) for q in (own - 2, own + 2))
+    arcs = ''.join(nl.jump(own, q, CYAN, '2', h=26, size=16) for q in (own - 2, own + 2))
     out += g('fi', 3.9, arcs)
-    out += g('fi', 4.6, brace(nl.x(6), nl.x(10), nl.y + 76, 'два течения', up=False, col=CYAN, size=16))
+    out += g('fi', 4.6, brace(nl.x(6), nl.x(10), nl.y + 76, '2 + 2 = 4', up=False, col=CYAN, size=16))
     return fig(svg(420, 208, out),
-               'Течение отодвигает две скорости от собственной поровну в разные стороны: середина остаётся на 8, '
+               'Течение отодвигает две скорости от собственной поровну в разные стороны. Середина остаётся на 8, '
                'а между крайними — два течения.', fx=True)
 
 
@@ -274,7 +277,7 @@ def c2_task():
 
 
 def c2_hours():
-    need('обратно должно выйти дольше', '10 × 3 = 30', '30 : 6 = 5', 'скорость против течения = `6` км/ч')
+    need('Обратно должно было выйти дольше', '10 × 3 = 30', '30 : 6 = 5', 'скорость против течения = `6` км/ч')
     dist, v1, v2 = 30, 10, 6
     assert v1 * 3 == dist and v2 * 5 == dist
     A = arrow_defs_p('d5c2h', [GOLD, BLUE])
@@ -304,6 +307,7 @@ def c2_error():
     out = nl.axis(step=1, labels=[down, own, up], arrow=False, size=16)
     out += nl.point(down, None, GREEN) + nl.point(up, None, GREEN) + nl.point(own, None, GOLD, r=6)
     out += t(nl.x(down), nl.y + 46, 'против течения', GREEN, 16) + t(nl.x(up), nl.y + 46, 'по течению', GREEN, 16)
+    out += t(nl.x(own), 20, 'Скорости в км/ч', MUTED, 16)
     out += t(nl.x(own), nl.y + 66, 'собственная', GOLD, 16, weight=600)
     for p, q in ((down, own), (own, up)):
         out += nl.jump(p, q, CYAN, f'течение {cur}', h=24, size=17)
@@ -313,7 +317,7 @@ def c2_error():
     out += t(xr, yb, 'течение 8 км/ч', RED, 16, weight=600) + line(xr - 62, yb - 5, xr + 62, yb - 5, RED, 2.2)
     out += t(298, yb, '8 = 4 + 4 — два течения', GREEN, 16, weight=600)
     return fig(svg(420, 228, out),
-               'Разность скоростей занимает два одинаковых промежутка: одно течение река добавила, второе отняла.')
+               'По течению река добавила 4 км/ч, против течения отняла ещё 4 км/ч. Разность двух скоростей вдвое больше скорости течения.')
 
 
 # ——— Глава 3 ———
@@ -338,7 +342,7 @@ def c3_petya():
     x1 = 46
     hi = vals.index(max(vals))
     lo = vals.index(min(vals))
-    cp = t(16, base - 50, '=', INK, 26, weight=600)
+    cp = t(16, base - 50, '→', MUTED, 24, weight=600)
     for i, v in enumerate(vals):
         cp += cell_col(x1 + i * st, base, v - (1 if i == hi else 0), c)
     mover = rect(x1 + hi * st, base - vals[hi] * c, c, c, GOLD, GOLD, 1.5, extra=" fill-opacity='0.75'")
@@ -373,14 +377,14 @@ def c3_minmax():
                             extra=f" fill-opacity='{0.55 if j < mn else 0.35}'")
         out += t(x + c / 2, base + 24, v, INK, 17, weight=600)
     xe = x0 + (n - 1) * st + c
-    for lev, col, text in ((mx, GREY, 'не больше 5 × 5 = 25'), (sum(vals) // n, GREEN, 'среднее 4'),
+    for lev, col, text in ((mx, MUTED, 'не больше 5 × 5 = 25'), (sum(vals) // n, GREEN, 'среднее 4'),
                            (mn, GOLD, 'не меньше 3 × 5 = 15')):
         y = base - lev * c
         out += line(x0 - 8, y, xe + 8, y, col, 2, " stroke-dasharray='6 4'")
         out += t(xe + 14, y + 6, text, col, 16, anchor='start', weight=600)
         out += t(x0 - 14, y + 6, lev, col, 16, anchor='end')
     return fig(svg(400, base + 34, out),
-               'Столбики целиком внутри пунктирной рамки из 25 клеток и целиком накрывают золотые 15: '
+               'Столбики содержат все 15 золотых клеток и помещаются в рамку из 25 клеток. Поэтому '
                'выровняются они где-то между 3 и 5.')
 
 
@@ -392,9 +396,9 @@ def c3_katya():
     X0, U = 16, F(388, 22)
     X = lambda v: float(X0 + v * U)
     out = t(X0, 22, 'сумма четырёх = 4,25 × 4 = 17', INK, 17, anchor='start', weight=600)
-    out += bar(X(0), 32, X(s4) - X(0), 28, 4)
+    out += bar(X(0), 32, X(s4) - X(0), 28, 4, filled=range(4), fill=BLUE)
     out += t(X0, 100, 'сумма пяти = 4,4 × 5 = 22', INK, 17, anchor='start', weight=600)
-    out += bar(X(0), 110, X(s4) - X(0), 28, 4)
+    out += bar(X(0), 110, X(s4) - X(0), 28, 4, filled=range(4), fill=BLUE)
     out += rect(X(s4), 110, X(s5) - X(s4), 28, GREEN, GREEN, 1.8, extra=" fill-opacity='0.55'")
     out += line(X(s4), 60, X(s4), 110, GREY, 1.4, " stroke-dasharray='4 3'")
     out += t(X(s4) + 6, 84, '17', MUTED, 16, anchor='start')
@@ -403,7 +407,7 @@ def c3_katya():
     xm = (X(s4) + X(s5)) / 2
     out += t(xm - 6, 182, 'пятая оценка', GREEN, 16, weight=600) + t(xm - 6, 202, '22 − 17 = 5', GREEN, 17, weight=700)
     return fig(svg(420, 210, out),
-               'Сумма пяти — та же сумма четырёх и пристроенный хвост; хвост и есть новая оценка.')
+               'Синие части — четыре оценки после замены каждой на среднее 4,25. Зелёная часть показывает, сколько добавила пятая оценка.')
 
 
 def c3_speed():
@@ -413,6 +417,7 @@ def c3_speed():
     avg = F(total, len(hours))
     naive = F(12 + 18, 2)
     assert total == 72 and avg == F(72, 5) and naive == 15 and avg < naive
+    assert naive - avg == F(3, 5) and (naive - avg) * len(hours) == 3
     k, w, st, base = 9, 28, 36, 186
     Y = lambda v: float(base - v * k)
 
@@ -433,7 +438,7 @@ def c3_speed():
     left = svg(x0 + 4 * st + w + 50, base + 66, cols(x0) + under(x0) + braces(x0), maxw=x0 + 4 * st + w + 50)
 
     x1 = 44
-    cp = t(16, Y(9), '=', INK, 26, weight=600)
+    cp = t(16, Y(9), '→', MUTED, 24, weight=600)
     # в начале столбики целые; разрез по уровню проявляется только вместе с переездом своего столбика
     start = {3: 0.5, 4: 0.95}
     for i, v in enumerate(hours):
@@ -461,8 +466,8 @@ def c3_speed():
     cp += g('fo', 0.4, under(x1)) + braces(x1)
     right = svg(xe + 50, base + 66, cp, maxw=xe + 50)
     return fig(row(left, right),
-               'Столбик — километры за один час. Излишек двух быстрых часов засыпает недостачу трёх медленных: '
-               'медленных часов больше, и уровень встаёт ниже 15.', fx=True)
+               'Один столбик — километры за один час. Разделим 72 км поровну на пять часов. '
+               'До красной черты в каждом столбике не хватает 0,6 км. За пять часов это 3 км.', fx=True)
 
 
 def c3_classes():
@@ -489,7 +494,7 @@ def c3_classes():
     out += t(nl.x(naive) + 8, nl.y - 40, '3,75 ✗', RED, 17, weight=600) + t(nl.x(naive) + 8, nl.y - 16, '(4 + 3,5) : 2', RED, 16)
     out += nl.point(avg, None, GREEN)
     out += t(nl.x(avg), nl.y + 48, '3,7', GREEN, 17, weight=700) + t(nl.x(avg), nl.y + 68, '185 : 50', GREEN, 16)
-    return fig(svg(420, 200, out), 'Учеников со средним 3,5 больше — туда и сдвинут верный ответ, левее середины 3,75.')
+    return fig(svg(420, 200, out), 'Каждая фиолетовая точка обозначает одного ученика. В классе со средним 3,5 больше учеников, поэтому общее среднее 3,7 левее середины 3,75.')
 
 
 def c3_zeros():
@@ -518,7 +523,7 @@ def c3_zeros():
         return svg(x0 + 7 * st + 6, base + 30, out, maxw=x0 + 7 * st + 6)
 
     return fig(row(panel(False), panel(True)),
-               'День без трат — пустое, но место в ряду: верный уровень стоит над всеми семью днями.')
+               'Слева учтены лишь три дня с покупками. Справа взяты все семь дней, поэтому те же 210 рублей делим на семь.')
 
 
 FIGS = {
@@ -526,16 +531,16 @@ FIGS = {
     'Ответ 1,3 тогда отбрасывается сразу': r4_estimate,
     'Прикидка обещала около 0,4': c1_check,
     '1,25 : 0,5 = 1,25 × 2 = 2,5': c1_halves,
-    'Река не меняет собственную скорость лодки': c2_hour,
-    'в ряду 6, 8, 10 от 6 до 8': c2_fan,
+    'Для расчёта мы разделили ход лодки': c2_hour,
+    'В ряду 6, 8, 10 от 6 до 8': c2_fan,
     'По течению лодка прошла путь от пристани до пристани': c2_task,
-    'Проверка на здравый смысл: обратно должно выйти дольше': c2_hours,
+    'Обратно должно было выйти дольше': c2_hours,
     'назвать течением всю разность скоростей': c2_error,
-    'у Пети за неделю оценки': c3_petya,
+    'У Пети за неделю оценки': c3_petya,
     'Откуда третья строка': c3_minmax,
     'пятой оценкой должна быть': c3_katya,
     'Сравни с 15 км/ч, которые дало бы': c3_speed,
-    'ровно потому, что учеников со средним 3,5 больше': c3_classes,
+    'В классе со средним 3,5 больше учеников': c3_classes,
     'включая те, когда расход был нулевой': c3_zeros,
 }
 
@@ -551,5 +556,7 @@ if __name__ == '__main__':
         hits = [b for b in BLOCKS if anchor in b]
         assert len(hits) == 1, f'якорь «{anchor}» встречается в {len(hits)} блоках'
         out[anchor] = f()
+    from opyty import dobavit
+    dobavit(out, MD, 'drobi_dvizhenie_srednee')
     json.dump(out, open(VIS, 'w'), ensure_ascii=False, indent=2)
     print(len(out), 'рисунков,', sum('fx' in v.split('>', 1)[0] for v in out.values()), 'анимаций →', os.path.relpath(VIS))

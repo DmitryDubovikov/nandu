@@ -328,58 +328,206 @@
   <p class="chapnav"><a href="index.html">все главы</a> · 2 из 7</p>
   <h1>Глава 1. Функция и запись f(x)</h1>
   <p class="sub">Зависимости и функции — Учебник</p>
-<p class="st"><b>Идея главы.</b> Функция — это правило, которое каждому числу ставит в соответствие ровно одно число. В этой главе мы узнаем, какие правила называют функциями, и научимся коротко их записывать.</p>
+<p class="st"><b>Идея главы.</b> Можно ли, зная сторону квадрата, точно назвать его площадь? А зная одну сторону прямоугольника?</p>
 <p class="st"><b>Выпишем по порядку</b> площадь квадрата для сторон от 1 до 5 см:</p>
 <div class="st"><div class="tw"><table>
 <tr><th>сторона, см</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th></tr>
 <tr><td>площадь, см²</td><td>1</td><td>4</td><td>9</td><td>16</td><td>25</td></tr>
 </table></div></div>
-<p class="st">Если сторона квадрата известна, то его площадь можно назвать точно. Например, стороне 3 см соответствует площадь 9 см², и никакая другая.</p>
-<p class="st">Число, которое мы даём правилу, называют <b>входом</b>, а число, которое получаем в ответ, — <b>выходом</b>. Здесь вход — это сторона квадрата, а выход — его площадь.</p>
-<div class="note st"><p class="st"><b>Функция</b> — это правило, которое каждому входу ставит в соответствие <b>ровно один</b> выход.</p></div>
-<p class="st"><b>Соответствие, в отличие от функции, бывает многозначным.</b> Поставим в соответствие каждому числу его делители:</p>
+<p class="st">Стороне квадрата 3 см соответствует площадь 9 см², и никакая другая. А у прямоугольника со стороной 3 см вторая сторона может быть и 2 см, и 4 см. Получатся две разные площади — 6 см² и 12 см².</p>
+<p class="st">То, что даём правилу, назовём <b>входом</b>, а то, что получаем в ответ, — <b>выходом</b>. Сразу договоримся, какие входы разрешены. Например, у квадрата берём любую длину стороны больше нуля, а на выходе получаем площадь.</p>
+<div class="note st"><p class="st"><b>Функция</b> — это правило, которое каждому разрешённому входу ставит в соответствие <b>ровно один</b> выход.</p></div>
+<p class="st"><b>Что будет, если ответов несколько?</b> Возьмём натуральные числа <code>1</code>, <code>2</code>, <code>3</code>, … и каждому поставим в соответствие все его натуральные делители.</p>
 <div class="st"><div class="tw"><table>
 <tr><th>число</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th></tr>
 <tr><td>его делители</td><td>1</td><td>1, 2</td><td>1, 3</td><td>1, 2, 4</td><td>1, 5</td><td>1, 2, 3, 6</td></tr>
 </table></div></div>
-<p class="st">Числу 6 соответствуют сразу четыре числа: 1, 2, 3 и 6. Такое соответствие называют <b>многозначным</b>. Функцией из чисел в числа оно не является, потому что функция ставит в соответствие каждому числу ровно одно число.</p>
-<p class="st">Если же считать выходом не отдельный делитель, а всё множество делителей, то выход у каждого числа один. Тогда это функция, но её значения — уже не числа, а множества:</p>
+<p class="st">От шестёрки можно провести сразу четыре стрелки — к 1, 2, 3 и 6. Такое соответствие называют <b>многозначным</b>. Функции из чисел в числа здесь не получилось.</p>
+<p class="st">А если одним ответом считать всё множество делителей? Тогда у шестёрки будет один выход — множество из четырёх чисел. У каждого другого натурального числа тоже ровно одно множество делителей. Это уже функция.</p>
 <div id="a0" data-art="0"><div class="frm st">6 → {1, 2, 3, 6}</div></div>
-<p class="st"><b>Из этого соответствия можно получить и функцию из чисел в числа.</b> Поставим в соответствие каждому числу <b>количество</b> его делителей:</p>
+<p class="st"><b>Как получить на выходе одно число?</b> Сосчитаем делители.</p>
 <div class="st"><div class="tw"><table>
 <tr><th>число</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th></tr>
 <tr><td>количество делителей</td><td>1</td><td>2</td><td>2</td><td>3</td><td>2</td><td>4</td></tr>
 </table></div></div>
 <p class="st">Теперь числу 6 соответствует только одно число, 4.</p>
-<figure><svg viewBox='0 0 430 226' width='430' height='226' font-family='inherit' font-size='15' style='max-width:440px'><defs><marker id='zf1d0' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto'><path d='M0,0 L10,5 L0,10 z' fill='#f2686c'/></marker><marker id='zf1d1' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto'><path d='M0,0 L10,5 L0,10 z' fill='#5fd38d'/></marker></defs><circle cx='40.0' cy='108.0' r='22.0' fill='#5ba8f5' stroke='#5ba8f5' stroke-width='2.5' fill-opacity='0.2'/><text x='40' y='115' text-anchor='middle' fill='var(--ink)' font-size='22' font-weight='700'>6</text><line x1='66' y1='94.2' x2='140' y2='39.0' stroke='#f2686c' stroke-width='2' marker-end='url(#zf1d0)'/><text x='158' y='46.0' text-anchor='middle' fill='#f2686c' font-size='22' font-weight='700'>1</text><line x1='66' y1='103.4' x2='140' y2='85.0' stroke='#f2686c' stroke-width='2' marker-end='url(#zf1d0)'/><text x='158' y='92.0' text-anchor='middle' fill='#f2686c' font-size='22' font-weight='700'>2</text><line x1='66' y1='112.6' x2='140' y2='131.0' stroke='#f2686c' stroke-width='2' marker-end='url(#zf1d0)'/><text x='158' y='138.0' text-anchor='middle' fill='#f2686c' font-size='22' font-weight='700'>3</text><line x1='66' y1='121.8' x2='140' y2='177.0' stroke='#f2686c' stroke-width='2' marker-end='url(#zf1d0)'/><text x='158' y='184.0' text-anchor='middle' fill='#f2686c' font-size='22' font-weight='700'>6</text><text x='100' y='214' text-anchor='middle' fill='#f2686c' font-size='16'>делители</text><circle cx='270.0' cy='108.0' r='22.0' fill='#5ba8f5' stroke='#5ba8f5' stroke-width='2.5' fill-opacity='0.2'/><text x='270' y='115' text-anchor='middle' fill='var(--ink)' font-size='22' font-weight='700'>6</text><line x1='296' y1='108.0' x2='370' y2='108.0' stroke='#5fd38d' stroke-width='2' marker-end='url(#zf1d1)'/><text x='388' y='115.0' text-anchor='middle' fill='#5fd38d' font-size='22' font-weight='700'>4</text><text x='330' y='214' text-anchor='middle' fill='#5fd38d' font-size='16'>их количество</text></svg><figcaption>Слева от числа 6 идут четыре стрелки, справа — одна. У функции из каждого входа выходит ровно одна стрелка.</figcaption></figure>
-<p class="st">У чисел 2, 3 и 5 значение этой функции одинаковое, оно равно 2. Определению это не противоречит: разным входам может соответствовать один и тот же выход.</p>
-<p class="st"><b>Как записывают функцию.</b> Функцию обозначают буквой, чаще всего <code>f</code>, а вход пишут после неё в скобках. Правило «площадь квадрата со стороной <code>x</code>» записывают так:</p>
-<div id="a1" data-art="1"><div class="frm st">f(x) = x · x</div></div>
-<p class="st">Читают: «эф от икс равно икс умножить на икс». Чтобы узнать выход для входа <code>3</code>, поставь <code>3</code> вместо каждого <code>x</code>:</p>
+<figure><svg viewBox='0 0 430 226' width='430' height='226' font-family='inherit' font-size='15' style='max-width:440px'><defs><marker id='zf1d0' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto'><path d='M0,0 L10,5 L0,10 z' fill='#f2686c'/></marker><marker id='zf1d1' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto'><path d='M0,0 L10,5 L0,10 z' fill='#5fd38d'/></marker></defs><circle cx='40.0' cy='108.0' r='22.0' fill='#5ba8f5' stroke='#5ba8f5' stroke-width='2.5' fill-opacity='0.2'/><text x='40' y='115' text-anchor='middle' fill='var(--ink)' font-size='22' font-weight='700'>6</text><line x1='66' y1='94.2' x2='140' y2='39.0' stroke='#f2686c' stroke-width='2' marker-end='url(#zf1d0)'/><text x='158' y='46.0' text-anchor='middle' fill='#f2686c' font-size='22' font-weight='700'>1</text><line x1='66' y1='103.4' x2='140' y2='85.0' stroke='#f2686c' stroke-width='2' marker-end='url(#zf1d0)'/><text x='158' y='92.0' text-anchor='middle' fill='#f2686c' font-size='22' font-weight='700'>2</text><line x1='66' y1='112.6' x2='140' y2='131.0' stroke='#f2686c' stroke-width='2' marker-end='url(#zf1d0)'/><text x='158' y='138.0' text-anchor='middle' fill='#f2686c' font-size='22' font-weight='700'>3</text><line x1='66' y1='121.8' x2='140' y2='177.0' stroke='#f2686c' stroke-width='2' marker-end='url(#zf1d0)'/><text x='158' y='184.0' text-anchor='middle' fill='#f2686c' font-size='22' font-weight='700'>6</text><text x='100' y='214' text-anchor='middle' fill='#f2686c' font-size='16'>делители</text><circle cx='270.0' cy='108.0' r='22.0' fill='#5ba8f5' stroke='#5ba8f5' stroke-width='2.5' fill-opacity='0.2'/><text x='270' y='115' text-anchor='middle' fill='var(--ink)' font-size='22' font-weight='700'>6</text><line x1='296' y1='108.0' x2='370' y2='108.0' stroke='#5fd38d' stroke-width='2' marker-end='url(#zf1d1)'/><text x='388' y='115.0' text-anchor='middle' fill='#5fd38d' font-size='22' font-weight='700'>4</text><text x='330' y='214' text-anchor='middle' fill='#5fd38d' font-size='16'>их количество</text></svg><figcaption>Слева каждая стрелка ведёт к отдельному делителю. Справа одна стрелка ведёт к числу этих делителей.</figcaption></figure>
+<div id="a1" data-art="1"><div class="card key st"><span class="tag">Заметь главное</span><p>У чисел 2, 3 и 5 по два делителя. Несколько стрелок могут прийти к одному выходу. Важно, сколько стрелок <b>выходит</b> из каждого входа.</p></div></div>
+<details class="card spoiler st"><summary>Опыт · Стрелки</summary><p class="st">Соедини три входа с двумя выходами так, чтобы получилась функция. А можно ли оставить один выход совсем без стрелок?</p><figure class="experiment" data-lab="zavisimosti-01"><style>
+  /* Необязательный опыт */
+  details.spoiler.opyt{border-left-color:var(--blue)}
+  details.opyt>summary{color:#8fc5ff}
+  figure.experiment{margin:0;padding:0;background:transparent}
+  .lab{font:16px/1.5 var(--sans);color:var(--ink);margin:15px auto 0;max-width:830px}
+  .lab .row,.lab .foot{display:flex;align-items:center;justify-content:center;gap:9px;flex-wrap:wrap;margin-top:12px}
+  .lab button,.lab input{accent-color:var(--blue);font:inherit;cursor:pointer}
+  .lab button{border-radius:8px;background:#1a2738;color:var(--ink);border:1px solid #405672;min-width:42px;min-height:39px;padding:6px 12px}
+  .lab button:not(:disabled):hover{border-color:#9fcfff;background:#243a56}
+  .lab button[aria-pressed=true],.lab .blue{background:#183856;border-color:var(--blue);color:#a6d6ff}
+  .lab button:disabled{opacity:.5;cursor:default}
+  .lab :focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+  .lab .row>b{min-width:78px}
+  .lab input[type=range]{width:min(350px,50%)}
+  .lab .foot{border-top:1px solid #304053;padding-top:12px;margin-top:17px;justify-content:space-between}
+  .lab output{flex:1;color:#cddcec;font-size:16px}
+  .lab .ok,.lab .foot .ok{color:var(--green)}
+  .lab .gold,.lab button.gold[aria-pressed=true]{background:#372a15;border-color:var(--gold);color:#ffc367}
+  .lab .reset{color:#c0cfde;background:none;font-size:14px;min-height:34px}
+  .lab .notelet{font-size:14px;color:#b6c6d6;text-align:center;margin-top:8px}
+  .lab .math{text-align:center;margin-top:12px;font:19px/1.55 var(--mono);font-variant-numeric:tabular-nums}
+  .lab .tile{display:inline-grid;place-items:center;border:1px solid #59728a;border-radius:7px;min-width:46px;padding:7px 12px;font:20px var(--mono)}
+  .lab svg{display:block;margin:12px auto 0;width:100%;max-width:570px}
+  .lab svg text:not([fill]){fill:var(--ink)}
+  @media (prefers-reduced-motion:no-preference){
+    .lab button,.lab rect,.lab g{transition:background-color .16s,transform .32s,opacity .25s,height .32s,width .32s,y .32s,x .32s}
+  }
+
+</style><div class="lab"></div><script>
+(() => {
+'use strict';
+const figure = document.currentScript.closest('figure');
+const panel = figure.closest('details');
+panel.classList.add('opyt');
+const lab = figure.querySelector('.lab');
+
+function setup(markup, reset) {
+  lab.innerHTML = markup + '<div class="foot"><output aria-live="polite" aria-atomic="true"></output>' +
+    '<button type="button" class="reset">Сначала</button></div>';
+  lab.querySelector('.reset').onclick = reset;
+  reset();
+}
+const get = selector => lab.querySelector(selector);
+const all = selector => Array.from(lab.querySelectorAll(selector));
+function say(message, correct = false) {
+  const out = get('output');
+  out.textContent = message;
+  out.classList.toggle('ok', correct);
+}
+function buttons(values, label, click) {
+  const row = document.createElement('div');
+  row.className = 'row';
+  row.setAttribute('role', 'group');
+  row.setAttribute('aria-label', label);
+  values.forEach((value, i) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.textContent = value;
+    b.onclick = () => click(i, b);
+    row.append(b);
+  });
+  return row;
+}
+function slider(label, min, max, update) {
+  const wrap = document.createElement('div');
+  wrap.className = 'row';
+  wrap.innerHTML = '<b></b><button type="button" aria-label="Уменьшить">−</button>' +
+    '<input type="range"><button type="button" aria-label="Увеличить">+</button>';
+  const bar = wrap.querySelector('input');
+  bar.setAttribute('aria-label', label);
+  bar.min = min;
+  bar.max = max;
+  function set(n) {
+    bar.value = n;
+    const value = bar.valueAsNumber;
+    wrap.querySelector('b').textContent = label + ' = ' + value;
+    wrap.querySelector('button').disabled = value === min;
+    wrap.lastChild.disabled = value === max;
+    update(value);
+  }
+  bar.oninput = () => set(bar.value);
+  wrap.querySelector('button').onclick = () => set(bar.valueAsNumber - 1);
+  wrap.lastChild.onclick = () => set(bar.valueAsNumber + 1);
+  lab.prepend(wrap);
+  return set;
+}
+function mark(b, active) {
+  b.setAttribute('aria-pressed', String(active));
+}
+
+// Слева три разрешённых входа, справа два возможных выхода.
+const inputs = [1, 2, 3], outputs = [4, 5];
+const links = inputs.map(() => new Set());
+const controls = inputs.map((x, i) => {
+  const row = buttons(outputs.map(y => x + ' → ' + y), 'Стрелки из ' + x, j => {
+    if (links[i].has(j)) links[i].delete(j);
+    else links[i].add(j);
+    draw();
+  });
+  return row;
+});
+
+function draw() {
+  const node = (x, y, n, c) =>
+    `<circle cx="${x}" cy="${y}" r="19" fill="#152030" stroke="${c}" stroke-width="2"/>
+     <text x="${x}" y="${y + 6}" text-anchor="middle" font-size="19">${n}</text>`;
+  let s = '<g text-anchor="middle"><text x="58" y="20">Входы</text><text x="290" y="20">Выходы</text></g>';
+  inputs.forEach((n, i) => {
+    const y = 55 + i * 53;
+    const color = links[i].size > 1 ? '#f2686c' : '#5ba8f5';
+    s += node(58, y, n, color);
+    outputs.forEach((v, j) => {
+      mark(controls[i].children[j], links[i].has(j));
+      if (!links[i].has(j)) return;
+      // Разводим наконечники у одного выхода, чтобы было видно все три стрелки.
+      const dy = 80 + j * 56 - y + 12 * (i - 1);
+      const dx = i === 1 ? 208 : 211;
+      const angle = Math.atan2(dy, dx) * 180 / Math.PI;
+      const len = Math.hypot(dx, dy);
+      s += `<g transform="translate(58 ${y}) rotate(${angle})">
+        <path d="M23 0 H${len - 10}" stroke="${color}" stroke-width="2.5"/>
+        <path d="M${len} 0 l-12 -4.5 v9Z" fill="${color}"/></g>`;
+    });
+  });
+  outputs.forEach((v, j) => {s += node(290, 80 + j * 56, v, '#f0a83c');});
+  get('svg').innerHTML = s;
+  const twice = links.findIndex(set => set.size > 1);
+  const missing = links.findIndex(set => !set.size);
+  if (twice >= 0) say('У входа ' + inputs[twice] + ' два разных выхода. Убери одну из этих стрелок.');
+  else if (missing >= 0) say('У входа ' + inputs[missing] + ' пока нет выхода. Дострой функцию.');
+  else if (links.every(set => set.has([...links[0]][0])))
+    say('Да, это функция. Все три стрелки пришли к одному выходу. Второй можно оставить свободным.', true);
+  else say('Получилась функция. Из каждого входа выходит ровно одна стрелка. Попробуй направить все к одному выходу.', true);
+}
+
+setup(`<div class="row" style="gap:24px">
+  <svg style="max-width:360px;margin:0" viewBox="0 0 350 190" role="img" aria-label="Стрелки от входов к выходам"></svg>
+  <div class="links"></div></div>
+  <div class="notelet">Нажми на кнопку, чтобы провести стрелку. Нажми ещё раз, чтобы её убрать.</div>`, () => {
+  get('.links').replaceChildren(...controls);
+  links.forEach(set => set.clear());
+  draw();
+});
+
+})();
+</script></figure></details>
+<p class="st"><b>Как записывают функцию.</b> Правило обозначим буквой <code>f</code>, вход укажем в скобках. Для площади квадрата со стороной <code>x</code> получим</p>
+<div id="a2" data-art="2"><div class="frm st">f(x) = x · x</div></div>
+<p class="st">Читают «эф от икс равно икс умножить на икс». Буква <code>f</code> — имя правила, <code>f(x)</code> — его значение при данном <code>x</code>. Подставь <code>3</code> вместо каждого <code>x</code>.</p>
+<div id="a3" data-art="3"><div class="frm st">f(3) = 3 · 3 = 9</div></div>
 <figure><svg viewBox='0 0 446 214' width='446' height='214' font-family='inherit' font-size='15' style='max-width:446px'><defs><marker id='zf1m0' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto'><path d='M0,0 L10,5 L0,10 z' fill='#5ba8f5'/></marker><marker id='zf1m1' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto'><path d='M0,0 L10,5 L0,10 z' fill='#5fd38d'/></marker></defs><text x='34' y='40' text-anchor='middle' fill='#5ba8f5' font-size='24' font-weight='700'>2</text><line x1='56' y1='34' x2='128' y2='34' stroke='#5ba8f5' stroke-width='2' marker-end='url(#zf1m0)'/><line x1='312' y1='34' x2='384' y2='34' stroke='#5fd38d' stroke-width='2' marker-end='url(#zf1m1)'/><text x='412' y='40' text-anchor='middle' fill='#5fd38d' font-size='24' font-weight='700'>4</text><text x='34' y='102' text-anchor='middle' fill='#5ba8f5' font-size='24' font-weight='700'>3</text><line x1='56' y1='96' x2='128' y2='96' stroke='#5ba8f5' stroke-width='2' marker-end='url(#zf1m0)'/><line x1='312' y1='96' x2='384' y2='96' stroke='#5fd38d' stroke-width='2' marker-end='url(#zf1m1)'/><text x='412' y='102' text-anchor='middle' fill='#5fd38d' font-size='24' font-weight='700'>9</text><text x='34' y='164' text-anchor='middle' fill='#5ba8f5' font-size='24' font-weight='700'>4</text><line x1='56' y1='158' x2='128' y2='158' stroke='#5ba8f5' stroke-width='2' marker-end='url(#zf1m0)'/><line x1='312' y1='158' x2='384' y2='158' stroke='#5fd38d' stroke-width='2' marker-end='url(#zf1m1)'/><text x='412' y='164' text-anchor='middle' fill='#5fd38d' font-size='24' font-weight='700'>16</text><rect x='136' y='8' width='170' height='176' rx='12' fill='#f0a83c' stroke='#f0a83c' stroke-width='2' fill-opacity='0.12'/><text x='221' y='84' text-anchor='middle' fill='#f0a83c' font-size='34' font-weight='700'>f</text><text x='221' y='118' text-anchor='middle' fill='var(--ink)' font-size='20'>x · x</text><text x='34' y='206' text-anchor='middle' fill='var(--muted)' font-size='16'>вход</text><text x='412' y='206' text-anchor='middle' fill='var(--muted)' font-size='16'>выход</text></svg><figcaption>Имя f — у самого правила. Меняется вход, правило остаётся тем же.</figcaption></figure>
-<div id="a2" data-art="2"><div class="frm st">f(3) = 3 · 3 = 9</div></div>
-<p class="st">Зависимость <code>y = 5x</code>, которую ты уже встречал, — тоже функция. Буква <code>f</code> у нас занята площадью квадрата, поэтому назовём новую функцию другой буквой, <code>g</code>:</p>
-<div id="a3" data-art="3"><div class="frm st">g(x) = 5x</div></div>
-<div id="a4" data-art="4"><div class="frm st">g(3) = 5 · 3 = 15</div></div>
-<p class="st">В записи <code>g(3) = 15</code> сразу видны и вход <code>3</code>, и выход <code>15</code>.</p>
-<p class="st"><b>Входом может быть и пара чисел.</b> Площадь прямоугольника зависит от двух его сторон, поэтому в скобках пишут обе:</p>
-<div id="a5" data-art="5"><div class="frm st">S(a, b) = a · b</div></div>
-<div id="a6" data-art="6"><div class="frm st">S(2, 4) = 2 · 4 = 8</div></div>
-<p class="st">Такую функцию называют функцией двух переменных.</p>
+<p class="st">Знакомая зависимость <code>y = 5x</code> — тоже функция. Буква <code>f</code> у нас пока занята площадью квадрата, поэтому назовём новую функцию другой буквой, <code>g</code>.</p>
+<div id="a4" data-art="4"><div class="frm st">g(x) = 5x</div></div>
+<div id="a5" data-art="5"><div class="frm st">g(3) = 5 · 3 = 15</div></div>
+<p class="st">В записи <code>g(3) = 15</code> сразу видны и вход <code>3</code>, и выход <code>15</code>. Обрати внимание, что <code>f(3) = 9</code>, а <code>g(3) = 15</code>. Вход один и тот же, но правила разные.</p>
+<p class="st"><b>Входом может быть и пара чисел.</b> Вернёмся к прямоугольнику. Вторую сторону тоже укажем в скобках, и неоднозначность исчезнет.</p>
+<div id="a6" data-art="6"><div class="frm st">S(a, b) = a · b</div></div>
+<div id="a7" data-art="7"><div class="frm st">S(2, 4) = 2 · 4 = 8</div></div>
+<p class="st">Пара <code>(2, 4)</code> даёт единственный ответ — <code>8</code>. Это <b>функция двух переменных</b>.</p>
 <h3 class="st">Разбор. Прокат лодки</h3>
-<div class="card task st"><span class="tag">Задача</span><p>Прокат лодки стоит 4 монеты за посадку и ещё 3 монеты за каждый час:</p><ul class="st"><li><code>f(x)</code> — сколько монет стоит прокат на <code>x</code> часов.</li></ul><p>Вопросы:</p><ul class="st"><li>а) Чему равно <code>f(5)</code>?</li><li>б) При каком <code>x</code> выходит <code>f(x) = 25</code>?</li></ul></div>
-<p class="st"><b>Запишем функцию.</b> За <code>x</code> часов платят <code>3x</code> монет, и ещё 4 монеты за посадку:</p>
-<div id="a7" data-art="7"><div class="frm st">f(x) = 3x + 4</div></div>
+<div class="card task st"><span class="tag">Задача</span><p>Лодку дают на целое число часов. За посадку берут 4 монеты, за каждый час — ещё 3. Пусть <code>f(x)</code> — цена проката на <code>x</code> часов. Ответь на два вопроса:</p><ul class="st"><li>а) Чему равно <code>f(5)</code>?</li><li>б) При каком <code>x</code> выходит <code>f(x) = 25</code>?</li></ul></div>
+<details class="card spoiler st"><summary>Подсказка</summary><p class="st">В каком пункте уже известно число часов? В другом пункте сначала отложи монеты за посадку.</p></details>
+<p class="st"><b>Запишем функцию.</b> В этой задаче буквой <code>f</code> мы назвали уже другое правило. За <code>x</code> часов набегает <code>3x</code> монет. За посадку платим один раз.</p>
+<div id="a8" data-art="8"><div class="frm st">f(x) = 3x + 4</div></div>
 <p class="st"><b>а) Известен вход, ищем выход.</b> Ставим <code>5</code> вместо <code>x</code>:</p>
-<div id="a8" data-art="8"><div class="frm st">f(5) = 3 · 5 + 4 = 19</div></div>
-<p class="st"><b>б) Известен выход, ищем вход.</b> Получается уравнение:</p>
-<div id="a9" data-art="9"><div class="frm st">3x + 4 = 25</div></div>
-<div id="a10" data-art="10"><div class="frm st">3x = 21</div></div>
-<div id="a11" data-art="11"><div class="frm st">x = 7</div></div>
+<div id="a9" data-art="9"><div class="frm st">f(5) = 3 · 5 + 4 = 19</div></div>
+<p class="st"><b>б) Известен выход, ищем вход.</b> Из 25 монет уберём 4 за посадку. Сколько раз по 3 монеты останется?</p>
+<div id="a10" data-art="10"><div class="frm st">3x + 4 = 25</div></div>
+<div id="a11" data-art="11"><div class="frm st">3x = 21</div></div>
+<div id="a12" data-art="12"><div class="frm st">x = 7</div></div>
 <p class="st"><b>Проверка:</b> <code>f(7) = 3 · 7 + 4 = 25</code> ✓</p>
 <p class="st"><b>Ответ на задачу:</b> а) <code>f(5) = 19</code> — пять часов стоят 19 монет; б) <code>x = 7</code> — за 25 монет дают лодку на 7 часов.</p>
-<div id="a12" data-art="12"><div class="card wrong st"><span class="tag">Типичная ошибка №1</span><p>читать <code>f(3)</code> как «<code>f</code> умножить на 3». Буква <code>f</code> — имя правила, а не число. Скобки после неё показывают, что подали на вход.</p></div></div>
-<div id="a13" data-art="13"><div class="card wrong st"><span class="tag">Типичная ошибка №2</span><p>путать <code>f(7)</code> и <code>f(x) = 7</code>. В задаче про лодку <code>f(7) = 25</code>: семь часов стоят 25 монет. А запись <code>f(x) = 7</code> спрашивает, на сколько часов хватит 7 монет. Из уравнения <code>3x + 4 = 7</code> выходит <code>x = 1</code>.</p></div></div>
+<div id="a13" data-art="13"><div class="card wrong st"><span class="tag">Типичная ошибка №1</span><p>Принять <code>f(2)</code> за произведение. Буква <code>f</code> называет правило. В задаче про лодку <code>f(2) = 3 · 2 + 4 = 10</code>. На 2 умножили цену часа.</p></div></div>
+<div id="a14" data-art="14"><div class="card wrong st"><span class="tag">Типичная ошибка №2</span><p>Перепутать <code>f(7)</code> и <code>f(x) = 7</code>. За 7 часов отдадим 25 монет. А если есть 7 монет, то <code>3x + 4 = 7</code>, хватит всего на час.</p></div></div>
 <hr>
 <div class="pager"><a href="01-pravila-igry-ritualy-chitat-pervym-soblyudat-vse.html">← Правила игры (ритуалы) — читать первым, соблюдать всегда</a><a href="03-glava-2-funkciya-rastet-na-odno-i-to-zhe-chislo.html">Глава 2. Функция растёт на одно и то же число →</a></div>
 </main>

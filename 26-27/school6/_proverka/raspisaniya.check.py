@@ -124,19 +124,42 @@ ok(all(one[k][1] - one[k][0] == d and all(one[p][1] <= one[k][0] for p in pre) f
 hands = sorted(one[k] for k in ('замес', 'чистка', 'чай', 'блины', 'завернуть'))
 ok(all(x[1] == y[0] for x, y in zip(hands, hands[1:])), 'гл.1 один повар: руки')
 
+# Изменяемый отдых в опыте и второй порядок одного повара.
+for minutes in range(21):
+    total, starts, ends_ = project(pancakes(rest=minutes))
+    ok(ends_['блины'] == minutes+17 and starts['завернуть'] == max(22, minutes+17)
+       and total == max(26, minutes+21), f'гл.1 опыт: {minutes}')
+ok(project(pancakes(), {'чай': 5, 'чистка': 12})[0] == 38, 'гл.1 обмен чая и чистки')
+text(UCH, '34 + 4 = 38', '8 + 7 = 15', 'критических путей два')
+
 for p in permutations((1, 3, 10)):
     e = ends(p)
     text(UCH, f"| {', '.join(map(str, p))} | {', '.join(map(str, e))} | {sum(e)} |")
 ok(min(permutations((1, 3, 10)), key=lambda p: sum(ends(p))) == (1, 3, 10), 'гл.2 лучший')
-ok(len(list(permutations(range(10)))) == 3628800, 'гл.2 десять заказов')
+ok(sum(1 for _ in permutations(range(10))) == 3628800, 'гл.2 десять заказов')
 for L in product(range(1, 6), repeat=4):          # правило «сначала короткие» на всех четвёрках
     if list(L) == sorted(L):
         ok(sum(ends(L)) == min(sum(ends(p)) for p in permutations(L)), f'гл.2 правило {L}')
 
+# Ждём тост или жарим рыбу сразу. Ожидание тоста считаем от его заказа.
+for order, target in (((10, 1), 20), ((1, 10), 13)):
+    clock = total = 0
+    for duration in order:
+        arrival = int(duration == 1)
+        clock = max(clock, arrival) + duration
+        total += clock - arrival
+    ok(total == target, f'гл.2 приход в разное время {order}')
+text(UCH, '10 + 10 = 20', '1 + 12 = 13')
 hat, cloak, dragon = (1, 10), (4, 5), (6, 8)
 ok(late((hat, cloak, dragon)) == [0, 0, 3] and late((cloak, dragon, hat)) == [0, 2, 1], 'гл.3 таблицы')
 ok(late((cloak, hat, dragon)) == [0, 0, 3], 'гл.3 обмен')
 ok(min(max(late(p)) for p in permutations((hat, cloak, dragon))) == 2, 'гл.3 лучший')
+scores = {p: (sum(ends([d for d, _ in p])), max(late(p))) for p in permutations((hat, cloak, dragon))}
+ok(len(scores) == 6 and scores[hat, cloak, dragon] == (17, 3)
+   and scores[cloak, hat, dragon] == (20, 3) and scores[cloak, dragon, hat] == (25, 2), 'гл.3 опыт, две цели')
+ok(min(x for x, _ in scores.values()) == 17 and (17, 2) not in scores.values(), 'гл.3 нет общего лучшего порядка')
+ok(min(max(late(p)) for p in permutations((cloak, dragon))) == 2, 'гл.3 оценка по двум срокам')
+text(UCH, '1 + 5 + 11 = 17', '4 + 10 + 11 = 25', '10 − 8 = 2')
 ok(max(late(((10, 10), (1, 2)))) == 9 and max(late(((1, 2), (10, 10)))) == 1, 'гл.3 запас')
 for d in product((1, 2, 4), repeat=3):
     for s in product((2, 3, 5, 6), repeat=3):
@@ -147,14 +170,23 @@ F = [(10, 18), (11, 14), (13, 15), (14, 17), (16, 19), (17, 20)]
 ok(best_events(F) == (3, [((11, 14), (14, 17), (17, 20))]), 'гл.4 лучшая программа')
 ok([len(greedy(F, k)) for k in (lambda x: x[0], lambda x: x[1] - x[0], lambda x: x[1])] == [1, 2, 3], 'гл.4 три правила')
 ok(sum(b - a for a, b in greedy(F[:-1], lambda x: x[1])) == 6 and len(greedy(F[:-1], lambda x: x[1])) == 2, 'гл.4 часы')
+ok(best_events(F, must=F[2])[0] == 2 and sum(b-a for a,b in best_events(F)[1][0]) == 9, 'гл.4 опыт с Мухой')
 allI = [(a, b) for a in range(5) for b in range(a + 1, 6)]
 for c in combinations(allI, 4):
-    ok(len(greedy(c, lambda x: x[1])) == best_events(c)[0], f'гл.4 правило {c}')
+    optimum = best_events(c)[0]
+    ok(len(greedy(c, lambda x: -x[0])) == optimum, f'гл.4 с конца {c}')
+    ok(len(greedy(c, lambda x: x[1])) == optimum, f'гл.4 правило {c}')
 
 ok(flow(([(10, 40), (40, 10)], (0, 1))) == 60 and flow(([(10, 40), (40, 10)], (1, 0))) == 90, 'гл.5 две партии')
 W = [(70, 30), (90, 60), (20, 50), (40, 80)]
 ok(best_flow(W) == (250, [(2, 3, 1, 0)]), 'гл.5 четыре партии')
 ok(flow((W, (2, 0, 3, 1))) == 280, 'гл.5 по сумме')
+for order in permutations(range(4)):
+    elapsed = flow((W, order))
+    ok(250 <= elapsed <= 350 and elapsed >= sum(d for w, d in W), f'гл.5 диапазон опыта {order}')
+    ok(elapsed == min(flow((W, order), q) for q in permutations(order)), f'гл.5 общий порядок {order}')
+ok(sum(w for w, d in W) == sum(d for w, d in W) == 220, 'гл.5 работа машин')
+text(UCH, '20 + 50 = 70', '20 + 40 = 60', '70 + 80 = 150', '220 + 60 = 280')
 P = [(100, 100), (10, 10), (10, 10)]
 ok(best_flow(P)[0] == 220 == flow((P, (1, 0, 2))), 'гл.5 одеяло')
 
@@ -176,6 +208,10 @@ for v in product((1, 2, 3, 5), repeat=6):
 ok(split((6, 5, 4, 3)) == big_first((6, 5, 4, 3)) == 9 and split((9, 3, 2, 1)) == 9, 'гл.6 банкет')
 ok(split((3, 3, 2, 2, 2)) == 6 and big_first((3, 3, 2, 2, 2)) == 7, 'гл.6 ошибка правила')
 ok(split((4, 4, 4)) == 8, 'гл.6 четвёрки')
+ok(split((6, 6, 4, 4, 4)) == 12 and big_first((6, 6, 4, 4, 4)) == 14, 'гл.6 удвоение')
+ok(split((24, 21, 16, 11, 8)) == 24 + 16 == 21 + 11 + 8 == 40, 'гл.6 проверка дележа')
+text(UCH, '24 + 16 = 40', '21 + 11 + 8 = 40', '14 часов вместо 12')
+ok({sum(c) for r in range(4) for c in combinations((4, 4, 4), r)} == {0, 4, 8, 12}, 'гл.6 разные суммы часов')
 for L in combinations(list(range(1, 9)) * 2, 5):
     ok(6 * big_first(L) <= 7 * split(L), f'гл.6 одна шестая {L}')
 for k, v in ((2, 2), (3, 4), (4, 8), (5, 16), (11, 1024)):
@@ -252,4 +288,13 @@ ok([split(R, k) for k in (1, 2, 3, 4)] == [30, 15, 10, 10], '6.3')
 halves = {frozenset((c, tuple(x for x in R if x not in c))) for r in range(7) for c in combinations(R, r) if sum(c) == 15}
 ok(halves == {frozenset(((10, 5), (7, 4, 3, 1))), frozenset(((10, 4, 1), (7, 5, 3)))}, '6.3 два дележа')
 
+text(RESH, '17:50', '17:20', '18:05', '15 − 10 = 5', '79 − 46 = 33',
+     '4 + 6 = 10', '6 + 1 = 7', '9 + 6 = 15', '3 + 6 + 5 = 14', '17 − 9 = 8')
+ok(17*60+5+45 == 17*60+50 and 17*60+20+45 == 18*60+5, '1.3 часы')
+ok(q[12, 7, 4, 2] - q[2, 4, 7, 12] == 33, '2.1 направление сравнения')
+ok([arr['ж', 'в', 'п'][i] + snow[c][2] for i,c in enumerate('жвп')] == [10, 7, 9], '3.2 доставка')
+J = [(8, 3), (5, 9), (4, 6), (6, 5)]
+ok(best_flow(J)[1] == [(2, 1, 3, 0), (2, 3, 1, 0)], '5.3 два лучших порядка')
+ok(ends([J[i][0] for i in (2,3,1,0)]) == [4,10,15,23] and
+   [flow((J, (2,3,1,0)[:n_])) for n_ in range(1,5)] == [10,15,24,27], '5.3 второй порядок')
 print(f'сошлось проверок: {n}')

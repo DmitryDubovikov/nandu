@@ -180,6 +180,10 @@
   .cols2>.col>:first-child{margin-top:0}
   details.spoiler{background:var(--bg2);border-left:3px solid var(--muted);padding:12px 18px 14px} details.spoiler summary{cursor:pointer;color:var(--muted);font-weight:600} details.spoiler[open] summary{margin-bottom:8px}
   .card.box{background:var(--bg2);border-left:3px solid var(--muted);padding:14px 18px 16px} .card.box p,.card.box .frm{margin-top:10px} .card.box figure{background:transparent;padding:8px 0 0}
+  .card.priem{background:#10201a;border:1px solid #2f6b4a;border-left:4px solid var(--green);border-radius:12px;padding:14px 20px 18px}
+  .card.priem .tag{color:var(--green)} .card.priem .hook{font-size:clamp(20px,2.1vw,25px);line-height:1.3;font-weight:700;color:var(--green);margin-top:4px}
+  .card.priem p,.card.priem .frm{margin-top:10px} .card.priem .frm{border-left-color:var(--green)} .card.priem figure{background:transparent;padding:8px 0 0}
+  .card.priem.split~p.sec,.card.priem.split~p.sec b{color:var(--green)}
   @media (max-width:700px){.cols2{grid-template-columns:1fr}}
   .num{display:inline-flex;vertical-align:middle}
   ol.num{display:block}
@@ -326,9 +330,12 @@
   <p class="sub">Буквенные выражения и координаты — Учебник</p>
 <p class="st"><b>Идея главы.</b> <b>Буквенная часть</b> слагаемого — это то, что от него останется, если убрать коэффициент:</p>
 <ul class="st"><li>у <code>7x</code> буквенная часть <code>x</code>;</li><li>у <code>−2x</code> она тоже <code>x</code>;</li><li>у <code>5xy</code> — это <code>xy</code>.</li></ul>
-<p class="st"><b>Подобные слагаемые</b> — это слагаемые с одинаковой буквенной частью; отличаются они только коэффициентом.</p>
+<p class="st"><b>Подобные слагаемые</b> — это слагаемые с одинаковой буквенной частью. Коэффициенты могут быть и разными, и одинаковыми.</p>
 <ul class="st"><li><code>7x</code> и <code>−2x</code> подобны.</li><li><code>7x</code> и <code>7y</code> — нет: буквы разные.</li><li><code>7x</code> и <code>7</code> — нет: у одного есть буквенная часть, у другого нет.</li><li>Числа без букв подобны друг другу — их просто складывают.</li></ul>
 <figure><svg viewBox='0 0 440 326' width='440' height='326' font-family='inherit' font-size='15'><rect x='30' y='38' width='11' height='46' rx='0' fill='#f0a83c' stroke='#f0a83c' stroke-width='1.4' fill-opacity='0.45'/><rect x='45' y='38' width='11' height='46' rx='0' fill='#f0a83c' stroke='#f0a83c' stroke-width='1.4' fill-opacity='0.45'/><rect x='60' y='38' width='11' height='46' rx='0' fill='#f0a83c' stroke='#f0a83c' stroke-width='1.4' fill-opacity='0.45'/><rect x='75' y='38' width='11' height='46' rx='0' fill='#f0a83c' stroke='#f0a83c' stroke-width='1.4' fill-opacity='0.45'/><rect x='90' y='38' width='11' height='46' rx='0' fill='#f0a83c' stroke='#f0a83c' stroke-width='1.4' fill-opacity='0.45'/><rect x='105' y='38' width='11' height='46' rx='0' fill='#f0a83c' stroke='#f0a83c' stroke-width='1.4' fill-opacity='0.45'/><rect x='120' y='38' width='11' height='46' rx='0' fill='#f0a83c' stroke='#f0a83c' stroke-width='1.4' fill-opacity='0.45'/><text x='80.5' y='104' text-anchor='middle' fill='#f0a83c' font-size='16' font-weight='700'>7x</text><text x='158' y='70' text-anchor='middle' fill='var(--muted)' font-size='15'>и</text><rect x='180' y='38' width='11' height='46' rx='0' fill='#f0a83c' stroke='#f0a83c' stroke-width='1.4' fill-opacity='0.45'/><rect x='195' y='38' width='11' height='46' rx='0' fill='#f0a83c' stroke='#f0a83c' stroke-width='1.4' fill-opacity='0.45'/><text x='185.5' y='31' text-anchor='middle' fill='#f2686c' font-size='22' font-weight='700'>−</text><text x='200.5' y='31' text-anchor='middle' fill='#f2686c' font-size='22' font-weight='700'>−</text><text x='193.0' y='104' text-anchor='middle' fill='#f0a83c' font-size='16' font-weight='700'>−2x</text><text x='400' y='66' text-anchor='middle' fill='#5fd38d' font-size='26' font-weight='700'>✓</text><text x='400' y='88' text-anchor='middle' fill='#5fd38d' font-size='14'>подобны</text><rect x='30' y='142' width='11' height='46' rx='0' fill='#f0a83c' stroke='#f0a83c' stroke-width='1.4' fill-opacity='0.45'/><rect x='45' y='142' width='11' height='46' rx='0' fill='#f0a83c' stroke='#f0a83c' stroke-width='1.4' fill-opacity='0.45'/><rect x='60' y='142' width='11' height='46' rx='0' fill='#f0a83c' stroke='#f0a83c' stroke-width='1.4' fill-opacity='0.45'/><rect x='75' y='142' width='11' height='46' rx='0' fill='#f0a83c' stroke='#f0a83c' stroke-width='1.4' fill-opacity='0.45'/><rect x='90' y='142' width='11' height='46' rx='0' fill='#f0a83c' stroke='#f0a83c' stroke-width='1.4' fill-opacity='0.45'/><rect x='105' y='142' width='11' height='46' rx='0' fill='#f0a83c' stroke='#f0a83c' stroke-width='1.4' fill-opacity='0.45'/><rect x='120' y='142' width='11' height='46' rx='0' fill='#f0a83c' stroke='#f0a83c' stroke-width='1.4' fill-opacity='0.45'/><text x='80.5' y='208' text-anchor='middle' fill='#f0a83c' font-size='16' font-weight='700'>7x</text><text x='158' y='174' text-anchor='middle' fill='var(--muted)' font-size='15'>и</text><rect x='180' y='120' width='11' height='68' rx='0' fill='#b48cf2' stroke='#b48cf2' stroke-width='1.4' fill-opacity='0.45'/><rect x='195' y='120' width='11' height='68' rx='0' fill='#b48cf2' stroke='#b48cf2' stroke-width='1.4' fill-opacity='0.45'/><rect x='210' y='120' width='11' height='68' rx='0' fill='#b48cf2' stroke='#b48cf2' stroke-width='1.4' fill-opacity='0.45'/><rect x='225' y='120' width='11' height='68' rx='0' fill='#b48cf2' stroke='#b48cf2' stroke-width='1.4' fill-opacity='0.45'/><rect x='240' y='120' width='11' height='68' rx='0' fill='#b48cf2' stroke='#b48cf2' stroke-width='1.4' fill-opacity='0.45'/><rect x='255' y='120' width='11' height='68' rx='0' fill='#b48cf2' stroke='#b48cf2' stroke-width='1.4' fill-opacity='0.45'/><rect x='270' y='120' width='11' height='68' rx='0' fill='#b48cf2' stroke='#b48cf2' stroke-width='1.4' fill-opacity='0.45'/><text x='230.5' y='208' text-anchor='middle' fill='#b48cf2' font-size='16' font-weight='700'>7y</text><text x='400' y='170' text-anchor='middle' fill='#f2686c' font-size='26' font-weight='700'>✗</text><text x='400' y='192' text-anchor='middle' fill='#f2686c' font-size='14'>нет</text><rect x='30' y='246' width='11' height='46' rx='0' fill='#f0a83c' stroke='#f0a83c' stroke-width='1.4' fill-opacity='0.45'/><rect x='45' y='246' width='11' height='46' rx='0' fill='#f0a83c' stroke='#f0a83c' stroke-width='1.4' fill-opacity='0.45'/><rect x='60' y='246' width='11' height='46' rx='0' fill='#f0a83c' stroke='#f0a83c' stroke-width='1.4' fill-opacity='0.45'/><rect x='75' y='246' width='11' height='46' rx='0' fill='#f0a83c' stroke='#f0a83c' stroke-width='1.4' fill-opacity='0.45'/><rect x='90' y='246' width='11' height='46' rx='0' fill='#f0a83c' stroke='#f0a83c' stroke-width='1.4' fill-opacity='0.45'/><rect x='105' y='246' width='11' height='46' rx='0' fill='#f0a83c' stroke='#f0a83c' stroke-width='1.4' fill-opacity='0.45'/><rect x='120' y='246' width='11' height='46' rx='0' fill='#f0a83c' stroke='#f0a83c' stroke-width='1.4' fill-opacity='0.45'/><text x='80.5' y='312' text-anchor='middle' fill='#f0a83c' font-size='16' font-weight='700'>7x</text><text x='158' y='278' text-anchor='middle' fill='var(--muted)' font-size='15'>и</text><rect x='180' y='281' width='11' height='11' rx='0' fill='#4fd1d9' stroke='#4fd1d9' stroke-width='1.4' fill-opacity='0.45'/><rect x='195' y='281' width='11' height='11' rx='0' fill='#4fd1d9' stroke='#4fd1d9' stroke-width='1.4' fill-opacity='0.45'/><rect x='210' y='281' width='11' height='11' rx='0' fill='#4fd1d9' stroke='#4fd1d9' stroke-width='1.4' fill-opacity='0.45'/><rect x='225' y='281' width='11' height='11' rx='0' fill='#4fd1d9' stroke='#4fd1d9' stroke-width='1.4' fill-opacity='0.45'/><rect x='240' y='281' width='11' height='11' rx='0' fill='#4fd1d9' stroke='#4fd1d9' stroke-width='1.4' fill-opacity='0.45'/><rect x='255' y='281' width='11' height='11' rx='0' fill='#4fd1d9' stroke='#4fd1d9' stroke-width='1.4' fill-opacity='0.45'/><rect x='270' y='281' width='11' height='11' rx='0' fill='#4fd1d9' stroke='#4fd1d9' stroke-width='1.4' fill-opacity='0.45'/><text x='230.5' y='312' text-anchor='middle' fill='#4fd1d9' font-size='16' font-weight='700'>7</text><text x='400' y='274' text-anchor='middle' fill='#f2686c' font-size='26' font-weight='700'>✗</text><text x='400' y='296' text-anchor='middle' fill='#f2686c' font-size='14'>нет</text></svg><figcaption>Буквенная часть — это форма кирпичика. Подобные слагаемые — кирпичики одной формы; знак у них может быть разным.</figcaption></figure>
+<p class="st">Проверь себя. Какие из слагаемых <code>2xy</code>, <code>−yx</code>, <code>2x</code> и <code>3xx</code> можно собрать вместе?</p>
+<details class="card spoiler st"><summary>Подсказка</summary><p class="st">Множители разрешено переставлять. Сколько раз каждая буква встречается в произведении?</p></details>
+<p class="st"><code>xy = yx</code>, поэтому <code>2xy</code> и <code>−yx</code> подобны. У <code>2x</code> всего один множитель <code>x</code>, а у <code>3xx</code> их два. Эти слагаемые не подобны друг другу.</p>
 <p class="st"><b>Что получается, когда подобные складывают.</b> Посчитай <code>7x + 5x</code> при нескольких <code>x</code> по порядку:</p>
 <div class="st"><div class="tw"><table>
 <tr><th><code>x</code></th><th>1</th><th>2</th><th>3</th><th>10</th></tr>
@@ -344,26 +351,173 @@
 <p class="st">Со знаками так же:</p>
 <div id="a1" data-art="1"><div class="frm st">4a − 9a = (4 − 9)a = −5a</div></div>
 <p class="st">Проверь при <code>a = 2</code>: слева <code>8 − 18 = −10</code>, справа <code>−5 · 2 = −10</code>.</p>
-<p class="st"><b>Что делать нельзя:</b> <code>3x + 4</code> короче не станет. Три икса и четыре единицы — разные вещи, и пока не известно, чему равен <code>x</code>, сложить их нечем.</p>
+<p class="st">А если сумма коэффициентов равна нулю? Тогда <code>4a − 4a = (4 − 4)a = 0 · a = 0</code>. Слагаемые взаимно уничтожились.</p>
+<p class="st"><b>Что делать нельзя.</b> В <code>3x + 4</code> три икса и четыре единицы. Их можно сложить, когда известно значение <code>x</code>. Привести их как подобные нельзя.</p>
 <h3 class="st">Разбор А. Упрости <code>8a − 3b − 5a + 7b − 2</code></h3>
-<div id="a2" data-art="2"><div class="card key st"><span class="tag">Заметь главное</span><p>В одно слагаемое собираются только подобные слагаемые. Поэтому вся работа — разложить слагаемые по кучкам с одинаковой буквенной частью, и каждую кучку посчитать отдельно. Кучек здесь ровно три: с <code>a</code>, с <code>b</code> и числа.</p></div></div>
+<div id="a2" data-art="2"><div class="card key st"><span class="tag">Заметь главное</span><p>В одно слагаемое собираются только подобные слагаемые. Поэтому вся работа — разложить слагаемые по кучкам с одинаковой буквенной частью и каждую кучку посчитать отдельно. Кучек здесь ровно три: с <code>a</code>, с <code>b</code> и числа.</p></div></div>
 <p class="step st"><b>Шаг 1 — план.</b> Нужно короткое выражение. Раскладываю по трём кучкам и считаю каждую, забирая каждое слагаемое вместе с его знаком.</p>
 <div id="a3" data-art="3"><div class="plan st"><p class="st"><b>План готов:</b> Ответ = (кучка с <code>a</code>) + (кучка с <code>b</code>) + (кучка чисел).</p></div></div>
 <figure class="fx"><svg viewBox='0 0 460 196' width='460' height='196' font-family='inherit' font-size='15'><rect x='65.0' y='18' width='58' height='36' rx='7' fill='var(--muted)' stroke='var(--muted)' stroke-width='1.8' fill-opacity='0.08'/><text x='94.0' y='43.0' text-anchor='middle' fill='var(--ink)' font-size='18' font-weight='700'>8a</text><rect x='133.0' y='18' width='58' height='36' rx='7' fill='var(--muted)' stroke='var(--muted)' stroke-width='1.8' fill-opacity='0.08'/><text x='162.0' y='43.0' text-anchor='middle' fill='var(--ink)' font-size='18' font-weight='700'>−3b</text><rect x='201.0' y='18' width='58' height='36' rx='7' fill='var(--muted)' stroke='var(--muted)' stroke-width='1.8' fill-opacity='0.08'/><text x='230.0' y='43.0' text-anchor='middle' fill='var(--ink)' font-size='18' font-weight='700'>−5a</text><rect x='269.0' y='18' width='58' height='36' rx='7' fill='var(--muted)' stroke='var(--muted)' stroke-width='1.8' fill-opacity='0.08'/><text x='298.0' y='43.0' text-anchor='middle' fill='var(--ink)' font-size='18' font-weight='700'>+7b</text><rect x='337.0' y='18' width='58' height='36' rx='7' fill='var(--muted)' stroke='var(--muted)' stroke-width='1.8' fill-opacity='0.08'/><text x='366.0' y='43.0' text-anchor='middle' fill='var(--ink)' font-size='18' font-weight='700'>−2</text><g class='fi' style='--d:0.5s'><g class='sl' style='--d:0.75s;--to:translate(-41.0px,110.0px)'><rect x='65.0' y='18' width='58' height='36' rx='7' fill='#f0a83c' stroke='#f0a83c' stroke-width='1.8' fill-opacity='0.3'/><text x='94.0' y='43.0' text-anchor='middle' fill='var(--ink)' font-size='18' font-weight='700'>8a</text></g></g><g class='fi' style='--d:1.1s'><g class='sl' style='--d:1.35s;--to:translate(49.0px,110.0px)'><rect x='133.0' y='18' width='58' height='36' rx='7' fill='#b48cf2' stroke='#b48cf2' stroke-width='1.8' fill-opacity='0.3'/><text x='162.0' y='43.0' text-anchor='middle' fill='var(--ink)' font-size='18' font-weight='700'>−3b</text></g></g><g class='fi' style='--d:1.7s'><g class='sl' style='--d:1.95s;--to:translate(-109.0px,110.0px)'><rect x='201.0' y='18' width='58' height='36' rx='7' fill='#f0a83c' stroke='#f0a83c' stroke-width='1.8' fill-opacity='0.3'/><text x='230.0' y='43.0' text-anchor='middle' fill='var(--ink)' font-size='18' font-weight='700'>−5a</text></g></g><g class='fi' style='--d:2.3s'><g class='sl' style='--d:2.55s;--to:translate(-19.0px,110.0px)'><rect x='269.0' y='18' width='58' height='36' rx='7' fill='#b48cf2' stroke='#b48cf2' stroke-width='1.8' fill-opacity='0.3'/><text x='298.0' y='43.0' text-anchor='middle' fill='var(--ink)' font-size='18' font-weight='700'>+7b</text></g></g><g class='fi' style='--d:2.9s'><g class='sl' style='--d:3.15s;--to:translate(23.0px,110.0px)'><rect x='337.0' y='18' width='58' height='36' rx='7' fill='#4fd1d9' stroke='#4fd1d9' stroke-width='1.8' fill-opacity='0.3'/><text x='366.0' y='43.0' text-anchor='middle' fill='var(--ink)' font-size='18' font-weight='700'>−2</text></g></g><g class='fi' style='--d:4.0s'><text x='87.0' y='188' text-anchor='middle' fill='#f0a83c' font-size='15' font-weight='600'>кучка с a</text></g><g class='fi' style='--d:4.0s'><text x='245.0' y='188' text-anchor='middle' fill='#b48cf2' font-size='15' font-weight='600'>кучка с b</text></g><g class='fi' style='--d:4.0s'><text x='389.0' y='188' text-anchor='middle' fill='#4fd1d9' font-size='15' font-weight='600'>кучка чисел</text></g></svg><figcaption>Каждое слагаемое переезжает в свою кучку вместе со своим знаком: минус не остаётся на старом месте.</figcaption></figure>
 <p class="step st"><b>Шаг 2 — кучка с <code>a</code>.</b> Нужно одно слагаемое вместо <code>8a</code> и <code>−5a</code>: коэффициенты <code>8</code> и <code>−5</code>, их сумма <code>3</code> → <b><code>3a</code></b></p>
 <p class="step st"><b>Шаг 3 — кучка с <code>b</code>.</b> Нужно одно слагаемое вместо <code>−3b</code> и <code>+7b</code>: коэффициенты <code>−3</code> и <code>7</code>, их сумма <code>4</code> → <b><code>4b</code></b></p>
 <p class="step st"><b>Шаг 4 — кучка чисел.</b> Число здесь одно → <b><code>−2</code></b></p>
-<p class="step st"><b>Шаг 5 — сборка.</b> Подставляю в план:</p>
+<p class="step st"><b>Шаг 5 — сборка.</b> Сложу результаты трёх кучек. Число <code>−2</code> так и останется со своим минусом.</p>
 <p class="st"><b>Ответ: <code>3a + 4b − 2</code></b> ✅</p>
 <p class="st">Проверка подстановкой. Беру для <code>a</code> и <code>b</code> разные числа, <code>a = 2</code> и <code>b = 1</code>: если подставить одинаковые, не будет видно, не перепутались ли кучки. Исходное:</p>
 <div class="frm st">16 − 3 − 10 + 7 − 2 = 8</div>
 <p class="st">Упрощённое:</p>
 <div class="frm st">6 + 4 − 2 = 8</div>
 <p class="st">Сошлось.</p>
+<details class="card spoiler st"><summary>Опыт · Кто в какой кучке?</summary><p class="st">Выбери все слагаемые с указанной буквенной частью, не теряя знаков. Перед проверкой прикинь, сколько получится. Найди кучку, которая исчезнет целиком.</p><figure class="experiment" data-lab="vyrazheniya_koordinaty-02"><style>
+  /* Необязательный опыт */
+  details.spoiler.opyt{border-left-color:var(--blue)}
+  details.opyt>summary{color:#8fc5ff}
+  figure.experiment{margin:0;padding:0;background:transparent}
+  .lab{font:16px/1.5 var(--sans);color:var(--ink);margin:15px auto 0;max-width:830px}
+  .lab .row,.lab .foot{display:flex;align-items:center;justify-content:center;gap:9px;flex-wrap:wrap;margin-top:12px}
+  .lab button,.lab input{accent-color:var(--blue);font:inherit;cursor:pointer}
+  .lab button{border-radius:8px;background:#1a2738;color:var(--ink);border:1px solid #405672;min-width:42px;min-height:39px;padding:6px 12px}
+  .lab button:not(:disabled):hover{border-color:#9fcfff;background:#243a56}
+  .lab button[aria-pressed=true],.lab .blue{background:#183856;border-color:var(--blue);color:#a6d6ff}
+  .lab button:disabled{opacity:.5;cursor:default}
+  .lab :focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+  .lab .row>b{min-width:78px}
+  .lab input[type=range]{width:min(350px,50%)}
+  .lab .foot{border-top:1px solid #304053;padding-top:12px;margin-top:17px;justify-content:space-between}
+  .lab output{flex:1;color:#cddcec;font-size:16px}
+  .lab .ok,.lab .foot .ok{color:var(--green)}
+  .lab .gold,.lab button.gold[aria-pressed=true]{background:#372a15;border-color:var(--gold);color:#ffc367}
+  .lab .reset{color:#c0cfde;background:none;font-size:14px;min-height:34px}
+  .lab .notelet{font-size:14px;color:#b6c6d6;text-align:center;margin-top:8px}
+  .lab .math{text-align:center;margin-top:12px;font:19px/1.55 var(--mono);font-variant-numeric:tabular-nums}
+  .lab .tile{display:inline-grid;place-items:center;border:1px solid #59728a;border-radius:7px;min-width:46px;padding:7px 12px;font:20px var(--mono)}
+  .lab svg{display:block;margin:12px auto 0;width:100%;max-width:570px}
+  .lab svg text:not([fill]){fill:var(--ink)}
+  @media (prefers-reduced-motion:no-preference){
+    .lab button,.lab rect,.lab g{transition:background-color .16s,transform .32s,opacity .25s,height .32s,width .32s,y .32s,x .32s}
+  }
+
+</style><div class="lab"></div><script>
+(() => {
+'use strict';
+const figure = document.currentScript.closest('figure');
+const panel = figure.closest('details');
+panel.classList.add('opyt');
+const lab = figure.querySelector('.lab');
+
+function setup(markup, reset) {
+  lab.innerHTML = markup + '<div class="foot"><output aria-live="polite" aria-atomic="true"></output>' +
+    '<button type="button" class="reset">Сначала</button></div>';
+  lab.querySelector('.reset').onclick = reset;
+  reset();
+}
+const get = selector => lab.querySelector(selector);
+const all = selector => Array.from(lab.querySelectorAll(selector));
+function say(message, correct = false) {
+  const out = get('output');
+  out.textContent = message;
+  out.classList.toggle('ok', correct);
+}
+function buttons(values, label, click) {
+  const row = document.createElement('div');
+  row.className = 'row';
+  row.setAttribute('role', 'group');
+  row.setAttribute('aria-label', label);
+  values.forEach((value, i) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.textContent = value;
+    b.onclick = () => click(i, b);
+    row.append(b);
+  });
+  return row;
+}
+function slider(label, min, max, update) {
+  const wrap = document.createElement('div');
+  wrap.className = 'row';
+  wrap.innerHTML = '<b></b><button type="button" aria-label="Уменьшить">−</button>' +
+    '<input type="range"><button type="button" aria-label="Увеличить">+</button>';
+  const bar = wrap.querySelector('input');
+  bar.setAttribute('aria-label', label);
+  bar.min = min;
+  bar.max = max;
+  function set(n) {
+    bar.value = n;
+    const value = bar.valueAsNumber;
+    wrap.querySelector('b').textContent = label + ' = ' + value;
+    wrap.querySelector('button').disabled = value === min;
+    wrap.lastChild.disabled = value === max;
+    update(value);
+  }
+  bar.oninput = () => set(bar.value);
+  wrap.querySelector('button').onclick = () => set(bar.valueAsNumber - 1);
+  wrap.lastChild.onclick = () => set(bar.valueAsNumber + 1);
+  lab.prepend(wrap);
+  return set;
+}
+function mark(b, active) {
+  b.setAttribute('aria-pressed', String(active));
+}
+
+const terms = [
+  ['4xy', 'xy', 4], ['−x', 'x', -1], ['+6', '', 6], ['+3x', 'x', 3],
+  ['−yx', 'xy', -1], ['−2x', 'x', -2], ['−8', '', -8]
+];
+const kinds = ['xy', 'x', ''];
+const piles = ['с xy', 'с x', 'без букв'];
+let group, chosen, done;
+function paint() {
+  all('.pieces button').forEach((b, i) => {
+    b.disabled = done.has(terms[i][1]);
+    mark(b, chosen.has(i));
+  });
+  get('.aim').textContent = group < kinds.length ? 'Собери слагаемые ' + piles[group] : 'Все кучки собраны';
+  get('.test').disabled = group >= kinds.length || !chosen.size;
+}
+function check() {
+  const key = kinds[group];
+  for (const i of chosen) {
+    if (terms[i][1] !== key) {
+      return say('Проверь карточку ' + terms[i][0] + '. Сейчас нужны только слагаемые ' + piles[group] + '.');
+    }
+  }
+  const needed = terms.filter(t => t[1] === key);
+  if (chosen.size !== needed.length) {
+    return say(key === 'xy' ? 'Найди ещё одно слагаемое. Помни, что yx = xy.' :
+      'Пока есть не все слагаемые ' + piles[group] + '. Проверь оставшиеся карточки.');
+  }
+  const n = needed.reduce((a,t) => a + t[2], 0);
+  const result = String(n).replace('-', '−') + (n ? key : '');
+  const line = document.createElement('div');
+  line.textContent = needed.map(t => t[0]).join(' ').replace(/^\+/, '') + ' = ' + result;
+  get('.results').append(line);
+  done.add(key); chosen.clear(); group++;
+  paint();
+  if (!n) say('Кучка исчезла! Коэффициенты −1, 3 и −2 в сумме дают ноль.', true);
+  else if (group === kinds.length) say('Готово! Всё выражение упростилось до 3xy − 2.', true);
+  else say('Получилось ' + result + '. В произведении yx буквы можно поменять местами.', true);
+}
+function reset() {
+  chosen = new Set(); done = new Set(); group = 0;
+  get('.results').textContent = '';
+  get('.pieces').replaceChildren(buttons(terms.map(t => t[0]), 'Слагаемые', i => {
+    if (chosen.has(i)) chosen.delete(i); else chosen.add(i);
+    say('Чтобы убрать карточку из кучки, нажми на неё ещё раз.');
+    paint();
+  }));
+  get('.test').onclick = check;
+  paint();
+  say('Выбирай карточки, затем нажимай «Проверить».');
+}
+setup('<div class="math aim"></div><div class="pieces"></div><div class="row">' +
+  '<button type="button" class="test">Проверить</button></div><div class="math results"></div>', reset);
+
+})();
+</script></figure></details>
 <h3 class="st">Разбор Б. Найди значение <code>5(x − 2) − 3(x − 4)</code> при <code>x = 1,5</code></h3>
 <div id="a4" data-art="4"><div class="card key st"><span class="tag">Заметь главное</span><p>Число можно подставить сразу, но выгоднее сначала упростить: после упрощения останется одно умножение и одно сложение вместо пяти действий с десятичными дробями. Значение выражения от упрощения не меняется — на то оно и упрощение.</p></div></div>
 <p class="step st"><b>Шаг 1 — план.</b> Нужно число. Сначала привожу выражение к самому короткому виду, потом подставляю <code>1,5</code> один раз.</p>
-<div id="a5" data-art="5"><div class="plan st"><p class="st"><b>План готов:</b> Ответ = значение упрощённого выражения при <code>x = 1,5</code>.</p></div></div>
+<div id="a5" data-art="5"><div class="plan st"><p class="st"><b>План готов:</b> Ответ = сумма двух произведений <code>5(x − 2)</code> и <code>−3(x − 4)</code>. Сначала соберу слагаемые с <code>x</code> и числа, потом подставлю <code>1,5</code>.</p></div></div>
 <p class="step st"><b>Шаг 2 — раскрыть скобки.</b> Нужно избавиться от скобок, иначе подобные не видны. Первый множитель <code>5</code>:</p>
 <div class="frm st">5(x − 2) = 5x − 10</div>
 <p class="st">Второй множитель <code>−3</code> (минус забираю вместе с <code>3</code>), и <code>−3 · (−4) = +12</code>:</p>
@@ -376,9 +530,11 @@
 <p class="st">Проверка подстановкой в исходное:</p>
 <div class="frm st">5(1,5 − 2) − 3(1,5 − 4) = 5 · (−0,5) − 3 · (−2,5) = −2,5 + 7,5 = 5</div>
 <p class="st">Сошлось.</p>
+<p class="st"><b>★</b> Можно ли подобрать число <code>c</code> так, чтобы при любых <code>x</code> и <code>y</code> равенство <code>2x + cy = 2(x − y)</code> было верным? А если проверять только при <code>y = 0</code>?</p>
+<details class="card spoiler st"><summary>Ответ к ★</summary><p class="st">Раскроем скобки справа. Получится <code>2x − 2y</code>. Подходит <code>c = −2</code>, и другого варианта нет. При <code>x = 0</code> и <code>y = 1</code> слева получится само число <code>c</code>, справа <code>−2</code>. А при <code>y = 0</code> слагаемое <code>cy</code> исчезает, и проверку пройдёт любое число.</p></details>
 <div id="a6" data-art="6"><div class="card wrong st"><span class="tag">Типичная ошибка №1</span><p>сложить неподобные: <code>3x + 4 = 7x</code>. Нельзя. Проверь при <code>x = 1</code>: слева <code>7</code>, справа <code>7</code> — совпало случайно; проверь при <code>x = 2</code>: слева <code>10</code>, справа <code>14</code>. Не равно.</p></div></div>
 <div id="a7" data-art="7"><div class="card wrong st"><span class="tag">Типичная ошибка №2</span><p>приписать букве что-нибудь новое: <code>7x + 5x = 12xx</code>. Складываются <b>коэффициенты</b>, буквенная часть остаётся ровно такой, какой была: <code>12x</code>.</p></div></div>
-<div id="a8" data-art="8"><div class="card wrong st"><span class="tag">Типичная ошибка №3</span><p>потерять минус. В <code>3n + 8 − 7n + 2</code> слагаемое с буквой — это <code>−7n</code>, а не <code>7n</code>; поэтому получается <code>3n − 7n = −4n</code>, и весь ответ <code>−4n + 10</code>.</p></div></div>
+<div id="a8" data-art="8"><div class="card wrong st"><span class="tag">Типичная ошибка №3</span><p>потерять минус. В <code>3n + 8 − 7n + 2</code> второе слагаемое с буквой — это <code>−7n</code>, а не <code>7n</code>; поэтому получается <code>3n − 7n = −4n</code>, и весь ответ <code>−4n + 10</code>.</p></div></div>
 <hr>
 <hr>
 <div class="pager"><a href="04-glava-2-koefficient.html">← Глава 2. Коэффициент</a><a href="06-chto-takoe-koordinatnaya-ploskost-chitat-pervym.html">Что такое координатная плоскость — читать первым →</a></div>

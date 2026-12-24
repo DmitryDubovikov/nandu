@@ -332,40 +332,186 @@
 <h3 class="st">Разбор А. Семнадцать камешков</h3>
 <div class="card task st"><span class="tag">Задача</span><p>На столе куча из 17 камешков. Двое ходят по очереди:</p><ul class="st"><li>за ход берут 1 или 2 камешка;</li><li>кто не может сделать ход, проиграл.</li></ul><p>Кто выигрывает при правильной игре и как ему ходить?</p></div>
 <p class="st"><b>Сыграй сам.</b> Во время игры следи, при каком числе камешков становится ясно, кто победит.</p>
-<p class="st"><b>Начнём с конца.</b> Положение в игре называют <b>позицией</b>. Здесь позиция — это сколько камешков лежит на столе. Будем спрашивать про каждую: хорошо ли тому, кто ходит <b>сейчас</b>? Хорошо — поставим <code>+</code>, плохо — поставим <code>−</code>.</p>
+<details class="card spoiler st"><summary>Опыт · Партия с упрямым соперником</summary><p class="st">Ты начинаешь. Бери один или два камешка. Попробуй победить, а затем измени только первый ход. Когда соперник может выиграть наверняка, он не упустит случая.</p><figure class="experiment" data-lab="igry-02"><style>
+  /* Необязательный опыт */
+  details.spoiler.opyt{border-left-color:var(--blue)}
+  details.opyt>summary{color:#8fc5ff}
+  figure.experiment{margin:0;padding:0;background:transparent}
+  .lab{font:16px/1.5 var(--sans);color:var(--ink);margin:15px auto 0;max-width:830px}
+  .lab .row,.lab .foot{display:flex;align-items:center;justify-content:center;gap:9px;flex-wrap:wrap;margin-top:12px}
+  .lab button,.lab input{accent-color:var(--blue);font:inherit;cursor:pointer}
+  .lab button{border-radius:8px;background:#1a2738;color:var(--ink);border:1px solid #405672;min-width:42px;min-height:39px;padding:6px 12px}
+  .lab button:not(:disabled):hover{border-color:#9fcfff;background:#243a56}
+  .lab button[aria-pressed=true],.lab .blue{background:#183856;border-color:var(--blue);color:#a6d6ff}
+  .lab button:disabled{opacity:.5;cursor:default}
+  .lab :focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+  .lab .row>b{min-width:78px}
+  .lab input[type=range]{width:min(350px,50%)}
+  .lab .foot{border-top:1px solid #304053;padding-top:12px;margin-top:17px;justify-content:space-between}
+  .lab output{flex:1;color:#cddcec;font-size:16px}
+  .lab .ok,.lab .foot .ok{color:var(--green)}
+  .lab .gold,.lab button.gold[aria-pressed=true]{background:#372a15;border-color:var(--gold);color:#ffc367}
+  .lab .reset{color:#c0cfde;background:none;font-size:14px;min-height:34px}
+  .lab .notelet{font-size:14px;color:#b6c6d6;text-align:center;margin-top:8px}
+  .lab .math{text-align:center;margin-top:12px;font:19px/1.55 var(--mono);font-variant-numeric:tabular-nums}
+  .lab .tile{display:inline-grid;place-items:center;border:1px solid #59728a;border-radius:7px;min-width:46px;padding:7px 12px;font:20px var(--mono)}
+  .lab svg{display:block;margin:12px auto 0;width:100%;max-width:570px}
+  .lab svg text:not([fill]){fill:var(--ink)}
+  @media (prefers-reduced-motion:no-preference){
+    .lab button,.lab rect,.lab g{transition:background-color .16s,transform .32s,opacity .25s,height .32s,width .32s,y .32s,x .32s}
+  }
+
+</style><div class="lab"></div><script>
+(() => {
+'use strict';
+const figure = document.currentScript.closest('figure');
+const panel = figure.closest('details');
+panel.classList.add('opyt');
+const lab = figure.querySelector('.lab');
+
+function setup(markup, reset) {
+  lab.innerHTML = markup + '<div class="foot"><output aria-live="polite" aria-atomic="true"></output>' +
+    '<button type="button" class="reset">Сначала</button></div>';
+  lab.querySelector('.reset').onclick = reset;
+  reset();
+}
+const get = selector => lab.querySelector(selector);
+const all = selector => Array.from(lab.querySelectorAll(selector));
+function say(message, correct = false) {
+  const out = get('output');
+  out.textContent = message;
+  out.classList.toggle('ok', correct);
+}
+function buttons(values, label, click) {
+  const row = document.createElement('div');
+  row.className = 'row';
+  row.setAttribute('role', 'group');
+  row.setAttribute('aria-label', label);
+  values.forEach((value, i) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.textContent = value;
+    b.onclick = () => click(i, b);
+    row.append(b);
+  });
+  return row;
+}
+function slider(label, min, max, update) {
+  const wrap = document.createElement('div');
+  wrap.className = 'row';
+  wrap.innerHTML = '<b></b><button type="button" aria-label="Уменьшить">−</button>' +
+    '<input type="range"><button type="button" aria-label="Увеличить">+</button>';
+  const bar = wrap.querySelector('input');
+  bar.setAttribute('aria-label', label);
+  bar.min = min;
+  bar.max = max;
+  function set(n) {
+    bar.value = n;
+    const value = bar.valueAsNumber;
+    wrap.querySelector('b').textContent = label + ' = ' + value;
+    wrap.querySelector('button').disabled = value === min;
+    wrap.lastChild.disabled = value === max;
+    update(value);
+  }
+  bar.oninput = () => set(bar.value);
+  wrap.querySelector('button').onclick = () => set(bar.valueAsNumber - 1);
+  wrap.lastChild.onclick = () => set(bar.valueAsNumber + 1);
+  lab.prepend(wrap);
+  return set;
+}
+function mark(b, active) {
+  b.setAttribute('aria-pressed', String(active));
+}
+
+const start = 17;
+let n, past;
+const ending = k => k === 1 ? 'камешек' : k >= 2 && k <= 4 ? 'камешка' : 'камешков';
+function draw() {
+  const last = past.at(-1);
+  const circles = Array.from({length:start}, (_, i) => {
+    const c = i < n ? '#f4be61' : !last || i >= last.before ? '#2d3846' :
+      i >= n + last.them ? '#69b7ff' : '#c8a1ff';
+    return '<circle cx="' + (16 + (start - 1 - i) * 24) + '" cy="18" r="9" fill="' + c + '"/>';
+  });
+  get('svg').innerHTML = circles.join('');
+  get('.math').textContent = 'На столе ' + n + ' ' + ending(n);
+  get('.record').textContent = past.length ? 'После твоих ходов осталось ' +
+    past.map(p => p.before - p.you).join(' → ') : 'Золотые камешки ещё на столе.';
+  get('.turn').textContent = !last ? 'Ты ходишь первым.' :
+    'Твой ход (синий) — ' + last.you +
+    (last.them ? '. Ответ соперника (фиолетовый) — ' + last.them + '.' : '. Ты забрал последние камешки.');
+  for (const b of all('[data-take]')) b.disabled = n < Number(b.dataset.take);
+  get('.back').disabled = !past.length;
+  if (n) say('Сколько камешков возьмёшь? Предугадай ответ соперника.');
+  else if (last.them) say('Последний ход у соперника. Вернись на ход назад или начни другую партию.');
+  else say('Победа! Сравни числа, которые ты оставлял сопернику.', true);
+}
+setup('<div class="math"></div><svg viewBox="0 0 416 36" aria-hidden="true"></svg>' +
+      '<div class="notelet turn"></div><div class="notelet record"></div>' +
+      '<div class="row"><button data-take="1">Взять 1</button><button data-take="2">Взять 2</button>' +
+      '<button class="back">Ход назад</button></div>', () => {
+  n = start;
+  past = [];
+  draw();
+});
+for (const b of all('[data-take]')) b.onclick = () => {
+  const before = n;
+  const you = Number(b.dataset.take);
+  n -= you;
+  const them = n ? n % 3 || 1 : 0;
+  n -= them;
+  past.push({before, you, them});
+  draw();
+};
+get('.back').onclick = () => { n = past.pop().before; draw(); };
+
+})();
+</script></figure></details>
+<p class="st"><b>Начнём с конца.</b> Положение в игре называют <b>позицией</b>. Здесь достаточно знать, сколько камешков на столе. Для каждой позиции спросим, может ли тот, кто ходит <b>сейчас</b>, обеспечить себе победу. Если да, поставим <code>+</code>. Если победу может обеспечить себе его соперник, поставим <code>−</code>.</p>
 <ul class="st"><li><b>0 камешков.</b> Ходить нечем, тот, чей ход, уже проиграл: <code>−</code>.</li><li><b>1 камешек.</b> Возьму его и оставлю сопернику 0: <code>+</code>.</li><li><b>2 камешка.</b> Возьму оба и оставлю сопернику 0: <code>+</code>.</li><li><b>3 камешка.</b> Можно оставить сопернику 2 или 1. Обе эти позиции с плюсом, то есть хороши для того, кто ходит, а ходить будет он: <code>−</code>.</li><li><b>4 камешка.</b> Возьму 1 и оставлю сопернику 3. Ему плохо, значит, мне хорошо: <code>+</code>.</li></ul>
-<p class="st">Так можно идти дальше, глядя только на две предыдущие клетки:</p>
+<p class="st">Какие знаки получат 5 и 6? Сначала попробуй сам.</p>
+<details class="card spoiler st"><summary>Подсказка</summary><p class="st">У 5 проверь ходы в 4 и 3. У 6 — в 5 и 4. Кому достанется ход после тебя?</p></details>
+<p class="st">Из 5 можно оставить 3, значит, у 5 плюс. Из 6 можно оставить только 5 или 4. Оба раза сопернику достаётся плюс, поэтому у 6 минус. Так и пойдём дальше, глядя на две предыдущие клетки.</p>
 <div class="st"><div class="tw"><table>
 <tr><th>камешков</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th></tr>
 <tr><td>тому, кто ходит</td><td>−</td><td>+</td><td>+</td><td>−</td><td>+</td><td>+</td><td>−</td><td>+</td><td>+</td><td>−</td></tr>
 </table></div></div>
-<div class="note st"><p class="st"><b>Проигрышная позиция</b> (<code>−</code>): <b>любой</b> ход ведёт в плюс. Сюда же относится позиция, из которой ходить некуда.</p>
-<p class="st"><b>Выигрышная позиция</b> (<code>+</code>): <b>есть хотя бы один</b> ход в минус.</p>
+<div class="note st"><p class="st"><b>Сначала отметь конец игры.</b> По нашему общему правилу тот, кому ходить некуда, проиграл. Ставим <code>−</code>. Если в условии победителя определяют иначе, ставим знак по условию.</p>
+<p class="st"><b>Если ходы есть</b>, смотри, куда они ведут.</p>
+<ul class="st"><li><b>Любой</b> ход ведёт в плюс — позиция <b>проигрышная</b> (<code>−</code>).</li><li><b>Есть хотя бы один</b> ход в минус — позиция <b>выигрышная</b> (<code>+</code>).</li></ul>
 <p class="st">Знак всегда ставится для того, кто ходит <b>сейчас</b>.</p></div>
-<p class="st"><b>Как играть с плюса.</b> Сделай ход в минус. Соперник любым своим ходом вернёт тебя в плюс, и ты снова сходишь в минус. Игра конечна, и рано или поздно кому-то станет некуда ходить. Это будешь не ты: из плюса ход всегда есть. Значит, застрянет соперник.</p>
-<div id="a0" data-art="0"><div class="card key st"><span class="tag">Заметь главное</span><p>Каждая позиция получает <code>+</code> или <code>−</code>, третьего не бывает: либо ход в минус есть, либо его нет. Поэтому в каждой игре из этой книжки у одного из двоих обязательно есть выигрышная стратегия. Первый выигрывает, если начальная позиция <code>+</code>, а Второй — если она <code>−</code>.</p></div></div>
+<p class="st"><b>Как играть с плюса в камешки.</b> Сделай ход в минус. Если сопернику есть чем ходить, он любым ходом вернёт тебя в плюс. Ты снова сходишь в минус. Игра конечна, и рано или поздно кому-то станет некуда ходить. Это будешь не ты: из плюса ход всегда есть. Значит, застрянет соперник.</p>
+<div id="a0" data-art="0"><div class="card key st"><span class="tag">Заметь главное</span><p>Одна и та же тройка камешков может достаться и Первому, и Второму. Знак у неё всё равно минус. Каждый раз он относится к тому, <b>кому досталась тройка</b>.</p></div></div>
+<p class="st">Получится ли разметить и другие игры этой книжки? Да. Если по правилам важно, кто именно сейчас ходит, запишем и это в позицию. В игре с шестью числами, например, нечётное последнее число приносит победу именно Первому.</p>
+<p class="st">В конце партии победитель известен. Поставим плюс, если выиграл тот, чья очередь наступила бы сейчас, и минус, если его соперник. Шагнём на ход назад. Либо можно передать сопернику минус, либо все ходы отдают ему плюс. Третьего нет. Все партии конечны, так что шаг за шагом можно добраться до начала. Первый выигрывает, если начальная позиция <code>+</code>, а Второй — если она <code>−</code>.</p>
 <p class="st"><b>Как устроен список.</b> Минусы стоят на числах 0, 3, 6, 9: это числа, которые делятся на 3.</p>
 <figure><svg viewBox='0 0 444 136' width='444' height='136' font-family='inherit' font-size='15' style='max-width:460px'><defs><marker id='ig2p0' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto'><path d='M0,0 L10,5 L0,10 z' fill='#5ba8f5'/></marker></defs><rect x='12' y='66' width='42' height='42' rx='0' fill='#f2686c' stroke='#f2686c' stroke-width='1.2' fill-opacity='0.6'/><text x='33.0' y='94.0' text-anchor='middle' fill='var(--ink)' font-size='21' font-weight='700'>−</text><text x='33.0' y='128' text-anchor='middle' fill='var(--muted)' font-size='16'>0</text><rect x='54' y='66' width='42' height='42' rx='0' fill='#5fd38d' stroke='#5fd38d' stroke-width='1.2' fill-opacity='0.32'/><text x='75.0' y='94.0' text-anchor='middle' fill='var(--ink)' font-size='21' font-weight='700'>+</text><text x='75.0' y='128' text-anchor='middle' fill='var(--muted)' font-size='16'>1</text><rect x='96' y='66' width='42' height='42' rx='0' fill='#5fd38d' stroke='#5fd38d' stroke-width='1.2' fill-opacity='0.32'/><text x='117.0' y='94.0' text-anchor='middle' fill='var(--ink)' font-size='21' font-weight='700'>+</text><text x='117.0' y='128' text-anchor='middle' fill='var(--muted)' font-size='16'>2</text><rect x='138' y='66' width='42' height='42' rx='0' fill='#f2686c' stroke='#f2686c' stroke-width='1.2' fill-opacity='0.6'/><text x='159.0' y='94.0' text-anchor='middle' fill='var(--ink)' font-size='21' font-weight='700'>−</text><text x='159.0' y='128' text-anchor='middle' fill='var(--muted)' font-size='16'>3</text><rect x='180' y='66' width='42' height='42' rx='0' fill='#5fd38d' stroke='#5fd38d' stroke-width='1.2' fill-opacity='0.32'/><text x='201.0' y='94.0' text-anchor='middle' fill='var(--ink)' font-size='21' font-weight='700'>+</text><text x='201.0' y='128' text-anchor='middle' fill='var(--muted)' font-size='16'>4</text><rect x='222' y='66' width='42' height='42' rx='0' fill='#5fd38d' stroke='#5fd38d' stroke-width='1.2' fill-opacity='0.32'/><text x='243.0' y='94.0' text-anchor='middle' fill='var(--ink)' font-size='21' font-weight='700'>+</text><text x='243.0' y='128' text-anchor='middle' fill='var(--muted)' font-size='16'>5</text><rect x='264' y='66' width='42' height='42' rx='0' fill='#f2686c' stroke='#f2686c' stroke-width='1.2' fill-opacity='0.6'/><text x='285.0' y='94.0' text-anchor='middle' fill='var(--ink)' font-size='21' font-weight='700'>−</text><text x='285.0' y='128' text-anchor='middle' fill='var(--muted)' font-size='16'>6</text><rect x='306' y='66' width='42' height='42' rx='0' fill='#5fd38d' stroke='#5fd38d' stroke-width='1.2' fill-opacity='0.32'/><text x='327.0' y='94.0' text-anchor='middle' fill='var(--ink)' font-size='21' font-weight='700'>+</text><text x='327.0' y='128' text-anchor='middle' fill='var(--muted)' font-size='16'>7</text><rect x='348' y='66' width='42' height='42' rx='0' fill='#5fd38d' stroke='#5fd38d' stroke-width='1.2' fill-opacity='0.32'/><text x='369.0' y='94.0' text-anchor='middle' fill='var(--ink)' font-size='21' font-weight='700'>+</text><text x='369.0' y='128' text-anchor='middle' fill='var(--muted)' font-size='16'>8</text><rect x='390' y='66' width='42' height='42' rx='0' fill='#f2686c' stroke='#f2686c' stroke-width='1.2' fill-opacity='0.6'/><text x='411.0' y='94.0' text-anchor='middle' fill='var(--ink)' font-size='21' font-weight='700'>−</text><text x='411.0' y='128' text-anchor='middle' fill='var(--muted)' font-size='16'>9</text><path d='M72.0,62 Q56.0,34 40.0,62' fill='none' stroke='#5ba8f5' stroke-width='2.2' marker-end='url(#ig2p0)'/><path d='M114.0,62 Q73.5,10 33.0,62' fill='none' stroke='#5ba8f5' stroke-width='2.2' marker-end='url(#ig2p0)'/><path d='M198.0,62 Q182.0,34 166.0,62' fill='none' stroke='#5ba8f5' stroke-width='2.2' marker-end='url(#ig2p0)'/><path d='M240.0,62 Q199.5,10 159.0,62' fill='none' stroke='#5ba8f5' stroke-width='2.2' marker-end='url(#ig2p0)'/><path d='M324.0,62 Q308.0,34 292.0,62' fill='none' stroke='#5ba8f5' stroke-width='2.2' marker-end='url(#ig2p0)'/><path d='M366.0,62 Q325.5,10 285.0,62' fill='none' stroke='#5ba8f5' stroke-width='2.2' marker-end='url(#ig2p0)'/></svg><figcaption>Из каждого плюса есть ход прямо в минус. Из минуса такого хода нет: до соседнего минуса три клетки.</figcaption></figure>
-<p class="st"><b>Почему так будет и дальше?</b> Пусть на столе число камешков, которое делится на 3. Что бы ни взял один игрок, другой дополняет его ход до 3:</p>
+<p class="st"><b>Почему так будет и дальше?</b> Пусть на столе осталось несколько полных троек. Что бы ни взял один игрок, другой дополняет его ход до 3:</p>
 <ul class="st"><li>взяли 1 — возьми 2;</li><li>взяли 2 — возьми 1.</li></ul>
 <p class="st">За два хода уходит ровно 3 камешка, и число снова делится на 3. Так дойдёт до 0, и застрянет тот, кто начинал с такого числа.</p>
+<p class="st">А если остались полные тройки и ещё 1 или 2 камешка? Забери эти лишние камешки. Тогда уже сопернику ходить из минуса. Вот почему между минусами стоят два плюса.</p>
 <p class="st"><b>Решаем задачу.</b></p>
 <div id="a1" data-art="1"><div class="frm st">17 = 3 · 5 + 2</div></div>
 <p class="st">Остаток 2, поэтому 17 — это <code>+</code>. Первый берёт 2 камешка и оставляет 15, а потом дополняет каждый ход соперника до 3.</p>
-<figure><svg viewBox='0 0 424 186' width='424' height='186' font-family='inherit' font-size='15' style='max-width:440px'><circle cx='20.0' cy='40.0' r='9.0' fill='#5ba8f5' stroke='#5ba8f5' stroke-width='2'/><circle cx='44.0' cy='40.0' r='9.0' fill='#5ba8f5' stroke='#5ba8f5' stroke-width='2'/><text x='32.0' y='84' text-anchor='middle' fill='#5ba8f5' font-size='15'>первый ход</text><circle cx='108.0' cy='40.0' r='9.0' fill='#b48cf2' stroke='#b48cf2' stroke-width='2'/><circle cx='132.0' cy='40.0' r='9.0' fill='#5ba8f5' stroke='#5ba8f5' stroke-width='2'/><circle cx='156.0' cy='40.0' r='9.0' fill='#5ba8f5' stroke='#5ba8f5' stroke-width='2'/><rect x='92' y='23' width='80' height='34' rx='12' fill='var(--muted)' stroke='var(--muted)' stroke-width='1.5' fill-opacity='0'/><text x='132' y='84' text-anchor='middle' fill='var(--ink)' font-size='17'>1 + 2</text><circle cx='214.0' cy='40.0' r='9.0' fill='#b48cf2' stroke='#b48cf2' stroke-width='2'/><circle cx='238.0' cy='40.0' r='9.0' fill='#b48cf2' stroke='#b48cf2' stroke-width='2'/><circle cx='262.0' cy='40.0' r='9.0' fill='#5ba8f5' stroke='#5ba8f5' stroke-width='2'/><rect x='198' y='23' width='80' height='34' rx='12' fill='var(--muted)' stroke='var(--muted)' stroke-width='1.5' fill-opacity='0'/><text x='238' y='84' text-anchor='middle' fill='var(--ink)' font-size='17'>2 + 1</text><circle cx='320.0' cy='40.0' r='9.0' fill='#b48cf2' stroke='#b48cf2' stroke-width='2'/><circle cx='344.0' cy='40.0' r='9.0' fill='#b48cf2' stroke='#b48cf2' stroke-width='2'/><circle cx='368.0' cy='40.0' r='9.0' fill='#5ba8f5' stroke='#5ba8f5' stroke-width='2'/><rect x='304' y='23' width='80' height='34' rx='12' fill='var(--muted)' stroke='var(--muted)' stroke-width='1.5' fill-opacity='0'/><text x='344' y='84' text-anchor='middle' fill='var(--ink)' font-size='17'>2 + 1</text><circle cx='108.0' cy='132.0' r='9.0' fill='#b48cf2' stroke='#b48cf2' stroke-width='2'/><circle cx='132.0' cy='132.0' r='9.0' fill='#5ba8f5' stroke='#5ba8f5' stroke-width='2'/><circle cx='156.0' cy='132.0' r='9.0' fill='#5ba8f5' stroke='#5ba8f5' stroke-width='2'/><rect x='92' y='115' width='80' height='34' rx='12' fill='var(--muted)' stroke='var(--muted)' stroke-width='1.5' fill-opacity='0'/><text x='132' y='176' text-anchor='middle' fill='var(--ink)' font-size='17'>1 + 2</text><circle cx='214.0' cy='132.0' r='9.0' fill='#b48cf2' stroke='#b48cf2' stroke-width='2'/><circle cx='238.0' cy='132.0' r='9.0' fill='#b48cf2' stroke='#b48cf2' stroke-width='2'/><circle cx='262.0' cy='132.0' r='9.0' fill='#5ba8f5' stroke='#5ba8f5' stroke-width='2'/><rect x='198' y='115' width='80' height='34' rx='12' fill='var(--muted)' stroke='var(--muted)' stroke-width='1.5' fill-opacity='0'/><text x='238' y='176' text-anchor='middle' fill='var(--ink)' font-size='17'>2 + 1</text><text x='378' y='137' text-anchor='middle' fill='var(--ink)' font-size='20' font-weight='700'>= 15</text></svg><figcaption>Фиолетовые взял соперник, синие — Первый. В каждой рамке вместе всегда три, как бы соперник ни выбирал.</figcaption></figure>
+<figure><svg viewBox='0 0 424 186' width='424' height='186' font-family='inherit' font-size='15' style='max-width:440px'><circle cx='40.0' cy='40.0' r='9.0' fill='#5ba8f5' stroke='#5ba8f5' stroke-width='2'/><circle cx='64.0' cy='40.0' r='9.0' fill='#5ba8f5' stroke='#5ba8f5' stroke-width='2'/><text x='52.0' y='84' text-anchor='middle' fill='#5ba8f5' font-size='15'>первый ход</text><circle cx='128.0' cy='40.0' r='9.0' fill='#b48cf2' stroke='#b48cf2' stroke-width='2'/><circle cx='152.0' cy='40.0' r='9.0' fill='#5ba8f5' stroke='#5ba8f5' stroke-width='2'/><circle cx='176.0' cy='40.0' r='9.0' fill='#5ba8f5' stroke='#5ba8f5' stroke-width='2'/><rect x='112' y='23' width='80' height='34' rx='12' fill='var(--muted)' stroke='var(--muted)' stroke-width='1.5' fill-opacity='0'/><text x='152' y='84' text-anchor='middle' fill='var(--ink)' font-size='17'>1 + 2</text><circle cx='234.0' cy='40.0' r='9.0' fill='#b48cf2' stroke='#b48cf2' stroke-width='2'/><circle cx='258.0' cy='40.0' r='9.0' fill='#b48cf2' stroke='#b48cf2' stroke-width='2'/><circle cx='282.0' cy='40.0' r='9.0' fill='#5ba8f5' stroke='#5ba8f5' stroke-width='2'/><rect x='218' y='23' width='80' height='34' rx='12' fill='var(--muted)' stroke='var(--muted)' stroke-width='1.5' fill-opacity='0'/><text x='258' y='84' text-anchor='middle' fill='var(--ink)' font-size='17'>2 + 1</text><circle cx='340.0' cy='40.0' r='9.0' fill='#b48cf2' stroke='#b48cf2' stroke-width='2'/><circle cx='364.0' cy='40.0' r='9.0' fill='#b48cf2' stroke='#b48cf2' stroke-width='2'/><circle cx='388.0' cy='40.0' r='9.0' fill='#5ba8f5' stroke='#5ba8f5' stroke-width='2'/><rect x='324' y='23' width='80' height='34' rx='12' fill='var(--muted)' stroke='var(--muted)' stroke-width='1.5' fill-opacity='0'/><text x='364' y='84' text-anchor='middle' fill='var(--ink)' font-size='17'>2 + 1</text><circle cx='128.0' cy='132.0' r='9.0' fill='#b48cf2' stroke='#b48cf2' stroke-width='2'/><circle cx='152.0' cy='132.0' r='9.0' fill='#5ba8f5' stroke='#5ba8f5' stroke-width='2'/><circle cx='176.0' cy='132.0' r='9.0' fill='#5ba8f5' stroke='#5ba8f5' stroke-width='2'/><rect x='112' y='115' width='80' height='34' rx='12' fill='var(--muted)' stroke='var(--muted)' stroke-width='1.5' fill-opacity='0'/><text x='152' y='176' text-anchor='middle' fill='var(--ink)' font-size='17'>1 + 2</text><circle cx='234.0' cy='132.0' r='9.0' fill='#b48cf2' stroke='#b48cf2' stroke-width='2'/><circle cx='258.0' cy='132.0' r='9.0' fill='#b48cf2' stroke='#b48cf2' stroke-width='2'/><circle cx='282.0' cy='132.0' r='9.0' fill='#5ba8f5' stroke='#5ba8f5' stroke-width='2'/><rect x='218' y='115' width='80' height='34' rx='12' fill='var(--muted)' stroke='var(--muted)' stroke-width='1.5' fill-opacity='0'/><text x='258' y='176' text-anchor='middle' fill='var(--ink)' font-size='17'>2 + 1</text><text x='364' y='138' text-anchor='middle' fill='var(--ink)' font-size='18' font-weight='700'>5 · 3 = 15</text></svg><figcaption>Фиолетовые взял соперник, синие — Первый. В каждой рамке вместе всегда три, как бы соперник ни выбирал.</figcaption></figure>
 <p class="st"><b>Ответ на задачу:</b> выигрывает Первый: сначала берёт 2 камешка, потом дополняет ход соперника до 3.</p>
 <h3 class="st">Правило: брать от 1 до k</h3>
 <p class="st">Если можно брать 1, 2 или 3 камешка, ход соперника дополняют до 4: на 1 отвечают 3, на 2 — 2, на 3 — 1. Если можно брать от 1 до 4, дополняют до 5. Число, до которого дополняют, — это самый большой ход и ещё 1.</p>
 <div class="note st"><p class="st">Можно брать от 1 до <code>k</code> камешков. Раздели число камешков на <code>k + 1</code>:</p>
 <ul class="st"><li>остаток 0 — позиция проигрышная, <code>−</code>;</li><li>остаток не 0 — позиция выигрышная, <code>+</code>: возьми столько камешков, каков остаток.</li></ul></div>
-<p class="st">Остаток при делении на <code>k + 1</code> не больше <code>k</code>, поэтому взять столько камешков правила всегда разрешают.</p>
+<p class="st"><b>Почему это работает?</b> Ненулевой остаток — число от 1 до <code>k</code>. Взять столько можно. После этого останутся только полные группы по <code>k + 1</code> камешков. Если остаток с самого начала был нулём, у нас уже полные группы.</p>
+<p class="st">Если камешков совсем нет, тот, кому ходить, проиграл. А если есть, ему придётся начать полную группу. После его хода в ней останется от 1 до <code>k</code> камешков. Соперник может забрать их все и тем самым закончить группу. Так он закончит и последнюю группу.</p>
+<p class="st"><b>★</b> Может ли из одного плюса быть <b>два разных</b> выигрышных хода, если брать разрешено от 1 до <code>k</code>?</p>
+<details class="card spoiler st"><summary>Ответ к ★</summary><p class="st">Нет. Соседние минусы отстоят друг от друга на <code>k + 1</code>. После разных ходов число оставшихся камешков различается самое большее на <code>k − 1</code>. До двух минусов сразу не дотянуться.</p></details>
 <h3 class="st">Разбор Б. Кто скажет 40</h3>
 <div class="card task st"><span class="tag">Задача</span><p>Двое по очереди увеличивают число:</p><ul class="st"><li>в начале число равно 0;</li><li>за ход к нему прибавляют 1, 2, 3, 4 или 5 и называют результат;</li><li>выигрывает тот, кто назовёт 40. Больше 40 называть нельзя.</li></ul><p>Кто выигрывает при правильной игре?</p></div>
-<p class="st"><b>Что здесь куча?</b> Числа растут, но до 40 остаётся всё меньше. В начале осталось 40, и каждый ход забирает из остатка от 1 до 5. Это те же камешки, <code>k = 5</code>, делим на 6:</p>
+<p class="st">Как применить игру с камешками, если число всё время <b>растёт</b>?</p>
+<details class="card spoiler st"><summary>Подсказка</summary><p class="st">Сейчас назвали 33. Сколько ещё нужно прибавить до цели? А если следующим ходом назвать 38?</p></details>
+<p class="st"><b>Что здесь куча?</b> От 33 до цели 7 шагов, от 38 — всего 2. Прибавили к числу 5, и путь сократился на 5. В начале до цели 40 шагов, а каждый ход сокращает путь на число от 1 до 5. Это те же камешки, <code>k = 5</code>, делим на 6:</p>
 <div id="a2" data-art="2"><div class="frm st">40 = 6 · 6 + 4</div></div>
-<p class="st">Первый прибавляет 4. До цели осталось 36, и дальше он дополняет ход соперника до 6. Он будет называть такие числа:</p>
+<p class="st">Первый прибавляет 4. До цели осталось 36, и дальше он дополняет ход соперника до 6. Например, если Второй прибавил 2 и назвал 6, Первый прибавит 4 и назовёт 10. Он будет называть такие числа:</p>
 <p class="st"><code>4, 10, 16, 22, 28, 34, 40</code></p>
-<figure><svg viewBox='0 0 448 116' width='448' height='116' font-family='inherit' font-size='15' style='max-width:460px'><defs><marker id='ig2s0' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto'><path d='M0,0 L10,5 L0,10 z' fill='#5ba8f5'/></marker></defs><line x1='16' y1='78' x2='432' y2='78' stroke='var(--muted)' stroke-width='1.6'/><line x1='24' y1='74' x2='24' y2='82' stroke='var(--muted)' stroke-width='1'/><line x1='34' y1='74' x2='34' y2='82' stroke='var(--muted)' stroke-width='1'/><line x1='44' y1='74' x2='44' y2='82' stroke='var(--muted)' stroke-width='1'/><line x1='54' y1='74' x2='54' y2='82' stroke='var(--muted)' stroke-width='1'/><line x1='64' y1='74' x2='64' y2='82' stroke='var(--muted)' stroke-width='1'/><line x1='74' y1='74' x2='74' y2='82' stroke='var(--muted)' stroke-width='1'/><line x1='84' y1='74' x2='84' y2='82' stroke='var(--muted)' stroke-width='1'/><line x1='94' y1='74' x2='94' y2='82' stroke='var(--muted)' stroke-width='1'/><line x1='104' y1='74' x2='104' y2='82' stroke='var(--muted)' stroke-width='1'/><line x1='114' y1='74' x2='114' y2='82' stroke='var(--muted)' stroke-width='1'/><line x1='124' y1='74' x2='124' y2='82' stroke='var(--muted)' stroke-width='1'/><line x1='134' y1='74' x2='134' y2='82' stroke='var(--muted)' stroke-width='1'/><line x1='144' y1='74' x2='144' y2='82' stroke='var(--muted)' stroke-width='1'/><line x1='154' y1='74' x2='154' y2='82' stroke='var(--muted)' stroke-width='1'/><line x1='164' y1='74' x2='164' y2='82' stroke='var(--muted)' stroke-width='1'/><line x1='174' y1='74' x2='174' y2='82' stroke='var(--muted)' stroke-width='1'/><line x1='184' y1='74' x2='184' y2='82' stroke='var(--muted)' stroke-width='1'/><line x1='194' y1='74' x2='194' y2='82' stroke='var(--muted)' stroke-width='1'/><line x1='204' y1='74' x2='204' y2='82' stroke='var(--muted)' stroke-width='1'/><line x1='214' y1='74' x2='214' y2='82' stroke='var(--muted)' stroke-width='1'/><line x1='224' y1='74' x2='224' y2='82' stroke='var(--muted)' stroke-width='1'/><line x1='234' y1='74' x2='234' y2='82' stroke='var(--muted)' stroke-width='1'/><line x1='244' y1='74' x2='244' y2='82' stroke='var(--muted)' stroke-width='1'/><line x1='254' y1='74' x2='254' y2='82' stroke='var(--muted)' stroke-width='1'/><line x1='264' y1='74' x2='264' y2='82' stroke='var(--muted)' stroke-width='1'/><line x1='274' y1='74' x2='274' y2='82' stroke='var(--muted)' stroke-width='1'/><line x1='284' y1='74' x2='284' y2='82' stroke='var(--muted)' stroke-width='1'/><line x1='294' y1='74' x2='294' y2='82' stroke='var(--muted)' stroke-width='1'/><line x1='304' y1='74' x2='304' y2='82' stroke='var(--muted)' stroke-width='1'/><line x1='314' y1='74' x2='314' y2='82' stroke='var(--muted)' stroke-width='1'/><line x1='324' y1='74' x2='324' y2='82' stroke='var(--muted)' stroke-width='1'/><line x1='334' y1='74' x2='334' y2='82' stroke='var(--muted)' stroke-width='1'/><line x1='344' y1='74' x2='344' y2='82' stroke='var(--muted)' stroke-width='1'/><line x1='354' y1='74' x2='354' y2='82' stroke='var(--muted)' stroke-width='1'/><line x1='364' y1='74' x2='364' y2='82' stroke='var(--muted)' stroke-width='1'/><line x1='374' y1='74' x2='374' y2='82' stroke='var(--muted)' stroke-width='1'/><line x1='384' y1='74' x2='384' y2='82' stroke='var(--muted)' stroke-width='1'/><line x1='394' y1='74' x2='394' y2='82' stroke='var(--muted)' stroke-width='1'/><line x1='404' y1='74' x2='404' y2='82' stroke='var(--muted)' stroke-width='1'/><line x1='414' y1='74' x2='414' y2='82' stroke='var(--muted)' stroke-width='1'/><line x1='424' y1='74' x2='424' y2='82' stroke='var(--muted)' stroke-width='1'/><path d='M24.0,70 Q44.0,38 64.0,70' fill='none' stroke='#5ba8f5' stroke-width='2.2' marker-end='url(#ig2s0)'/><text x='44.0' y='44' text-anchor='middle' fill='#5ba8f5' font-size='16'>+4</text><path d='M64,70 Q94.0,38 124,70' fill='none' stroke='#f0a83c' stroke-width='2'/><text x='94.0' y='44' text-anchor='middle' fill='#f0a83c' font-size='16'>+6</text><path d='M124,70 Q154.0,38 184,70' fill='none' stroke='#f0a83c' stroke-width='2'/><text x='154.0' y='44' text-anchor='middle' fill='#f0a83c' font-size='16'>+6</text><path d='M184,70 Q214.0,38 244,70' fill='none' stroke='#f0a83c' stroke-width='2'/><text x='214.0' y='44' text-anchor='middle' fill='#f0a83c' font-size='16'>+6</text><path d='M244,70 Q274.0,38 304,70' fill='none' stroke='#f0a83c' stroke-width='2'/><text x='274.0' y='44' text-anchor='middle' fill='#f0a83c' font-size='16'>+6</text><path d='M304,70 Q334.0,38 364,70' fill='none' stroke='#f0a83c' stroke-width='2'/><text x='334.0' y='44' text-anchor='middle' fill='#f0a83c' font-size='16'>+6</text><path d='M364,70 Q394.0,38 424,70' fill='none' stroke='#f0a83c' stroke-width='2'/><text x='394.0' y='44' text-anchor='middle' fill='#f0a83c' font-size='16'>+6</text><circle cx='24.0' cy='78.0' r='5' fill='var(--muted)'/><text x='24' y='106' text-anchor='middle' fill='var(--ink)' font-size='17'>0</text><circle cx='64.0' cy='78.0' r='5' fill='#f2686c'/><text x='64' y='106' text-anchor='middle' fill='var(--ink)' font-size='17'>4</text><circle cx='124.0' cy='78.0' r='5' fill='#f2686c'/><text x='124' y='106' text-anchor='middle' fill='var(--ink)' font-size='17'>10</text><circle cx='184.0' cy='78.0' r='5' fill='#f2686c'/><text x='184' y='106' text-anchor='middle' fill='var(--ink)' font-size='17'>16</text><circle cx='244.0' cy='78.0' r='5' fill='#f2686c'/><text x='244' y='106' text-anchor='middle' fill='var(--ink)' font-size='17'>22</text><circle cx='304.0' cy='78.0' r='5' fill='#f2686c'/><text x='304' y='106' text-anchor='middle' fill='var(--ink)' font-size='17'>28</text><circle cx='364.0' cy='78.0' r='5' fill='#f2686c'/><text x='364' y='106' text-anchor='middle' fill='var(--ink)' font-size='17'>34</text><circle cx='424.0' cy='78.0' r='5' fill='#f2686c'/><text x='424' y='106' text-anchor='middle' fill='var(--ink)' font-size='17'>40</text></svg><figcaption>Шаги по 6 отложены от 40 назад. Лишние 4 остались в самом начале — их и забирает первый ход.</figcaption></figure>
+<figure><svg viewBox='0 0 448 116' width='448' height='116' font-family='inherit' font-size='15' style='max-width:460px'><defs><marker id='ig2s0' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto'><path d='M0,0 L10,5 L0,10 z' fill='#5ba8f5'/></marker></defs><line x1='16' y1='78' x2='432' y2='78' stroke='var(--muted)' stroke-width='1.6'/><line x1='24' y1='74' x2='24' y2='82' stroke='var(--muted)' stroke-width='1'/><line x1='34' y1='74' x2='34' y2='82' stroke='var(--muted)' stroke-width='1'/><line x1='44' y1='74' x2='44' y2='82' stroke='var(--muted)' stroke-width='1'/><line x1='54' y1='74' x2='54' y2='82' stroke='var(--muted)' stroke-width='1'/><line x1='64' y1='74' x2='64' y2='82' stroke='var(--muted)' stroke-width='1'/><line x1='74' y1='74' x2='74' y2='82' stroke='var(--muted)' stroke-width='1'/><line x1='84' y1='74' x2='84' y2='82' stroke='var(--muted)' stroke-width='1'/><line x1='94' y1='74' x2='94' y2='82' stroke='var(--muted)' stroke-width='1'/><line x1='104' y1='74' x2='104' y2='82' stroke='var(--muted)' stroke-width='1'/><line x1='114' y1='74' x2='114' y2='82' stroke='var(--muted)' stroke-width='1'/><line x1='124' y1='74' x2='124' y2='82' stroke='var(--muted)' stroke-width='1'/><line x1='134' y1='74' x2='134' y2='82' stroke='var(--muted)' stroke-width='1'/><line x1='144' y1='74' x2='144' y2='82' stroke='var(--muted)' stroke-width='1'/><line x1='154' y1='74' x2='154' y2='82' stroke='var(--muted)' stroke-width='1'/><line x1='164' y1='74' x2='164' y2='82' stroke='var(--muted)' stroke-width='1'/><line x1='174' y1='74' x2='174' y2='82' stroke='var(--muted)' stroke-width='1'/><line x1='184' y1='74' x2='184' y2='82' stroke='var(--muted)' stroke-width='1'/><line x1='194' y1='74' x2='194' y2='82' stroke='var(--muted)' stroke-width='1'/><line x1='204' y1='74' x2='204' y2='82' stroke='var(--muted)' stroke-width='1'/><line x1='214' y1='74' x2='214' y2='82' stroke='var(--muted)' stroke-width='1'/><line x1='224' y1='74' x2='224' y2='82' stroke='var(--muted)' stroke-width='1'/><line x1='234' y1='74' x2='234' y2='82' stroke='var(--muted)' stroke-width='1'/><line x1='244' y1='74' x2='244' y2='82' stroke='var(--muted)' stroke-width='1'/><line x1='254' y1='74' x2='254' y2='82' stroke='var(--muted)' stroke-width='1'/><line x1='264' y1='74' x2='264' y2='82' stroke='var(--muted)' stroke-width='1'/><line x1='274' y1='74' x2='274' y2='82' stroke='var(--muted)' stroke-width='1'/><line x1='284' y1='74' x2='284' y2='82' stroke='var(--muted)' stroke-width='1'/><line x1='294' y1='74' x2='294' y2='82' stroke='var(--muted)' stroke-width='1'/><line x1='304' y1='74' x2='304' y2='82' stroke='var(--muted)' stroke-width='1'/><line x1='314' y1='74' x2='314' y2='82' stroke='var(--muted)' stroke-width='1'/><line x1='324' y1='74' x2='324' y2='82' stroke='var(--muted)' stroke-width='1'/><line x1='334' y1='74' x2='334' y2='82' stroke='var(--muted)' stroke-width='1'/><line x1='344' y1='74' x2='344' y2='82' stroke='var(--muted)' stroke-width='1'/><line x1='354' y1='74' x2='354' y2='82' stroke='var(--muted)' stroke-width='1'/><line x1='364' y1='74' x2='364' y2='82' stroke='var(--muted)' stroke-width='1'/><line x1='374' y1='74' x2='374' y2='82' stroke='var(--muted)' stroke-width='1'/><line x1='384' y1='74' x2='384' y2='82' stroke='var(--muted)' stroke-width='1'/><line x1='394' y1='74' x2='394' y2='82' stroke='var(--muted)' stroke-width='1'/><line x1='404' y1='74' x2='404' y2='82' stroke='var(--muted)' stroke-width='1'/><line x1='414' y1='74' x2='414' y2='82' stroke='var(--muted)' stroke-width='1'/><line x1='424' y1='74' x2='424' y2='82' stroke='var(--muted)' stroke-width='1'/><path d='M24.0,70 Q44.0,38 64.0,70' fill='none' stroke='#5ba8f5' stroke-width='2.2' marker-end='url(#ig2s0)'/><text x='44.0' y='44' text-anchor='middle' fill='#5ba8f5' font-size='16'>+4</text><path d='M64,70 Q94.0,38 124,70' fill='none' stroke='#f0a83c' stroke-width='2'/><text x='94.0' y='44' text-anchor='middle' fill='#f0a83c' font-size='16'>+6</text><path d='M124,70 Q154.0,38 184,70' fill='none' stroke='#f0a83c' stroke-width='2'/><text x='154.0' y='44' text-anchor='middle' fill='#f0a83c' font-size='16'>+6</text><path d='M184,70 Q214.0,38 244,70' fill='none' stroke='#f0a83c' stroke-width='2'/><text x='214.0' y='44' text-anchor='middle' fill='#f0a83c' font-size='16'>+6</text><path d='M244,70 Q274.0,38 304,70' fill='none' stroke='#f0a83c' stroke-width='2'/><text x='274.0' y='44' text-anchor='middle' fill='#f0a83c' font-size='16'>+6</text><path d='M304,70 Q334.0,38 364,70' fill='none' stroke='#f0a83c' stroke-width='2'/><text x='334.0' y='44' text-anchor='middle' fill='#f0a83c' font-size='16'>+6</text><path d='M364,70 Q394.0,38 424,70' fill='none' stroke='#f0a83c' stroke-width='2'/><text x='394.0' y='44' text-anchor='middle' fill='#f0a83c' font-size='16'>+6</text><circle cx='24.0' cy='78.0' r='5' fill='var(--muted)'/><text x='24' y='106' text-anchor='middle' fill='var(--ink)' font-size='17'>0</text><circle cx='64.0' cy='78.0' r='5' fill='#f2686c'/><text x='64' y='106' text-anchor='middle' fill='var(--ink)' font-size='17'>4</text><circle cx='124.0' cy='78.0' r='5' fill='#f2686c'/><text x='124' y='106' text-anchor='middle' fill='var(--ink)' font-size='17'>10</text><circle cx='184.0' cy='78.0' r='5' fill='#f2686c'/><text x='184' y='106' text-anchor='middle' fill='var(--ink)' font-size='17'>16</text><circle cx='244.0' cy='78.0' r='5' fill='#f2686c'/><text x='244' y='106' text-anchor='middle' fill='var(--ink)' font-size='17'>22</text><circle cx='304.0' cy='78.0' r='5' fill='#f2686c'/><text x='304' y='106' text-anchor='middle' fill='var(--ink)' font-size='17'>28</text><circle cx='364.0' cy='78.0' r='5' fill='#f2686c'/><text x='364' y='106' text-anchor='middle' fill='var(--ink)' font-size='17'>34</text><circle cx='424.0' cy='78.0' r='5' fill='#f2686c'/><text x='424' y='106' text-anchor='middle' fill='var(--ink)' font-size='17'>40</text></svg><figcaption>Синяя дуга — первый ход. Каждая золотая дуга — два хода вместе. Например, чтобы от 4 дойти до 10, один игрок прибавил 2, другой — 4.</figcaption></figure>
 <p class="st"><b>Ответ на задачу:</b> выигрывает Первый: называет 4 и дальше дополняет ход соперника до 6.</p>
 <div id="a3" data-art="3"><div class="card wrong st"><span class="tag">Типичная ошибка №1</span><p>забыть, чей ход. Ты сходил и оставил 3 камешка. «Три — это минус, я проигрываю!» Нет: минус относится к тому, кто ходит сейчас, а ходит соперник. Оставить сопернику минус — это и есть твоя цель.</p></div></div>
 <div id="a4" data-art="4"><div class="card wrong st"><span class="tag">Типичная ошибка №2</span><p>поставить минус, потому что нашёлся плохой ход. Из 4 камешков можно взять 2 и оставить сопернику 2, то есть плюс. Но можно взять 1 и оставить ему минус. Одного хорошего хода хватает, поэтому 4 — это <code>+</code>. А вот для минуса плохими должны быть <b>все</b> ходы.</p></div></div>

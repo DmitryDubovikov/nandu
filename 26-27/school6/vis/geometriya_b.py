@@ -63,7 +63,7 @@ def c7_pyramid():
 
 @at('(вершины минус рёбра плюс грани)')
 def c7_convex():
-    need('отрезок между любыми двумя его точками целиком лежит внутри тела')
+    need('отрезок между любыми двумя его точками целиком лежит в теле, включая поверхность')
     W, H = 440, 240
     out, Q, vis, edges = cube_svg(28, 30, 190, letters=False, hcol=MUTED)
     p1 = lerp(Q[CI['D']], Q[CI['B']], 0.25)
@@ -85,7 +85,7 @@ def c7_convex():
     c = (Q2[2][0] - 10, Q2[2][1] + 30)
     o2 += seg(a, c, RED, 3) + dot(*a, 5, RED) + dot(*c, 5, RED)
     out += o2 + tx(320, 228, 'невыпуклый', RED, NS, weight=600)
-    return S(W, H, out), 'У невыпуклого тела отрезок между двумя его точками проходит по вырезу — вне тела.'
+    return S(W, H, out), 'У невыпуклого тела нашлись две точки, между которыми отрезок выходит за пределы тела.'
 
 
 # ═══ Глава 8 ═══
@@ -123,7 +123,7 @@ def c8_rotate():
 
 @at('в теле появляется сквозная дырка')
 def c8_tube():
-    W, H = 420, 230
+    W, H = 420, 254
     ax = 50
     b = seg((ax, 20), (ax, 210), GOLD, 2, DASH)
     b += rect(ax, 50, 56, 140, GREY, 'none', 0, extra=" fill-opacity='0.25'")
@@ -139,7 +139,7 @@ def c8_tube():
     b += ell(cx, ytop + h, ro, ro * k) + ell(cx, ytop + h, ri, ri * k, MUTED, 1.6)
     b += seg((cx - ro, ytop), (cx - ro, ytop + h)) + seg((cx + ro, ytop), (cx + ro, ytop + h))
     b += seg((cx - ri, ytop), (cx - ri, ytop + h), MUTED, 1.6, DASH) + seg((cx + ri, ytop), (cx + ri, ytop + h), MUTED, 1.6, DASH)
-    b += tx(cx, ytop + h + 46, 'дырка вдоль оси', GREY, 14)
+    b += tx(cx, ytop + h + 46, 'дырка вдоль оси', MUTED, 14)
     return S(W, H, b), 'Промежуток до оси никто не заметает — он и становится дыркой.'
 
 
@@ -148,7 +148,7 @@ def c8_sections():
     need('круг радиуса `3` см')
     W, H = 440, 275
     b = ''
-    cx, r, ytop, h = 110, 66, 30, 190
+    cx, r, ytop, h = 110, 66, 46, 174
     b += cylinder(cx, ytop, r, h)
     for y in (ytop + 50, ytop + 100, ytop + 150):
         b += ell(cx, y, r, r * 0.28, GOLD, 2, fill=GOLD, op=0.3, full=True)
@@ -195,7 +195,7 @@ def c8_unroll():
     ang = 360 * r / l
     C = (265, 220)
     b += sector(C, l, 270 - ang / 2, 270 + ang / 2, BLUE, 0.25, INK, 2)
-    b += tx(C[0], 350, 'кусок круга', INK, NS)
+    b += tx(C[0], 350, 'сектор круга', INK, NS)
     return S(W, H, b), 'Боковую поверхность цилиндра и конуса можно разрезать и развернуть без складок.'
 
 
@@ -304,7 +304,7 @@ def c9_counter():
     fl = [reflect(p, m1, m2) for p in PAR]
     b += poly(PAR, INK) + poly(fl, RED, RED, 0.18, 2, DASH) + seg(m1, m2, GOLD, 2, DASH)
     b += tx(110, 232, 'пол-оборота — не совпало', RED, NS) + tx(330, 232, 'перегиб — не совпало', RED, NS)
-    return S(W, H, b), 'Красное — где оказалась фигура после проверки: у треугольника нет центра, у параллелограмма нет оси.'
+    return S(W, H, b), 'Красным показано, куда попала копия. Выбранная точка не годится на роль центра, выбранная прямая — на роль оси.'
 
 
 @at('у Р — ни оси, ни центра')
@@ -314,8 +314,18 @@ def c9_letters():
     b = ''
     for k, (ch, v, hz) in enumerate((('А', 1, 0), ('Н', 1, 1), ('О', 1, 1), ('Р', 0, 0))):
         x, y = 60 + k * 100, 108
-        b += tx(x, y, ch, INK, 84, weight=500)
+        # Симметрия зависит от шрифта. Для рисунка задаём форму букв точно.
         cy_ = y - 30
+        b += f"<g aria-label='{ch}' fill='none' stroke='{INK}' stroke-width='7' stroke-linejoin='round'>"
+        if ch == 'А':
+            b += f"<path d='M{x-24},108 L{x},48 L{x+24},108 M{x-16},88 H{x+16}'/>"
+        elif ch == 'Н':
+            b += f"<path d='M{x-20},48 V108 M{x+20},48 V108 M{x-20},78 H{x+20}'/>"
+        elif ch == 'О':
+            b += f"<ellipse cx='{x}' cy='{cy_}' rx='23' ry='30'/>"
+        else:
+            b += f"<path d='M{x-18},108 V48 H{x+6} a16,16 0 0 1 0,32 H{x-18}'/>"
+        b += "</g>"
         if v:
             b += seg((x, cy_ - 52), (x, cy_ + 52), GOLD, 2, DASH)
         if hz:
@@ -409,7 +419,7 @@ def c10_four():
     W, H = 440, 440
     b = arrow_defs_p('g101', [GREEN])
     c = 24
-    titles = ['осевая симметрия', 'центральная симметрия', 'поворот', 'параллельный перенос']
+    titles = ['осевая симметрия', 'центральная симметрия', '90° против часовой', 'параллельный перенос']
     for k, ttl in enumerate(titles):
         x0, y0 = 14 + (k % 2) * 220, 20 + (k // 2) * 220
         b += cells(x0, y0, 8, 6, c)

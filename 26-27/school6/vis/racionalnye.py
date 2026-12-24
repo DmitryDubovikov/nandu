@@ -130,7 +130,7 @@ def v1_line():
 
 def v2_parts():
     """В2 — три части прямой: две стороны и ноль-граница; единичный отрезок, направление."""
-    need('начало отсчёта (точка `0`), направление (вправо) и единичный отрезок',
+    need('начало отсчёта (точка `0`), положительное направление (вправо) и единичный отрезок',
          'Ноль не положительный и не отрицательный** — он граница между ними.')
     nl = NumLine(40, 410, -5, 5, 64)
     y = nl.y
@@ -144,7 +144,7 @@ def v2_parts():
     body += t(nl.x(0) - 6, y + 58, 'единичный отрезок', GOLD, 14, anchor='end')
     body += t(nl.x1 + 16, y + 58, 'направление →', MUTED, 14, anchor='end')
     return fig(svg(W, 140, body),
-               'Ноль — отдельная точка между двумя лучами: он не входит ни в левый, ни в правый.')
+               'Слева от нуля числа отрицательные, справа — положительные. Сам ноль отмечен отдельно.')
 
 
 def v3_halves():
@@ -191,7 +191,7 @@ def v4_thermo():
         p = dot(nl.x(v), nl.y, 6, GOLD)
         p = g('fo', d_out, p) if d_out is not None else p
         body += g('fi', d_in, p) if d_in is not None else p
-    return fig(svg(W, 228, body), 'Столбик опускается на градус — точка делает шаг влево; через ноль ход тот же.', fx=True)
+    return fig(svg(W, 228, body), 'Столбик опускается на градус — точка делает шаг влево. Через ноль идём так же.', fx=True)
 
 
 def v5_far():
@@ -213,7 +213,7 @@ def v5_far():
     body += t(nl.x(-1), y - 18, 'больше', GOLD, 14)
     body += brace(nl.x(-1), nl.x(0), y + 34, '1', up=False, col=VIOLET)
     body += brace(x100, nl.x(0), y + 70, '100 — до нуля дальше', up=False, col=VIOLET)
-    return fig(svg(W, 175, body), 'Длина скобки — как далеко от нуля; «больше» решает только то, кто правее.')
+    return fig(svg(W, 190, body), 'Зигзаг обозначает пропуск длинной части прямой. До нуля от −100 ровно 100 шагов, от −1 всего один.')
 
 
 def v6_warmer():
@@ -248,25 +248,25 @@ def v7_lift():
     body += brace(nl.x(start), nl.x(0), nl.y + 34, f'{-start} под землёй', up=False, col=VIOLET)
     body += brace(nl.x(0), nl.x(end), nl.y + 34, f'{end} над землёй', up=False, col=VIOLET)
     body += brace(nl.x(start), nl.x(end), nl.y + 76, f'всего {n}', up=False, col=BLUE)
-    return fig(svg(W, 190, body), 'Ноль — одна из отметок пути: на нём путь делится на шаги под землёй и над землёй.')
+    return fig(svg(W, 190, body), 'До нулевого этажа лифту нужно три шага. Из пяти остаются ещё два.')
 
 
 # ——————————————————————————— ритуалы ———————————————————————————
 
 def r1_sign_modulus():
     """Р1 — у −7 два признака: сторона (знак) и расстояние (модуль)."""
-    need('`−7` это «слева, на расстоянии 7»')
+    need('`−7` — это «слева, на расстоянии 7»')
     v = -7
     nl = NumLine(30, 420, -8, 1, 64)
     body = nl.axis(1, range(-8, 2), m, size=14) + nl.point(v, None, GOLD, 6)
     body += t(nl.x(v) - 6, 30, 'знак «−»: слева от нуля', GOLD, 15, anchor='start', weight=600)
     body += brace(nl.x(v), nl.x(0), nl.y + 34, f'модуль {-v}: как далеко', up=False, col=VIOLET)
-    return fig(svg(W, 130, body), 'Знак и модуль — два отдельных вопроса: с какой стороны и как далеко.')
+    return fig(svg(W, 150, body), 'Знак подсказывает сторону, модуль — расстояние до нуля.')
 
 
 def r2_same_path():
     """Р2 — 7 − 3 и 7 + (−3): один и тот же путь."""
-    need('`7 − 3` это то же самое, что `7 + (−3)`: и то и другое — три шага влево от `7`')
+    need('`7 − 3 = 7 + (−3)`')
     a, b = 7, 3
     mk = 'r6r2a'
     nl = NumLine(30, 410, 0, 8, 76)
@@ -277,7 +277,7 @@ def r2_same_path():
     body += t(nl.x(a - b / 2), 34, '7 − 3', BLUE, 16, weight=600)
     body += brace(nl.x(a - b), nl.x(a), nl.y + 34, None, up=False, col=BLUE)
     body += t(nl.x(a - b / 2), nl.y + 70, '7 + (−3)', BLUE, 16, weight=600)
-    return fig(svg(W, 156, body), 'Две записи подписывают одну и ту же дорогу.')
+    return fig(svg(W, 156, body), 'Обе записи ведут от семи к четырём.')
 
 
 # ——————————————————————————— глава 1 ———————————————————————————
@@ -290,7 +290,7 @@ def c1_coord():
     body += labels(nl, (-4,), size=15, bold=(-4,))
     body += nl.point(-4, 'A', GOLD, 6, size=16)
     body += t(400, nl.y + 6, 'A(−4)', GOLD, 20, weight=600)
-    return fig(svg(W, 96, body), 'Над точкой — её имя, под ней — её координата; запись A(−4) называет и то и другое.')
+    return fig(svg(W, 96, body), 'В записи A(−4) буква называет точку, а число указывает её место на прямой.')
 
 
 def c1_submarine():
@@ -305,18 +305,18 @@ def c1_submarine():
     body += g('fi', 1.0, labels(nl, (s1,))) + g('fi', 2.9, labels(nl, (s2,)))
     body += nl.point(s0, None, GOLD, 6)
     body += arcs(nl, s0, s1, BLUE, 0.5, 18, None, f'{mk}0')
-    body += g('fi', 0.5, t(nl.x(s1) + 10, nl.y - 12, f'всплыла {up}', BLUE, 14, anchor='start'))
+    body += g('fi', 0.5, t(nl.x(s1) + 10, nl.y - 12, f'вверх на {up} м', BLUE, 14, anchor='start'))
     body += g('fi', 1.0, nl.point(s1, None, BLUE, 6))
-    body += arcs(nl, s1, s2, BLUE, 2.4, 60, f'опустилась {down}', f'{mk}0')
+    body += arcs(nl, s1, s2, BLUE, 2.4, 60, f'вниз на {down} м', f'{mk}0')
     body += g('fi', 2.9, nl.point(s2, None, GREEN, 6))
     rows = [(s0, None, 1.0), (s1, 1.0, 2.9), (s2, 2.9, None)]
     for k, (v, d_in, d_out) in enumerate(rows):
         yy = nl.y + 34 + 42 * k
-        col = brace(nl.x(v), nl.x(0), yy, f'до нуля {-v}', up=False, col=VIOLET)
-        grey = brace(nl.x(v), nl.x(0), yy, f'до нуля {-v}', up=False, col=GREY)
-        body += grey_then(d_in, d_out, col, grey)
-    return fig(svg(W, 262, body),
-               'Шаг к нулю укорачивает расстояние до нуля, шаг от нуля его удлиняет.', fx=True)
+        col = brace(nl.x(v), nl.x(0), yy, f'до нуля {m(-v)} м', up=False, col=VIOLET)
+        grey = brace(nl.x(v), nl.x(0), yy, f'до нуля {m(-v)} м', up=False, col=GREY)
+        body += grey_then(d_in, d_out, col, grey if d_out is not None else '')
+    return fig(svg(W, 274, body),
+               'Одно деление здесь равно 5 м. После подъёма до поверхности остаётся 18 м, после спуска — 43 м.', fx=True)
 
 
 # ——————————————————————————— глава 2 ———————————————————————————
@@ -332,12 +332,12 @@ def c2_opposite():
         body += nl.point(a, None, col, 6) + nl.point(5, None, col, 6)
         body += brace(nl.x(a), nl.x(0), nl.y + 34, str(-a), up=False, col=VIOLET)
         body += brace(nl.x(0), nl.x(5), nl.y + 34, '5', up=False, col=VIOLET)
-        head = f'{m(a)} и 5 — противоположные' if ok else f'{m(a)} и 5 — нет ✗'
-        body += t(106, 22, head, col, 15, weight=600)
-        return svg(220, 128, body, maxw=220)
+        head = "Противоположные" if ok else "Не противоположные"
+        body += t(110, 22, head, col, 15, weight=600)
+        return svg(220, 141, body, maxw=220)
 
     return fig(row(panel(-5, True), panel(-3, False)),
-               'Стороны разные в обоих случаях; противоположными числа делает равная длина до нуля.')
+               'Знаки разные в обеих парах. Расстояния до нуля равны только у −5 и 5.')
 
 
 def c2_mirror():
@@ -358,7 +358,7 @@ def c2_mirror():
     body += arcs(nl, -v, v, GREEN, 2.0, 40, None, f'{mk}1', below=True)
     body += g('fi', 2.0, t(nl.x(4.4), y + 62, f'−({m(-v)})', GREEN, 16, weight=600))
     body += g('fi', 2.6, circle(nl.x(v), y, 10, GREEN, 2.2))
-    return fig(svg(W, 196, body), 'Минус перед числом переносит его через ноль на ту же длину; второй минус переносит обратно.',
+    return fig(svg(W, 196, body), 'Семь шагов вправо от нуля превращаются в семь шагов влево. Второе отражение возвращает нас в семёрку.',
                fx=True)
 
 
@@ -373,7 +373,7 @@ def c2_four():
         body += nl.seg(0, e, VIOLET, 6, extra=grow + " stroke-opacity='0.8'")
         body += g('fi', 2.0, nl.point(e, None, GREEN, 6) +
                   brace(nl.x(min(0, e)), nl.x(max(0, e)), nl.y + 34, str(r), up=False, col=VIOLET))
-    return fig(svg(W, 120, body), 'От нуля можно отмерить 4 только вправо или влево, так что место ровно два.', fx=True)
+    return fig(svg(W, 149, body), 'От нуля можно отложить четыре единицы вправо или влево. Получаются ровно две точки.', fx=True)
 
 
 # ——————————————————————————— глава 3 ———————————————————————————
@@ -433,7 +433,7 @@ def c3_order():
         if s in high:
             body += g('fi', d + 1.1, line(nl.x(float(v)), nl.y - 34, nl.x(float(v)), nl.y - 8, col, 1))
     body += line(20, 48, W - 20, 48, GREY, 1, " stroke-dasharray='3 4'")
-    return fig(svg(W, 206, body), 'Каждое число встаёт на своё место; прочитать прямую слева направо — это и есть возрастание.',
+    return fig(svg(W, 206, body), 'У двух самых левых точек модули 2,5 и 2. Дальше от нуля стоит меньшее число.',
                fx=True)
 
 
@@ -467,7 +467,7 @@ def c4_fan():
     steps = [2, 1, 0, -1, -2, -3, -4]
     assert [3 + b for b in steps] == [5, 4, 3, 2, 1, 0, -1]
     return fan('r6c4a', 3, steps, lambda b: f'+{b}' if b >= 0 else f'+({m(b)})', (-2, 6),
-               'Второе слагаемое меньше на 1 — конец прыжка на шаг левее; после «+0» дуга просто уходит влево.',
+               'Уменьшаем второе слагаемое на 1 — конец прыжка каждый раз на шаг левее.',
                ['`3 + (−1) = 2`, `3 + (−2) = 1`, `3 + (−3) = 0` и `3 + (−4) = −1`'])
 
 
@@ -484,7 +484,7 @@ def c4_same():
     body += brace(nl.x(a), nl.x(0), nl.y + 34, str(-a), up=False, col=VIOLET)
     body += brace(nl.x(a + b), nl.x(a), nl.y + 34, str(-b), up=False, col=VIOLET)
     body += brace(nl.x(a + b), nl.x(0), nl.y + 74, f'{-a} + {-b} = {-(a + b)}', up=False, col=VIOLET)
-    return fig(svg(W, 190, body), 'Обе дуги идут влево, поэтому их длины ложатся одна за другой.')
+    return fig(svg(W, 204, body), 'Обе дуги идут влево, поэтому их длины ложатся одна за другой.')
 
 
 def cancel(prefix, first, second, axis, rule_md, cap, dt):
@@ -535,7 +535,7 @@ def c4_cancel_a():
     assert -9 + 4 == -5 and 9 - 4 == 5
     return cancel('r6c4c', -9, 4, (-10, 1),
                   ['`−9 + 4 = −5`: девять шагов влево, потом четыре обратно вправо', '`9 − 4 = 5`'],
-                  'Шаг вправо и шаг влево вместе никуда не ведут — такие пары гаснут; остаются шаги той стороны, где их больше.',
+                  'Встречные шаги гаснут парами. До нуля не хватило пяти шагов вправо.',
                   0.6)
 
 
@@ -565,8 +565,8 @@ def c4_two_paths():
     ys = [y0 + dy * k for k in range(5)] + [y0 + dy * 5 + 30, y0 + dy * 6 + 30]
     nl.y = ys[-1] + 34
     body = arrow_defs_p(mk, [BLUE]) + nl.axis(1, None, size=14) + labels(nl, (-6, -2, 0, 8, 15))
-    body += t(10, ys[0] - 22, 'подряд:', MUTED, 14, anchor='start')
-    body += t(10, ys[5] - 22, 'кучками:', MUTED, 14, anchor='start')
+    body += t(10, ys[0] - 22, 'подряд', MUTED, 14, anchor='start')
+    body += t(10, ys[5] - 22, 'по знакам', MUTED, 14, anchor='start')
     for k, (u, v, s) in enumerate(rows + piles):
         y = ys[k]
         d = 0.3 + 0.55 * k
@@ -589,7 +589,7 @@ def c5_fan():
     subs = [2, 1, 0, -1, -2]
     assert [5 - b for b in subs] == [3, 4, 5, 6, 7]
     return fan('r6c5a', 5, steps, lambda s: f'− {-s}' if s <= 0 else f'− ({m(-s)})', (0, 8),
-               'Вычитаемое меньше на 1 — конец на шаг правее; за «− 0» дуга разворачивается вправо.',
+               'Уменьшаем вычитаемое на 1 — конец каждый раз на шаг правее.',
                ['Во втором столбце `3`, `4`, `5` — каждый раз на 1 больше; дальше идут `6` и `7`.',
                 '| `5 − (−1)` | `?` | `5 + 1` | `6` |', '| `5 − (−2)` | `?` | `5 + 2` | `7` |'])
 
@@ -610,7 +610,7 @@ def c5_one_arc():
     body += t(nl.x((a + r) / 2), nl.y - 16, f'= {m(a)} + {-b}', BLUE, 15, weight=600)
     body += arcs(nl, r, a, GREEN, None, 40, f'проверка: {r} + ({m(b)}) = {m(a)}', f'{mk}1', below=True, size=14,
                  extra="stroke-dasharray='6 4'")
-    return fig(svg(W, 184, body), 'Две записи — одна дуга; проверка сложением проходит ту же дугу обратно.')
+    return fig(svg(W, 184, body), 'Синяя дуга ведёт к ответу. Зелёная показывает, как проверить его сложением.')
 
 
 def c5_slide():
@@ -641,8 +641,8 @@ def c5_slide():
         dx = nl.x(rows[k][0]) - nl.x(rows[k - 1][0])
         mover = g('sl', starts[k], mover, f';--to:translate({dx:.1f}px,0px)')
     body += mover
-    return fig(svg(W, y + 110, body),
-               'Вторая точка уезжает влево — расстояние растёт; за нулём оно складывается из куска до нуля и куска от нуля до 5.',
+    return fig(svg(W, y + 124, body),
+               'Когда точки по разные стороны от нуля, удобно сложить два расстояния до нуля.',
                fx=True)
 
 
@@ -664,7 +664,7 @@ def c5_distance():
     body += brace(nl.x(a), nl.x(0), yb, str(-a), up=False, col=VIOLET)
     body += brace(nl.x(0), nl.x(b), yb, str(b), up=False, col=VIOLET)
     body += brace(nl.x(a), nl.x(b), yb + 40, f'{-a} + {b} = {b - a}', up=False, col=VIOLET)
-    return fig(svg(W, yb + 80, body), 'Обе разности — один и тот же путь, туда и обратно; его длина режется нулём на 7 и 5.')
+    return fig(svg(W, yb + 80, body), 'Разности показывают направления. В каждом направлении проходим одни и те же 12 единиц.')
 
 
 # ——————————————————————————— глава 6 ———————————————————————————
@@ -682,7 +682,7 @@ def c6_repeat():
         for k in range(n):
             body += arcs(nl, k * s, (k + 1) * s, BLUE, None, 16, m(s), f'{mk}0')
         body += nl.point(n * s, None, GREEN, 6)
-    return fig(svg(W, 210, body), 'Положительный множитель говорит, сколько раз прыгнуть; отрицательный — на сколько и куда.')
+    return fig(svg(W, 210, body), 'В этих примерах первый множитель показывает, сколько раз прыгнуть, а второй — на сколько и куда.')
 
 
 def c6_rhythm():
@@ -703,7 +703,7 @@ def c6_rhythm():
         body += g('fi', d + 0.3, nl.point(v, None, col, 6))
     body += g('fi', 0.4 + 0.8 * 3 + 0.4, t(nl.x(4), nl.y + 48, '(−1) · (−4)', GREEN, 14, weight=600))
     body += g('fi', 0.4 + 0.8 * 4 + 0.4, t(nl.x(8), nl.y + 70, '(−2) · (−4)', GREEN, 14, weight=600))
-    return fig(svg(W, 160, body), 'Ряд идёт ровными прыжками по 4; тот же прыжок за нулём попадает в 4 и 8.', fx=True)
+    return fig(svg(W, 160, body), 'При каждом шаге вычитаем −4. Это то же самое, что прибавить 4.', fx=True)
 
 
 def c6_flip():
@@ -728,7 +728,7 @@ def c6_flip():
         body += t(round(xe + (-6 if v < 0 else 6), 1), y + 5, m(v), col, 15,
                   anchor='end' if v < 0 else 'start', weight=600)
     return fig(svg(W, top + dy * 4 + 44, body),
-               'Каждый новый множитель −2 перебрасывает произведение на другую сторону нуля; при чётном числе минусов оно справа.')
+               'При умножении на −2 знак меняется, а длина полоски удваивается.')
 
 
 # ——————————————————————————— глава 7 ———————————————————————————
@@ -747,7 +747,7 @@ def c7_zero():
     body += nl.point(0, None, GOLD, 6)
     body += nl.point(-5, None, RED, 7, hollow=True)
     body += t(nl.x(-5), nl.y + 48, '−5 : 0 — ?', RED, 15, weight=600)
-    return fig(svg(W, 170, body), 'Что ни умножь на ноль — попадёшь в ноль; в −5 не ведёт ни одна стрелка, поэтому ответа нет.')
+    return fig(svg(W, 170, body), 'Что ни умножь на ноль — попадёшь в ноль. В −5 не ведёт ни одна стрелка.')
 
 
 def c7_rate():
@@ -767,7 +767,7 @@ def c7_rate():
     yy = nl.y + 46
     body += line(nl.x(was), yy, nl.x(now) + 3, yy, VIOLET, 2.2, f" marker-end='url(#{mk}1)'")
     body += t(nl.x((was + now) / 2), yy + 24, f'стало − было = {m(now - was)}', VIOLET, 15, weight=600)
-    return fig(svg(W, yy + 36, body), 'Равномерно — значит шесть одинаковых прыжков; от «было» к «стало» путь идёт влево, поэтому со знаком минус.')
+    return fig(svg(W, yy + 36, body), 'Шесть одинаковых прыжков влево дают общее изменение −18°.')
 
 
 # ——————————————————————————— глава 8 ———————————————————————————
@@ -790,7 +790,7 @@ def c8_stock():
     for v in range(-3, 8):
         body += dot(bot.x(v), bot.y, 5, GOLD if v == 0 else (PINK if v < 0 else CYAN))
     body += bot.point(1.5, '3 : 2', RED, 7, hollow=True)
-    return fig(svg(W, 206, body), 'Запас чисел — точки на прямой; ответ падает туда, где точки нет.')
+    return fig(svg(W, 206, body), 'Наверху закрашены точки натуральных чисел, внизу — целых. Красный кружок в каждом случае остался пустым.')
 
 
 def frames(o, m_, i, lab=True):
@@ -840,7 +840,7 @@ def c8_value():
     body += g('fi', 2.6, t(346, y0, '−5/4', VIOLET, 18, weight=600))
     body += g('fi', 2.6, g('sl', 3.2, t(346, y0, '−5/4', VIOLET, 18, weight=600),
                             f';--to:translate({372 - 346}px,{170 - y0}px)'))
-    return fig(svg(W, 240, body), 'Рамку выбирает само число: сначала перепиши его, потом клади.', fx=True)
+    return fig(svg(W, 240, body), 'Число 25 попадает сразу в три рамки. Число −5/4 — только во внешнюю.', fx=True)
 
 
 def c8_square():
@@ -879,7 +879,7 @@ def c8_four():
     body += t(x0 + 2 * c + 30, y0 + c - 6, 'квадрат на диагонали:', MUTED, 15, anchor='start')
     body += t(x0 + 2 * c + 30, y0 + c + 22, '4 · 1/2 = 2', GOLD, 18, anchor='start', weight=600)
     return fig(svg(W, y0 + 2 * c + 32, body),
-               'Каждый жёлтый треугольник — половина своей клетки; квадрат на диагонали собран из четырёх таких половинок.')
+               'Каждый жёлтый треугольник занимает половину клетки. Их четыре, а значит, жёлтый квадрат по площади равен двум клеткам.')
 
 
 # ——————————————————————————— сборка ———————————————————————————
@@ -892,8 +892,8 @@ FIGS = {
     'Число −100 дальше от нуля, чем −1': v5_far,
     '●──→───→───→───→●': v6_warmer,
     'этаж 0 на уровне земли лифт проехал': v7_lift,
-    '−7 это «слева, на расстоянии 7»': r1_sign_modulus,
-    '7 − 3 это то же самое, что 7 + (−3)': r2_same_path,
+    '−7 — это «слева, на расстоянии 7»': r1_sign_modulus,
+    '7 − 3 = 7 + (−3)': r2_same_path,
     'пишут A(−4)': c1_coord,
     'От −18 влево на 25': c1_submarine,
     'А вот 5 и −3 не противоположные': c2_opposite,
@@ -912,7 +912,7 @@ FIGS = {
     'Расстояние в третьей строке по шагам': c5_slide,
     'Проверь по картинке: от −7 до 0 семь единиц': c5_distance,
     'Три шага влево по два': c6_repeat,
-    'Закономерность ровная, ломать её не за что': c6_rhythm,
+    'Продолжим ряд. После 0 идёт 4, потом 8': c6_rhythm,
     'Знаки идут по очереди: минус, плюс, минус': c6_flip,
     'Чему равно −5 : 0': c7_zero,
     'Проверка: за 6 часов по −3 градуса': c7_rate,
@@ -933,5 +933,7 @@ if __name__ == '__main__':
         else:
             assert any(anchor in k for k in keys), f'якоря «{anchor}» нет в тексте'
         out[anchor] = f()
+    from opyty import dobavit
+    dobavit(out, MD, 'racionalnye')
     json.dump(out, open(VIS, 'w'), ensure_ascii=False, indent=2)
-    print(len(out), 'рисунков,', sum('class="fx' in v for v in out.values()), 'анимаций →', os.path.relpath(VIS))
+    print(len(FIGS), 'рисунков,', len(out) - len(FIGS), 'опытов,', sum('class="fx' in v for v in out.values()), 'анимаций →', os.path.relpath(VIS))

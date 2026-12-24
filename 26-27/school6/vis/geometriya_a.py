@@ -30,7 +30,7 @@ def c1_plot():
                                                                           extra=" fill-opacity='0.45'")
     b += tx(x0 + w / 2, y0 + h + 34, 'участок', MUTED, NS)
     # то же — геометрическая фигура
-    x1 = 250
+    x1 = 232
     b += poly([(x1, y0), (x1 + w, y0), (x1 + w, y0 + h), (x1, y0 + h)], GOLD, GOLD, 0.12, 3)
     b += tx(x1 + w / 2, y0 - 12, '24 м', GOLD, NS)
     b += tx(x1 + w + 8, y0 + h / 2 + 5, '15 м', GOLD, NS, 'start')
@@ -45,7 +45,7 @@ def c1_err():
     sc = 6
     w, h = 24 * sc, 15 * sc
     b = ''
-    for x0, ok in ((40, True), (256, False)):
+    for x0, ok in ((52, True), (263, False)):
         y0 = 35
         pts = [(x0, y0), (x0 + w, y0), (x0 + w, y0 + h), (x0, y0 + h)]
         if ok:
@@ -62,7 +62,7 @@ def c1_err():
 
 # ═══ Глава 2 ═══
 
-@at('Линия бывает прямая (бесконечная в обе стороны)')
+@at('Если вернулся в начало, линия замкнутая')
 def c2_lines():
     W, H = 420, 330
     b = arrow_defs_p('g21', [INK])
@@ -290,8 +290,8 @@ def c3_area():
     b += rect(x0, y0, s, s, 'none', INK, 2)
     b += tx(x0 + s / 2, y0 - 12, '1 м = 100 см', INK, NS)
     b += tx(x0 - 10, y0 + s / 2 - 4, '1 м =', INK, NS, 'end') + tx(x0 - 10, y0 + s / 2 + 16, '100 см', INK, NS, 'end')
-    rowb = lambda: (rect(x0, y0 + s - c, s, c, GOLD, 'none', 0) + rect(x0, y0 + s - c, s, c, "url(#g33p)", 'none', 0))
-    b += g('fi', 0.3, rect(x0, y0 + s - 3 * c, s, 3 * c, GOLD, 'none', 0) +
+    rowb = rect(x0, y0 + s - c, s, c, GOLD, 'none', 0) + rect(x0, y0 + s - c, s, c, "url(#g33p)", 'none', 0)
+    b += g('fi', 0.3, rowb +
            tx(x0 + s / 2, y0 + s + 24, 'ряд: 100 квадратиков по 1 см²', GOLD, 14))
     fill = (rect(x0, y0 + s, s, s, GOLD, 'none', 0, extra=" fill-opacity='0.55'") +
             rect(x0, y0 + s, s, s, "url(#g33p)", 'none', 0))
@@ -341,7 +341,7 @@ def c4_kinds():
     W, H = 440, 330
     b = ''
     r = 70
-    specs = [((25, 120), 50, 'острый', 'меньше 90°'), ((170, 120), 90, 'прямой', '90°'),
+    specs = [((25, 120), 50, 'острый', '0° &lt; угол &lt; 90°'), ((170, 120), 90, 'прямой', '90°'),
              ((330, 120), 130, 'тупой', 'больше 90°,')]
     for V, a, name, val in specs:
         p1, p2 = pol(V, r + 20, 0), pol(V, r + 20, a)
@@ -373,29 +373,27 @@ def c4_protractor():
          f"stroke='{MUTED}' stroke-width='1.6'/>")
     for a in range(0, 181, 10):
         b += seg(pol(O, R, a), pol(O, R - (12 if a % 50 and a % 90 else 18), a), MUTED, 1.3)
-    for a, lab in ((4, True), (50, False), (90, True), (176, True)):
-        v = {4: 0, 176: 180}.get(a, a)
-        if lab:
-            p = pol(O, R - 32, a)
-            b += tx(p[0], p[1] + 5, str(v), MUTED, 14)
-            p = pol(O, R - 64, a)
-            b += tx(p[0], p[1] + 5, str(180 - v), MUTED, 14)
-    p = pol(O, R - 30, 44)
-    b += tx(p[0], p[1] + 6, '50', GREEN, 18, weight=600)
-    p = pol(O, R - 66, 42)
-    b += tx(p[0], p[1] + 6, '130', RED, 18, weight=600)
     b += seg(O, pol(O, R + 12, 0), GOLD, 2.8) + seg(O, pol(O, R + 12, 50), GOLD, 2.8)
+    for a in (0, 50, 90, 180):
+        for outer in (True, False):
+            val = a if outer else 180 - a
+            x, y = pol(O, R - (32 if outer else 68), a)
+            color = (GREEN if outer else RED) if a in (0, 50) else MUTED
+            if a in (0, 180):
+                y -= 12
+            b += tx(x, y + 5, str(val), color, 17 if a == 50 else 14, weight=600,
+                    extra=f" stroke='{DARK}' stroke-width='3' paint-order='stroke'")
     b += angmark(O, 0, 50, 34, GOLD) + dot(*O, 4, GOLD)
     b += tx(O[0] + R - 10, O[1] + 24, 'ноль здесь', MUTED, 14)
-    b += tx(O[0], O[1] + 52, '50° — по шкале, где стоит ноль', GREEN, NS)
-    b += tx(O[0], O[1] + 74, '130° — по другой шкале', RED, NS)
+    b += tx(O[0], O[1] + 52, '50° — отсчёт от правого нуля', GREEN, NS)
+    b += tx(O[0], O[1] + 74, '130° — отсчёт от левого нуля', RED, NS)
     return S(W, H, b), ''
 
 
 @at('его биссектриса даёт два угла по 27°')
 def c4_bisector():
     need('`∠AOB = 54°`', 'два угла по `27°`')
-    W, H = 400, 220
+    W, H = 400, 238
     O = (40, 200)
     b = seg(O, pol(O, 330, 0)) + seg(O, pol(O, 215, 54)) + seg(O, pol(O, 330, 27), GOLD, 2.6)
     b += angmark(O, 0, 27, 70, BLUE, '27°', INK, tr=92) + angmark(O, 27, 54, 70, BLUE, '27°', INK, tr=92)
@@ -520,18 +518,18 @@ def c5_c1():
     b += g('fi', 0.2, rad + tx(*add(mid(A, M), (-26, 0)), '4 см', BLUE, NS))
     b += arc(A, r, aM - 16, aM + 16, GOLD, 2.2, cls='dr', d=0.6, dur=0.7)
     b += arc(A, r, -aM - 16, -aM + 16, GOLD, 2.2, cls='dr', d=1.1, dur=0.7)
-    b += turn(O, 180, rad, 1.8)
+    b += g('fi', 1.5, turn(O, 180, rad, 1.7))
     b += g('fi', 3.1, tx(*add(mid(B, N), (30, 0)), '4 см', BLUE, NS))
     bM = ang_of(B, M)
     b += arc(B, r, bM - 16, bM + 16, GOLD, 2.2, cls='dr', d=3.2, dur=0.7)
     b += arc(B, r, -bM - 16, -bM + 16, GOLD, 2.2, cls='dr', d=3.7, dur=0.7)
-    b += g('fi', 4.4, dot(*M, 4) + dot(*N, 4) + pname(M, 'M', 16, -4) + pname(N, 'N', 16, 6))
-    b += seg(add(M, (0, -14)), add(N, (0, 14)), GREEN, 2.4, cls='dr', d=4.8)
-    b += g('fi', 5.6, dot(*O, 4.5, GREEN) + pname(O, 'O', 14, 14, GREEN))
+    b += g('fi', 4.4, dot(*M, 4) + dot(*N, 4) + pname(M, 'M', 36, -4) + pname(N, 'N', 36, 6))
+    b += dr_path([add(M, (0, -14)), add(N, (0, 14))], GREEN, 2.4, 4.7, 0.7)
+    b += g('fi', 5.4, dot(*O, 4.5, GREEN) + pname(O, 'O', 14, 14, GREEN))
     return S(W, H, b), 'Из B дуги проводятся тем же раствором, что из A, — поэтому M и N одинаково далеки от A и B.'
 
 
-@at('она называется серединный перпендикуляр', fx=True)
+@at('она называется серединным перпендикуляром', fx=True)
 def c5_fold():
     W, H = 420, 330
     A, B, M, N, O = constr1()
@@ -610,7 +608,7 @@ def c5_c2():
 @at('Проведи луч OC — это биссектриса')
 def c5_c3():
     need('например `70°`')
-    W, H = 420, 270
+    W, H = 420, 282
     O = (40, 240)
     rr = 120
     K, L = pol(O, rr, 0), pol(O, rr, 70)
@@ -634,7 +632,7 @@ def c5_c3():
 
 @at('Мы перенесли не сам угол, а три расстояния', fx=True)
 def c5_c4():
-    W, H = 440, 250
+    W, H = 440, 268
     A = (30, 135)
     rr = 95
     P, Q = pol(A, rr, 0), pol(A, rr, 50)

@@ -2,7 +2,7 @@
 """Иллюстрации учебника «Зависимости и функции» (6 класс, пара 2b) → math6_2b_zavisimosti_uchebnik.vis.json (пишется целиком).
 
 Числа на рисунках вычисляются здесь и сверяются через need с текстом MD.
-Движение одно: перевёрнутая копия треугольника из кеглей приезжает и достраивает прямоугольник (v_kegli).
+Анимации показывают, как растёт квадрат, как две горки кеглей образуют прямоугольник и как проходит третий разрез пиццы.
 
 Запуск: python3 26-27/school6/vis/zavisimosti.py
 """
@@ -65,7 +65,7 @@ def v_deliteli():
             y = cy + (k - (len(outs) - 1) / 2) * 46
             b += [arr(x0 + 26, cy + (y - cy) * .2, x0 + 100, y, col, f'zf1d{m}'), t(x0 + 118, y + 7, v, col, 22, weight=700)]
         b.append(t(x0 + 60, 214, name, col, 16))
-    return fig(svg(430, 226, ''.join(b), maxw=440), 'Слева от числа 6 идут четыре стрелки, справа — одна. У функции из каждого входа выходит ровно одна стрелка.')
+    return fig(svg(430, 226, ''.join(b), maxw=440), 'Слева каждая стрелка ведёт к отдельному делителю. Справа одна стрелка ведёт к числу этих делителей.')
 
 
 # ——— глава 2 ———
@@ -125,7 +125,7 @@ def v_brevno():
         b.append(line(*[round(v, 1) for v in (cx + 28 * math.cos(a), cy + 28 * math.sin(a), cx + 82 * math.cos(a), cy + 82 * math.sin(a))],
                       RED, 2, " stroke-dasharray='5 4'"))
     b += [t(108, 200, '3 разреза, 4 куска', BLUE, 17), t(330, 200, '3 разреза, 3 куска', GOLD, 17)]
-    return fig(svg(430, 212, ''.join(b), maxw=440), 'У бревна два края, у бублика краёв нет.')
+    return fig(svg(430, 212, ''.join(b), maxw=440), 'Первый разрез бревна даёт два куска, а первый разрез бублика только размыкает кольцо.')
 
 
 # ——— глава 3 ———
@@ -134,16 +134,16 @@ def v_kvadraty():
     need('Прибавки здесь `3`, `5`, `7`, `9`')
     c, x0, y0, b = 34, 14, 12, []
     cols = [GREY, GOLD, BLUE, VIOLET, GREEN]
-    for i in range(5):
-        for j in range(5):
-            b.append(box(x0 + i * c, y0 + j * c, c, c, cols[max(i, j)], 0.45))
     for k in range(5):
-        cnt = sum(max(i, j) == k for i in range(5) for j in range(5))
-        assert cnt == 2 * k + 1
-        b += [box(214, y0 + 5 + k * c, 22, 22, cols[k], 0.6),
+        layer = [(k, j) for j in range(k)] + [(i, k) for i in range(k + 1)]
+        cnt = len(layer)
+        assert cnt == 2 * k + 1 and cnt == (k + 1)**2 - k**2
+        part = [box(x0 + i * c, y0 + j * c, c, c, cols[k], 0.45) for i, j in layer]
+        part += [box(214, y0 + 5 + k * c, 22, 22, cols[k], 0.6),
               t(250, y0 + 22 + k * c, (f'+ {cnt}' if k else '1'), cols[k] if k else MUTED, 18, anchor='start', weight=700),
               t(312, y0 + 22 + k * c, f'всего {(k + 1) ** 2}', MUTED, 17, anchor='start')]
-    return fig(svg(400, 194, ''.join(b), maxw=420), 'Каждый новый уголок обнимает прежний квадрат и длиннее прошлого уголка на 2 клетки.')
+        b.append(g('fi', .8 * k, ''.join(part)) if k else ''.join(part))
+    return fig(svg(400, 194, ''.join(b), maxw=420), 'Стороны каждого следующего уголка длиннее на клетку. Отсюда две лишние клетки в каждом новом уголке.', fx=True)
 
 
 def v_kegli():
@@ -155,9 +155,16 @@ def v_kegli():
     assert sum(j + 1 for j in range(n)) * 2 == n * (n + 1) == 20
     # без анимации копия стоит уже в прямоугольнике: сдвиг задан классом sl
     b = a + g('sl', 1.6, cp, f';--to:translate({-dx}px,0px)')
-    b += g('fi', 2.2, rect(x0 - 19, y0 - 19, (n + 1) * c + 4, n * c + 4, 'none', GREEN, 2, 8)
+    for j in range(n):
+        y = y0 + j * c + 6
+        left, right = j + 1, n - j
+        assert left + right == n + 1
+        b += g('fi', 2.95 + j * .22, t(246, y, left, GOLD, 18, weight=700)
+               + t(272, y, '+', MUTED, 18) + t(298, y, right, BLUE, 18, weight=700)
+               + t(324, y, '=', MUTED, 18) + t(350, y, n + 1, GREEN, 18, weight=700))
+    b += g('fi', 2.95, rect(x0 - 19, y0 - 19, (n + 1) * c + 4, n * c + 4, 'none', GREEN, 2, 8)
            + t(x0 + 2 * c, y0 + n * c + 14, '4 ряда по 5', GREEN, 18, weight=700))
-    return fig(svg(430, 200, b, maxw=440), 'В каждом ряду золотых и синих вместе 5, на одну больше, чем рядов.', fx=True)
+    return fig(svg(430, 200, b, maxw=440), 'Синяя копия дополняет каждый ряд до пяти. Убывает синих ровно столько, сколько прибавляется золотых.', fx=True)
 
 
 def v_picca():
@@ -179,7 +186,18 @@ def v_picca():
         b.append(circle(*c, R, GOLD, 2.5, GOLD, extra=" fill-opacity='0.18'"))
         for k in range(n):
             p, q = inter(*L[k], c)
-            b.append(line(*[round(v, 1) for v in (*p, *q)], RED if k == n - 1 else MUTED, 2.5))
+            seg = line(*[round(v, 1) for v in (*p, *q)], RED if k == n - 1 else MUTED, 2.5,
+                       " pathLength='100'" if k == 2 else '')
+            b.append(g('dr', .6, seg, ';--dur:2s') if k == 2 else seg)
+            if k == 2:
+                # Два старых разреза пересекают новый в разных точках внутри пиццы.
+                for r0, _ in L[:2]:
+                    r1, v1 = L[k]
+                    f = sum(z*z for z in r0) - sum(x*y for x,y in zip(r0, r1))
+                    u = f / sum(x*y for x,y in zip(r0, v1))
+                    x, y = (r1[i] + u*v1[i] for i in range(2))
+                    assert x*x + y*y < R*R
+                    b.append(g('fi', 2.55, dot(c[0]+x, c[1]+y, 3.5, GOLD)))
         reg = {}
         for i in range(-R, R + 1, 2):
             for j in range(-R, R + 1, 2):
@@ -187,10 +205,13 @@ def v_picca():
                     reg.setdefault(tuple(side((i, j), l) for l in L[:n]), []).append((i, j))
         assert len(reg) == {1: 2, 2: 4, 3: 7}[n]
         for m, pts in enumerate(sorted(reg.values(), key=lambda v: (round(sum(p[1] for p in v) / len(v) / 20), sum(p[0] for p in v) / len(v))), 1):
-            b.append(t(c[0] + sum(p[0] for p in pts) / len(pts), c[1] + sum(p[1] for p in pts) / len(pts) + 5, m, INK, 15))
-        b.append(t(c[0], 162, f'разрезов {n}', MUTED, 16))
-        b.append(t(c[0], 186, f'кусков {len(reg)}', GREEN, 17, weight=700))
-    return fig(svg(444, 196, ''.join(b), maxw=450), 'Последний разрез — красный. Третий прошёл через три куска и разделил каждый из них.')
+            label = t(c[0] + sum(p[0] for p in pts) / len(pts), c[1] + sum(p[1] for p in pts) / len(pts) + 5, m, INK, 15)
+            b.append(g('fi', 3.1, label) if n == 3 else label)
+        cuts = t(c[0], 162, f'разрезов {n}', MUTED, 16)
+        b.append(g('fi', 2.55, cuts) if n == 3 else cuts)
+        total = t(c[0], 186, f'кусков {len(reg)}', GREEN, 17, weight=700)
+        b.append(g('fi', 3.1, total) if n == 3 else total)
+    return fig(svg(444, 196, ''.join(b), maxw=450), 'Красным показан новый разрез. На третьем разрезе две точки пересечения. Он проходит через три куска.', fx=True)
 
 
 # ——— глава 4 ———
@@ -214,7 +235,7 @@ def v_nedelya():
     need('`100 = 7 · 14 + 2`')
     b, P = ring(150, 142, 102, ['ср', 'чт', 'пт', 'сб', 'вс', 'пн', 'вт'], {0: BLUE, 2: GREEN}, 'zf4n')
     b += (t(150, 136, '14 полных', GOLD, 17, weight=700) + t(150, 158, 'кругов', GOLD, 17, weight=700)
-          + t(290, 60, 'сегодня — среда', BLUE, 16, anchor='start') + t(290, 118, '14 кругов: снова среда', GOLD, 16, anchor='start')
+          + t(290, 60, 'сегодня — среда', BLUE, 16, anchor='start') + t(290, 118, '14 кругов — среда', GOLD, 16, anchor='start')
           + t(290, 176, 'ещё 2 шага: пятница', GREEN, 16, anchor='start'))
     return fig(svg(468, 284, b, maxw=468), 'Полный круг ничего не меняет, поэтому от 100 дней остаются 2.')
 
@@ -225,7 +246,7 @@ def v_cifry():
     for k, (r_, d) in enumerate(((1, 2), (2, 4), (3, 8), (0, 6))):
         b += t(236, 44 + 40 * k, f'остаток {r_}: цифра {d}', {2: GREEN, 0: GOLD}.get(r_, MUTED), 17, anchor='start',
                weight=700 if r_ in (0, 2) else None)
-    return fig(svg(430, 208, b, maxw=440), 'Остаток 0 — последнее место круга, а не место перед первым.')
+    return fig(svg(430, 208, b, maxw=440), 'При положительном показателе остаток 0 означает, что закончен полный круг.')
 
 
 # ——— глава 5 ———
@@ -310,11 +331,11 @@ def v_spichki():
         b += [s(x + 9, y0, x + c - 9, y0, col), s(x + 9, y0 + c, x + c - 9, y0 + c, col), s(x + c, y0 + 9, x + c, y0 + c - 9, col),
               t(x + c / 2, y0 + c / 2 + 6, '+ 3', col, 18, weight=700)]
     b.append(t(x0, y0 + c + 32, 1, GOLD, 18, weight=700))
-    return fig(svg(360, 140, ''.join(b), maxw=400), 'Золотая спичка — единица в формуле, цветные тройки — квадраты.')
+    return fig(svg(360, 140, ''.join(b), maxw=400), 'К золотой спичке каждый раз приставляем ещё три. В следующем квадрате правая сторона предыдущего становится левой.')
 
 
 def v_diagonali():
-    need('остаётся `x − 3` диагонали')
+    need('Из `x` вершин остаётся `x − 3`')
     cx, cy, R = 120, 112, 88
     P = [(cx + R * math.cos(math.radians(-90 + 60 * k)), cy + R * math.sin(math.radians(-90 + 60 * k))) for k in range(6)]
     b = [path(P, MUTED, 2)]
@@ -328,21 +349,21 @@ def v_diagonali():
 
 
 FIGS = {
-    'поставь 3 вместо каждого x': v_mashina,
+    'f(3) = 3 · 3 = 9': v_mashina,
     'Теперь числу 6 соответствует только одно': v_deliteli,
-    'Двойка появилась потому, что каждый разрез': v_verevka,
+    'На развёрнутой верёвке': v_verevka,
     'В двух сторонах по x клеток': v_ugolok,
-    'почему у бублика нет единицы': v_brevno,
+    'Почему у бублика нет единицы': v_brevno,
     'Прибавки здесь 3, 5, 7, 9': v_kvadraty,
     'Получился прямоугольник из 4 рядов': v_kegli,
-    'У пиццы после трёх разрезов': v_picca,
+    'Чтобы получить все 7 кусков': v_picca,
     'За 14 полных недель снова придёт среда': v_nedelya,
-    'Так же и с любым числом: после 6': v_cifry,
+    'после 6 всегда идёт 2': v_cifry,
     'Число лодок четыре раза подряд': v_stupeni,
     'Все 24 места ровно заполняют шесть купе': v_kupe,
     'Разобьём забор на группы по 3 доски': v_doski,
-    'за 7 суток улитка окажется': v_ulitka,
-    'Каждому квадрату хватает трёх новых спичек': v_spichki,
+    'За 7 суток улитка окажется': v_ulitka,
+    'Положим сначала левую спичку': v_spichki,
     'Посмотрим на одну вершину': v_diagonali,
 }
 
@@ -361,5 +382,8 @@ if __name__ == '__main__':
         hits = [b for b in blocks if anchor in b]
         assert len(hits) == 1, f'якорь «{anchor}» встречается в {len(hits)} блоках'
         out[anchor] = f()
+    from opyty import dobavit
+    dobavit(out, MD, 'zavisimosti')
     json.dump(out, open(VIS, 'w'), ensure_ascii=False, indent=2)
-    print(len(out), 'рисунков,', sum('class="fx' in v for v in out.values()), 'анимаций →', os.path.relpath(VIS))
+    print(len(FIGS), 'рисунков,', sum('class="fx' in v for v in out.values()), 'анимации,',
+          len(out) - len(FIGS), 'опытов →', os.path.relpath(VIS))

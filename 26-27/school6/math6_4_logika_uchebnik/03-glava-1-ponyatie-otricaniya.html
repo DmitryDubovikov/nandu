@@ -341,26 +341,162 @@
 <p class="st">Отрицание отрицания возвращает исходное высказывание: истинность переворачивается дважды и приходит туда, откуда начали.</p>
 <p class="st">(«<code>6</code> делится на <code>3</code>» — истинно) → («<code>6</code> не делится на <code>3</code>» — ложно) → («Неверно, что <code>6</code> не делится на <code>3</code>» — истинно)</p>
 <p class="st">Последнее высказывание и есть «<code>6</code> делится на <code>3</code>».</p>
-<p class="st"><b>Осторожно: отрицание — это не «противоположное».</b> Отрицание высказывания «<code>8</code> больше <code>5</code>» — «<code>8</code> не больше <code>5</code>». «Не больше» включает два случая: «меньше» <b>или</b> «равно». Фраза «<code>8</code> меньше <code>5</code>» оставляет только первый, «равно» в ней потеряно.</p>
+<p class="st"><b>А можно просто заменить «больше» на «меньше»?</b> Попробуй сказать, что будет отрицанием слов «число больше <code>5</code>». В споре два кандидата — «число не больше <code>5</code>» и «число меньше <code>5</code>». Подбери число, на котором ответы разойдутся.</p>
+<details class="card spoiler st"><summary>Опыт · Где потерялось число?</summary><p class="st">Отметь все числа, для которых фраза «число больше пяти» ложна. Проверь выбор и попробуй сделать то же самое для фразы «число не меньше пяти».</p><figure class="experiment" data-lab="logika-01"><style>
+  /* Необязательный опыт */
+  details.spoiler.opyt{border-left-color:var(--blue)}
+  details.opyt>summary{color:#8fc5ff}
+  figure.experiment{margin:0;padding:0;background:transparent}
+  .lab{font:16px/1.5 var(--sans);color:var(--ink);margin:15px auto 0;max-width:830px}
+  .lab .row,.lab .foot{display:flex;align-items:center;justify-content:center;gap:9px;flex-wrap:wrap;margin-top:12px}
+  .lab button,.lab input{accent-color:var(--blue);font:inherit;cursor:pointer}
+  .lab button{border-radius:8px;background:#1a2738;color:var(--ink);border:1px solid #405672;min-width:42px;min-height:39px;padding:6px 12px}
+  .lab button:not(:disabled):hover{border-color:#9fcfff;background:#243a56}
+  .lab button[aria-pressed=true],.lab .blue{background:#183856;border-color:var(--blue);color:#a6d6ff}
+  .lab button:disabled{opacity:.5;cursor:default}
+  .lab :focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+  .lab .row>b{min-width:78px}
+  .lab input[type=range]{width:min(350px,50%)}
+  .lab .foot{border-top:1px solid #304053;padding-top:12px;margin-top:17px;justify-content:space-between}
+  .lab output{flex:1;color:#cddcec;font-size:16px}
+  .lab .ok,.lab .foot .ok{color:var(--green)}
+  .lab .gold,.lab button.gold[aria-pressed=true]{background:#372a15;border-color:var(--gold);color:#ffc367}
+  .lab .reset{color:#c0cfde;background:none;font-size:14px;min-height:34px}
+  .lab .notelet{font-size:14px;color:#b6c6d6;text-align:center;margin-top:8px}
+  .lab .math{text-align:center;margin-top:12px;font:19px/1.55 var(--mono);font-variant-numeric:tabular-nums}
+  .lab .tile{display:inline-grid;place-items:center;border:1px solid #59728a;border-radius:7px;min-width:46px;padding:7px 12px;font:20px var(--mono)}
+  .lab svg{display:block;margin:12px auto 0;width:100%;max-width:570px}
+  .lab svg text:not([fill]){fill:var(--ink)}
+  @media (prefers-reduced-motion:no-preference){
+    .lab button,.lab rect,.lab g{transition:background-color .16s,transform .32s,opacity .25s,height .32s,width .32s,y .32s,x .32s}
+  }
+
+</style><div class="lab"></div><script>
+(() => {
+'use strict';
+const figure = document.currentScript.closest('figure');
+const panel = figure.closest('details');
+panel.classList.add('opyt');
+const lab = figure.querySelector('.lab');
+
+function setup(markup, reset) {
+  lab.innerHTML = markup + '<div class="foot"><output aria-live="polite" aria-atomic="true"></output>' +
+    '<button type="button" class="reset">Сначала</button></div>';
+  lab.querySelector('.reset').onclick = reset;
+  reset();
+}
+const get = selector => lab.querySelector(selector);
+const all = selector => Array.from(lab.querySelectorAll(selector));
+function say(message, correct = false) {
+  const out = get('output');
+  out.textContent = message;
+  out.classList.toggle('ok', correct);
+}
+function buttons(values, label, click) {
+  const row = document.createElement('div');
+  row.className = 'row';
+  row.setAttribute('role', 'group');
+  row.setAttribute('aria-label', label);
+  values.forEach((value, i) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.textContent = value;
+    b.onclick = () => click(i, b);
+    row.append(b);
+  });
+  return row;
+}
+function slider(label, min, max, update) {
+  const wrap = document.createElement('div');
+  wrap.className = 'row';
+  wrap.innerHTML = '<b></b><button type="button" aria-label="Уменьшить">−</button>' +
+    '<input type="range"><button type="button" aria-label="Увеличить">+</button>';
+  const bar = wrap.querySelector('input');
+  bar.setAttribute('aria-label', label);
+  bar.min = min;
+  bar.max = max;
+  function set(n) {
+    bar.value = n;
+    const value = bar.valueAsNumber;
+    wrap.querySelector('b').textContent = label + ' = ' + value;
+    wrap.querySelector('button').disabled = value === min;
+    wrap.lastChild.disabled = value === max;
+    update(value);
+  }
+  bar.oninput = () => set(bar.value);
+  wrap.querySelector('button').onclick = () => set(bar.valueAsNumber - 1);
+  wrap.lastChild.onclick = () => set(bar.valueAsNumber + 1);
+  lab.prepend(wrap);
+  return set;
+}
+function mark(b, active) {
+  b.setAttribute('aria-pressed', String(active));
+}
+
+const numbers = [2, 3, 4, 5, 6, 7, 8];
+const statements = [
+  {text: 'Больше 5', test: x => x > 5, neg: 'не больше 5'},
+  {text: 'Не меньше 5', test: x => x >= 5, neg: 'меньше 5'}
+];
+let mode, chosen;
+const modes = buttons(statements.map(s => s.text), 'Исходная фраза о числе', i => choose(i));
+const chips = buttons(numbers, 'Числа, для которых фраза ложна', (i, b) => {
+  chosen[i] = !chosen[i];
+  mark(b, chosen[i]);
+  say('Нажми «Проверить», когда отметишь все подходящие числа.');
+});
+function choose(i) {
+  mode = i;
+  chosen = numbers.map(() => false);
+  Array.from(modes.children).forEach((b, j) => mark(b, i === j));
+  Array.from(chips.children).forEach(b => mark(b, false));
+  say('Нажимай на числа, для которых выбранная фраза ложна. Повторный щелчок снимает отметку.');
+}
+function check() {
+  const s = statements[mode];
+  const bad = numbers.findIndex((n, i) => chosen[i] === s.test(n));
+  if (bad < 0) {
+    say('Верно! Отрицание — «число ' + s.neg + '». Пятёрка ' +
+      (mode ? 'подходит под исходную фразу, поэтому её оставили без отметки.' :
+              'равна самой себе. Под исходную фразу она не подходит, и её надо отметить.'), true);
+    return;
+  }
+  const n = numbers[bad];
+  const why = n === 5 ? '5 равно 5.' : n + (n < 5 ? ' меньше' : ' больше') + ' 5.';
+  say(why + ' Для числа ' + n + ' фраза «' + s.text.toLowerCase() + '» ' +
+    (chosen[bad] ? 'истинна. Сними с него отметку.' : 'ложна. Отметь его.'));
+}
+setup('<div class="notelet">Выбери фразу о числе</div><div class="choice"></div>' +
+  '<div class="notelet">Отметь числа, для которых она ложна</div><div class="nums"></div>' +
+  '<div class="row"><button type="button" class="blue check">Проверить</button></div>', () => choose(0));
+get('.choice').append(modes);
+get('.nums').append(chips);
+get('.check').onclick = check;
+
+})();
+</script></figure></details>
+<p class="st">Отрицание высказывания «<code>8</code> больше <code>5</code>» — «<code>8</code> не больше <code>5</code>». «Не больше» включает два случая — «меньше» <b>или</b> «равно». Фраза «<code>8</code> меньше <code>5</code>» оставляет только первый, «равно» в ней потеряно.</p>
 <p class="st">На числе <code>8</code> проверка парой этой потери не ловит: «<code>8</code> больше <code>5</code>» истинно, а «<code>8</code> не больше <code>5</code>» и «<code>8</code> меньше <code>5</code>» обе ложны — обе проходят проверку. Ловит её граница — само число <code>5</code>:</p>
 <ul class="st"><li>«<code>5</code> больше <code>5</code>» — ложно.</li><li>«<code>5</code> не больше <code>5</code>» — истинно: <code>5</code> равно <code>5</code>.</li><li>«<code>5</code> меньше <code>5</code>» — ложно.</li></ul>
 <p class="st">Вторая фраза перевернула истинность первой, третья — нет. Поэтому проверку парой делай на том числе, которое стоит на границе.</p>
-<figure><svg viewBox='0 0 400 275' width='400' height='275' font-family='inherit' font-size='15'><line x1='190.0' y1='30' x2='190.0' y2='236' stroke='#f0a83c' stroke-width='1.6' stroke-dasharray='5 4'/><line x1='286.0' y1='30' x2='286.0' y2='236' stroke='var(--muted)' stroke-width='1.2' stroke-dasharray='3 4'/><text x='286.0' y='22' text-anchor='middle' fill='var(--muted)' font-size='15' font-weight='700'>8</text><text x='20' y='40' text-anchor='start' fill='#4fd1d9' font-size='15' font-weight='600' stroke='var(--bg2)' stroke-width='5' paint-order='stroke'>больше 5</text><line x1='18' y1='62' x2='362' y2='62' stroke='var(--muted)' stroke-width='1.8'/><path d='M356.0,56.0 L364.0,62.0 L356.0,68.0' fill='none' stroke='var(--muted)' stroke-width='1.8' stroke-linejoin='round'/><line x1='30.0' y1='56' x2='30.0' y2='68' stroke='var(--muted)' stroke-width='1.4'/><line x1='62.0' y1='56' x2='62.0' y2='68' stroke='var(--muted)' stroke-width='1.4'/><line x1='94.0' y1='56' x2='94.0' y2='68' stroke='var(--muted)' stroke-width='1.4'/><line x1='126.0' y1='56' x2='126.0' y2='68' stroke='var(--muted)' stroke-width='1.4'/><line x1='158.0' y1='56' x2='158.0' y2='68' stroke='var(--muted)' stroke-width='1.4'/><line x1='190.0' y1='56' x2='190.0' y2='68' stroke='var(--muted)' stroke-width='1.4'/><line x1='222.0' y1='56' x2='222.0' y2='68' stroke='var(--muted)' stroke-width='1.4'/><line x1='254.0' y1='56' x2='254.0' y2='68' stroke='var(--muted)' stroke-width='1.4'/><line x1='286.0' y1='56' x2='286.0' y2='68' stroke='var(--muted)' stroke-width='1.4'/><line x1='318.0' y1='56' x2='318.0' y2='68' stroke='var(--muted)' stroke-width='1.4'/><line x1='350.0' y1='56' x2='350.0' y2='68' stroke='var(--muted)' stroke-width='1.4'/><text x='30.0' y='86' text-anchor='middle' fill='var(--muted)' font-size='14'>0</text><text x='62.0' y='86' text-anchor='middle' fill='var(--muted)' font-size='14'>1</text><text x='94.0' y='86' text-anchor='middle' fill='var(--muted)' font-size='14'>2</text><text x='126.0' y='86' text-anchor='middle' fill='var(--muted)' font-size='14'>3</text><text x='158.0' y='86' text-anchor='middle' fill='var(--muted)' font-size='14'>4</text><text x='190.0' y='86' text-anchor='middle' fill='var(--muted)' font-size='14'>5</text><text x='222.0' y='86' text-anchor='middle' fill='var(--muted)' font-size='14'>6</text><text x='254.0' y='86' text-anchor='middle' fill='var(--muted)' font-size='14'>7</text><text x='286.0' y='86' text-anchor='middle' fill='var(--muted)' font-size='14'>8</text><text x='318.0' y='86' text-anchor='middle' fill='var(--muted)' font-size='14'>9</text><text x='350.0' y='86' text-anchor='middle' fill='var(--muted)' font-size='14'>10</text><line x1='190.0' y1='62' x2='361.2' y2='62' stroke='#4fd1d9' stroke-width='5' stroke-linecap='round'/><circle cx='190.0' cy='62.0' r='6.0' fill='#0d1117' stroke='#4fd1d9' stroke-width='2'/><text x='20' y='120' text-anchor='start' fill='#5fd38d' font-size='15' font-weight='600' stroke='var(--bg2)' stroke-width='5' paint-order='stroke'>не больше 5 — отрицание</text><line x1='18' y1='142' x2='362' y2='142' stroke='var(--muted)' stroke-width='1.8'/><path d='M356.0,136.0 L364.0,142.0 L356.0,148.0' fill='none' stroke='var(--muted)' stroke-width='1.8' stroke-linejoin='round'/><line x1='30.0' y1='136' x2='30.0' y2='148' stroke='var(--muted)' stroke-width='1.4'/><line x1='62.0' y1='136' x2='62.0' y2='148' stroke='var(--muted)' stroke-width='1.4'/><line x1='94.0' y1='136' x2='94.0' y2='148' stroke='var(--muted)' stroke-width='1.4'/><line x1='126.0' y1='136' x2='126.0' y2='148' stroke='var(--muted)' stroke-width='1.4'/><line x1='158.0' y1='136' x2='158.0' y2='148' stroke='var(--muted)' stroke-width='1.4'/><line x1='190.0' y1='136' x2='190.0' y2='148' stroke='var(--muted)' stroke-width='1.4'/><line x1='222.0' y1='136' x2='222.0' y2='148' stroke='var(--muted)' stroke-width='1.4'/><line x1='254.0' y1='136' x2='254.0' y2='148' stroke='var(--muted)' stroke-width='1.4'/><line x1='286.0' y1='136' x2='286.0' y2='148' stroke='var(--muted)' stroke-width='1.4'/><line x1='318.0' y1='136' x2='318.0' y2='148' stroke='var(--muted)' stroke-width='1.4'/><line x1='350.0' y1='136' x2='350.0' y2='148' stroke='var(--muted)' stroke-width='1.4'/><text x='30.0' y='166' text-anchor='middle' fill='var(--muted)' font-size='14'>0</text><text x='62.0' y='166' text-anchor='middle' fill='var(--muted)' font-size='14'>1</text><text x='94.0' y='166' text-anchor='middle' fill='var(--muted)' font-size='14'>2</text><text x='126.0' y='166' text-anchor='middle' fill='var(--muted)' font-size='14'>3</text><text x='158.0' y='166' text-anchor='middle' fill='var(--muted)' font-size='14'>4</text><text x='190.0' y='166' text-anchor='middle' fill='var(--muted)' font-size='14'>5</text><text x='222.0' y='166' text-anchor='middle' fill='var(--muted)' font-size='14'>6</text><text x='254.0' y='166' text-anchor='middle' fill='var(--muted)' font-size='14'>7</text><text x='286.0' y='166' text-anchor='middle' fill='var(--muted)' font-size='14'>8</text><text x='318.0' y='166' text-anchor='middle' fill='var(--muted)' font-size='14'>9</text><text x='350.0' y='166' text-anchor='middle' fill='var(--muted)' font-size='14'>10</text><line x1='18.8' y1='142' x2='190.0' y2='142' stroke='#5fd38d' stroke-width='5' stroke-linecap='round'/><circle cx='190.0' cy='142.0' r='6' fill='#5fd38d'/><text x='20' y='200' text-anchor='start' fill='#f2686c' font-size='15' font-weight='600' stroke='var(--bg2)' stroke-width='5' paint-order='stroke'>меньше 5 — не отрицание</text><line x1='18' y1='222' x2='362' y2='222' stroke='var(--muted)' stroke-width='1.8'/><path d='M356.0,216.0 L364.0,222.0 L356.0,228.0' fill='none' stroke='var(--muted)' stroke-width='1.8' stroke-linejoin='round'/><line x1='30.0' y1='216' x2='30.0' y2='228' stroke='var(--muted)' stroke-width='1.4'/><line x1='62.0' y1='216' x2='62.0' y2='228' stroke='var(--muted)' stroke-width='1.4'/><line x1='94.0' y1='216' x2='94.0' y2='228' stroke='var(--muted)' stroke-width='1.4'/><line x1='126.0' y1='216' x2='126.0' y2='228' stroke='var(--muted)' stroke-width='1.4'/><line x1='158.0' y1='216' x2='158.0' y2='228' stroke='var(--muted)' stroke-width='1.4'/><line x1='190.0' y1='216' x2='190.0' y2='228' stroke='var(--muted)' stroke-width='1.4'/><line x1='222.0' y1='216' x2='222.0' y2='228' stroke='var(--muted)' stroke-width='1.4'/><line x1='254.0' y1='216' x2='254.0' y2='228' stroke='var(--muted)' stroke-width='1.4'/><line x1='286.0' y1='216' x2='286.0' y2='228' stroke='var(--muted)' stroke-width='1.4'/><line x1='318.0' y1='216' x2='318.0' y2='228' stroke='var(--muted)' stroke-width='1.4'/><line x1='350.0' y1='216' x2='350.0' y2='228' stroke='var(--muted)' stroke-width='1.4'/><text x='30.0' y='246' text-anchor='middle' fill='var(--muted)' font-size='14'>0</text><text x='62.0' y='246' text-anchor='middle' fill='var(--muted)' font-size='14'>1</text><text x='94.0' y='246' text-anchor='middle' fill='var(--muted)' font-size='14'>2</text><text x='126.0' y='246' text-anchor='middle' fill='var(--muted)' font-size='14'>3</text><text x='158.0' y='246' text-anchor='middle' fill='var(--muted)' font-size='14'>4</text><text x='190.0' y='246' text-anchor='middle' fill='var(--muted)' font-size='14'>5</text><text x='222.0' y='246' text-anchor='middle' fill='var(--muted)' font-size='14'>6</text><text x='254.0' y='246' text-anchor='middle' fill='var(--muted)' font-size='14'>7</text><text x='286.0' y='246' text-anchor='middle' fill='var(--muted)' font-size='14'>8</text><text x='318.0' y='246' text-anchor='middle' fill='var(--muted)' font-size='14'>9</text><text x='350.0' y='246' text-anchor='middle' fill='var(--muted)' font-size='14'>10</text><line x1='18.8' y1='222' x2='190.0' y2='222' stroke='#f2686c' stroke-width='5' stroke-linecap='round'/><circle cx='190.0' cy='222.0' r='6.0' fill='#0d1117' stroke='#f2686c' stroke-width='2'/><text x='190.0' y='268' text-anchor='middle' fill='#f0a83c' font-size='14' font-weight='600'>потерялось 5</text><circle cx='190.0' cy='222' r='11' fill='none' stroke='#f0a83c' stroke-width='2'/></svg><figcaption>Исходное и настоящее отрицание вместе накрывают прямую, каждое число — ровно один раз: 5 закрашена только у «не больше 5». «Больше 5» и «меньше 5» оставляют дырку ровно в одной точке; 8 лежит далеко от неё.</figcaption></figure>
-<p class="st">В таблице ниже вместо конкретного числа стоит слово «число»: подставь любое, отрицание строится одинаково.</p>
+<figure><svg viewBox='0 0 400 275' width='400' height='275' font-family='inherit' font-size='15'><line x1='190.0' y1='30' x2='190.0' y2='54' stroke='#f0a83c' stroke-width='1.6' stroke-dasharray='5 4'/><line x1='286.0' y1='30' x2='286.0' y2='54' stroke='var(--muted)' stroke-width='1.2' stroke-dasharray='3 4'/><line x1='190.0' y1='90' x2='190.0' y2='134' stroke='#f0a83c' stroke-width='1.6' stroke-dasharray='5 4'/><line x1='286.0' y1='90' x2='286.0' y2='134' stroke='var(--muted)' stroke-width='1.2' stroke-dasharray='3 4'/><line x1='190.0' y1='170' x2='190.0' y2='211' stroke='#f0a83c' stroke-width='1.6' stroke-dasharray='5 4'/><line x1='286.0' y1='170' x2='286.0' y2='211' stroke='var(--muted)' stroke-width='1.2' stroke-dasharray='3 4'/><text x='286.0' y='22' text-anchor='middle' fill='var(--muted)' font-size='15' font-weight='700'>8</text><text x='20' y='40' text-anchor='start' fill='#4fd1d9' font-size='15' font-weight='600' stroke='var(--bg2)' stroke-width='5' paint-order='stroke'>больше 5</text><line x1='18' y1='62' x2='362' y2='62' stroke='var(--muted)' stroke-width='1.8'/><path d='M356.0,56.0 L364.0,62.0 L356.0,68.0' fill='none' stroke='var(--muted)' stroke-width='1.8' stroke-linejoin='round'/><line x1='30.0' y1='56' x2='30.0' y2='68' stroke='var(--muted)' stroke-width='1.4'/><line x1='62.0' y1='56' x2='62.0' y2='68' stroke='var(--muted)' stroke-width='1.4'/><line x1='94.0' y1='56' x2='94.0' y2='68' stroke='var(--muted)' stroke-width='1.4'/><line x1='126.0' y1='56' x2='126.0' y2='68' stroke='var(--muted)' stroke-width='1.4'/><line x1='158.0' y1='56' x2='158.0' y2='68' stroke='var(--muted)' stroke-width='1.4'/><line x1='190.0' y1='56' x2='190.0' y2='68' stroke='var(--muted)' stroke-width='1.4'/><line x1='222.0' y1='56' x2='222.0' y2='68' stroke='var(--muted)' stroke-width='1.4'/><line x1='254.0' y1='56' x2='254.0' y2='68' stroke='var(--muted)' stroke-width='1.4'/><line x1='286.0' y1='56' x2='286.0' y2='68' stroke='var(--muted)' stroke-width='1.4'/><line x1='318.0' y1='56' x2='318.0' y2='68' stroke='var(--muted)' stroke-width='1.4'/><line x1='350.0' y1='56' x2='350.0' y2='68' stroke='var(--muted)' stroke-width='1.4'/><text x='30.0' y='86' text-anchor='middle' fill='var(--muted)' font-size='14'>0</text><text x='62.0' y='86' text-anchor='middle' fill='var(--muted)' font-size='14'>1</text><text x='94.0' y='86' text-anchor='middle' fill='var(--muted)' font-size='14'>2</text><text x='126.0' y='86' text-anchor='middle' fill='var(--muted)' font-size='14'>3</text><text x='158.0' y='86' text-anchor='middle' fill='var(--muted)' font-size='14'>4</text><text x='190.0' y='86' text-anchor='middle' fill='var(--muted)' font-size='14'>5</text><text x='222.0' y='86' text-anchor='middle' fill='var(--muted)' font-size='14'>6</text><text x='254.0' y='86' text-anchor='middle' fill='var(--muted)' font-size='14'>7</text><text x='286.0' y='86' text-anchor='middle' fill='var(--muted)' font-size='14'>8</text><text x='318.0' y='86' text-anchor='middle' fill='var(--muted)' font-size='14'>9</text><text x='350.0' y='86' text-anchor='middle' fill='var(--muted)' font-size='14'>10</text><line x1='190.0' y1='62' x2='361.2' y2='62' stroke='#4fd1d9' stroke-width='5' stroke-linecap='round'/><circle cx='190.0' cy='62.0' r='6.0' fill='#0d1117' stroke='#4fd1d9' stroke-width='2'/><text x='20' y='120' text-anchor='start' fill='#5fd38d' font-size='15' font-weight='600' stroke='var(--bg2)' stroke-width='5' paint-order='stroke'>не больше 5 — отрицание</text><line x1='18' y1='142' x2='362' y2='142' stroke='var(--muted)' stroke-width='1.8'/><path d='M356.0,136.0 L364.0,142.0 L356.0,148.0' fill='none' stroke='var(--muted)' stroke-width='1.8' stroke-linejoin='round'/><line x1='30.0' y1='136' x2='30.0' y2='148' stroke='var(--muted)' stroke-width='1.4'/><line x1='62.0' y1='136' x2='62.0' y2='148' stroke='var(--muted)' stroke-width='1.4'/><line x1='94.0' y1='136' x2='94.0' y2='148' stroke='var(--muted)' stroke-width='1.4'/><line x1='126.0' y1='136' x2='126.0' y2='148' stroke='var(--muted)' stroke-width='1.4'/><line x1='158.0' y1='136' x2='158.0' y2='148' stroke='var(--muted)' stroke-width='1.4'/><line x1='190.0' y1='136' x2='190.0' y2='148' stroke='var(--muted)' stroke-width='1.4'/><line x1='222.0' y1='136' x2='222.0' y2='148' stroke='var(--muted)' stroke-width='1.4'/><line x1='254.0' y1='136' x2='254.0' y2='148' stroke='var(--muted)' stroke-width='1.4'/><line x1='286.0' y1='136' x2='286.0' y2='148' stroke='var(--muted)' stroke-width='1.4'/><line x1='318.0' y1='136' x2='318.0' y2='148' stroke='var(--muted)' stroke-width='1.4'/><line x1='350.0' y1='136' x2='350.0' y2='148' stroke='var(--muted)' stroke-width='1.4'/><text x='30.0' y='166' text-anchor='middle' fill='var(--muted)' font-size='14'>0</text><text x='62.0' y='166' text-anchor='middle' fill='var(--muted)' font-size='14'>1</text><text x='94.0' y='166' text-anchor='middle' fill='var(--muted)' font-size='14'>2</text><text x='126.0' y='166' text-anchor='middle' fill='var(--muted)' font-size='14'>3</text><text x='158.0' y='166' text-anchor='middle' fill='var(--muted)' font-size='14'>4</text><text x='190.0' y='166' text-anchor='middle' fill='var(--muted)' font-size='14'>5</text><text x='222.0' y='166' text-anchor='middle' fill='var(--muted)' font-size='14'>6</text><text x='254.0' y='166' text-anchor='middle' fill='var(--muted)' font-size='14'>7</text><text x='286.0' y='166' text-anchor='middle' fill='var(--muted)' font-size='14'>8</text><text x='318.0' y='166' text-anchor='middle' fill='var(--muted)' font-size='14'>9</text><text x='350.0' y='166' text-anchor='middle' fill='var(--muted)' font-size='14'>10</text><line x1='18.8' y1='142' x2='190.0' y2='142' stroke='#5fd38d' stroke-width='5' stroke-linecap='round'/><circle cx='190.0' cy='142.0' r='6' fill='#5fd38d'/><text x='20' y='200' text-anchor='start' fill='#f2686c' font-size='15' font-weight='600' stroke='var(--bg2)' stroke-width='5' paint-order='stroke'>меньше 5 — не отрицание</text><line x1='18' y1='222' x2='362' y2='222' stroke='var(--muted)' stroke-width='1.8'/><path d='M356.0,216.0 L364.0,222.0 L356.0,228.0' fill='none' stroke='var(--muted)' stroke-width='1.8' stroke-linejoin='round'/><line x1='30.0' y1='216' x2='30.0' y2='228' stroke='var(--muted)' stroke-width='1.4'/><line x1='62.0' y1='216' x2='62.0' y2='228' stroke='var(--muted)' stroke-width='1.4'/><line x1='94.0' y1='216' x2='94.0' y2='228' stroke='var(--muted)' stroke-width='1.4'/><line x1='126.0' y1='216' x2='126.0' y2='228' stroke='var(--muted)' stroke-width='1.4'/><line x1='158.0' y1='216' x2='158.0' y2='228' stroke='var(--muted)' stroke-width='1.4'/><line x1='190.0' y1='216' x2='190.0' y2='228' stroke='var(--muted)' stroke-width='1.4'/><line x1='222.0' y1='216' x2='222.0' y2='228' stroke='var(--muted)' stroke-width='1.4'/><line x1='254.0' y1='216' x2='254.0' y2='228' stroke='var(--muted)' stroke-width='1.4'/><line x1='286.0' y1='216' x2='286.0' y2='228' stroke='var(--muted)' stroke-width='1.4'/><line x1='318.0' y1='216' x2='318.0' y2='228' stroke='var(--muted)' stroke-width='1.4'/><line x1='350.0' y1='216' x2='350.0' y2='228' stroke='var(--muted)' stroke-width='1.4'/><text x='30.0' y='246' text-anchor='middle' fill='var(--muted)' font-size='14'>0</text><text x='62.0' y='246' text-anchor='middle' fill='var(--muted)' font-size='14'>1</text><text x='94.0' y='246' text-anchor='middle' fill='var(--muted)' font-size='14'>2</text><text x='126.0' y='246' text-anchor='middle' fill='var(--muted)' font-size='14'>3</text><text x='158.0' y='246' text-anchor='middle' fill='var(--muted)' font-size='14'>4</text><text x='190.0' y='246' text-anchor='middle' fill='var(--muted)' font-size='14'>5</text><text x='222.0' y='246' text-anchor='middle' fill='var(--muted)' font-size='14'>6</text><text x='254.0' y='246' text-anchor='middle' fill='var(--muted)' font-size='14'>7</text><text x='286.0' y='246' text-anchor='middle' fill='var(--muted)' font-size='14'>8</text><text x='318.0' y='246' text-anchor='middle' fill='var(--muted)' font-size='14'>9</text><text x='350.0' y='246' text-anchor='middle' fill='var(--muted)' font-size='14'>10</text><line x1='18.8' y1='222' x2='190.0' y2='222' stroke='#f2686c' stroke-width='5' stroke-linecap='round'/><circle cx='190.0' cy='222.0' r='6.0' fill='#0d1117' stroke='#f2686c' stroke-width='2'/><text x='190.0' y='268' text-anchor='middle' fill='#f0a83c' font-size='14' font-weight='600'>потерялось 5</text><circle cx='190.0' cy='222' r='11' fill='none' stroke='#f0a83c' stroke-width='2'/></svg><figcaption>Закрашенная точка входит в выделенную часть, пустой кружок её исключает. На двух верхних лучах каждое число отмечено ровно один раз. А если сравнить верхний и нижний, 5 не отмечена ни разу.</figcaption></figure>
+<p class="st">В таблице можно подставлять разные числа и брать разные отрезки. В строке про чётность речь о натуральных числах.</p>
 <div class="st"><div class="tw"><table>
 <tr><th>Высказывание</th><th>Отрицание</th><th>Не отрицание!</th></tr>
 <tr><td>число больше <code>5</code></td><td>число не больше <code>5</code> (меньше или равно)</td><td>число меньше <code>5</code></td></tr>
 <tr><td>отрезок длиннее <code>3</code> см</td><td>отрезок не длиннее <code>3</code> см</td><td>отрезок короче <code>3</code> см</td></tr>
-<tr><td>число чётное</td><td>число нечётное</td><td>— здесь совпало: других вариантов нет</td></tr>
+<tr><td>натуральное число чётное</td><td>натуральное число нечётное</td><td>— других вариантов нет</td></tr>
 </table></div></div>
 <p class="st">Последняя строка показывает, когда «противоположное» всё же годится: если случаев ровно два и третьего не дано.</p>
 <div id="a0" data-art="0"><h3 class="st">Разбор</h3></div>
 <p class="st">Построй отрицание высказывания «Число <code>91</code> — простое» и определи, какое из двух истинно.</p>
 <p class="st">Отрицание строю по форме «неверно, что …». Вердикт проверяю <b>у одного</b> из двух высказываний, а второй получаю переворотом.</p>
 <p class="step st"><b>Шаг 1 — построить отрицание.</b> «Неверно, что число <code>91</code> — простое». Перевожу: «Число <code>91</code> — не простое». Число <code>91</code> больше <code>1</code>, поэтому «не простое» здесь значит «составное». → <b>отрицание: «<code>91</code> — составное число»</b></p>
-<p class="step st"><b>Шаг 2 — проверить исходное.</b> Пробую делители: на <code>2</code>, <code>3</code>, <code>5</code> не делится; <code>91 : 7 = 13</code> ровно. Значит у <code>91</code> есть делитель <code>7</code>, кроме <code>1</code> и себя. → <b>исходное ложно</b></p>
+<p class="step st"><b>Шаг 2 — проверить исходное.</b> Пробую делители: на <code>2</code>, <code>3</code>, <code>5</code> не делится; <code>91 : 7 = 13</code> ровно. Значит, у <code>91</code> есть делитель <code>7</code>, кроме <code>1</code> и себя. → <b>исходное ложно</b></p>
 <p class="step st"><b>Шаг 3 — перевернуть вердикт.</b> Исходное ложно, значит отрицание истинно.</p>
 <p class="st"><b>Ответ на задачу:</b> отрицание — «<code>91</code> — составное число»; исходное высказывание ложно, отрицание истинно.</p>
+<p class="st"><b>★</b> А для любого ли натурального числа «не простое» означает «составное»? Зачем в разборе оговорка про <code>1</code>?</p>
+<details class="card spoiler st"><summary>Ответ к ★</summary><p class="st">Сама <code>1</code> и есть исключение. У неё только один делитель. У простого числа их ровно два, у составного больше двух. Значит, <code>1</code> не простое число, но и составным его назвать нельзя.</p></details>
 <div class="card wrong st"><span class="tag">Типичная ошибка</span><p>отрицать «число больше <code>5</code>» словами «число меньше <code>5</code>». Потерялся случай «число равно <code>5</code>». Проверь парой на границе: возьми число <code>5</code>. «<code>5</code> больше <code>5</code>» — ложно. «<code>5</code> меньше <code>5</code>» — тоже ложно. Оба ложны одновременно — значит это не пара «высказывание и его отрицание».</p></div>
 <p class="st">То же с отрезком длиной ровно <code>3</code> см: «он длиннее <code>3</code> см» — ложно, «он короче <code>3</code> см» — тоже ложно, а «он не длиннее <code>3</code> см» — истинно.</p>
 <hr>

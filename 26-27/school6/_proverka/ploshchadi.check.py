@@ -104,7 +104,8 @@ eq("3.2", (shoelace([M_,N_,P_]), shoelace([N_,T_,P_]), shoelace([M_,T_,P_]), tri
 eq("3.3", (tri(12,6), F(36*2, 8), 6 <= 8, 9 <= 12), (36, 9, True, True))
 N, K_, L_, M_ = (2,6), (0,0), (9,0), (3,0)       # высота 6: S(KMN) = 9
 eq("4.1", (shoelace([K_,M_,N]), shoelace([M_,L_,N]), shoelace([K_,L_,N])), (9, 18, 27))
-A, B, C = (1,10), (0,0), (10,0); Mid = (5,0)      # S(ABC) = 50
+A, B, C = (9,10), (0,0), (10,0); Mid = (5,0)      # S(ABC) = 50
+assert (A[0]-B[0])**2 + (A[1]-B[1])**2 > (A[0]-C[0])**2 + (A[1]-C[1])**2  # AB > AC
 eq("4.2", (shoelace([A,B,C]), shoelace([A,B,Mid]), shoelace([A,Mid,C])), (50, 25, 25))
 P, R, Q, A = (0,0), (14,0), (5,6), (4,0)
 eq("4.3", (shoelace([P,Q,A]), shoelace([A,Q,R]), 14 - 4, shoelace([P,Q,(7,0)]), shoelace([(7,0),Q,R]), 7 - 4), (12, 30, 10, 21, 21, 3))
@@ -129,5 +130,34 @@ assert all(isqrt(n)**2 == n for n in (81,144,225,441,676,196,576))
 eq("8.2", (isqrt(196), 4*isqrt(196)), (14, 56))
 x2 = F(980) / (16 + F(4*2, 2)); x = isqrt(int(x2))
 eq("8.3", (x2, x, 4*x, tri(4*x, 2*x), (4*x)**2 + tri(4*x, 2*x)), (49, 7, 28, 196, 980))
+
+# Дополнительные примеры и крайние положения подвижных точек.
+eq("У1 дробные клетки", (3 + F(1, 2) + F(1, 2), tri(3,5)), (4, F(15,2)))
+eq("У2 трапеция", shoelace([(0,0),(0,4),(3,4),(3,2)]), 9)
+eq("У4 равные основания", (tri(3,4),tri(3,2)), (6,3))
+eq("У5 таблица", [tri(7,h) for h in (2,4,6)], [7,14,21])
+eq("У5 вырез", shoelace([(0,0),(F(46,10),-3),(10,0),(F(64,10),-5)]), 10)
+eq("У7 треугольник", (tri(7,4), tri(14,8), tri(14,8) / tri(7,4)), (14,56,4))
+assert 7**2 < 50 < 56 < 8**2
+for x in range(7):
+    assert shoelace([(0,0),(x,4),(6,1)]) == 24-tri(x,4)-tri(6-x,3)-tri(6,1) == 12-F(x,2)
+for n in range(13):
+    a, b = tri(abs(n-3),4), tri(abs(n-9),4)
+    assert shoelace([(3,0),(9,0),(n,4)]) == (a+b if 3 <= n <= 9 else abs(a-b)) == 12
+for h in range(2,7):
+    for d in range(1,8):
+        apex = (F(11,2),h)
+        left = shoelace([(0,0),(d,0),apex])
+        right = shoelace([(d,0),(8,0),apex])
+        assert (left,right) == (tri(d,h),tri(8-d,h))
+        assert (left == right) == (d == 4) and (left == 3*right) == (d == 6)
+for w in range(1,4):
+    for h in range(1,4):
+        assert shoelace([(0,0),(0,2*h),(3*w,2*h),(3*w,0)]) == 6*w*h
+for target in (100,106,64,90):
+    for n in range(5,13):
+        assert (n*n <= target < (n+1)**2) == (n == isqrt(target))
+        assert max(0,target-n*n) <= 9**2  # поле оставшихся плиток в опыте
+print("ok  Все пять опытов")
 
 print("ВСЁ СХОДИТСЯ")

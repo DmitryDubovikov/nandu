@@ -96,15 +96,26 @@ ok({v % 2 for v in finals((1, 2, 3, 4, 5, 6))} == {1}, 'гл.1 числа 1…6:
 ok(1 + 2 + 3 + 4 + 5 + 6 == 21, 'гл.1 сумма')
 ok(lengths(heap((1, 2)))(4) == {2, 3, 4}, 'гл.1 куча 4 — не шутка')
 
+ok(finals((1, 2, 3, 4, 5, 6)) == set(range(1, 22, 2)), 'гл.1 ★ все нечётные от 1 до 21')
+ok(L(((1, 4),)) == {3}, 'гл.1 полоска из четырёх марок')
+
+
 # гл. 2: куча
 m12 = heap((1, 2))
 w12 = solver(m12)
 ok([k for k in range(20) if not w12(k)] == [0, 3, 6, 9, 12, 15, 18], 'гл.2 таблица 1–2')
 ok(good(w12, m12, 17) == [15], 'гл.2 куча 17: взять 2')
 ok(strategy(m12, lambda k: k - k % 3, 17, True), 'гл.2 дополняй до 3')
+
+ok(not strategy(m12, lambda k: max(0, k - 2), 4, True) and good(w12, m12, 4) == [3],
+   'вступление: брать 2 по возможности недостаточно')
+ok(strategy(m12, lambda k: k - (k % 3 or 1), 16, True), 'гл.2 опыт: соперник выигрывает после неверного хода')
+
 for top in range(1, 9):
     w = solver(heap(range(1, top + 1)))
     ok(all(w(k) == (k % (top + 1) != 0) for k in range(80)), f'гл.2 правило 1…{top}')
+    ok(all(len(good(w, heap(range(1, top + 1)), k)) == int(w(k)) for k in range(80)),
+       f'гл.2 ★ у каждого плюса единственный ход в минус при ходах 1…{top}')
 up = lambda s: [s + d for d in range(1, 6) if s + d <= 40]
 wu = solver(up)
 ok([s for s in range(41) if not wu(s)] == [4, 10, 16, 22, 28, 34, 40], 'гл.2 счёт до 40')
@@ -128,6 +139,13 @@ def queen(p):
 wq = solver(queen)
 ok({p for p in B6 if not wq(p)} == {(0, 0), (1, 2), (2, 1), (3, 5), (5, 3)}, 'гл.3 ферзь')
 ok(good(wq, queen, (5, 4)) == [(2, 1), (5, 3)], 'гл.3 ферзь (5; 4)')
+
+ok(len([p for p in B6 if (0, 0) in queen(p)]) == 15, 'гл.3 из угла три луча по 5 клеток')
+ok(set(queen((1, 2))) == {(0, 2), (1, 1), (1, 0), (0, 1)}, 'гл.3 все ходы из (1; 2)')
+ok(not wk((2, 2)) and wq((2, 2)), 'гл.3 опыт: у короля и ферзя разные знаки')
+ok(all(sum(not wq(p) for p in B6 if p[axis] == i) <= 1 for axis in (0, 1) for i in range(6)),
+   'гл.3 ★ в каждой строке и каждом столбце не больше одного минуса')
+
 
 
 # гл. 4: лампочки, стулья, код
@@ -166,6 +184,8 @@ def chairs(size, ring=False):
 
 
 ok(lengths(chairs(4))(0) == {2}, 'гл.4 4 стула: всегда 2 хода')
+ok(not strategy(chairs(4), mirror(4), 0, False) and chairs(4)(2) == [10],
+   'гл.4 ★ после стула 2 остаётся стул 4, хотя зеркало не сработало')
 ok(good(solver(chairs(6)), chairs(6), 0).count(1) == 1, 'гл.4 6 стульев: крайний стул выигрывает')
 ok(lengths(chairs(6))(1) == {2}, 'гл.4 6 стульев: после крайнего ещё ровно 2 хода')
 ok(not strategy(chairs(6), mirror(6), 0, False) and solver(chairs(6))(0), 'гл.4 6 стульев: зеркало ломается, выигрывает Первый')
@@ -229,6 +249,13 @@ ok(all(nim_rule(t, j) in nim(t) and not wn(nim_rule(t, j))
        for t in product(range(12), repeat=3) if t[0] <= t[1] <= t[2] and wn(t) for j in range(3)), 'гл.5 правило хода')
 ok(nim_rule((2, 3, 4), 0) == (1, 2, 3) and nim_rule((4, 5, 6), 2) == (1, 4, 5), 'гл.5 примеры правила')
 
+ok(paired((2, 6, 4)) and (2, 4, 6) not in nim((2, 3, 4)), 'гл.5 ★ увеличить кучку 3 до 6 нельзя')
+ok(len(nim((2, 4, 6))) == 12, 'гл.5 двенадцать ходов')
+ok(all(wn(t) != paired(t) for t in product(range(8), repeat=4) if t == tuple(sorted(t))),
+   'гл.5 правило пар для четырёх кучек')
+ok(good(wn, nim, (4, 5, 6)) == [(1, 4, 5), (2, 4, 6), (3, 5, 6)], 'гл.5 опыт: по одному ходу из каждой кучки')
+
+
 # гл. 6
 m123 = heap((1, 2, 3))
 wm = solver(m123, end=True)
@@ -239,6 +266,11 @@ w134 = solver(m134)
 ok([k for k in range(17) if not w134(k)] == [0, 2, 7, 9, 14, 16], 'гл.6 1, 3, 4')
 ok(all(w134(k) == (k % 7 not in (0, 2)) for k in range(300)) and not w134(30) and 30 == 7 * 4 + 2, 'гл.6 период 7, куча 30')
 ok(w134(5) and good(w134, m134, 5) == [2], 'гл.6 куча 5')
+
+ok(strategy(m123, lambda k: k - (k - 1) % 4, 15, True, end=True), 'гл.6 дополнение до 4 с ядовитым камешком')
+ok([w134(i) for i in m134(4)] == [w134(i) for i in m134(11)] == [True, True, False],
+   'гл.6 сравнение 4 и 11')
+
 
 # ---------- РЕШЕБНИК ----------
 pile = lambda p: sorted({tuple(sorted(p[:i] + (k, p[i] - k) + p[i + 1:])) for i in range(len(p)) for k in range(1, p[i])})
@@ -393,5 +425,17 @@ got = [[re.findall('[+−Л]', r) for r in b.strip().split('\n')[:-1]] for b in 
 want = [[['Л' if (x, y) in pits else '−+'[w((x, y))] for x in range(a)] for y in range(h - 1, -1, -1)]
         for w, a, h, pits in ((ws, 5, 6, ()), (wp, 5, 5, PITS), (wh, 6, 6, ()))]
 ok(got == want, 'доски в ответах решебника')
+
+parts_block = MD.split('| кучка | четвёрки | двойки | единицы |', 1)[1].split('\n\n', 1)[0]
+cells = [[s.strip() for s in row.split('|')[1:-1]] for row in parts_block.splitlines()[2:]]
+ok(cells == [[str(h)] + [str(q) if parts(h)[q] else '' for q in (4, 2, 1)] for h in (1, 2, 3)],
+   'гл.5 столбцы частей в учебнике')
+ok([re.findall('[+−]', r) for r in re.findall(r'\| тому, кто ходит \|(.*)', RE)] == [sgn(w25, 14)],
+   '6.6 таблица знаков в решебнике')
+ok(strategy(m25, lambda k: k - (5 if k % 7 == 5 else 2), 60, False),
+   '6.6 ответы Второго против любого хода Первого')
+ok(all(strategy(bub, lambda k: k * (start if k == 1 else 2 if 7 <= k <= 12 else 4), 1, True)
+       for start in (2, 3)), '6.5 обе стратегии против любого ответа')
+
 
 print(n, 'проверок — всё сходится')

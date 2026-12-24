@@ -141,4 +141,21 @@ ok(climb(21, 5, 3) == 9, '6.7')
 pieces = {1 + 3 * k for k in range(300)}
 ok(100 in pieces and 200 not in pieces and 1 + 3 * 33 == 100, '6.8')
 
+# Дополнительные случаи, вопросы со звездой и опыты.
+ok(3 * 2 + 4 == 10 and 3 * 3 == 9 and 3 * 4 == 12 and 3 * 2 == 6, 'гл.1 вход и выход')
+ok(2 * 1100 == 2200 and 4 * 300 + 500 == 1700 and 2200 - 1700 == 500, 'гл.2 два вызова и один')
+for layers in (1, 2, 3):
+    same(lambda x: layers * x + 1, lambda x: rope(x, layers), range(6), f'гл.2 слоёв {layers}')
+ok([max(1, k) + max(1, 6 - k) for k in range(7)] == [7, 6, 6, 6, 6, 6, 7], 'гл.2 два бублика')
+ok(23**2 - 22**2 == 45 and all((i+1)**2 - i**2 != 46 for i in range(100)), 'гл.3 уголки')
+ok([i for i in range(1, 101) if all(days[j] == days[(j+i) % 7] for j in range(7))] ==
+   list(range(7,101,7)), 'гл.4 периоды')
+ok(days[10 % 7] == 'сб' and days[7 % 7] == 'ср' and days[6] == 'вт', 'гл.4 два календаря')
+same(lambda x: ((x-1)//4 + 1, (x-1)%4 + 1), lambda x: seats[x-1], range(1, len(seats)+1), 'гл.5 места до нашего')
+for descent in range(3):
+    same(lambda h: 1 + ceil(max(0,h-3)/(3-descent)), lambda h: climb(h,3,descent), range(2,13), 'гл.5 последний день')
+ok([sum(b-a not in (1, 6) for b in range(a+1, 8)) for a in range(1,8)] == [4,4,3,2,1,0,0], 'гл.6 семиугольник')
+ok([len({2*x, x*x+1, 2**x, x+1}) for x in range(1,6)] == [1,3,4,4,4], 'гл.6 чёрный ящик')
+ok(first(lambda x: x != min(x,100)) == 101, 'гл.6 зал на 100 мест')
+
 print(f'сходится: {n} проверок')

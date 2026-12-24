@@ -329,47 +329,203 @@
   <h1>Глава 6. Два повара</h1>
   <p class="sub">Теория расписаний — Учебник</p>
 <p class="st"><b>Идея главы.</b> Поделить работы между двумя поварами легко. Найти самый лучший делёж иногда очень трудно.</p>
-<div class="card task st"><span class="tag">Задача</span><p>К банкету нужно приготовить четыре блюда: на 6, 5, 4 и 3 часа. Каждое готовит один повар, порядок блюд не важен. Работают два одинаковых повара. За сколько часов самое меньшее они справятся?</p></div>
+<div class="card task st"><span class="tag">Задача</span><p>К банкету нужно приготовить четыре блюда: на 6, 5, 4 и 3 часа. Каждое готовит один повар, порядок блюд не важен. Работают два повара. Каждое блюдо они умеют готовить одинаково быстро, кухонной утвари на двоих хватает. За сколько часов самое меньшее они справятся?</p></div>
 <p class="st"><b>Меньше какого времени не выйдет.</b> Всего работы</p>
 <div id="a0" data-art="0"><div class="frm st">6 + 5 + 4 + 3 = 18</div></div>
 <p class="st">На двоих это по 9 часов. Меньше 9 не выйдет: если оба закончат раньше, вместе они сделают меньше 18 часов работы.</p>
-<p class="st"><b>Делим.</b> Попробуем правило <b>«сначала крупные»</b>: берём блюда от длинного к короткому и отдаём каждое тому, кто раньше освободится.</p>
+<p class="st">А можно ли разделить эти 18 часов поровну? Попробуй сначала подобрать пару к блюду на 6 часов.</p>
+<p class="st"><b>Делим.</b> Попробуем правило <b>«сначала крупные»</b>: берём блюда от длинного к короткому и отдаём каждое тому, кто раньше освободится. Если оба свободны одновременно, выбираем любого.</p>
 <ul class="st"><li>Блюдо на 6 часов — первому, на 5 — второму.</li><li>Раньше освободится второй: ему 4, станет 9.</li><li>Теперь раньше освободится первый: ему 3, станет 9.</li></ul>
 <p class="st">Оба заняты по 9 часов, а меньше 9 нельзя.</p>
-<p class="st"><b>Ответ на задачу:</b> за 9 часов: <code>6 + 3</code> и <code>5 + 4</code>.</p>
+<p class="st"><b>Ответ на задачу.</b> За 9 часов. Подойдёт делёж <code>6 + 3</code> и <code>5 + 4</code>.</p>
 <h3 class="st">Оценка снизу</h3>
 <p class="st">Половина суммы — не единственное ограничение. Пусть блюда занимают 9, 3, 2 и 1 час. Сумма 15, половина — семь с половиной. Но блюдо на 9 часов готовит один повар, и раньше 9 часов дело не кончится. Зато за 9 часов второй легко сделает остальное: <code>3 + 2 + 1 = 6</code>.</p>
 <div class="note st"><p class="st">Два повара не справятся быстрее, чем за <b>половину суммы</b> всех работ, и не справятся быстрее, чем за <b>самую длинную работу</b>.</p></div>
-<p class="st">Если длительности целые, а половина суммы — нет, её округляют вверх. Время каждого повара — целое число, а целое число, которое не меньше <code>7,5</code>, не меньше 8.</p>
-<p class="st">Нашёл делёж, который совпал с большей из двух оценок, — он лучший, искать дальше незачем.</p>
+<p class="st">Если все блюда требуют целого числа часов, а половина суммы дробная, её округляют вверх. Ведь суммарная работа каждого повара занимает целое число часов. Если хотя бы у одного работы на <code>7,5</code> часа или больше, значит, у него её хотя бы на 8 часов.</p>
+<p class="st">Нашёл делёж, при котором оба укладываются в бо́льшую из двух оценок, — он лучший, искать дальше незачем.</p>
 <h3 class="st">Правило, которое ошибается</h3>
 <div class="card task st"><span class="tag">Задача</span><p>Те же два повара, пять блюд: на 3, 3, 2, 2 и 2 часа. За сколько часов самое меньшее они справятся?</p></div>
-<p class="st"><b>«Сначала крупные».</b> По 3 часа — каждому. Потом по 2 часа — каждому, стало 5 и 5. Последнее блюдо достаётся любому:</p>
+<p class="st"><b>«Сначала крупные».</b> По 3 часа — каждому. Потом по 2 часа — каждому, стало 5 и 5. Последнее блюдо отдадим первому. У него получится</p>
 <div id="a1" data-art="1"><div class="frm st">3 + 2 + 2 = 7</div></div>
-<p class="st"><b>Оценка.</b> Сумма <code>3 + 3 + 2 + 2 + 2 = 12</code>, половина — 6. Можно ли набрать ровно 6? Да, если оба блюда по 3 часа отдать одному повару:</p>
+<p class="st">Второй управится за 5 часов. Обед подадут через 7 часов, когда закончит первый.</p>
+<p class="st"><b>Оценка.</b> Сумма <code>3 + 3 + 2 + 2 + 2 = 12</code>, половина — 6. Можно ли набрать каждому ровно 6?</p>
+<details class="card spoiler st"><summary>Опыт · Передай блюдо другому повару</summary><p class="st">Нажимай на блюда, чтобы передавать их от одного повара другому. Попробуй уложиться в 6 часов. На каком шаге пришлось отказаться от правила «сначала крупные»?</p><figure class="experiment" data-lab="raspisaniya-05"><style>
+  /* Необязательный опыт */
+  details.spoiler.opyt{border-left-color:var(--blue)}
+  details.opyt>summary{color:#8fc5ff}
+  figure.experiment{margin:0;padding:0;background:transparent}
+  .lab{font:16px/1.5 var(--sans);color:var(--ink);margin:15px auto 0;max-width:830px}
+  .lab .row,.lab .foot{display:flex;align-items:center;justify-content:center;gap:9px;flex-wrap:wrap;margin-top:12px}
+  .lab button,.lab input{accent-color:var(--blue);font:inherit;cursor:pointer}
+  .lab button{border-radius:8px;background:#1a2738;color:var(--ink);border:1px solid #405672;min-width:42px;min-height:39px;padding:6px 12px}
+  .lab button:not(:disabled):hover{border-color:#9fcfff;background:#243a56}
+  .lab button[aria-pressed=true],.lab .blue{background:#183856;border-color:var(--blue);color:#a6d6ff}
+  .lab button:disabled{opacity:.5;cursor:default}
+  .lab :focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+  .lab .row>b{min-width:78px}
+  .lab input[type=range]{width:min(350px,50%)}
+  .lab .foot{border-top:1px solid #304053;padding-top:12px;margin-top:17px;justify-content:space-between}
+  .lab output{flex:1;color:#cddcec;font-size:16px}
+  .lab .ok,.lab .foot .ok{color:var(--green)}
+  .lab .gold,.lab button.gold[aria-pressed=true]{background:#372a15;border-color:var(--gold);color:#ffc367}
+  .lab .reset{color:#c0cfde;background:none;font-size:14px;min-height:34px}
+  .lab .notelet{font-size:14px;color:#b6c6d6;text-align:center;margin-top:8px}
+  .lab .math{text-align:center;margin-top:12px;font:19px/1.55 var(--mono);font-variant-numeric:tabular-nums}
+  .lab .tile{display:inline-grid;place-items:center;border:1px solid #59728a;border-radius:7px;min-width:46px;padding:7px 12px;font:20px var(--mono)}
+  .lab svg{display:block;margin:12px auto 0;width:100%;max-width:570px}
+  .lab svg text:not([fill]){fill:var(--ink)}
+  @media (prefers-reduced-motion:no-preference){
+    .lab button,.lab rect,.lab g{transition:background-color .16s,transform .32s,opacity .25s,height .32s,width .32s,y .32s,x .32s}
+  }
+
+</style><div class="lab"></div><script>
+(() => {
+'use strict';
+const figure = document.currentScript.closest('figure');
+const panel = figure.closest('details');
+panel.classList.add('opyt');
+const lab = figure.querySelector('.lab');
+
+function setup(markup, reset) {
+  lab.innerHTML = markup + '<div class="foot"><output aria-live="polite" aria-atomic="true"></output>' +
+    '<button type="button" class="reset">Сначала</button></div>';
+  lab.querySelector('.reset').onclick = reset;
+  reset();
+}
+const get = selector => lab.querySelector(selector);
+const all = selector => Array.from(lab.querySelectorAll(selector));
+function say(message, correct = false) {
+  const out = get('output');
+  out.textContent = message;
+  out.classList.toggle('ok', correct);
+}
+function buttons(values, label, click) {
+  const row = document.createElement('div');
+  row.className = 'row';
+  row.setAttribute('role', 'group');
+  row.setAttribute('aria-label', label);
+  values.forEach((value, i) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.textContent = value;
+    b.onclick = () => click(i, b);
+    row.append(b);
+  });
+  return row;
+}
+function slider(label, min, max, update) {
+  const wrap = document.createElement('div');
+  wrap.className = 'row';
+  wrap.innerHTML = '<b></b><button type="button" aria-label="Уменьшить">−</button>' +
+    '<input type="range"><button type="button" aria-label="Увеличить">+</button>';
+  const bar = wrap.querySelector('input');
+  bar.setAttribute('aria-label', label);
+  bar.min = min;
+  bar.max = max;
+  function set(n) {
+    bar.value = n;
+    const value = bar.valueAsNumber;
+    wrap.querySelector('b').textContent = label + ' = ' + value;
+    wrap.querySelector('button').disabled = value === min;
+    wrap.lastChild.disabled = value === max;
+    update(value);
+  }
+  bar.oninput = () => set(bar.value);
+  wrap.querySelector('button').onclick = () => set(bar.valueAsNumber - 1);
+  wrap.lastChild.onclick = () => set(bar.valueAsNumber + 1);
+  lab.prepend(wrap);
+  return set;
+}
+function mark(b, active) {
+  b.setAttribute('aria-pressed', String(active));
+}
+
+const dishes = [3,3,2,2,2];
+let owner;
+function draw() {
+  let chart = '', totals = [0,0];
+  for (let cook=0; cook<2; cook++) {
+    const row = get('.cook'+cook), y = 20+57*cook;
+    row.replaceChildren();
+    const label = document.createElement('b');
+    label.textContent = cook===0?'Первый повар':'Второй повар';
+    row.append(label);
+    chart += `<text x="48" y="${y+22}" text-anchor="end">${cook+1}-й</text>`;
+    dishes.forEach((d,i)=>{
+      if (owner[i]!==cook) return;
+      const b=document.createElement('button');
+      b.type='button';
+      b.textContent=d+' ч';
+      b.className=d===3?'gold':'blue';
+      b.dataset.dish=i;
+      b.setAttribute('aria-label',`Блюдо № ${i+1}, ${d} ч. Передать повару № ${2-cook}`);
+      b.onclick=()=>{
+        owner[i]=1-cook;
+        draw();
+        get('[data-dish="'+i+'"]').focus({preventScroll:true});
+      };
+      row.append(b);
+      const x = 61+36*totals[cook], color=d===3?'#ffc367':'#78bdff';
+      chart+=`<rect x="${x}" y="${y}" width="${d*36-2}" height="32" rx="4" fill="${color}" fill-opacity=".26" stroke="${color}"/>
+        <text x="${x+d*18}" y="${y+22}" text-anchor="middle">${d}</text>`;
+      totals[cook] += d;
+    });
+    if (!totals[cook]) row.append('пока без работы');
+    chart+=`<text x="509" y="${y+22}">${totals[cook]} ч</text>`;
+  }
+  chart+='<path d="M276 5V26M276 46V83M276 103V123" stroke="#5fd38d" stroke-width="2" stroke-dasharray="5 4"/>' +
+    '<text x="276" y="142" fill="#5fd38d" text-anchor="middle">6 часов</text>';
+  get('svg').innerHTML=chart;
+  const time = Math.max(...totals);
+  get('.math').textContent = 'Время до обеда: '+time+' ч.';
+  say(time===6 ? 'Поровну! На двоих 12 часов работы. Быстрее чем за 6 часов не справиться.' :
+    `Один занят дольше другого на ${Math.abs(totals[0]-totals[1])} ч. Как уравнять время работы?`,time===6);
+}
+setup('<div class="row cook0"></div><div class="row cook1"></div>' +
+  '<svg viewBox="0 0 555 150" font-size="17" role="img" aria-label="Занятость каждого повара по часам"></svg><div class="math"></div>',()=>{
+  owner=[0,1,0,1,0];
+  draw();
+});
+
+})();
+</script></figure></details>
+<p class="st">Если один повар начал с блюда на 3 часа, чем он доберёт ещё 3?</p>
+<details class="card spoiler st"><summary>Подсказка</summary><p class="st">Блюда по 2 часа дадут либо слишком мало, либо слишком много. Посмотри, что ещё осталось у второго повара.</p></details>
+<p class="st">Отдадим оба блюда по 3 часа одному повару. Тогда получим</p>
 <div id="a2" data-art="2"><div class="frm st">3 + 3 = 6</div></div>
 <div id="a3" data-art="3"><div class="frm st">2 + 2 + 2 = 6</div></div>
-<p class="st"><b>Ответ на задачу:</b> за 6 часов. Правило «сначала крупные» дало 7 и ошиблось.</p>
+<p class="st"><b>Ответ на задачу.</b> За 6 часов. Правило «сначала крупные» дало 7 и ошиблось.</p>
 <figure><svg viewBox='0 0 456 272' width='456' height='272' font-family='inherit' font-size='15' style='max-width:456px'><text x='76' y='22' text-anchor='start' fill='var(--muted)' font-size='16'>сначала крупные</text><text x='68' y='55' text-anchor='end' fill='var(--muted)' font-size='15'>1-й</text><rect x='77' y='34' width='142' height='30' rx='4' fill='#f0a83c' stroke='#f0a83c' stroke-width='1.5' fill-opacity='0.4'/><text x='148.0' y='55.0' text-anchor='middle' fill='var(--ink)' font-size='17'>3</text><rect x='221' y='34' width='94' height='30' rx='4' fill='#5ba8f5' stroke='#5ba8f5' stroke-width='1.5' fill-opacity='0.4'/><text x='268.0' y='55.0' text-anchor='middle' fill='var(--ink)' font-size='17'>2</text><rect x='317' y='34' width='94' height='30' rx='4' fill='#5ba8f5' stroke='#5ba8f5' stroke-width='1.5' fill-opacity='0.4'/><text x='364.0' y='55.0' text-anchor='middle' fill='var(--ink)' font-size='17'>2</text><text x='68' y='91' text-anchor='end' fill='var(--muted)' font-size='15'>2-й</text><rect x='77' y='70' width='142' height='30' rx='4' fill='#f0a83c' stroke='#f0a83c' stroke-width='1.5' fill-opacity='0.4'/><text x='148.0' y='91.0' text-anchor='middle' fill='var(--ink)' font-size='17'>3</text><rect x='221' y='70' width='94' height='30' rx='4' fill='#5ba8f5' stroke='#5ba8f5' stroke-width='1.5' fill-opacity='0.4'/><text x='268.0' y='91.0' text-anchor='middle' fill='var(--ink)' font-size='17'>2</text><line x1='412' y1='28' x2='412' y2='106' stroke='#f2686c' stroke-width='2.5'/><text x='412' y='124' text-anchor='middle' fill='#f2686c' font-size='16' font-weight='700'>7 часов</text><text x='76' y='156' text-anchor='start' fill='var(--muted)' font-size='16'>3 и 3 вместе</text><text x='68' y='189' text-anchor='end' fill='var(--muted)' font-size='15'>1-й</text><rect x='77' y='168' width='142' height='30' rx='4' fill='#f0a83c' stroke='#f0a83c' stroke-width='1.5' fill-opacity='0.4'/><text x='148.0' y='189.0' text-anchor='middle' fill='var(--ink)' font-size='17'>3</text><rect x='221' y='168' width='142' height='30' rx='4' fill='#f0a83c' stroke='#f0a83c' stroke-width='1.5' fill-opacity='0.4'/><text x='292.0' y='189.0' text-anchor='middle' fill='var(--ink)' font-size='17'>3</text><text x='68' y='225' text-anchor='end' fill='var(--muted)' font-size='15'>2-й</text><rect x='77' y='204' width='94' height='30' rx='4' fill='#5ba8f5' stroke='#5ba8f5' stroke-width='1.5' fill-opacity='0.4'/><text x='124.0' y='225.0' text-anchor='middle' fill='var(--ink)' font-size='17'>2</text><rect x='173' y='204' width='94' height='30' rx='4' fill='#5ba8f5' stroke='#5ba8f5' stroke-width='1.5' fill-opacity='0.4'/><text x='220.0' y='225.0' text-anchor='middle' fill='var(--ink)' font-size='17'>2</text><rect x='269' y='204' width='94' height='30' rx='4' fill='#5ba8f5' stroke='#5ba8f5' stroke-width='1.5' fill-opacity='0.4'/><text x='316.0' y='225.0' text-anchor='middle' fill='var(--ink)' font-size='17'>2</text><line x1='364' y1='162' x2='364' y2='240' stroke='#5fd38d' stroke-width='2.5'/><text x='364' y='258' text-anchor='middle' fill='#5fd38d' font-size='16' font-weight='700'>6 часов</text></svg><figcaption>Правило сразу отдало блюда по 3 часа разным поварам, а из одного такого блюда и блюд по 2 часа ровно 6 не сложить.</figcaption></figure>
-<p class="st">Насколько сильно оно может ошибиться? Математик Рональд Грэм в 1960-х годах разобрался: для двух поваров это правило проигрывает лучшему времени не больше одной шестой этого времени. Примем это как факт. В нашем примере лучшее время 6, а ошибка 1 — ровно одна шестая, то есть самая большая из возможных.</p>
+<p class="st">Насколько сильно оно может ошибиться? Математик Рональд Грэм ещё в 1960-х годах доказал, что для двух поваров ошибка не превышает одной шестой лучшего времени. Примем это как факт. В нашем примере лучшее время 6, а ошибка 1 — ровно одна шестая, то есть самая большая возможная доля. Если все блюда будут готовиться вдвое дольше, правило даст 14 часов вместо 12. Ошибка тоже удвоится, а доля останется прежней.</p>
 <h3 class="st">Оценка достигается не всегда</h3>
 <p class="st">Три блюда по 4 часа. Сумма 12, половина 6, самая длинная работа — 4. Но ровно 6 часов из таких блюд не сложить. Блюд три, а поваров двое, поэтому кому-то достанутся хотя бы два блюда:</p>
 <div id="a4" data-art="4"><div class="frm st">4 + 4 = 8</div></div>
-<p class="st">Лучшее время — 8 часов. Когда оценка не достигается, нужен вот такой отдельный довод.</p>
+<p class="st">За 8 часов справятся — один приготовит два блюда, другой одно. Значит, лучшее время — 8 часов. Когда оценка не достигается, нужен вот такой отдельный довод.</p>
 <h3 class="st">Есть ли правило, которое не ошибается?</h3>
-<p class="st">Есть: перебрать все дележи. Повара одинаковые, поэтому самое первое блюдо отдадим первому. Для каждого следующего есть два выбора. Посчитаем, сколько получится дележей:</p>
+<p class="st">Есть — перебрать все дележи. Пронумеруем блюда, даже если некоторые из них готовятся одинаково долго. Повара одинаково быстрые, и мы всегда можем назвать первым того, кому досталось блюдо № 1. Поэтому у первого блюда хозяин уже есть. Для каждого следующего остаётся два выбора.</p>
+<p class="st">С двумя блюдами дележей два. Можно отдать оба первому повару, можно дать каждому по одному. В каждом случае для третьего блюда есть ещё два выбора. Получилось <code>2 · 2 = 4</code> дележа. Сюда входит и вариант, когда один повар делает всё, а другой только даёт советы.</p>
 <div class="st"><div class="tw"><table>
 <tr><th>блюд</th><th>2</th><th>3</th><th>4</th><th>5</th><th>11</th><th>21</th><th>31</th></tr>
 <tr><td>дележей</td><td>2</td><td>4</td><td>8</td><td>16</td><td>1024</td><td>больше миллиона</td><td>больше миллиарда</td></tr>
 </table></div></div>
 <p class="st">Каждое новое блюдо <b>удваивает</b> число дележей. Для 5 блюд их <code>2⁴ = 16</code>, для 31 блюда — <code>2³⁰</code>. Для 61 блюда дележей больше миллиарда миллиардов, и компьютеру, который проверяет миллиард дележей в секунду, понадобится больше 36 лет.</p>
-<p class="st">Если длительности — небольшие целые числа, у программистов есть быстрый обходной путь. Но представь сотню работ, длительности которых записаны стозначными числами. Способа, который быстро даёт точный ответ для <b>любых</b> чисел, пока никто не знает. И никто не доказал, что его нет. «Быстро» значит без взрыва: чтобы каждая новая работа не увеличивала время счёта снова и снова в одно и то же число раз.</p>
-<p class="st">Это одна из версий знаменитого открытого вопроса математики. Пусть кто-то показал делёж и обещает, что повара уложатся в 40 часов. Проверить это легко: сложи часы каждого повара. А найти такой делёж самому бывает трудно. Вопрос называется «равны ли P и NP»: если готовый ответ можно быстро проверить, всегда ли его можно и быстро найти?</p>
-<p class="st">В прошлых главах для нашей цели хватало одного короткого правила. Здесь условие ничуть не сложнее, а такого правила не нашли.</p>
+<p class="st">Но обязательно ли перебирать все дележи? Когда числа небольшие и целые, есть хитрость. Чтобы проверить, успеют ли повара к обеду, достаточно знать, какие суммы часов можно набрать одному повару. Ведь всё остальное достанется второму.</p>
+<p class="st"><b>★</b> Вспомни три блюда по 4 часа. Сколько разных сумм часов может достаться одному повару, если разрешить ему и бездельничать? Как узнавать такие суммы, добавляя по одному блюду?</p>
+<details class="card spoiler st"><summary>Ответ к ★</summary><p class="st">Сначала только 0. После первого блюда возможны 0 и 4. После второго получаем 0, 4 и 8. После третьего — 0, 4, 8 и 12. Каждый раз оставь старые суммы и добавь к списку каждую из них с прибавкой за новое блюдо. Повторы вычеркни. Мы учли оба варианта — отдать новое блюдо этому повару или его напарнику. Если знаем сумму первого, у второго она равна 12 минус эта сумма. Поэтому и видно, что по 6 часов не получится.</p></details>
+<p class="st"><b>Для любопытных.</b> Дальше — небольшое отступление о том, над чем до сих пор ломают голову математики. Можно сразу перейти к советам «Что делать тебе» чуть ниже.</p>
+<p class="st">Если блюд целая сотня и время каждого записано сотней цифр, список разных сумм тоже может оказаться огромным. Можно ли для <b>любых</b> целых длительностей быстро узнать, успеют ли два повара к заданному часу?</p>
+<p class="st">Допустим, на кухню прислали заказ на пять блюд. На них нужно 24, 21, 16, 11 и 8 часов. Заказ надо выполнить за 40 часов. Успеют? Попробуй найти подходящий делёж, пока не заглядывая в следующую строку.</p>
+<p class="st">А вот что предлагает шеф. Первому повару отдать блюда на 24 и 16 часов. Второму — на 21, 11 и 8 часов. <b>Проверить</b> легко. Все пять блюд на месте, у каждого повара работы ровно на 40 часов.</p>
+<div id="a5" data-art="5"><div class="frm st">24 + 16 = 40</div></div>
+<div id="a6" data-art="6"><div class="frm st">21 + 11 + 8 = 40</div></div>
+<p class="st">Даже если блюд сотня, готовый делёж проверить по-прежнему просто. Сверь блюда со списком и сложи часы каждого повара. Если у одного получилось больше 40, ты опроверг предложение шефа. Но этим ещё не доказал, что уложиться в 40 часов вообще невозможно! Чтобы ответить «да», достаточно <b>найти</b> хотя бы один подходящий делёж. А чтобы ответить «нет», придётся объяснить, почему не подходит ни один.</p>
+<p class="st">Задачи с ответом «да» или «нет», для которых есть быстрый способ узнать ответ, составляют класс <b>P</b>. А в класс <b>NP</b> входят задачи, в которых для каждого «да» можно предъявить короткое доказательство и быстро его проверить. Наш делёж на 40 часов — пример такого доказательства.</p>
+<p class="st">Так мы добрались до знаменитого вопроса «равны ли P и NP». Если можно быстро проверить такое доказательство, всегда ли можно быстро узнать сам ответ — «да» или «нет»?</p>
+<p class="st">Под словом «быстро» здесь понимают вполне точное требование. Пусть <code>n</code> — число знаков в условии задачи. Годится, например, способ, который всегда укладывается в <code>10 · n³</code> шагов. Вместо 10 и 3 разрешается взять другие числа, но одни и те же для всех задач этого вида. Такого способа для двух поваров пока никто не нашёл. Не доказал никто и того, что его нет.</p>
 <p class="st"><b>Что делать тебе.</b> Чисел в задачах мало, поэтому действуй так:</p>
-<ol class="st num"><li><span class="lin">1.</span> Посчитай оценку: половину суммы и самую длинную работу.</li><li><span class="lin">2.</span> Попробуй набрать одному повару ровно столько, сколько говорит оценка.</li><li><span class="lin">3.</span> Не набирается — объясни почему и проверь следующее целое число. И так, пока делёж не найдётся.</li></ol>
-<div id="a5" data-art="5"><div class="card wrong st"><span class="tag">Типичная ошибка №1</span><p>верить правилу «сначала крупные» без проверки. Для 3, 3, 2, 2, 2 оно даёт 7, а оценка 6 подсказывает: поищи ещё.</p></div></div>
-<div id="a6" data-art="6"><div class="card wrong st"><span class="tag">Типичная ошибка №2</span><p>назвать оценку ответом, не показав делёж. Для трёх блюд по 4 часа оценка 6, а на деле нужно 8.</p></div></div>
+<ol class="st num"><li><span class="lin">1.</span> Найди две оценки — половину суммы с округлением вверх и самую длинную работу. Начни с большей оценки.</li><li><span class="lin">2.</span> Набери одному повару столько часов работы, чтобы и он, и его напарник уложились в это время. Помни, что все оставшиеся блюда достанутся напарнику.</li><li><span class="lin">3.</span> Если не получается, докажи, что такого дележа нет. Проверь следующее целое число. И так до первого удачного дележа.</li></ol>
+<div id="a7" data-art="7"><div class="card wrong st"><span class="tag">Типичная ошибка №1</span><p>верить правилу «сначала крупные» без проверки. Для 3, 3, 2, 2, 2 оно даёт 7, а оценка 6 подсказывает: поищи ещё.</p></div></div>
+<div id="a8" data-art="8"><div class="card wrong st"><span class="tag">Типичная ошибка №2</span><p>назвать оценку ответом, не показав делёж. Для трёх блюд по 4 часа оценка 6, а на деле нужно 8.</p></div></div>
 <div class="pager"><a href="07-glava-5-snachala-stirka-potom-sushka.html">← Глава 5. Сначала стирка, потом сушка</a></div>
 </main>
 </div>

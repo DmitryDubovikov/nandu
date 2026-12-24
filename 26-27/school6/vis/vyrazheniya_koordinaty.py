@@ -211,7 +211,7 @@ def f13():
 
 
 def f14():
-    need('умножить множитель только на первое слагаемое', '`3(x + 4) = 3x + 4`')
+    need('умножить на `3` только первое слагаемое', '`3(x + 4) = 3x + 4`')
     w = 230
     ok = rect_x4(36, 46, GREEN, GREEN) + t(36 + (BX + 4 * U) / 2, 26, '3x + 12 ✓', GREEN, 17, weight=700)
     bad = rect_x4(36, 46, RED, RED, rows_filled=1) + t(36 + (BX + 4 * U) / 2, 26, '3x + 4 ✗', RED, 17, weight=700)
@@ -327,7 +327,7 @@ def f33():
 
 # ═══════════════════════ Часть B ═══════════════════════
 
-def pl(p, xs, ys, size=15, xname='x', yname='y', origin=True, neg_right=False, negx_above=False):
+def pl(p, xs, ys, size=15, xname='x', yname='y', origin=True, neg_right=False, negx_above=False, ygap=7, xgap=5):
     """Сетка и подписи плоскости этой пары: подписываются только xs, ys (деления, через которые идёт линия,
     выбрасываются), кегль size; neg_right — отрицательные ординаты справа от Oy, negx_above — отрицательные
     абсциссы над Ox (туда, где пустая четверть)."""
@@ -335,10 +335,10 @@ def pl(p, xs, ys, size=15, xname='x', yname='y', origin=True, neg_right=False, n
     out = p.grid(labels=False, xname='', yname='')
     for x in xs:
         up = negx_above and x < 0
-        out += t(round(p.X(x), 1), round(Y0 - 8 if up else Y0 + size + 5, 1), num(x), MUTED, size)
+        out += t(round(p.X(x), 1), round(Y0 - 8 if up else Y0 + size + xgap, 1), num(x), MUTED, size)
     for y in ys:
         r = neg_right and y < 0
-        out += t(round(X0 + 7 if r else X0 - 7, 1), round(p.Y(y) + size * 0.35, 1), num(y), MUTED, size,
+        out += t(round(X0 + ygap if r else X0 - ygap, 1), round(p.Y(y) + size * 0.35, 1), num(y), MUTED, size,
                  anchor='start' if r else 'end')
     if origin:
         out += t(round(X0 - 7, 1), round(Y0 + size + 5, 1), 0, MUTED, size, anchor='end')
@@ -369,7 +369,7 @@ def fB1():
     ap = ascii_points(0)
     assert {k: v[0] for k, v in ap.items()} == pts, (ap, pts)
     p = Plane(-6, 6, -5, 6, cell=30)
-    b = [pl(p, rng(-6, 6), rng(-5, 6), 16), O_label(p, 16)]
+    b = [pl(p, rng(-6, 6), rng(-5, 6), 16, negx_above=True, neg_right=True), O_label(p, 16)]
     for k, xy in sorted(pts.items()):
         b.append(gpt(p, xy, GOLD, 5.5) + ptlabel(p, xy, k, GOLD, 8, -8, size=17))
     s = p.svg(''.join(b))
@@ -408,15 +408,15 @@ def fB3():
         rows_[q] = (sx, sy, (x, y))
     need('`(0; 4)` стоит на оси `Oy`', '`(−6; 0)` — на оси `Ox`')
     p = Plane(-6, 6, -6, 6, cell=28)
-    b = [arrow_defs_p('v7_B3a', [MUTED]), pl(p, rng(-6, 6), rng(-6, 6), 15), O_label(p, 15)]
+    b = [arrow_defs_p('v7_B3a', [MUTED]), pl(p, rng(-6, 6), rng(-6, 6), 15, neg_right=True), O_label(p, 15)]
     for q, (sx, sy, xy) in rows_.items():
         cx, cy = (4.5 if sx == '+' else -4.5), (2.3 if sy == '+' else -2.3)
         X, Y = p.P(cx, cy)
         b.append(t(X, Y, q, INK, 22, weight=700))
         b.append(t(X, Y + 20, f'({sx}; {sy})', MUTED, 15))
-        b.append(gpt(p, xy, GOLD, 5) + ptlabel(p, xy, pt(*xy), GOLD, 0, -10 if xy[1] > 0 else 22, 'middle', 13))
+        b.append(gpt(p, xy, GOLD, 5) + ptlabel(p, xy, pt(*xy), GOLD, 0, -10 if xy[1] > 0 else 22, 'middle', 14))
     # нумерация против часовой: дуга от I до IV вокруг O
-    r = 3.5 * p.c          # между подписями 3 и 4 — дуга не идёт по числам осей
+    r = 3.55 * p.c          # между подписями 3 и 4 — дуга не идёт по числам осей
     ox, oy = p.P(0, 0)
     a0, a1 = math.radians(40), math.radians(320)
     sx_, sy_ = ox + r * math.cos(a0), oy - r * math.sin(a0)
@@ -425,8 +425,8 @@ def fB3():
              f"stroke='{MUTED}' stroke-width='1.6' stroke-dasharray='5 4'{AR('v7_B3a0')}/>")
     for xy in ((0, 4), (-6, 0)):
         b.append(circle(*p.P(*xy), 5, GREY, 2, DARK))
-    b.append(ptlabel(p, (0, 4), '(0; 4)', MUTED, 8, -6, size=13))
-    b.append(ptlabel(p, (-6, 0), '(−6; 0)', MUTED, 0, -10, 'start', 13))
+    b.append(ptlabel(p, (0, 4), '(0; 4)', MUTED, 8, -6, size=14))
+    b.append(ptlabel(p, (-6, 0), '(−6; 0)', MUTED, 0, -10, 'start', 14))
     return fig(p.svg(''.join(b)),
                'Четверти нумеруют против часовой стрелки. Точки на осях — на границе, ни в одной четверти.')
 
@@ -478,7 +478,7 @@ def f43():
     imgs = [((P0[0], -P0[1]), 'Ox'), ((-P0[0], P0[1]), 'Oy')]
     p = Plane(-4, 4, -6, 6, cell=28)
     s0 = p.P(*P0)
-    b = [pl(p, rng(-4, 4, P0[0]), rng(-6, 6, P0[1]), 15), O_label(p, 15)]
+    b = [pl(p, rng(-4, 4, P0[0]), rng(-6, 6, P0[1]), 15, negx_above=True, neg_right=True), O_label(p, 15)]
     for k, ((x, y), ax) in enumerate(imgs):
         e = p.P(x, y)
         foot = p.P(P0[0], 0) if ax == 'Ox' else p.P(0, P0[1])
@@ -500,7 +500,7 @@ def f44():
     L = B[0] - A[0]
     M = ((A[0] + B[0]) / 2, 2)
     assert L == 8 and M[0] == -1
-    p = Plane(-6, 4, -1, 4, cell=38)
+    p = Plane(-6, 4, -1, 4, cell=38, pad=30)
     a, bb, m, o2 = p.P(*A), p.P(*B), p.P(*M), p.P(0, 2)
     b = [pl(p, rng(-6, 4), [-1, 1, 3, 4], 17), O_label(p, 17)]
     b.append(line(*a, *bb, GOLD, 3.5))
@@ -546,8 +546,8 @@ def f51():
     b.append(fi(2.0, ptlabel(p, oo, pt(*oo), GREEN, -8, -10, 'end', 16)))
     b.append(dot(*s0, 6.5, GOLD) + ptlabel(p, P5, pt(*P5), GOLD, 0, 26, 'middle', 16))
     return fig(p.svg(''.join(b)),
-               'Пол-оборота вокруг O приводят в конец отрезка, у которого O — середина: '
-               'поворот на 180° и симметрия относительно O дают одну точку.', fx=True)
+               'Радиус повернулся на пол-оборота. Точка O оказалась серединой отрезка между точкой и её образом. '
+               'Поворот на 180° и симметрия относительно O дают одну точку.', fx=True)
 
 
 def f52():
@@ -557,7 +557,7 @@ def f52():
     assert T1 == (7, 3) and T2 == (-1, -4)
     p = Plane(-2, 8, -5, 4, cell=34)
     s0 = p.P(*P5)
-    b = [arrow_defs_p('v7_52a', [BLUE, VIOLET]), pl(p, rng(-2, 8, T1[0]), rng(-5, 4, y), 16), O_label(p, 16)]
+    b = [arrow_defs_p('v7_52a', [BLUE, VIOLET]), pl(p, rng(-2, 8, T1[0]), rng(-5, 4, y, -5), 16), O_label(p, 16)]
     for (tx, ty), col, i in ((T1, BLUE, 0), (T2, VIOLET, 1)):
         c = p.P(tx, y)
         e = p.P(tx, ty)
@@ -578,10 +578,10 @@ def f53():
     M, N, sh = (-2, 1), (3, 1), (5, -2)
     M1, N1 = (M[0] + sh[0], M[1] + sh[1]), (N[0] + sh[0], N[1] + sh[1])
     assert M1 == (3, -1) and N1 == (8, -1) and N[0] - M[0] == N1[0] - M1[0] == 5
-    p = Plane(-3, 8, -2, 2, cell=32, pad=30)
+    p = Plane(-3, 8, -2, 2, cell=32, pad=42)
     m, n, m1, n1 = (p.P(*q) for q in (M, N, M1, N1))
     dx, dy = m1[0] - m[0], m1[1] - m[1]
-    b = [arrow_defs_p('v7_53a', [BLUE]), pl(p, rng(-3, 8), [-2, 2], 17, origin=False), O_label(p, 17, where='lr')]
+    b = [arrow_defs_p('v7_53a', [BLUE]), pl(p, rng(-3, 8, 2, 7), [-2, 2], 17, origin=False), O_label(p, 17, where='lr')]
     b.append(dim(m, n, '', 16, MUTED, GOLD, 17) + t(p.X(1.5), m[1] - 24, N[0] - M[0], GOLD, 17, weight=700))
     # линии стрелок прорисовываются, наконечники появляются, когда линия дошла
     for a_, z_ in ((m, m1), (n, n1)):
@@ -609,8 +609,8 @@ CANDLE_H = table_row('Высота `h`')
 
 def candle_plane():
     assert CANDLE_T == [0, 2, 4, 6, 8, 10] and all(h == 20 - 2 * tt for tt, h in zip(CANDLE_T, CANDLE_H))
-    p = Plane(0, 11, 0, 22, cell=32, xu=1, yu=2)
-    b = [pl(p, range(1, 11), range(4, 21, 4), 16, 't, ч', 'h, см'), O_label(p, 16, where='ul')]
+    p = Plane(0, 11, 0, 22, cell=32, pad=39, xu=1, yu=2)
+    b = [pl(p, range(1, 11), range(4, 21, 4), 16, 't, ч', 'h, см', ygap=14, xgap=10), O_label(p, 16, where='ul')]
     first, last = p.P(CANDLE_T[0], CANDLE_H[0]), p.P(CANDLE_T[-1], CANDLE_H[-1])
     b.append(line(*first, *last, GOLD, 2.6, " stroke-dasharray='0.1 7' stroke-linecap='round'"))
     for tt, h in zip(CANDLE_T, CANDLE_H):
@@ -625,7 +625,7 @@ def f61():
     s = p.svg(''.join(b))
     ascii_ok(1, s)
     stars = sorted(ascii_points(1)['*'])
-    assert stars == [(x, y // 2 * 2) for x, y in stars]
+    assert stars == list(zip(CANDLE_T, CANDLE_H))
     return fig(s, zamena=True)
 
 
@@ -637,9 +637,9 @@ def f62():
     p, b = candle_plane()
     o1, g1, a1 = p.P(q1[0], 0), p.P(*q1), p.P(0, q1[1])
     b.append(dr([o1, g1, a1], BLUE, 0.4, 1.8, 2.6))
-    b.append(fi(2.0, dot(*g1, 5.5, BLUE) + t(a1[0] - 7, a1[1] + 6, q1[1], BLUE, 16, anchor='end', weight=700)))
+    b.append(fi(2.0, dot(*g1, 5.5, BLUE) + t(a1[0] - 14, a1[1] + 6, q1[1], BLUE, 16, anchor='end', weight=700)))
     o2, g2, a2 = p.P(0, q2[1]), p.P(*q2), p.P(q2[0], 0)
-    b.append(fi(2.5, t(o2[0] - 7, o2[1] + 6, q2[1], VIOLET, 16, anchor='end', weight=700)))
+    b.append(fi(2.5, t(o2[0] - 14, o2[1] + 6, q2[1], VIOLET, 16, anchor='end', weight=700)))
     b.append(dr([o2, g2, a2], VIOLET, 2.6, 1.8, 2.6))
     b.append(fi(4.2, dot(*g2, 5.5, VIOLET)))
     e = p.P(*q3)
@@ -667,7 +667,7 @@ assert all(x * y == 6 for x, y in HYP) and len(HYP) == 8
 
 
 def lin_plane(xs=None, ys=None, origin=True, O='lr'):
-    p = Plane(-4, 4, -6, 6, cell=32)
+    p = Plane(-4, 4, -6, 6, cell=34, pad=30)
     b = [pl(p, rng(-4, 4) if xs is None else xs, rng(-6, 6) if ys is None else ys, 15, origin=origin),
          O_label(p, 15, where=O)]
     return p, b
@@ -684,7 +684,7 @@ def f71():
 
 
 def f72():
-    need('у `y = −2x` при `x = 1`, `2`, `3` получается `y = −2`, `−4`, `−6`')
+    need('У `y = −2x` при `x = 1`, `2`, `3` получается `y = −2`, `−4`, `−6`')
     neg = [(x, -2 * x) for x in (0, 1, 2, 3)]
     assert neg[1:] == [(1, -2), (2, -4), (3, -6)]
     p, b = lin_plane(rng(-4, 4, -1, 1), rng(-6, 6, -1), origin=False, O='ul')
@@ -703,18 +703,19 @@ def f72():
         b.append(fi(d, st + dot(*p.P(xb, yb), 5, VIOLET)))
         d += 0.35
     b.append(dr([p.P(*LIN[0]), p.P(*LIN[-1])], GOLD, d + 0.2, 1.4, 2.4))
+    b.append(dr([p.P(*neg[0]), p.P(*neg[-1])], VIOLET, d + 0.2, 1.4, 2.4))
     for xy in LIN:
         b.append(gpt(p, xy, GOLD, 5.5))
     b.append(fi(d + 1.4, circle(*p.P(0, 0), 9, GREEN, 2.4)))
     assert d + 1.6 <= 6
     return fig(p.svg(''.join(b)),
-               'Ступени одинаковые — поэтому точки ложатся на одну прямую; при k = −2 лесенка спускается.', fx=True)
+               'При k = 2 каждый шаг вправо даёт подъём на 2. При k = −2 такой же шаг ведёт на 2 вниз. Фиолетовым показана правая часть второй прямой.', fx=True)
 
 
 def hyp_plane():
     """Пустые четверти II и IV: туда уходят подписи — отрицательные абсциссы над Ox, отрицательные ординаты справа."""
-    p = Plane(-6, 6, -6, 6, cell=27)
-    return p, [pl(p, rng(-6, 6), rng(-6, 6), 16, neg_right=True, negx_above=True), O_label(p, 16, where='ur')]
+    p = Plane(-6, 6, -6, 6, cell=32, pad=30)
+    return p, [pl(p, rng(-6, 6), rng(-6, 6), 16, neg_right=True, negx_above=True, ygap=6, xgap=3), O_label(p, 16, where='ur')]
 
 
 def f73():
@@ -731,35 +732,46 @@ def f74():
     need('при `x = 0,5` получается `y = 12`', 'одна ветвь целиком в I четверти, другая — в III')
     assert 6 / 0.5 == 12
     p, b = hyp_plane()
-    n = 60
+    n = 120
     right = [p.P(1 + 5 * i / n, 6 / (1 + 5 * i / n)) for i in range(n + 1)]
     left = [p.P(-6 + 5 * i / n, 6 / (-6 + 5 * i / n)) for i in range(n + 1)]
     b.append(arrow_defs_p('v7_74a', [GREY]))
     b.append(dr(right, GOLD, 0.3, 1.8, 2.6))
     b.append(dr(left, GOLD, 2.4, 1.8, 2.6))
+    mid = (1.5, 4.5)
+    actual = (mid[0], 6 / mid[0])
+    assert mid == ((1 + 2) / 2, (6 + 3) / 2) and actual == (1.5, 4)
+    need('`(1,5; 4,5)`', '`(1,5; 4)`')
+    b.append(fi(2.0, path([p.P(1, 6), p.P(2, 3)], RED, 1.6, closed=False, dash='4 4')
+                + circle(*p.P(*mid), 4, RED, 2, DARK)
+                + gpt(p, actual, GREEN, 5)
+                + ptlabel(p, mid, pt(*mid), RED, 29, 4, 'start', 14)
+                + ptlabel(p, actual, pt(*actual), GREEN, 29, 9, 'start', 14)))
     top = p.P(1, 6)
     b.append(fi(4.4, line(top[0] + 2, top[1] - 2, top[0] + 4, top[1] - 14, GREY, 1.6, AR('v7_74a0'))
                 + t(top[0] + 14, top[1] + 16, 'x = 0,5: y = 12', MUTED, 16, anchor='start')))
     for xy in HYP:
         b.append(gpt(p, xy, GOLD, 5.5))
-    b.append(t(p.X(4.5), p.Y(4.2), 'I', INK, 22, weight=700))
+    b.append(t(p.X(4.5), p.Y(2.5), 'I', INK, 22, weight=700))
     b.append(t(p.X(-4.5), p.Y(-4.4), 'III', INK, 22, weight=700))
     return fig(p.svg(''.join(b)),
-               'Две отдельные линии: перо отрывается у оси Oy. Правая ветвь уходит вверх за рамку.', fx=True)
+               'Ветви рисуем по отдельности. Красный кружок отмечает середину отрезка. Зелёная точка на графике лежит на полклетки ниже.', fx=True)
 
 
 def f75():
     xs, ys = table_row('Блокнотов'), table_row('Стоимость')
     assert all(y == 45 * x for x, y in zip(xs, ys)) and xs == [1, 2, 4, 8]
-    need('**`y = 45x`**', 'в самой задаче график состоит из отдельных точек этой прямой')
-    p = Plane(0, 8, 0, 360, cell=40, xu=1, yu=45)
+    need('**`y = 45x`**', 'В самой задаче график состоит из отдельных точек этой прямой')
+    p = Plane(0, 8, 0, 360, cell=40, pad=48, xu=1, yu=45)
     need('| Блокнотов `x` |', '| Стоимость `y`, руб. |')
     b = [pl(p, xs, ys, 16, 'x, блокнотов', 'y, руб.'), O_label(p, 16, where='ul')]
     b.append(line(*p.P(0, 0), *p.P(8, 360), GREY, 1.8, " stroke-dasharray='6 5'"))
-    for xy in zip(xs, ys):
-        b.append(gpt(p, xy, GREEN, 6.5))
+    need('А вот `(3; 135)` подходит', '`(0; 0)` подходит')
+    for count in range(9):
+        price = 45 * count
+        b.append(gpt(p, (count, price), GREEN if count in xs else GOLD, 6.5 if count in xs else 5))
     return fig(p.svg(''.join(b)),
-               'Точки стоят на прямой через начало координат, но между ними пусто: полутора блокнотов не бывает.')
+               'Зелёные точки взяты из таблицы. Золотые добавили по формуле для остальных целых количеств от 0 до 8. Серый пунктир помогает увидеть прямую.')
 
 
 def f76():
@@ -783,8 +795,8 @@ FIGS = {
     'a + (b − c) = a + b − c': (f11, 'a + (b − c) = a + b − c'),
     'значит эти 20 остались у тебя': (f12, 'Сошлось. 50 в скобке'),
     '3(x + 4) = 3x + 12': (f13, '3(x + 4) = 3x + 12'),
-    'умножить множитель только на первое слагаемое': (f14, 'Типичная ошибка №2: умножить'),
-    'Подставлять вместо буквы числа для этого не нужно': (f21, 'Правило: если два'),
+    'умножить на 3 только первое слагаемое': (f14, 'Типичная ошибка №2: умножить'),
+    'Подставлять вместо буквы числа для этого не нужно': (f21, 'Правило. Если одну'),
     'Числа без букв подобны друг другу': (f31, '- 7x и −2x подобны'),
     'вместе двенадцать иксов': (f32, 'Почему это верно'),
     'Ответ = (кучка с a) + (кучка с b) + (кучка чисел)': (f33, '✅ План готов: Ответ = (кучка'),
@@ -793,7 +805,7 @@ FIGS = {
     'отражаем относительно оси Oy': (f43, 'Что делаем с точкой'),
     'тоже четыре. Посередине': (f44, 'Проверка: от −1'),
     'Поворот вокруг начала координат на 180°.': (f51, '- Отражение в оси Ox'),
-    'Перенос на 4 влево и 2 вниз': (f52, '- Отражение в оси Ox'),
+    'Перенос на 4 влево и 2 вниз': (f52, '- Перенос на 4 вправо'),
     'как и должно быть у переноса': (f53, 'Ответ на задачу: M₁'),
     'O 1 2 3 4 5 6 7 8 9 10': (f61, 'h, см ^ 20'),
     'вдвое короче свеча станет через 5 часов': (f62, 'Ответ на задачу: через 3'),
@@ -801,7 +813,7 @@ FIGS = {
     'каждый шаг — на 2 вниз': (f72, 'Почему прямая'),
     '5 6 -1 -2 -3 -4 -5 -6': (f73, 'y ^ 6 5 4 3 2 1 0---'),
     'Поэтому и говорят, что у графика две ветви': (f74, 'Соедини плавной'),
-    'в самой задаче график состоит из отдельных точек этой прямой': (f75, 'Уточнение про эту задачу: полутора'),
+    'В самой задаче график состоит из отдельных точек этой прямой': (f75, 'В самой задаче график'),
     'Прямая y = 2x + 3 через начало координат не проходит': (f76, 'Типичная ошибка №1: считать'),
 }
 
@@ -812,5 +824,7 @@ if __name__ == '__main__':
         assert hits, f'якорь «{anchor}» не найден'
         assert hits[0].startswith(head), f'якорь «{anchor}» встанет не туда: {hits[0][:60]!r}'
         out[anchor] = f()
+    from opyty import dobavit
+    dobavit(out, MD, 'vyrazheniya_koordinaty')
     json.dump(out, open(VIS, 'w'), ensure_ascii=False, indent=2)
-    print(len(out), 'рисунков,', sum('class="fx' in v for v in out.values()), 'анимаций →', os.path.relpath(VIS, ROOT))
+    print(len(FIGS), 'рисунков,', len(out) - len(FIGS), 'опытов,', sum('class="fx' in v for v in out.values()), 'анимаций →', os.path.relpath(VIS, ROOT))

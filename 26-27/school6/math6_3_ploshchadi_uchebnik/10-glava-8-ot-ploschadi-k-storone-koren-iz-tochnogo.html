@@ -180,6 +180,10 @@
   .cols2>.col>:first-child{margin-top:0}
   details.spoiler{background:var(--bg2);border-left:3px solid var(--muted);padding:12px 18px 14px} details.spoiler summary{cursor:pointer;color:var(--muted);font-weight:600} details.spoiler[open] summary{margin-bottom:8px}
   .card.box{background:var(--bg2);border-left:3px solid var(--muted);padding:14px 18px 16px} .card.box p,.card.box .frm{margin-top:10px} .card.box figure{background:transparent;padding:8px 0 0}
+  .card.priem{background:#10201a;border:1px solid #2f6b4a;border-left:4px solid var(--green);border-radius:12px;padding:14px 20px 18px}
+  .card.priem .tag{color:var(--green)} .card.priem .hook{font-size:clamp(20px,2.1vw,25px);line-height:1.3;font-weight:700;color:var(--green);margin-top:4px}
+  .card.priem p,.card.priem .frm{margin-top:10px} .card.priem .frm{border-left-color:var(--green)} .card.priem figure{background:transparent;padding:8px 0 0}
+  .card.priem.split~p.sec,.card.priem.split~p.sec b{color:var(--green)}
   @media (max-width:700px){.cols2{grid-template-columns:1fr}}
   .num{display:inline-flex;vertical-align:middle}
   ol.num{display:block}
@@ -324,22 +328,165 @@
   <p class="chapnav"><a href="index.html">все главы</a> · 10 из 10</p>
   <h1>Глава 8. От площади к стороне: корень из точного квадрата</h1>
   <p class="sub">Площади — Учебник</p>
-<p class="st">Число <code>x²</code> называют <b>квадратом</b> числа <code>x</code>: <code>7² = 49</code>. Обратное действие — по квадрату найти само число — называется <b>извлечением квадратного корня</b>: <code>√49 = 7</code>, потому что <code>7² = 49</code>.</p>
+<p class="st">Квадрат занимает <code>49</code> см². Сколько сантиметров в его стороне? Нужно найти число, которое при умножении на себя даёт <code>49</code>. Подходит <code>7</code>, ведь <code>7 · 7 = 49</code>.</p>
+<p class="st">Число <code>x²</code> называют <b>квадратом</b> числа <code>x</code>. Найти по площади квадрата длину его стороны — значит <b>извлечь квадратный корень</b>. Пишут <code>√49 = 7</code>, читают «квадратный корень из сорока девяти равен семи». Для длины нам нужно положительное число.</p>
+<p class="st">Квадрат целого числа называют <b>точным квадратом</b>. Например, <code>49</code> — точный квадрат, а <code>50</code> уже нет. Действительно, <code>7² = 49</code>, <code>8² = 64</code>, а между <code>7</code> и <code>8</code> нет целого числа. Квадрат площадью <code>50</code> см², конечно, существует. Просто его сторона не выражается целым числом сантиметров.</p>
+<p class="st">Чем длиннее сторона квадрата, тем больше площадь. Совмести у двух квадратов по углу и направь стороны одинаково. Меньший целиком поместится в большем и ещё останется место. Этим и воспользуемся при поиске корня.</p>
 <p class="st">Квадраты, которые полезно помнить:</p>
 <div class="st"><div class="tw"><table>
 <tr><th><code>x</code></th><th><code>11</code></th><th><code>12</code></th><th><code>13</code></th><th><code>14</code></th><th><code>15</code></th><th><code>16</code></th><th><code>17</code></th><th><code>18</code></th><th><code>19</code></th><th><code>20</code></th><th><code>25</code></th></tr>
 <tr><td><code>x²</code></td><td><code>121</code></td><td><code>144</code></td><td><code>169</code></td><td><code>196</code></td><td><code>225</code></td><td><code>256</code></td><td><code>289</code></td><td><code>324</code></td><td><code>361</code></td><td><code>400</code></td><td><code>625</code></td></tr>
 </table></div></div>
-<p class="st"><b>Как найти корень из числа побольше</b>, например <code>√576</code>:</p>
+<p class="st"><b>Как найти корень из числа побольше?</b> Возьму <code>576</code>. Известно, что это точный квадрат. Попробуй найти <code>√576</code> без перебора всех чисел подряд.</p>
+<details class="card spoiler st"><summary>Подсказка</summary><p class="st">Между какими двумя круглыми десятками лежит ответ? Какие цифры дают на конце <code>6</code>, если каждую умножить саму на себя?</p></details>
+<p class="st">Вот как я рассуждаю.</p>
 <ol class="st num"><li><span class="lin">1.</span> Зажать между круглыми десятками: <code>20² = 400</code>, <code>30² = 900</code>, значит корень между <code>20</code> и <code>30</code>.</li><li><span class="lin">2.</span> Посмотреть на последнюю цифру. При умножении столбиком последняя цифра произведения получается из последних цифр множителей. <code>576</code> кончается на <code>6</code>, а в таблице умножения из квадратов на <code>6</code> кончаются только <code>4 · 4 = 16</code> и <code>6 · 6 = 36</code>. Значит, корень кончается на <code>4</code> или на <code>6</code>. Между <code>20</code> и <code>30</code> таких чисел два: <code>24</code> и <code>26</code>.</li><li><span class="lin">3.</span> Сравнить с серединой: <code>25² = 625 &gt; 576</code>, значит корень меньше <code>25</code> — это <code>24</code>. Проверка: <code>24 · 24 = 576</code> ✓.</li></ol>
-<figure><svg viewBox='0 0 380 196' width='380' height='196' font-family='inherit' font-size='15'><line x1='38' y1='60' x2='362' y2='60' stroke='var(--muted)' stroke-width='1.8'/><line x1='50.0' y1='54' x2='50.0' y2='66' stroke='var(--muted)' stroke-width='1.4'/><line x1='350.0' y1='54' x2='350.0' y2='66' stroke='var(--muted)' stroke-width='1.4'/><line x1='38' y1='150' x2='362' y2='150' stroke='var(--muted)' stroke-width='1.8'/><line x1='50.0' y1='144' x2='50.0' y2='156' stroke='var(--muted)' stroke-width='1.4'/><line x1='350.0' y1='144' x2='350.0' y2='156' stroke='var(--muted)' stroke-width='1.4'/><line x1='50.0' y1='144' x2='50.0' y2='66' stroke='var(--muted)' stroke-width='1.2' stroke-dasharray='3 4'/><line x1='200.0' y1='144' x2='185.0' y2='66' stroke='var(--muted)' stroke-width='1.2' stroke-dasharray='3 4'/><line x1='350.0' y1='144' x2='350.0' y2='66' stroke='var(--muted)' stroke-width='1.2' stroke-dasharray='3 4'/><line x1='170.0' y1='144' x2='155.6' y2='66' stroke='#5fd38d' stroke-width='2.2'/><circle cx='50.0' cy='60.0' r='4' fill='var(--muted)'/><text x='50.0' y='46' text-anchor='middle' fill='var(--muted)' font-size='17'>400</text><circle cx='185.0' cy='60.0' r='4' fill='var(--muted)'/><text x='185.0' y='46' text-anchor='middle' fill='var(--muted)' font-size='17'>625</text><circle cx='350.0' cy='60.0' r='4' fill='var(--muted)'/><text x='350.0' y='46' text-anchor='middle' fill='var(--muted)' font-size='17'>900</text><circle cx='155.6' cy='60.0' r='5.5' fill='#f0a83c'/><text x='147.6' y='46' text-anchor='end' fill='#f0a83c' font-size='18' font-weight='700'>576</text><text x='50.0' y='179' text-anchor='middle' fill='var(--muted)' font-size='17'>20</text><text x='200.0' y='179' text-anchor='middle' fill='var(--muted)' font-size='17'>25</text><text x='350.0' y='179' text-anchor='middle' fill='var(--muted)' font-size='17'>30</text><line x1='50.0' y1='150' x2='200.0' y2='150' stroke='#f0a83c' stroke-width='4' stroke-linecap='round'/><circle cx='230.0' cy='150.0' r='5' fill='#5d6b7c'/><text x='236.0' y='179' text-anchor='start' fill='var(--muted)' font-size='18'>26</text><line x1='234.0' y1='173' x2='260.0' y2='173' stroke='#f2686c' stroke-width='2.2'/><circle cx='170.0' cy='150.0' r='6' fill='#5fd38d'/><text x='164.0' y='179' text-anchor='end' fill='#5fd38d' font-size='18' font-weight='700'>24</text><text x='20' y='65' text-anchor='middle' fill='var(--ink)' font-size='16'>x²</text><text x='20' y='155' text-anchor='middle' fill='var(--ink)' font-size='16'>x</text></svg><figcaption>576 меньше 625 — значит, корень левее 25; из 24 и 26 остаётся 24.</figcaption></figure>
+<figure><svg viewBox='0 0 380 196' width='380' height='196' font-family='inherit' font-size='15'><line x1='38' y1='60' x2='362' y2='60' stroke='var(--muted)' stroke-width='1.8'/><line x1='50.0' y1='54' x2='50.0' y2='66' stroke='var(--muted)' stroke-width='1.4'/><line x1='350.0' y1='54' x2='350.0' y2='66' stroke='var(--muted)' stroke-width='1.4'/><line x1='38' y1='150' x2='362' y2='150' stroke='var(--muted)' stroke-width='1.8'/><line x1='50.0' y1='144' x2='50.0' y2='156' stroke='var(--muted)' stroke-width='1.4'/><line x1='350.0' y1='144' x2='350.0' y2='156' stroke='var(--muted)' stroke-width='1.4'/><line x1='50.0' y1='144' x2='50.0' y2='66' stroke='var(--muted)' stroke-width='1.2' stroke-dasharray='3 4'/><line x1='200.0' y1='144' x2='185.0' y2='66' stroke='var(--muted)' stroke-width='1.2' stroke-dasharray='3 4'/><line x1='350.0' y1='144' x2='350.0' y2='66' stroke='var(--muted)' stroke-width='1.2' stroke-dasharray='3 4'/><line x1='170.0' y1='144' x2='155.6' y2='66' stroke='#5fd38d' stroke-width='2.2'/><circle cx='50.0' cy='60.0' r='4' fill='var(--muted)'/><text x='50.0' y='46' text-anchor='middle' fill='var(--muted)' font-size='17'>400</text><circle cx='185.0' cy='60.0' r='4' fill='var(--muted)'/><text x='185.0' y='46' text-anchor='middle' fill='var(--muted)' font-size='17'>625</text><circle cx='350.0' cy='60.0' r='4' fill='var(--muted)'/><text x='350.0' y='46' text-anchor='middle' fill='var(--muted)' font-size='17'>900</text><circle cx='155.6' cy='60.0' r='5.5' fill='#f0a83c'/><text x='147.6' y='46' text-anchor='end' fill='#f0a83c' font-size='18' font-weight='700'>576</text><text x='50.0' y='179' text-anchor='middle' fill='var(--muted)' font-size='17'>20</text><text x='200.0' y='179' text-anchor='middle' fill='var(--muted)' font-size='17'>25</text><text x='350.0' y='179' text-anchor='middle' fill='var(--muted)' font-size='17'>30</text><line x1='50.0' y1='150' x2='200.0' y2='150' stroke='#f0a83c' stroke-width='4' stroke-linecap='round'/><circle cx='230.0' cy='150.0' r='5' fill='#5d6b7c'/><text x='236.0' y='179' text-anchor='start' fill='var(--muted)' font-size='18'>26</text><line x1='234.0' y1='173' x2='260.0' y2='173' stroke='#f2686c' stroke-width='2.2'/><circle cx='170.0' cy='150.0' r='6' fill='#5fd38d'/><text x='164.0' y='179' text-anchor='end' fill='#5fd38d' font-size='18' font-weight='700'>24</text><text x='20' y='65' text-anchor='middle' fill='var(--ink)' font-size='16'>x²</text><text x='20' y='155' text-anchor='middle' fill='var(--ink)' font-size='16'>x</text></svg><figcaption>576 меньше 625, поэтому корень левее 25. Из двух кандидатов остаётся 24.</figcaption></figure>
 <p class="st">Для шага 2 — последняя цифра квадрата при каждой последней цифре числа (<code>0 · 0 = 0</code>, <code>1 · 1 = 1</code>, <code>2 · 2 = 4</code>, <code>3 · 3 = 9</code>, <code>4 · 4 = 16</code> и так далее):</p>
 <div class="st"><div class="tw"><table>
 <tr><th>число кончается на</th><th><code>0</code></th><th><code>1</code></th><th><code>2</code></th><th><code>3</code></th><th><code>4</code></th><th><code>5</code></th><th><code>6</code></th><th><code>7</code></th><th><code>8</code></th><th><code>9</code></th></tr>
 <tr><td>его квадрат кончается на</td><td><code>0</code></td><td><code>1</code></td><td><code>4</code></td><td><code>9</code></td><td><code>6</code></td><td><code>5</code></td><td><code>6</code></td><td><code>9</code></td><td><code>4</code></td><td><code>1</code></td></tr>
 </table></div></div>
-<p class="st">Искать надо в нижней строке: последняя цифра <code>6</code> стоит там под <code>4</code> и под <code>6</code>.</p>
-<div id="a0" data-art="0"><div class="card key st"><span class="tag">Заметь главное</span><p>Когда все длины фигуры выражены через <code>x</code>, а площадь дана числом, ход всегда один: <b>площадь в квадратиках → <code>x²</code> → <code>x</code></b>.</p></div></div>
+<p class="st">Искать надо в нижней строке. Последняя цифра <code>6</code> стоит там под <code>4</code> и под <code>6</code>. Если заранее неизвестно, точный ли это квадрат, обязательно возведи кандидата в квадрат и сравни с исходным числом.</p>
+<p class="st"><b>★</b> В нижней строке таблицы есть цифра <code>6</code>. Значит ли это, что любое число с шестёркой на конце — точный квадрат? А может ли точный квадрат оканчиваться на семёрку?</p>
+<details class="card spoiler st"><summary>Ответ к ★</summary><p class="st">Шестёрка на конце ещё ничего не гарантирует. Например, <code>56</code> лежит между соседними квадратами <code>49</code> и <code>64</code>, так что это не точный квадрат. Семёрки же в нижней строке вообще нет. Значит, число с семёркой на конце точно не квадрат целого числа.</p></details>
+<details class="card spoiler st"><summary>Опыт · Квадрат или нет?</summary><p class="st">Выбери площадь. Попробуй подобрать целую длину стороны, двигая ползунок. Если точного совпадения нет, найди два соседних квадрата, между которыми застряло число.</p><figure class="experiment" data-lab="ploshchadi-05"><style>
+  /* Необязательный опыт */
+  details.spoiler.opyt{border-left-color:var(--blue)}
+  details.opyt>summary{color:#8fc5ff}
+  figure.experiment{margin:0;padding:0;background:transparent}
+  .lab{font:16px/1.5 var(--sans);color:var(--ink);margin:15px auto 0;max-width:830px}
+  .lab .row,.lab .foot{display:flex;align-items:center;justify-content:center;gap:9px;flex-wrap:wrap;margin-top:12px}
+  .lab button,.lab input{accent-color:var(--blue);font:inherit;cursor:pointer}
+  .lab button{border-radius:8px;background:#1a2738;color:var(--ink);border:1px solid #405672;min-width:42px;min-height:39px;padding:6px 12px}
+  .lab button:not(:disabled):hover{border-color:#9fcfff;background:#243a56}
+  .lab button[aria-pressed=true],.lab .blue{background:#183856;border-color:var(--blue);color:#a6d6ff}
+  .lab button:disabled{opacity:.5;cursor:default}
+  .lab :focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+  .lab .row>b{min-width:78px}
+  .lab input[type=range]{width:min(350px,50%)}
+  .lab .foot{border-top:1px solid #304053;padding-top:12px;margin-top:17px;justify-content:space-between}
+  .lab output{flex:1;color:#cddcec;font-size:16px}
+  .lab .ok,.lab .foot .ok{color:var(--green)}
+  .lab .gold,.lab button.gold[aria-pressed=true]{background:#372a15;border-color:var(--gold);color:#ffc367}
+  .lab .reset{color:#c0cfde;background:none;font-size:14px;min-height:34px}
+  .lab .notelet{font-size:14px;color:#b6c6d6;text-align:center;margin-top:8px}
+  .lab .math{text-align:center;margin-top:12px;font:19px/1.55 var(--mono);font-variant-numeric:tabular-nums}
+  .lab .tile{display:inline-grid;place-items:center;border:1px solid #59728a;border-radius:7px;min-width:46px;padding:7px 12px;font:20px var(--mono)}
+  .lab svg{display:block;margin:12px auto 0;width:100%;max-width:570px}
+  .lab svg text:not([fill]){fill:var(--ink)}
+  @media (prefers-reduced-motion:no-preference){
+    .lab button,.lab rect,.lab g{transition:background-color .16s,transform .32s,opacity .25s,height .32s,width .32s,y .32s,x .32s}
+  }
+
+</style><div class="lab"></div><script>
+(() => {
+'use strict';
+const figure = document.currentScript.closest('figure');
+const panel = figure.closest('details');
+panel.classList.add('opyt');
+const lab = figure.querySelector('.lab');
+
+function setup(markup, reset) {
+  lab.innerHTML = markup + '<div class="foot"><output aria-live="polite" aria-atomic="true"></output>' +
+    '<button type="button" class="reset">Сначала</button></div>';
+  lab.querySelector('.reset').onclick = reset;
+  reset();
+}
+const get = selector => lab.querySelector(selector);
+const all = selector => Array.from(lab.querySelectorAll(selector));
+function say(message, correct = false) {
+  const out = get('output');
+  out.textContent = message;
+  out.classList.toggle('ok', correct);
+}
+function buttons(values, label, click) {
+  const row = document.createElement('div');
+  row.className = 'row';
+  row.setAttribute('role', 'group');
+  row.setAttribute('aria-label', label);
+  values.forEach((value, i) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.textContent = value;
+    b.onclick = () => click(i, b);
+    row.append(b);
+  });
+  return row;
+}
+function slider(label, min, max, update) {
+  const wrap = document.createElement('div');
+  wrap.className = 'row';
+  wrap.innerHTML = '<b></b><button type="button" aria-label="Уменьшить">−</button>' +
+    '<input type="range"><button type="button" aria-label="Увеличить">+</button>';
+  const bar = wrap.querySelector('input');
+  bar.setAttribute('aria-label', label);
+  bar.min = min;
+  bar.max = max;
+  function set(n) {
+    bar.value = n;
+    const value = bar.valueAsNumber;
+    wrap.querySelector('b').textContent = label + ' = ' + value;
+    wrap.querySelector('button').disabled = value === min;
+    wrap.lastChild.disabled = value === max;
+    update(value);
+  }
+  bar.oninput = () => set(bar.value);
+  wrap.querySelector('button').onclick = () => set(bar.valueAsNumber - 1);
+  wrap.lastChild.onclick = () => set(bar.valueAsNumber + 1);
+  lab.prepend(wrap);
+  return set;
+}
+function mark(b, active) {
+  b.setAttribute('aria-pressed', String(active));
+}
+
+const areas = [100, 106, 64, 90];
+let goal, setSide;
+const options = buttons(areas.map(n => n+' см²'), 'Площадь квадрата', i => choose(i));
+function choose(i) {
+  goal = areas[i];
+  Array.from(options.children).forEach((b,k) => mark(b, k===i));
+  setSide(5);
+}
+function draw(n) {
+  const square = n*n, larger = (n+1)*(n+1);
+  const match = square===goal, between = square<goal && goal<larger;
+  // Раскладываем заданное число плиток рядами длиной n.
+  // Лишние плитки выносим вправо, пустые места оставляем в квадрате.
+  const x = 70, y = 26, cell = 18;
+  let tiles = '';
+  for(let k=0; k<Math.max(square,goal); k++) {
+    const extra = k>=square, empty = k>=goal;
+    const col = extra ? (k-square)%9 : k%n;
+    const row = extra ? Math.floor((k-square)/9) : Math.floor(k/n);
+    tiles += '<rect x="'+((extra ? 325 : x)+cell*col)+'" y="'+(y+cell*row)+'" width="17" height="17" fill="'+
+      (extra ? '#ffba54' : empty ? '#35455a' : match ? '#65ddb5' : '#62b2f9')+'"/>';
+  }
+  const edge = cell*n;
+  get('svg').innerHTML = tiles+'<path d="M'+(x-1)+' '+(y-1)+'h'+(edge+1)+'v'+(edge+1)+'h-'+(edge+1)+'Z" stroke="#e0ebfd" stroke-width="1.5" fill="none"/>' +
+    '<g font-size="16" text-anchor="middle"><text x="'+(x+edge/2)+'" y="17">'+n+' см</text>' +
+    '<text x="39" y="'+(y+edge/2+5)+'">'+n+' см</text><text x="406" y="17">'+
+    (square<goal ? 'Лишних клеток · '+(goal-square) : match ? 'Точно!' : 'Не хватает '+(square-goal))+'</text></g>';
+  get('.math').textContent = n+' · '+n+' = '+square+' см²';
+  say(match ? 'Все клетки уложены в квадрат. √'+goal+' = '+n+'.' :
+    between ? n+'² = '+square+' < '+goal+' < '+larger+' = '+(n+1)+'². Между '+n+' и '+(n+1)+' нет целого числа. Сторону нельзя выразить целым числом сантиметров.' :
+    square<goal ? 'Квадрат мал. Увеличь сторону на 1 см и попробуй снова.' :
+      'Есть пустые клетки. Уменьши сторону на 1 см.', match||between);
+}
+setup('<div class="choices"></div><svg viewBox="0 0 510 258" role="img" aria-label="Квадрат из сантиметровых клеток и остаток"></svg>'+
+  '<div class="math"></div>', () => {
+  if(!setSide) {
+    get('.choices').append(options);
+    setSide = slider('Сторона, см', 5, 12, draw);
+    lab.prepend(get('.choices'));
+  }
+  choose(0);
+});
+
+})();
+</script></figure></details>
+<div id="a0" data-art="0"><div class="card key st"><span class="tag">Заметь главное</span><p>Когда площадь фигуры можно сосчитать в одинаковых квадратиках <code>x × x</code> и она дана числом, удобен такой ход — <b>площадь в квадратиках → <code>x²</code> → <code>x</code></b>.</p></div></div>
 <p class="st"><b>Разбор.</b> Фигура — прямоугольник <code>4x × 3x</code>, от которого у правого нижнего угла отрезан прямоугольный треугольник: катет <code>2x</code> идёт по нижней стороне, катет <code>3x</code> — по всей правой стороне. Площадь фигуры <code>324</code> см². Найди <code>x</code> и стороны прямоугольника.</p>
 <figure class="zamena"><svg viewBox='0 0 300 240' width='300' height='240' font-family='inherit' font-size='15'><line x1='50' y1='40' x2='50' y2='172' stroke='#4a5a70' stroke-width='1'/><line x1='94' y1='40' x2='94' y2='172' stroke='#4a5a70' stroke-width='1'/><line x1='138' y1='40' x2='138' y2='172' stroke='#4a5a70' stroke-width='1'/><line x1='182' y1='40' x2='182' y2='172' stroke='#4a5a70' stroke-width='1'/><line x1='226' y1='40' x2='226' y2='172' stroke='#4a5a70' stroke-width='1'/><line x1='50' y1='40' x2='226' y2='40' stroke='#4a5a70' stroke-width='1'/><line x1='50' y1='84' x2='226' y2='84' stroke='#4a5a70' stroke-width='1'/><line x1='50' y1='128' x2='226' y2='128' stroke='#4a5a70' stroke-width='1'/><line x1='50' y1='172' x2='226' y2='172' stroke='#4a5a70' stroke-width='1'/><path d='M50.0,40.0 L226.0,40.0 L138.0,172.0 L50.0,172.0 Z' fill='#f0a83c' stroke='var(--ink)' stroke-width='2.4' stroke-linejoin='round' fill-opacity='0.3'/><path d='M226.0,40.0 L226.0,172.0 L138.0,172.0 Z' fill='#5d6b7c' stroke='#5d6b7c' stroke-width='1.8' stroke-linejoin='round' stroke-dasharray='5 4' fill-opacity='0.2'/><text x='38.8' y='37.2' text-anchor='middle' fill='var(--ink)' font-size='16' font-weight='600'>A</text><text x='237.2' y='37.2' text-anchor='middle' fill='var(--ink)' font-size='16' font-weight='600'>B</text><text x='237.2' y='186.0' text-anchor='middle' fill='var(--ink)' font-size='16' font-weight='600'>C</text><text x='38.8' y='186.0' text-anchor='middle' fill='var(--ink)' font-size='16' font-weight='600'>D</text><text x='138' y='195.6' text-anchor='middle' fill='var(--ink)' font-size='16' font-weight='600'>E</text><text x='138' y='15.2' text-anchor='middle' fill='var(--ink)' font-size='15' font-weight='600'>4x</text><text x='18' y='111.2' text-anchor='middle' fill='var(--ink)' font-size='15' font-weight='600'>3x</text><text x='182' y='197.2' text-anchor='middle' fill='#5d6b7c' font-size='15' font-weight='600'>2x</text><text x='254' y='111.2' text-anchor='middle' fill='#5d6b7c' font-size='15' font-weight='600'>3x</text></svg></figure>
 <pre class="ascii st zam" hidden> A  ·  ·  ·  B
@@ -347,6 +494,7 @@
  ·  ·  ·  ·  ·
  D  ·  E  ·  C</pre>
 <p class="st">На рисунке <code>x</code> — одна клетка, прямоугольник — <code>ABCD</code>. Отрезан треугольник <code>BCE</code> с катетами <code>EC = 2x</code> и <code>BC = 3x</code>, осталась фигура <code>ABED</code>.</p>
+<p class="st">Чему тут соответствует <code>324</code> см² — одному квадратику или всей оставшейся фигуре?</p>
 <p class="step st"><b>Шаг 1 — план.</b> Длины даны только в кусках <code>x</code>, а площадь — числом. Площадь фигуры считаю в квадратиках и приравниваю к <code>324</code>: из этого найдётся <code>x²</code>, потом <code>x</code>.</p>
 <div id="a1" data-art="1"><div class="plan st"><p class="st"><b>План готов:</b> <code>4x · 3x − 2x · 3x : 2 = 324</code> → <code>x²</code> → <code>x</code> → стороны <code>4x</code> и <code>3x</code>.</p></div></div>
 <p class="step st"><b>Шаг 2 — найдём площадь в квадратиках.</b> Прямоугольник — <code>4x · 3x = 12x²</code>. Отрезанный треугольник — <code>2x · 3x : 2 = 6x² : 2 = 3x²</code>.</p>
@@ -356,11 +504,11 @@
 <div class="frm st">9x² = 324</div>
 <div class="frm st">x² = 324 : 9 = 36</div>
 <p class="st">→ <b><code>x² = 36</code></b>, один квадратик — <code>36</code> см².</p>
-<p class="step st"><b>Шаг 4 — найдём <code>x</code>.</b> Сторона квадратика — число, квадрат которого равен <code>36</code>.</p>
+<p class="step st"><b>Шаг 4 — найдём <code>x</code>.</b> Сколько сантиметров в стороне одного квадратика? Ищу положительное число, квадрат которого равен <code>36</code>. Подходит <code>6</code>, потому что <code>6 · 6 = 36</code>.</p>
 <div class="frm st">x = √36 = 6</div>
 <p class="st">→ <b><code>x = 6</code> см</b></p>
 <p class="step st"><b>Шаг 5 — сборка.</b> Стороны <code>4 · 6 = 24</code> см и <code>3 · 6 = 18</code> см. Проверка: <code>24 · 18 − 12 · 18 : 2 = 432 − 108 = 324</code> ✓ ✅</p>
-<div id="a2" data-art="2"><div class="card wrong st"><span class="tag">Типичная ошибка №1</span><p>из <code>x² = 36</code> получить <code>x = 18</code>, разделив на <code>2</code>. Квадрат — это <code>x · x</code>, а не <code>2 · x</code>.</p></div></div>
+<div id="a2" data-art="2"><div class="card wrong st"><span class="tag">Типичная ошибка №1</span><p>из <code>x² = 36</code> получить <code>x = 18</code>, разделив на <code>2</code>. Проверь умножением. Получится <code>18 · 18 = 324</code> см² у одного квадратика, столько же, сколько у всей фигуры из девяти квадратиков!</p></div></div>
 <div id="a3" data-art="3"><div class="card wrong st"><span class="tag">Типичная ошибка №2</span><p>остановиться на <code>x² = 36</code> и ответить «<code>36</code>». Спросили длину — нужен <code>x</code>, а потом ещё и стороны.</p></div></div>
 <div class="pager"><a href="09-glava-7-ploschad-v-kvadratikah-i-masshtab.html">← Глава 7. Площадь в квадратиках и масштаб</a></div>
 </main>

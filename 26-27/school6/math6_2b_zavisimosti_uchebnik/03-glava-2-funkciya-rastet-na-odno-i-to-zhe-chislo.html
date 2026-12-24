@@ -328,36 +328,173 @@
   <p class="chapnav"><a href="index.html">все главы</a> · 3 из 7</p>
   <h1>Глава 2. Функция растёт на одно и то же число</h1>
   <p class="sub">Зависимости и функции — Учебник</p>
-<p class="st"><b>Идея главы.</b> Если каждый шаг добавляет одно и то же число, формула состоит из двух частей: роста и поправки. Поправка часто равна всего единице, и именно на ней ошибаются.</p>
+<p class="st"><b>Идея главы.</b> Сравним две задачи. В обеих каждый шаг прибавляет по 2. Почему же в одной формуле понадобится <code>+ 1</code>, а в другой <code>− 1</code>?</p>
 <h3 class="st">Разбор А. Верёвка, сложенная вдвое</h3>
-<div class="card task st"><span class="tag">Задача</span><p>Верёвку сложили вдвое и режут поперёк, не разворачивая. Каждый разрез проходит через оба слоя:</p><ul class="st"><li><code>f(x)</code> — сколько кусков получится после <code>x</code> разрезов.</li></ul><p>Вопросы:</p><ul class="st"><li>а) Какой формулой задаётся <code>f(x)</code>?</li><li>б) Получилось 37 кусков. Сколько было разрезов?</li></ul></div>
-<p class="st"><b>Выпишем по порядку.</b> Без разрезов верёвка — один кусок. После одного разреза отпадают два конца, а сгиб остаётся целым: 3 куска.</p>
+<div class="card task st"><span class="tag">Задача</span><p>Верёвку сложили вдвое. Режут поперёк обоих слоёв, каждый раз в новом месте между концами и сгибом. Куски не сдвигают. Пусть <code>f(x)</code> — число кусков после <code>x</code> разрезов. Ответь на два вопроса:</p><ul class="st"><li>а) Какой формулой задаётся <code>f(x)</code>?</li><li>б) Получилось 37 кусков. Сколько было разрезов?</li></ul></div>
+<p class="st"><b>а) Выпишем по порядку.</b> Без разрезов верёвка — один кусок. После одного разреза отпадают два конца, а сгиб остаётся целым. Итого 3 куска.</p>
 <div class="st"><div class="tw"><table>
 <tr><th>разрезов <code>x</code></th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th></tr>
 <tr><td>кусков <code>f(x)</code></td><td>1</td><td>3</td><td>5</td><td>7</td><td>9</td></tr>
 </table></div></div>
-<p class="st"><b>Как устроен список.</b> Каждый новый разрез добавляет 2 куска.</p>
-<p class="st"><b>Вопрос: какая простая формула тоже растёт на 2?</b> Это <code>2x</code>. Поставим её рядом:</p>
+<p class="st"><b>Как устроен список.</b> Каждый новый разрез добавляет 2 куска. Как записать это формулой?</p>
+<details class="card spoiler st"><summary>Подсказка</summary><p class="st">Что получается, если прибавить по 2 ровно <code>x</code> раз? К какому числу их прибавляли?</p></details>
+<p class="st"><b>Сравним с <code>2x</code>.</b> Это сколько кусков прибавилось.</p>
 <div class="st"><div class="tw"><table>
 <tr><th><code>x</code></th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th></tr>
 <tr><td><code>2x</code></td><td>0</td><td>2</td><td>4</td><td>6</td><td>8</td></tr>
 <tr><td><code>f(x)</code></td><td>1</td><td>3</td><td>5</td><td>7</td><td>9</td></tr>
 </table></div></div>
-<p class="st">Обе нижние строки растут на 2, поэтому разница между ними не меняется. В первом столбце она равна 1, значит, и во всех остальных тоже:</p>
-<div id="a0" data-art="0"><div class="frm st">f(x) = 2x + 1</div></div>
-<p class="st"><b>Что означают числа в формуле.</b> Двойка появилась потому, что каждый разрез проходит через два слоя и добавляет два куска. Единица — это кусок со сгибом: он остаётся одним, сколько бы раз верёвку ни разрезали.</p>
+<div id="a0" data-art="0"><div class="card key st"><span class="tag">Заметь главное</span><p>В первом столбце между <code>0</code> и <code>1</code> разница в единицу. Прибавим к обоим числам по 2 — получим <code>2</code> и <code>3</code>. Если к двум числам прибавлять поровну, разница сохранится на каждом шаге.</p></div></div>
+<div id="a1" data-art="1"><div class="frm st">f(x) = 2x + 1</div></div>
+<p class="st"><b>Что означают числа в формуле.</b> На развёрнутой верёвке увидим по два разреза от каждого взмаха ножниц. Каждый из них делит один кусок надвое, так что кусков становится на один больше. А единица — это та самая верёвка, с которой начали.</p>
 <figure><svg viewBox='0 0 456 266' width='456' height='266' font-family='inherit' font-size='15' style='max-width:456px'><path d='M400.0,21 L105,21 A13,13 0 0 0 105,47 L400.0,47' fill='none' stroke='#f0a83c' stroke-width='7' stroke-linecap='butt'/><text x='44' y='40' text-anchor='middle' fill='var(--muted)' font-size='17'>x = 0</text><text x='432' y='41' text-anchor='middle' fill='#5fd38d' font-size='22' font-weight='700'>1</text><path d='M241.0,87 L105,87 A13,13 0 0 0 105,113 L241.0,113' fill='none' stroke='#f0a83c' stroke-width='7' stroke-linecap='butt'/><line x1='251.0' y1='87' x2='400.0' y2='87' stroke='#5ba8f5' stroke-width='7'/><line x1='251.0' y1='113' x2='400.0' y2='113' stroke='#5ba8f5' stroke-width='7'/><line x1='246.0' y1='74' x2='246.0' y2='126' stroke='#f2686c' stroke-width='2' stroke-dasharray='5 4'/><text x='44' y='106' text-anchor='middle' fill='var(--muted)' font-size='17'>x = 1</text><text x='432' y='107' text-anchor='middle' fill='#5fd38d' font-size='22' font-weight='700'>3</text><path d='M189.7,153 L105,153 A13,13 0 0 0 105,179 L189.7,179' fill='none' stroke='#f0a83c' stroke-width='7' stroke-linecap='butt'/><line x1='199.7' y1='153' x2='292.3' y2='153' stroke='#5ba8f5' stroke-width='7'/><line x1='199.7' y1='179' x2='292.3' y2='179' stroke='#5ba8f5' stroke-width='7'/><line x1='194.7' y1='140' x2='194.7' y2='192' stroke='#f2686c' stroke-width='2' stroke-dasharray='5 4'/><line x1='302.3' y1='153' x2='400.0' y2='153' stroke='#5ba8f5' stroke-width='7'/><line x1='302.3' y1='179' x2='400.0' y2='179' stroke='#5ba8f5' stroke-width='7'/><line x1='297.3' y1='140' x2='297.3' y2='192' stroke='#f2686c' stroke-width='2' stroke-dasharray='5 4'/><text x='44' y='172' text-anchor='middle' fill='var(--muted)' font-size='17'>x = 2</text><text x='432' y='173' text-anchor='middle' fill='#5fd38d' font-size='22' font-weight='700'>5</text><path d='M164.0,219 L105,219 A13,13 0 0 0 105,245 L164.0,245' fill='none' stroke='#f0a83c' stroke-width='7' stroke-linecap='butt'/><line x1='174.0' y1='219' x2='241.0' y2='219' stroke='#5ba8f5' stroke-width='7'/><line x1='174.0' y1='245' x2='241.0' y2='245' stroke='#5ba8f5' stroke-width='7'/><line x1='169.0' y1='206' x2='169.0' y2='258' stroke='#f2686c' stroke-width='2' stroke-dasharray='5 4'/><line x1='251.0' y1='219' x2='318.0' y2='219' stroke='#5ba8f5' stroke-width='7'/><line x1='251.0' y1='245' x2='318.0' y2='245' stroke='#5ba8f5' stroke-width='7'/><line x1='246.0' y1='206' x2='246.0' y2='258' stroke='#f2686c' stroke-width='2' stroke-dasharray='5 4'/><line x1='328.0' y1='219' x2='400.0' y2='219' stroke='#5ba8f5' stroke-width='7'/><line x1='328.0' y1='245' x2='400.0' y2='245' stroke='#5ba8f5' stroke-width='7'/><line x1='323.0' y1='206' x2='323.0' y2='258' stroke='#f2686c' stroke-width='2' stroke-dasharray='5 4'/><text x='44' y='238' text-anchor='middle' fill='var(--muted)' font-size='17'>x = 3</text><text x='432' y='239' text-anchor='middle' fill='#5fd38d' font-size='22' font-weight='700'>7</text></svg><figcaption>Золотой кусок со сгибом остаётся всегда — он и есть единица. Каждый красный разрез добавляет два синих куска.</figcaption></figure>
-<p class="st"><b>Проверка на новом случае.</b> Возьмём 5 разрезов и посчитаем без формулы. Каждый слой разрезан на 6 частей, в двух слоях <code>6 · 2 = 12</code> частей. Две части у сгиба соединены в один кусок, поэтому кусков 11. По формуле столько же: <code>2 · 5 + 1 = 11</code> ✓</p>
+<p class="st"><b>Проверка на новом случае.</b> Возьмём 5 разрезов и посчитаем без формулы. В каждом слое по 6 частей, всего <code>6 · 2 = 12</code>. У сгиба две части соединены в один кусок. Значит, кусков <code>12 − 1 = 11</code>. По формуле <code>2 · 5 + 1 = 11</code> ✓</p>
 <p class="st"><b>б)</b> Известен выход 37:</p>
-<div id="a1" data-art="1"><div class="frm st">2x + 1 = 37</div></div>
-<div id="a2" data-art="2"><div class="frm st">2x = 36</div></div>
-<div id="a3" data-art="3"><div class="frm st">x = 18</div></div>
+<div id="a2" data-art="2"><div class="frm st">2x + 1 = 37</div></div>
+<div id="a3" data-art="3"><div class="frm st">2x = 36</div></div>
+<div id="a4" data-art="4"><div class="frm st">x = 18</div></div>
 <p class="st"><b>Ответ на задачу:</b> а) <code>f(x) = 2x + 1</code>; б) 18 разрезов.</p>
+<details class="card spoiler st"><summary>Опыт · Верёвка гармошкой</summary><p class="st">Предскажи, сколько кусков добавит один взмах ножниц, если уложить верёвку в три слоя. Сравни с одним и двумя слоями. Проверь и случай без разрезов.</p><figure class="experiment" data-lab="zavisimosti-02"><style>
+  /* Необязательный опыт */
+  details.spoiler.opyt{border-left-color:var(--blue)}
+  details.opyt>summary{color:#8fc5ff}
+  figure.experiment{margin:0;padding:0;background:transparent}
+  .lab{font:16px/1.5 var(--sans);color:var(--ink);margin:15px auto 0;max-width:830px}
+  .lab .row,.lab .foot{display:flex;align-items:center;justify-content:center;gap:9px;flex-wrap:wrap;margin-top:12px}
+  .lab button,.lab input{accent-color:var(--blue);font:inherit;cursor:pointer}
+  .lab button{border-radius:8px;background:#1a2738;color:var(--ink);border:1px solid #405672;min-width:42px;min-height:39px;padding:6px 12px}
+  .lab button:not(:disabled):hover{border-color:#9fcfff;background:#243a56}
+  .lab button[aria-pressed=true],.lab .blue{background:#183856;border-color:var(--blue);color:#a6d6ff}
+  .lab button:disabled{opacity:.5;cursor:default}
+  .lab :focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+  .lab .row>b{min-width:78px}
+  .lab input[type=range]{width:min(350px,50%)}
+  .lab .foot{border-top:1px solid #304053;padding-top:12px;margin-top:17px;justify-content:space-between}
+  .lab output{flex:1;color:#cddcec;font-size:16px}
+  .lab .ok,.lab .foot .ok{color:var(--green)}
+  .lab .gold,.lab button.gold[aria-pressed=true]{background:#372a15;border-color:var(--gold);color:#ffc367}
+  .lab .reset{color:#c0cfde;background:none;font-size:14px;min-height:34px}
+  .lab .notelet{font-size:14px;color:#b6c6d6;text-align:center;margin-top:8px}
+  .lab .math{text-align:center;margin-top:12px;font:19px/1.55 var(--mono);font-variant-numeric:tabular-nums}
+  .lab .tile{display:inline-grid;place-items:center;border:1px solid #59728a;border-radius:7px;min-width:46px;padding:7px 12px;font:20px var(--mono)}
+  .lab svg{display:block;margin:12px auto 0;width:100%;max-width:570px}
+  .lab svg text:not([fill]){fill:var(--ink)}
+  @media (prefers-reduced-motion:no-preference){
+    .lab button,.lab rect,.lab g{transition:background-color .16s,transform .32s,opacity .25s,height .32s,width .32s,y .32s,x .32s}
+  }
+
+</style><div class="lab"></div><script>
+(() => {
+'use strict';
+const figure = document.currentScript.closest('figure');
+const panel = figure.closest('details');
+panel.classList.add('opyt');
+const lab = figure.querySelector('.lab');
+
+function setup(markup, reset) {
+  lab.innerHTML = markup + '<div class="foot"><output aria-live="polite" aria-atomic="true"></output>' +
+    '<button type="button" class="reset">Сначала</button></div>';
+  lab.querySelector('.reset').onclick = reset;
+  reset();
+}
+const get = selector => lab.querySelector(selector);
+const all = selector => Array.from(lab.querySelectorAll(selector));
+function say(message, correct = false) {
+  const out = get('output');
+  out.textContent = message;
+  out.classList.toggle('ok', correct);
+}
+function buttons(values, label, click) {
+  const row = document.createElement('div');
+  row.className = 'row';
+  row.setAttribute('role', 'group');
+  row.setAttribute('aria-label', label);
+  values.forEach((value, i) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.textContent = value;
+    b.onclick = () => click(i, b);
+    row.append(b);
+  });
+  return row;
+}
+function slider(label, min, max, update) {
+  const wrap = document.createElement('div');
+  wrap.className = 'row';
+  wrap.innerHTML = '<b></b><button type="button" aria-label="Уменьшить">−</button>' +
+    '<input type="range"><button type="button" aria-label="Увеличить">+</button>';
+  const bar = wrap.querySelector('input');
+  bar.setAttribute('aria-label', label);
+  bar.min = min;
+  bar.max = max;
+  function set(n) {
+    bar.value = n;
+    const value = bar.valueAsNumber;
+    wrap.querySelector('b').textContent = label + ' = ' + value;
+    wrap.querySelector('button').disabled = value === min;
+    wrap.lastChild.disabled = value === max;
+    update(value);
+  }
+  bar.oninput = () => set(bar.value);
+  wrap.querySelector('button').onclick = () => set(bar.valueAsNumber - 1);
+  wrap.lastChild.onclick = () => set(bar.valueAsNumber + 1);
+  lab.prepend(wrap);
+  return set;
+}
+function mark(b, active) {
+  b.setAttribute('aria-pressed', String(active));
+}
+
+// Идём вдоль одной верёвки от конца до конца, после каждого разреза меняем цвет.
+let layers = 2;
+const folds = buttons(['1 слой', '2 слоя', '3 слоя'], 'Как сложена верёвка', i => {
+  layers = i + 1;
+  draw(get('input').valueAsNumber);
+});
+function draw(n) {
+  Array.from(folds.children).forEach((b,i) => mark(b, i === layers - 1));
+  const colors = ['#f0a83c', '#5ba8f5', '#5fd38d', '#b48cf2', '#4fd1d9'];
+  const step = 396 / (n + 1), top = 91 - 24 * (layers - 1);
+  let s = '', k = 0;
+  function rope(d) {
+    s += `<path d="${d}" fill="none" stroke="${colors[k % colors.length]}" stroke-width="8"/>`;
+  }
+  for (let i = 0; i < layers; i++) {
+    const dir = i % 2 ? 1 : -1, y = top + i * 48;
+    const start = dir > 0 ? 52 : 448;
+    for (let j = 0; j <= n; j++) {
+      const left = start + dir * (j * step + (j ? 7 : 0));
+      const right = start + dir * ((j + 1) * step - (j === n ? 0 : 7));
+      rope(`M${left} ${y} H${right}`);
+      s += `<text x="${(left + right) / 2}" y="${y - 12}" text-anchor="middle">${k + 1}</text>`;
+      if (j < n) k++;
+    }
+    if (i + 1 < layers) rope(`M${start + 396 * dir} ${y} a24 24 0 0 ${dir > 0 ? 1 : 0} 0 48`);
+  }
+  for (let i = 1; i <= n; i++)
+    s += `<path d="M${52 + i * step} ${top - 29} V${182 - top + 21}" stroke="#f2686c" stroke-width="2" stroke-dasharray="5 4"/>`;
+  get('svg').innerHTML = s;
+  get('svg').setAttribute('aria-label', `Слоёв ${layers}, разрезов ${n}, кусков ${k+1}`);
+  get('.math').textContent = `Кусков  ${layers} · ${n} + 1 = ${k + 1}`;
+  say(n ? `Каждый взмах добавляет по ${layers} ${layers === 1 ? 'куску' : 'куска'}. ` +
+    (layers > 1 ? 'Одинаковые номера у сгиба принадлежат одному куску.' : 'Попробуй сложить верёвку.') :
+    'Ножницы ещё не брались за дело. Как ни складывай, верёвка одна.');
+}
+let setCuts;
+setup(`<div class="folds"></div><svg viewBox="0 0 500 170" role="img"></svg>
+  <div class="math"></div>`, () => {
+  get('.folds').replaceChildren(folds);
+  layers = 2;
+  if (!setCuts) setCuts = slider('Взмахов ножниц', 0, 5, draw);
+  setCuts(2);
+});
+
+})();
+</script></figure></details>
 <h3 class="st">Правило: рост и поправка</h3>
-<div class="note st"><p class="st">Если при увеличении <code>x</code> на <code>1</code> значение каждый раз растёт на одно и то же число, то</p>
-<div class="frm st">f(x) = рост · x + поправка</div>
-<p class="st">Чтобы найти поправку, сравни <code>f(x)</code> с произведением <code>рост · x</code> в любом столбце.</p></div>
-<p class="st">Поправку бывает нужно не прибавить, а вычесть.</p>
+<p class="st">Если при увеличении <code>x</code> на 1 каждый раз прибавляется одно и то же число, назовём его <b>ростом за шаг</b>. Сравни значение функции в любом столбце с произведением <code>рост за шаг · x</code>. Сколько нужно прибавить или вычесть? Это и есть <b>поправка</b>.</p>
+<div class="note st"><p class="st">У произведения и у функции одинаковый рост за шаг. Поэтому во всех столбцах годится одна и та же поправка.</p></div>
+<p class="st">Если разрешено <code>x = 0</code>, поправку видно сразу. В этом столбце произведение равно нулю, а у функции уже есть начальное значение. У верёвки это 1. А что делать, если нулевого столбца нет?</p>
 <h3 class="st">Разбор Б. Уголок</h3>
 <div class="card task st"><span class="tag">Задача</span><p>Из клеток складывают уголок, у которого обе стороны по <code>x</code> клеток. Угловая клетка — общая для двух сторон:</p><ul class="st"><li><code>f(x)</code> — сколько клеток в уголке.</li></ul><p>Какой формулой задаётся <code>f(x)</code>?</p></div>
 <p class="st"><b>Выпишем по порядку.</b> Самый маленький уголок — одна клетка.</p>
@@ -367,38 +504,41 @@
 <tr><td><code>2x</code></td><td>2</td><td>4</td><td>6</td><td>8</td></tr>
 </table></div></div>
 <p class="st"><b>Как устроен список.</b> Число клеток снова растёт на 2, но теперь <code>f(x)</code> в каждом столбце на 1 меньше, чем <code>2x</code>:</p>
-<div id="a4" data-art="4"><div class="frm st">f(x) = 2x − 1</div></div>
+<div id="a5" data-art="5"><div class="frm st">f(x) = 2x − 1</div></div>
 <p class="st"><b>Что означают числа в формуле.</b> В двух сторонах по <code>x</code> клеток, вместе это <code>2x</code>. Угловую клетку при этом посчитали дважды, поэтому одну клетку вычитаем.</p>
 <figure><svg viewBox='0 0 354 148' width='354' height='148' font-family='inherit' font-size='15' style='max-width:430px'><rect x='12' y='90' width='24' height='24' rx='0' fill='#f0a83c' stroke='#f0a83c' stroke-width='1.5' fill-opacity='0.85'/><text x='24.0' y='138' text-anchor='middle' fill='#5fd38d' font-size='18' font-weight='700'>1</text><rect x='88' y='90' width='24' height='24' rx='0' fill='#5ba8f5' stroke='#5ba8f5' stroke-width='1.5' fill-opacity='0.45'/><rect x='64' y='66' width='24' height='24' rx='0' fill='#b48cf2' stroke='#b48cf2' stroke-width='1.5' fill-opacity='0.45'/><rect x='64' y='90' width='24' height='24' rx='0' fill='#f0a83c' stroke='#f0a83c' stroke-width='1.5' fill-opacity='0.85'/><text x='88.0' y='138' text-anchor='middle' fill='#5fd38d' font-size='18' font-weight='700'>3</text><rect x='164' y='90' width='24' height='24' rx='0' fill='#5ba8f5' stroke='#5ba8f5' stroke-width='1.5' fill-opacity='0.45'/><rect x='140' y='66' width='24' height='24' rx='0' fill='#b48cf2' stroke='#b48cf2' stroke-width='1.5' fill-opacity='0.45'/><rect x='188' y='90' width='24' height='24' rx='0' fill='#5ba8f5' stroke='#5ba8f5' stroke-width='1.5' fill-opacity='0.45'/><rect x='140' y='42' width='24' height='24' rx='0' fill='#b48cf2' stroke='#b48cf2' stroke-width='1.5' fill-opacity='0.45'/><rect x='140' y='90' width='24' height='24' rx='0' fill='#f0a83c' stroke='#f0a83c' stroke-width='1.5' fill-opacity='0.85'/><text x='176.0' y='138' text-anchor='middle' fill='#5fd38d' font-size='18' font-weight='700'>5</text><rect x='264' y='90' width='24' height='24' rx='0' fill='#5ba8f5' stroke='#5ba8f5' stroke-width='1.5' fill-opacity='0.45'/><rect x='240' y='66' width='24' height='24' rx='0' fill='#b48cf2' stroke='#b48cf2' stroke-width='1.5' fill-opacity='0.45'/><rect x='288' y='90' width='24' height='24' rx='0' fill='#5ba8f5' stroke='#5ba8f5' stroke-width='1.5' fill-opacity='0.45'/><rect x='240' y='42' width='24' height='24' rx='0' fill='#b48cf2' stroke='#b48cf2' stroke-width='1.5' fill-opacity='0.45'/><rect x='312' y='90' width='24' height='24' rx='0' fill='#5ba8f5' stroke='#5ba8f5' stroke-width='1.5' fill-opacity='0.45'/><rect x='240' y='18' width='24' height='24' rx='0' fill='#b48cf2' stroke='#b48cf2' stroke-width='1.5' fill-opacity='0.45'/><rect x='240' y='90' width='24' height='24' rx='0' fill='#f0a83c' stroke='#f0a83c' stroke-width='1.5' fill-opacity='0.85'/><text x='288.0' y='138' text-anchor='middle' fill='#5fd38d' font-size='18' font-weight='700'>7</text></svg><figcaption>Золотая клетка входит в обе стороны, поэтому в сумме сторон её посчитали дважды.</figcaption></figure>
 <p class="st"><b>Проверка на новом случае.</b> При <code>x = 5</code> в одной стороне 5 клеток, в другой ещё 4 без угловой: всего <code>5 + 4 = 9</code>. По формуле <code>2 · 5 − 1 = 9</code> ✓</p>
 <p class="st"><b>Ответ на задачу:</b> <code>f(x) = 2x − 1</code>.</p>
 <h3 class="st">Откуда берётся единица</h3>
-<p class="st">Сравним два похожих вопроса: на сколько кусков распадётся бревно и на сколько — бублик.</p>
+<p class="st">Сравним бревно и бублик. Режем поперёк, каждый раз в новом месте. Бублик прорезаем от дырки до наружного края с одной стороны кольца.</p>
 <div class="st"><div class="tw"><table>
 <tr><th>разрезов <code>x</code></th><th>1</th><th>2</th><th>3</th><th>4</th></tr>
 <tr><td>кусков бревна</td><td>2</td><td>3</td><td>4</td><td>5</td></tr>
 <tr><td>кусков бублика</td><td>1</td><td>2</td><td>3</td><td>4</td></tr>
 </table></div></div>
-<p class="st">В обеих строках каждый новый разрез добавляет один кусок, но поправки разные:</p>
-<ul class="st"><li>для бревна <code>f(x) = x + 1</code>;</li><li>для бублика <code>g(x) = x</code>, если сделан хотя бы один разрез.</li></ul>
-<p class="st"><b>Вопрос: почему у бублика нет единицы?</b> Первый разрез бублика ничего не отделяет: кольцо раскрывается в палочку, и кусок по-прежнему один. Бревно и до разрезов было «палочкой», поэтому у него первый же разрез даёт два куска.</p>
-<figure><svg viewBox='0 0 430 212' width='430' height='212' font-family='inherit' font-size='15' style='max-width:440px'><rect x='17.0' y='78' width='41.0' height='40' rx='4' fill='#5ba8f5' stroke='#5ba8f5' stroke-width='1.5' fill-opacity='0.4'/><text x='37.5' y='105' text-anchor='middle' fill='var(--ink)' font-size='18'>1</text><rect x='64.0' y='78' width='41.0' height='40' rx='4' fill='#5ba8f5' stroke='#5ba8f5' stroke-width='1.5' fill-opacity='0.4'/><text x='84.5' y='105' text-anchor='middle' fill='var(--ink)' font-size='18'>2</text><rect x='111.0' y='78' width='41.0' height='40' rx='4' fill='#5ba8f5' stroke='#5ba8f5' stroke-width='1.5' fill-opacity='0.4'/><text x='131.5' y='105' text-anchor='middle' fill='var(--ink)' font-size='18'>3</text><rect x='158.0' y='78' width='41.0' height='40' rx='4' fill='#5ba8f5' stroke='#5ba8f5' stroke-width='1.5' fill-opacity='0.4'/><text x='178.5' y='105' text-anchor='middle' fill='var(--ink)' font-size='18'>4</text><line x1='61.0' y1='64' x2='61.0' y2='132' stroke='#f2686c' stroke-width='2' stroke-dasharray='5 4'/><line x1='108.0' y1='64' x2='108.0' y2='132' stroke='#f2686c' stroke-width='2' stroke-dasharray='5 4'/><line x1='155.0' y1='64' x2='155.0' y2='132' stroke='#f2686c' stroke-width='2' stroke-dasharray='5 4'/><path d='M336.3,26.3 A72,72 0 0 1 395.3,128.4 L364.4,114.1 A38,38 0 0 0 333.3,60.1 Z' fill='#f0a83c' fill-opacity='0.4' stroke='#f0a83c' stroke-width='1.5'/><text x='377.6' y='76.5' text-anchor='middle' fill='var(--ink)' font-size='18'>1</text><line x1='330.0' y1='70.0' x2='330.0' y2='16.0' stroke='#f2686c' stroke-width='2' stroke-dasharray='5 4'/><path d='M389.0,139.3 A72,72 0 0 1 271.0,139.3 L298.9,119.8 A38,38 0 0 0 361.1,119.8 Z' fill='#f0a83c' fill-opacity='0.4' stroke='#f0a83c' stroke-width='1.5'/><text x='330.0' y='159.0' text-anchor='middle' fill='var(--ink)' font-size='18'>2</text><line x1='354.2' y1='112.0' x2='401.0' y2='139.0' stroke='#f2686c' stroke-width='2' stroke-dasharray='5 4'/><path d='M264.7,128.4 A72,72 0 0 1 323.7,26.3 L326.7,60.1 A38,38 0 0 0 295.6,114.1 Z' fill='#f0a83c' fill-opacity='0.4' stroke='#f0a83c' stroke-width='1.5'/><text x='282.4' y='76.5' text-anchor='middle' fill='var(--ink)' font-size='18'>3</text><line x1='305.8' y1='112.0' x2='259.0' y2='139.0' stroke='#f2686c' stroke-width='2' stroke-dasharray='5 4'/><text x='108' y='200' text-anchor='middle' fill='#5ba8f5' font-size='17'>3 разреза, 4 куска</text><text x='330' y='200' text-anchor='middle' fill='#f0a83c' font-size='17'>3 разреза, 3 куска</text></svg><figcaption>У бревна два края, у бублика краёв нет.</figcaption></figure>
+<p class="st">Начиная со второго разреза обе строки растут на 1. А поправки разные.</p>
+<ul class="st"><li>Для бревна <code>f(x) = x + 1</code>.</li><li>Для бублика <code>g(x) = x</code>, если сделан хотя бы один разрез.</li></ul>
+<p class="st"><b>Почему у бублика нет единицы?</b> Первый разрез просто размыкает кольцо. Кусок по-прежнему один. У бревна есть два конца ещё до первого разреза, и первый же разрез даёт два куска.</p>
+<figure><svg viewBox='0 0 430 212' width='430' height='212' font-family='inherit' font-size='15' style='max-width:440px'><rect x='17.0' y='78' width='41.0' height='40' rx='4' fill='#5ba8f5' stroke='#5ba8f5' stroke-width='1.5' fill-opacity='0.4'/><text x='37.5' y='105' text-anchor='middle' fill='var(--ink)' font-size='18'>1</text><rect x='64.0' y='78' width='41.0' height='40' rx='4' fill='#5ba8f5' stroke='#5ba8f5' stroke-width='1.5' fill-opacity='0.4'/><text x='84.5' y='105' text-anchor='middle' fill='var(--ink)' font-size='18'>2</text><rect x='111.0' y='78' width='41.0' height='40' rx='4' fill='#5ba8f5' stroke='#5ba8f5' stroke-width='1.5' fill-opacity='0.4'/><text x='131.5' y='105' text-anchor='middle' fill='var(--ink)' font-size='18'>3</text><rect x='158.0' y='78' width='41.0' height='40' rx='4' fill='#5ba8f5' stroke='#5ba8f5' stroke-width='1.5' fill-opacity='0.4'/><text x='178.5' y='105' text-anchor='middle' fill='var(--ink)' font-size='18'>4</text><line x1='61.0' y1='64' x2='61.0' y2='132' stroke='#f2686c' stroke-width='2' stroke-dasharray='5 4'/><line x1='108.0' y1='64' x2='108.0' y2='132' stroke='#f2686c' stroke-width='2' stroke-dasharray='5 4'/><line x1='155.0' y1='64' x2='155.0' y2='132' stroke='#f2686c' stroke-width='2' stroke-dasharray='5 4'/><path d='M336.3,26.3 A72,72 0 0 1 395.3,128.4 L364.4,114.1 A38,38 0 0 0 333.3,60.1 Z' fill='#f0a83c' fill-opacity='0.4' stroke='#f0a83c' stroke-width='1.5'/><text x='377.6' y='76.5' text-anchor='middle' fill='var(--ink)' font-size='18'>1</text><line x1='330.0' y1='70.0' x2='330.0' y2='16.0' stroke='#f2686c' stroke-width='2' stroke-dasharray='5 4'/><path d='M389.0,139.3 A72,72 0 0 1 271.0,139.3 L298.9,119.8 A38,38 0 0 0 361.1,119.8 Z' fill='#f0a83c' fill-opacity='0.4' stroke='#f0a83c' stroke-width='1.5'/><text x='330.0' y='159.0' text-anchor='middle' fill='var(--ink)' font-size='18'>2</text><line x1='354.2' y1='112.0' x2='401.0' y2='139.0' stroke='#f2686c' stroke-width='2' stroke-dasharray='5 4'/><path d='M264.7,128.4 A72,72 0 0 1 323.7,26.3 L326.7,60.1 A38,38 0 0 0 295.6,114.1 Z' fill='#f0a83c' fill-opacity='0.4' stroke='#f0a83c' stroke-width='1.5'/><text x='282.4' y='76.5' text-anchor='middle' fill='var(--ink)' font-size='18'>3</text><line x1='305.8' y1='112.0' x2='259.0' y2='139.0' stroke='#f2686c' stroke-width='2' stroke-dasharray='5 4'/><text x='108' y='200' text-anchor='middle' fill='#5ba8f5' font-size='17'>3 разреза, 4 куска</text><text x='330' y='200' text-anchor='middle' fill='#f0a83c' font-size='17'>3 разреза, 3 куска</text></svg><figcaption>Первый разрез бревна даёт два куска, а первый разрез бублика только размыкает кольцо.</figcaption></figure>
+<p class="st"><b>★</b> На столе два бублика. Каждый раз выбирают один из них и делают один разрез. Обязательно ли после 6 разрезов на столе будет 6 кусков?</p>
+<details class="card spoiler st"><summary>Ответ к ★</summary><p class="st">Если разрезали оба бублика, то да. На каждом столько кусков, сколько разрезов. А если все 6 разрезов достались одному бублику, другой остался целым. Вместе получится 7 кусков.</p></details>
 <p class="st">Так же различаются забор вдоль прямой дороги и забор вокруг круглого пруда:</p>
 <ul class="st"><li>на прямой столбы стоят на обоих концах, и столбов на 1 больше, чем промежутков;</li><li>по кругу после каждого столба идёт промежуток, и столбов столько же, сколько промежутков.</li></ul>
-<p class="st">Ещё одна такая единица прячется в лестнице. Чтобы попасть с первого этажа на пятый, поднимаются на этаж 4 раза, а не 5: на первом ты уже стоишь. До этажа <code>x</code> поднимаются <code>x − 1</code> раз.</p>
+<p class="st">Такая единица прячется и в лестнице. С первого этажа на пятый нужно подняться на 4 этажа. На первом ты уже стоишь. До этажа <code>x</code> осталось подняться на <code>x − 1</code> этажей.</p>
 <h3 class="st">Разбор В. Известны только два значения</h3>
 <div class="card task st"><span class="tag">Задача</span><p>Мастер берёт одну и ту же плату за вызов и ещё одинаковую плату за каждый час работы:</p><ul class="st"><li>За 2 часа работы заплатили 1100 рублей.</li><li>За 5 часов работы заплатили 2000 рублей.</li></ul><p>Сколько будут стоить <code>x</code> часов работы?</p></div>
-<p class="st"><b>Найдём плату за один час.</b> Пять часов больше двух на 3 часа, а плата за них больше на <code>2000 − 1100 = 900</code> рублей. Каждый час стоит одинаково, поэтому за один час платят:</p>
-<div id="a5" data-art="5"><div class="frm st">900 : 3 = 300</div></div>
-<p class="st"><b>Найдём поправку.</b> За 2 часа работы платят <code>300 · 2 = 600</code> рублей, а отдали 1100. Разница между этими числами и есть плата за вызов:</p>
-<div id="a6" data-art="6"><div class="frm st">1100 − 600 = 500</div></div>
+<p class="st"><b>Найдём плату за один час.</b> В обоих счетах есть одна и та же плата за вызов. Вычтем меньший счёт из большего. Останутся <code>2000 − 1100 = 900</code> рублей за <code>5 − 2 = 3</code> лишних часа. Один час стоит</p>
+<div id="a6" data-art="6"><div class="frm st">900 : 3 = 300</div></div>
+<p class="st"><b>Найдём поправку.</b> Сами 2 часа работы стоили <code>300 · 2 = 600</code> рублей. Остальное взяли за вызов.</p>
+<div id="a7" data-art="7"><div class="frm st">1100 − 600 = 500</div></div>
 <p class="st">Формула готова:</p>
-<div id="a7" data-art="7"><div class="frm st">f(x) = 300x + 500</div></div>
-<p class="st"><b>Проверка на втором числе из условия:</b> <code>f(5) = 300 · 5 + 500 = 2000</code> ✓</p>
+<div id="a8" data-art="8"><div class="frm st">f(x) = 300x + 500</div></div>
+<p class="st"><b>Сверка с условием.</b> <code>f(2) = 300 · 2 + 500 = 1100</code>, <code>f(5) = 300 · 5 + 500 = 2000</code> ✓</p>
 <p class="st"><b>Ответ на задачу:</b> <code>x</code> часов работы стоят <code>300x + 500</code> рублей.</p>
-<p class="st">По двум числам формулу удалось найти только потому, что в условии сказано: каждый час стоит одинаково. Если бы этого не сказали, двух чисел не хватило бы.</p>
-<div id="a8" data-art="8"><div class="card wrong st"><span class="tag">Типичная ошибка №1</span><p>угадать знак поправки. Для верёвки легко написать <code>2x − 1</code>. Подставь <code>x = 1</code>: выйдет 1 кусок, а после одного разреза их 3.</p></div></div>
-<div id="a9" data-art="9"><div class="card wrong st"><span class="tag">Типичная ошибка №2</span><p>принять за рост разницу через несколько шагов. В задаче про мастера 900 рублей — это плата за 3 часа, а не за один.</p></div></div>
+<p class="st">Оба счёта уже пошли в дело, поэтому нового случая для проверки у нас нет. Формулу удалось найти благодаря условию — цена вызова и цена часа постоянны.</p>
+<p class="st">Почему нельзя просто удвоить счёт за 2 часа, чтобы узнать цену 4 часов? Два отдельных вызова по 2 часа обойдутся в <code>1100 · 2 = 2200</code> рублей. А один вызов на 4 часа — в <code>300 · 4 + 500 = 1700</code> рублей. Разница как раз в цене одного вызова.</p>
+<div id="a9" data-art="9"><div class="card wrong st"><span class="tag">Типичная ошибка №1</span><p>Выбрать знак поправки наугад. Для верёвки легко написать <code>2x − 1</code>. При <code>x = 1</code> выйдет 1 кусок, а их 3.</p></div></div>
+<div id="a10" data-art="10"><div class="card wrong st"><span class="tag">Типичная ошибка №2</span><p>Принять за рост разницу через несколько шагов. В задаче про мастера 900 рублей набежало за 3 часа. За час — только 300.</p></div></div>
 <hr>
 <div class="pager"><a href="02-glava-1-funkciya-i-zapis-f-x.html">← Глава 1. Функция и запись f(x)</a><a href="04-glava-3-funkciya-rastet-na-raznye-chisla.html">Глава 3. Функция растёт на разные числа →</a></div>
 </main>

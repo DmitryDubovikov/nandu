@@ -180,6 +180,10 @@
   .cols2>.col>:first-child{margin-top:0}
   details.spoiler{background:var(--bg2);border-left:3px solid var(--muted);padding:12px 18px 14px} details.spoiler summary{cursor:pointer;color:var(--muted);font-weight:600} details.spoiler[open] summary{margin-bottom:8px}
   .card.box{background:var(--bg2);border-left:3px solid var(--muted);padding:14px 18px 16px} .card.box p,.card.box .frm{margin-top:10px} .card.box figure{background:transparent;padding:8px 0 0}
+  .card.priem{background:#10201a;border:1px solid #2f6b4a;border-left:4px solid var(--green);border-radius:12px;padding:14px 20px 18px}
+  .card.priem .tag{color:var(--green)} .card.priem .hook{font-size:clamp(20px,2.1vw,25px);line-height:1.3;font-weight:700;color:var(--green);margin-top:4px}
+  .card.priem p,.card.priem .frm{margin-top:10px} .card.priem .frm{border-left-color:var(--green)} .card.priem figure{background:transparent;padding:8px 0 0}
+  .card.priem.split~p.sec,.card.priem.split~p.sec b{color:var(--green)}
   @media (max-width:700px){.cols2{grid-template-columns:1fr}}
   .num{display:inline-flex;vertical-align:middle}
   ol.num{display:block}
@@ -324,29 +328,154 @@
   <p class="chapnav"><a href="index.html">все главы</a> · 8 из 14</p>
   <h1>Глава 6. Масштаб</h1>
   <p class="sub">Проценты и пропорции — Учебник</p>
-<p class="st"><b>Что такое масштаб.</b> Карту, план квартиры или чертёж детали обычно рисуют уменьшенными. <b>Масштаб</b> — это отношение длины на чертеже к настоящей длине.</p>
-<p class="st">Запись <code>1 : 1000</code> читается: «одна тысячная», то есть на чертеже всё <b>уменьшено в 1000 раз</b>. Один сантиметр на плане — это <code>1000</code> настоящих сантиметров, то есть <code>10</code> метров.</p>
-<div class="note st"><p class="st"><b>Масштаб <code>1 : n</code> означает: настоящая длина в <code>n</code> раз больше, чем на чертеже.</b></p></div>
-<p class="st">Отсюда три задачи, и каждая решается одним действием. В правом столбце — план в масштабе <code>1 : 1000</code>, на котором отрезок <code>3</code> см изображает <code>3000</code> см, то есть <code>30</code> м:</p>
+<p class="st"><b>Что такое масштаб.</b> На плане квартиры даже длинный коридор помещается на листе бумаги. Как узнать по рисунку, какой он на самом деле?</p>
+<p class="st"><b>Масштаб</b> — отношение длины на чертеже к соответствующей длине в действительности. Обе длины выражают в одних единицах. Если один сантиметр на плане соответствует <code>10</code> м, то есть <code>1000</code> см, масштаб равен <code>1 : 1000</code>. Читают «один к тысяче».</p>
+<p class="st">Бывает и увеличение. Если деталь длиной <code>1</code> см на чертеже имеет длину <code>2</code> см, масштаб равен <code>2 : 1</code>.</p>
+<div class="note st"><p class="st"><b>Масштаб уменьшения <code>1 : n</code> означает, что настоящая длина в <code>n</code> раз больше длины на плане.</b></p></div>
+<p class="st">Разберём три задачи на одном отрезке. На плане <code>3</code> см изображают <code>3000</code> см, то есть <code>30</code> м.</p>
 <div class="st"><div class="tw"><table>
 <tr><th>Что известно</th><th>Что ищем</th><th>Действие</th><th>На плане <code>1 : 1000</code></th></tr>
 <tr><td>длина на чертеже</td><td>настоящая длина</td><td><b>умножить</b> на <code>n</code></td><td><code>3 × 1000 = 3000</code> см</td></tr>
 <tr><td>настоящая длина</td><td>длина на чертеже</td><td><b>разделить</b> на <code>n</code></td><td><code>3000 : 1000 = 3</code> см</td></tr>
-<tr><td>обе длины</td><td>масштаб</td><td>разделить настоящую на чертёжную, получится <code>n</code></td><td><code>3000 : 3 = 1000</code></td></tr>
+<tr><td>обе длины</td><td>масштаб</td><td>сократить отношение длины на плане к настоящей</td><td><code>3 : 3000 = 1 : 1000</code></td></tr>
 </table></div></div>
-<figure><svg viewBox='0 0 440 200' width='440' height='200' font-family='inherit' font-size='15' style='max-width:460px'><defs><marker id='pp_c610' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto'><path d='M0,0 L10,5 L0,10 z' fill='#5ba8f5'/></marker></defs><rect x='16' y='50' width='104' height='84' rx='0' fill='var(--ink)' stroke='var(--muted)' stroke-width='1.6' fill-opacity='0.05'/><text x='68' y='40' text-anchor='middle' fill='var(--muted)' font-size='15'>план 1 : 1000</text><line x1='38' y1='76' x2='68' y2='76' stroke='#f0a83c' stroke-width='4' stroke-linecap='round'/><text x='53' y='100' text-anchor='middle' fill='#f0a83c' font-size='15' font-weight='700'>3 см</text><rect x='186' y='30' width='244' height='150' rx='0' fill='#5fd38d' stroke='var(--muted)' stroke-width='1.6' fill-opacity='0.07'/><text x='308' y='22' text-anchor='middle' fill='var(--muted)' font-size='15'>местность</text><line x1='206' y1='64' x2='410' y2='64' stroke='#f0a83c' stroke-width='5' stroke-linecap='round'/><text x='308' y='92' text-anchor='middle' fill='#f0a83c' font-size='16' font-weight='700'>3000 см = 30 м</text><line x1='38' y1='76' x2='206' y2='64' stroke='var(--muted)' stroke-width='1' stroke-dasharray='4 4'/><line x1='68' y1='76' x2='410' y2='64' stroke='var(--muted)' stroke-width='1' stroke-dasharray='4 4'/><line x1='126' y1='140' x2='180' y2='140' stroke='#5ba8f5' stroke-width='2' marker-end='url(#pp_c610)'/><text x='153' y='132' text-anchor='middle' fill='#5ba8f5' font-size='15' font-weight='700'>× 1000</text><line x1='180' y1='170' x2='126' y2='170' stroke='#5ba8f5' stroke-width='2' marker-end='url(#pp_c610)'/><text x='153' y='192' text-anchor='middle' fill='#5ba8f5' font-size='15' font-weight='700'>: 1000</text></svg><figcaption>План и местность — одна фигура в двух размерах: к местности умножаем, к плану делим.</figcaption></figure>
-<p class="st">Чем больше <code>n</code>, тем <b>сильнее</b> уменьшено и тем <b>мельче</b> всё нарисовано на карте: в масштабе <code>1 : 100 000</code> в одном сантиметре километр, а в масштабе <code>1 : 10 000 000</code> — сто километров, и на такой карте помещается целый материк.</p>
-<div id="a0" data-art="0"><p class="ritual st"><b>Ритуал масштаба: сначала переведи всё в одну единицу.</b> Масштаб — это отношение длин, поэтому сравнивать сантиметры с километрами нельзя. Удобнее всего считать в сантиметрах: <code>1 м = 100 см</code>, <code>1 км = 100 000 см</code>.</p></div>
+<figure><svg viewBox='0 0 440 200' width='440' height='200' font-family='inherit' font-size='15' style='max-width:460px'><defs><marker id='pp_c610' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto'><path d='M0,0 L10,5 L0,10 z' fill='#5ba8f5'/></marker></defs><rect x='16' y='50' width='104' height='84' rx='0' fill='var(--ink)' stroke='var(--muted)' stroke-width='1.6' fill-opacity='0.05'/><text x='68' y='40' text-anchor='middle' fill='var(--muted)' font-size='15'>план 1 : 1000</text><line x1='38' y1='76' x2='68' y2='76' stroke='#f0a83c' stroke-width='4' stroke-linecap='round'/><text x='53' y='100' text-anchor='middle' fill='#f0a83c' font-size='15' font-weight='700'>3 см</text><rect x='186' y='30' width='244' height='150' rx='0' fill='#5fd38d' stroke='var(--muted)' stroke-width='1.6' fill-opacity='0.07'/><text x='308' y='22' text-anchor='middle' fill='var(--muted)' font-size='15'>местность</text><line x1='206' y1='64' x2='410' y2='64' stroke='#f0a83c' stroke-width='5' stroke-linecap='round'/><text x='308' y='92' text-anchor='middle' fill='#f0a83c' font-size='16' font-weight='700'>3000 см = 30 м</text><line x1='38' y1='76' x2='206' y2='64' stroke='var(--muted)' stroke-width='1' stroke-dasharray='4 4'/><line x1='68' y1='76' x2='410' y2='64' stroke='var(--muted)' stroke-width='1' stroke-dasharray='4 4'/><line x1='126' y1='140' x2='180' y2='140' stroke='#5ba8f5' stroke-width='2' marker-end='url(#pp_c610)'/><text x='153' y='132' text-anchor='middle' fill='#5ba8f5' font-size='15' font-weight='700'>× 1000</text><line x1='180' y1='170' x2='126' y2='170' stroke='#5ba8f5' stroke-width='2' marker-end='url(#pp_c610)'/><text x='153' y='192' text-anchor='middle' fill='#5ba8f5' font-size='15' font-weight='700'>: 1000</text></svg><figcaption>Это схема. В одном сантиметре плана 1000 настоящих сантиметров, поэтому по пути вправо умножаем.</figcaption></figure>
+<p class="st">Чем больше <code>n</code>, тем <b>мельче</b> один и тот же предмет на карте. В масштабе <code>1 : 100 000</code> в одном сантиметре километр, а в масштабе <code>1 : 10 000 000</code> — сто километров.</p>
+<div id="a0" data-art="0"><p class="ritual st"><b>Ритуал масштаба.</b> Сначала переведи всё в одну единицу. Помни, что <code>1 м = 100 см</code>, <code>1 км = 100 000 см</code>.</p></div>
+<details class="card spoiler st"><summary>Опыт · Поместится ли дорожка?</summary><p class="st">На плане есть место для отрезка длиной 6 см. Подбери масштаб так, чтобы дорожка поместилась целиком и заняла как можно больше места. Удвой длину дорожки и попробуй снова.</p><figure class="experiment" data-lab="procenty_proporcii-03"><style>
+  /* Необязательный опыт */
+  details.spoiler.opyt{border-left-color:var(--blue)}
+  details.opyt>summary{color:#8fc5ff}
+  figure.experiment{margin:0;padding:0;background:transparent}
+  .lab{font:16px/1.5 var(--sans);color:var(--ink);margin:15px auto 0;max-width:830px}
+  .lab .row,.lab .foot{display:flex;align-items:center;justify-content:center;gap:9px;flex-wrap:wrap;margin-top:12px}
+  .lab button,.lab input{accent-color:var(--blue);font:inherit;cursor:pointer}
+  .lab button{border-radius:8px;background:#1a2738;color:var(--ink);border:1px solid #405672;min-width:42px;min-height:39px;padding:6px 12px}
+  .lab button:not(:disabled):hover{border-color:#9fcfff;background:#243a56}
+  .lab button[aria-pressed=true],.lab .blue{background:#183856;border-color:var(--blue);color:#a6d6ff}
+  .lab button:disabled{opacity:.5;cursor:default}
+  .lab :focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+  .lab .row>b{min-width:78px}
+  .lab input[type=range]{width:min(350px,50%)}
+  .lab .foot{border-top:1px solid #304053;padding-top:12px;margin-top:17px;justify-content:space-between}
+  .lab output{flex:1;color:#cddcec;font-size:16px}
+  .lab .ok,.lab .foot .ok{color:var(--green)}
+  .lab .gold,.lab button.gold[aria-pressed=true]{background:#372a15;border-color:var(--gold);color:#ffc367}
+  .lab .reset{color:#c0cfde;background:none;font-size:14px;min-height:34px}
+  .lab .notelet{font-size:14px;color:#b6c6d6;text-align:center;margin-top:8px}
+  .lab .math{text-align:center;margin-top:12px;font:19px/1.55 var(--mono);font-variant-numeric:tabular-nums}
+  .lab .tile{display:inline-grid;place-items:center;border:1px solid #59728a;border-radius:7px;min-width:46px;padding:7px 12px;font:20px var(--mono)}
+  .lab svg{display:block;margin:12px auto 0;width:100%;max-width:570px}
+  .lab svg text:not([fill]){fill:var(--ink)}
+  @media (prefers-reduced-motion:no-preference){
+    .lab button,.lab rect,.lab g{transition:background-color .16s,transform .32s,opacity .25s,height .32s,width .32s,y .32s,x .32s}
+  }
+
+</style><div class="lab"></div><script>
+(() => {
+'use strict';
+const figure = document.currentScript.closest('figure');
+const panel = figure.closest('details');
+panel.classList.add('opyt');
+const lab = figure.querySelector('.lab');
+
+function setup(markup, reset) {
+  lab.innerHTML = markup + '<div class="foot"><output aria-live="polite" aria-atomic="true"></output>' +
+    '<button type="button" class="reset">Сначала</button></div>';
+  lab.querySelector('.reset').onclick = reset;
+  reset();
+}
+const get = selector => lab.querySelector(selector);
+const all = selector => Array.from(lab.querySelectorAll(selector));
+function say(message, correct = false) {
+  const out = get('output');
+  out.textContent = message;
+  out.classList.toggle('ok', correct);
+}
+function buttons(values, label, click) {
+  const row = document.createElement('div');
+  row.className = 'row';
+  row.setAttribute('role', 'group');
+  row.setAttribute('aria-label', label);
+  values.forEach((value, i) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.textContent = value;
+    b.onclick = () => click(i, b);
+    row.append(b);
+  });
+  return row;
+}
+function slider(label, min, max, update) {
+  const wrap = document.createElement('div');
+  wrap.className = 'row';
+  wrap.innerHTML = '<b></b><button type="button" aria-label="Уменьшить">−</button>' +
+    '<input type="range"><button type="button" aria-label="Увеличить">+</button>';
+  const bar = wrap.querySelector('input');
+  bar.setAttribute('aria-label', label);
+  bar.min = min;
+  bar.max = max;
+  function set(n) {
+    bar.value = n;
+    const value = bar.valueAsNumber;
+    wrap.querySelector('b').textContent = label + ' = ' + value;
+    wrap.querySelector('button').disabled = value === min;
+    wrap.lastChild.disabled = value === max;
+    update(value);
+  }
+  bar.oninput = () => set(bar.value);
+  wrap.querySelector('button').onclick = () => set(bar.valueAsNumber - 1);
+  wrap.lastChild.onclick = () => set(bar.valueAsNumber + 1);
+  lab.prepend(wrap);
+  return set;
+}
+function mark(b, active) {
+  b.setAttribute('aria-pressed', String(active));
+}
+
+const lengths = [12,24,48], scales = [200,400,800,1600];
+let metres, n;
+const paths = buttons(lengths.map(v => v+' м'), 'Длина дорожки', i => { metres = lengths[i]; draw(); });
+const plans = buttons(scales.map(v => '1 : '+v), 'Масштаб плана', i => { n = scales[i]; draw(); });
+const ticks = Array.from({length:25}, (_,i) => {
+  const x = 20 + i*20;
+  return `<path d="M${x} 67 v${i%3 ? 6 : 12}" stroke="#8fa0b7"/>${i%3 ? '' : `<text x="${x}" y="98" text-anchor="middle">${i}</text>`}`;
+}).join('');
+function draw() {
+  Array.from(paths.children).forEach((b,i) => mark(b, lengths[i] === metres));
+  Array.from(plans.children).forEach((b,i) => mark(b, scales[i] === n));
+  const cm = metres * 100 / n;
+  const best = scales.find(v => metres * 100 / v <= 6);
+  get('svg').innerHTML = `<text x="20" y="18">Место на плане</text>
+    <path d="M20 34 V25 H140 V34 M140 25 V82" fill="none" stroke="#ffcd75" stroke-width="2"/>
+    <rect x="20" y="39" height="19" width="${Math.min(6,cm)*20}" fill="#53c8a4"/>
+    <rect x="140" y="39" height="19" width="${Math.max(0,cm-6)*20}" fill="#e56e74"/>
+    <path d="M20 67 H500" stroke="#8fa0b7"/>${ticks}`;
+  get('.math').textContent = `${metres*100} см : ${n} = ${String(cm).replace('.',',')} см`;
+  say(cm>6 ? 'Красный конец не поместился. Как уменьшить длину на плане?' :
+      n>best ? 'Поместилась с запасом. Попробуй изобразить её крупнее.' :
+      'Поместилась точно! Из предложенных масштабов это самый крупный из тех, что подходят.', best === n);
+}
+setup(`<div class="paths"></div><div class="plans"></div><svg viewBox="0 0 520 105" role="img" aria-label="Длина дорожки на плане и граница в шесть сантиметров"></svg>
+  <div class="notelet">Условная линейка в сантиметрах на плане</div><div class="math"></div>`, () => {
+  metres = 24; n = 200; draw();
+});
+get('.paths').append(paths);
+get('.plans').append(plans);
+
+})();
+</script></figure></details>
 <p class="st"><b>Разбор А (из карты в жизнь).</b> Масштаб карты 1 : 25 000. Расстояние между двумя посёлками на карте — 6 см. Каково настоящее расстояние в километрах?</p>
 <p class="step st"><b>Шаг 1 — план.</b> Известна чертёжная длина, ищем настоящую — значит умножаем на 25 000. Ответ выйдет в сантиметрах, и его придётся перевести в километры.</p>
 <div id="a1" data-art="1"><div class="plan st"><p class="st"><b>План готов:</b> Ответ = (6 × 25000) сантиметров, переведённых в километры</p></div></div>
 <p class="step st"><b>Шаг 2 — настоящая длина в сантиметрах.</b> Нужна настоящая длина — для этого умножаю чертёжную длину на <code>25 000</code> — во столько раз всё уменьшено: <code>6 × 25000 = 150 000</code>. → <b>150 000 см</b></p>
 <p class="step st"><b>Шаг 3 — сборка.</b> Нужны километры — для этого делю на 100 000 (столько сантиметров в километре): <code>150000 : 100000 = 1,5</code>. → <b>1,5 км ✅</b></p>
 <p class="st"><b>Разбор Б (ищем масштаб).</b> Стена дома длиной 24 м изображена на плане отрезком 3 см. Каков масштаб плана?</p>
-<p class="step st"><b>Шаг 1 — план.</b> Масштаб — это отношение чертёжной длины к настоящей. Чтобы их разделить, обе надо выразить в сантиметрах.</p>
-<div id="a2" data-art="2"><div class="plan st"><p class="st"><b>План готов:</b> Ответ = 1 : (настоящая длина в см : 3)</p></div></div>
+<details class="card spoiler st"><summary>Подсказка</summary><p class="st">Запиши отношение со всеми единицами. Можно ли сразу сократить <code>3</code> и <code>24</code>?</p></details>
+<p class="step st"><b>Шаг 1 — план.</b> Масштаб — это отношение чертёжной длины к настоящей. Выражу обе длины в сантиметрах и сокращу отношение так, чтобы первым числом стала единица.</p>
+<div id="a2" data-art="2"><div class="plan st"><p class="st"><b>План готов:</b> Ответ = <code>3 : (24 × 100)</code> после сокращения</p></div></div>
 <p class="step st"><b>Шаг 2 — настоящая длина в сантиметрах.</b> Нужны одинаковые единицы — для этого перевожу метры в сантиметры: <code>24 × 100 = 2400</code>. → <b>2400 см</b></p>
-<p class="step st"><b>Шаг 3 — сборка.</b> Нужно узнать, во сколько раз уменьшено — для этого делю настоящую на чертёжную: <code>2400 : 3 = 800</code>. → <b>масштаб 1 : 800 ✅</b></p>
+<p class="step st"><b>Шаг 3 — сборка.</b> Делю оба числа отношения <code>3 : 2400</code> на <code>3</code>. Первое стало единицей, второе — <code>2400 : 3 = 800</code>. → <b>масштаб 1 : 800 ✅</b></p>
 <div class="card wrong st"><span class="tag">Типичная ошибка</span><p>забыть перевести единицы и написать <code>3 : 24 = 1 : 8</code>. Тогда получится, что дом уменьшен всего в 8 раз, то есть стена на плане была бы длиной 3 метра. Единицы приводим <b>до</b> деления.</p></div>
 <figure><div style='display:flex;flex-wrap:wrap;gap:24px;align-items:flex-end'><div style='flex:1 1 200px;min-width:0'><svg viewBox='0 0 230 176' width='230' height='176' font-family='inherit' font-size='15' style='max-width:240px'><rect x='20' y='30' width='120' height='86' rx='0' fill='var(--ink)' stroke='var(--muted)' stroke-width='1.5' fill-opacity='0.05'/><text x='80' y='136' text-anchor='middle' fill='var(--muted)' font-size='15'>лист плана</text><line x1='58' y1='76' x2='82' y2='76' stroke='#5fd38d' stroke-width='4' stroke-linecap='round'/><text x='70' y='62' text-anchor='middle' fill='#5fd38d' font-size='15' font-weight='700'>3 см</text><text x='70' y='166' text-anchor='middle' fill='#5fd38d' font-size='16' font-weight='700'>1 : 800</text><text x='130' y='167' text-anchor='middle' fill='#5fd38d' font-size='22' font-weight='700'>✓</text></svg></div><div style='flex:1 1 200px;min-width:0'><svg viewBox='0 0 230 176' width='230' height='176' font-family='inherit' font-size='15' style='max-width:240px'><rect x='20' y='30' width='120' height='86' rx='0' fill='var(--ink)' stroke='var(--muted)' stroke-width='1.5' fill-opacity='0.05'/><text x='80' y='136' text-anchor='middle' fill='var(--muted)' font-size='15'>лист плана</text><line x1='40' y1='76' x2='170' y2='76' stroke='#f2686c' stroke-width='4' stroke-linecap='round'/><line x1='176' y1='86' x2='184' y2='66' stroke='var(--muted)' stroke-width='2'/><line x1='184' y1='86' x2='192' y2='66' stroke='var(--muted)' stroke-width='2'/><line x1='198' y1='76' x2='222' y2='76' stroke='#f2686c' stroke-width='4' stroke-linecap='round'/><text x='170' y='22' text-anchor='middle' fill='#f2686c' font-size='15' font-weight='700'>стена 3 м</text><text x='70' y='166' text-anchor='middle' fill='#f2686c' font-size='16' font-weight='700'>1 : 8</text><text x='130' y='167' text-anchor='middle' fill='#f2686c' font-size='22' font-weight='700'>✗</text></svg></div></div><figcaption>Лист один и тот же: при 1 : 8 стена на плане вышла бы длиной 3 метра — на лист такая не ляжет.</figcaption></figure>
 <hr>

@@ -1,4 +1,4 @@
-"""Проверка пары 7 «Буквенные выражения и координаты» (учебник + решебник, копии в этом каталоге).
+"""Проверка пары 7 «Буквенные выражения и координаты» (учебник + решебник).
 Тождества — подстановкой нескольких значений (Fraction), таблицы — по формулам,
 ASCII-графики — разбором звёздочек из самих файлов."""
 import itertools
@@ -123,7 +123,7 @@ def blocks(text):
 
 
 def points(block, unit, step_rows=None):
-    """Точки (x, y) по символам * и буквам A–D; unit — знакомест на единицу x.
+    """Точки (x, y) по символам * и буквам A–F; unit — знакомест на единицу x.
     Строка с числовой меткой задаёт y; строки без метки — на step_rows ниже предыдущей."""
     lines = block.split("\n")
     lab = next(l for l in lines if re.search(r"\bO\b", l))
@@ -140,7 +140,7 @@ def points(block, unit, step_rows=None):
         else:
             continue
         for i, ch in enumerate(l):
-            if i >= x0 - 30 and (ch in "*·" or (ch in "ABCD" and i > 3)):
+            if i >= x0 - 30 and (ch in "*·" or (ch in "ABCDEF" and i > 3)):
                 assert (i - x0) % unit == 0, (l, i)
                 pts.setdefault(ch, set()).add(((i - x0) // unit, y))
     return pts
@@ -159,7 +159,7 @@ p = points(ub[3], 3)
 eq("график y=6:x", p["*"], {(x, 6 // x) for x in xs})
 
 rb = blocks(RESH)
-eq("число рисунков решебника", len(rb), 1)
+eq("число рисунков решебника", len(rb), 2)
 p = points(rb[0], 3)
 temp = {0: -4, 2: -3, 4: -1, 6: 0, 8: 2, 10: 4, 12: 5}
 eq("6.2 график", p["*"], set(temp.items()))
@@ -190,6 +190,8 @@ ident("3.3", lambda x: x + (x + 6) + 2 * x, lambda x: 4 * x + 6)
 eq("3.3 x=9", (4 * 9 + 6, 9 + 15 + 18), (42, 42))
 pts = dict(A=(2, 6), B=(6, 2), C=(-5, 3), D=(-4, -4), E=(0, -3), F=(4, 0))
 eq("4.1", [quadrant(pts[k]) for k in "ABCDEF"], ["I", "I", "II", "III", "ось", "ось"])
+eq("4.1 карта", points(rb[1], 3), {k: {v} for k, v in pts.items()})
+
 Np = (-6, 5)
 eq("4.2", (ox(Np), quadrant(ox(Np)), oy(Np), quadrant(oy(Np)), quadrant(Np)), ((-6, -5), "III", (6, 5), "I", "II"))
 A, B, C = (-2, 1), (4, 1), (4, -3)
@@ -213,6 +215,59 @@ eq("7.2", [F(12, a) for a in (1, 2, 3, 4, 6, 12)], [12, 6, 4, 3, 2, 1])
 sq = [(s, s * s) for s in (1, 2, 3)]
 eq("7.3в", ([b for a, b in sq], [F(b, a) for a, b in sq], [a * b for a, b in sq]), ([1, 4, 9], [1, 2, 3], [1, 8, 27]))
 eq("7.3а,б", (len({F(30 * n, n) for n in range(1, 9)}), len({p * F(60, p) for p in (1, 2, 3, 4, 5, 6, 10)})), (1, 1))
+
+# Новые примеры, вопросы и опыты.
+eq("копилка", [20 - x for x in (7, 9, 0, 25)], [13, 11, 20, -5])
+eq("случайное совпадение", [(x+2, 2*x) for x in (2, 3)], [(4, 4), (5, 6)])
+eq("гл1 устно", (97 - (17 - 6), 97 - 17 + 6), (86, 86))
+ident("гл1 вычитание суммы", lambda a,b,c: a-(b+c), lambda a,b,c: a-b-c, 3)
+ident("гл1 потерянный знак", lambda c: -c == c, lambda c: c == 0)
+for k in (-2, 2, -3, 3):
+    ident("гл1 знаки", lambda x: k*(3*x-5), lambda x: 3*k*x-5*k)
+    eq("гл1 знаки совпадение", [x for x in range(-4,5) if k*(3*x-5) == -3*k*x-5*k], [0])
+eq("гл2 знак коэффициента", (30 * -2, 6*0, 2*0), (-60, 0, 0))
+ident("гл2 сравнение", lambda a: 6*a, lambda a: 3*(2*a))
+ident("гл3 кучки", lambda x,y: 4*x*y - x + 6 + 3*x - y*x - 2*x - 8, lambda x,y: 3*x*y-2, 2)
+ident("гл3 c", lambda x,y: 2*x+(-2)*y, lambda x,y: 2*(x-y), 2)
+for a,b in ((0,1), (0,-1), (1,0), (-1,0)):
+    ident("гл5 порядок", lambda x,y: ox(sh((x,y),a,b)) == sh(ox((x,y)),a,b), lambda x,y: b == 0, 2)
+eq("гл6 половина часа", candle(F(7,2)), 13)
+eq("гл6 время до 8 см", [F(20-8,v) for v in (1,2,4)], [12,6,3])
+eq("гл6 время до конца", [F(20,v) for v in (1,2,4)], [20,10,5])
+ident("гл7 шаг", lambda x,a,k: k*(x+a)-k*x, lambda x,a,k: k*a, 3)
+eq("гл7 середина", (F(1+2,2),F(6+3,2),6/F(3,2)), (F(3,2), F(9,2), 4))
+eq("гл7 близость осей", [F(6,x) for x in (60,600)], [F(1,10),F(1,100)])
+eq("гл7 контрпример", [x*(F(6,x)+1) for x in [1,2]], [7,8])
+eq("гл7 набор конфет", [x for x in range(1,37) if 36 % x == 0], [1,2,3,4,6,9,12,18,36])
+eq("гл7 поштучно", (0*45,3*45), (0,135))
+eq("6.1 край", 5*7, 35)
+eq("7.2 дробная сторона", 12/F(1,2), 24)
+eq("7.3б разрешённые p", [p for p in range(1,61) if 60 % p == 0], [1,2,3,4,5,6,10,12,15,20,30,60])
+eq("7.3в приращения", (4-1,9-4), (3,5))
+
+for section in RESH.split("# Ответы"):
+    eq("номера задач по порядку", re.findall(r"^\*\*(\d+\.\d+)\*\*", section, re.M),
+       [f"{i}.{j}" for i in range(1,8) for j in range(1,4)])
+    assert not re.search(r"[^\n]\n[а-г1-3]\) ", section)
+eq("звёздочки", UCH.count("**★**"), UCH.count("<summary>Ответ к ★</summary>"))
+eq("опыты", UCH.count("<summary>Опыт · "), 5)
+eq("детали", UCH.count("<details>"), UCH.count("</details>"))
+
+
+# Сверяем таблицы из ответов с формулами.
+answers = RESH.split("# Ответы")[1]
+def answer_rows(n):
+    task = answers.split(f"**{n}**", 1)[1]
+    rows = task.split("\n|", 1)[1].split("\n\n", 1)[0]
+    return [[int(v.strip().replace("−", "-")) for v in row.strip("|").split("|")[1:]]
+            for row in rows.splitlines() if "---" not in row]
+
+for task, values, f in [
+        ("6.3", [0,1,2,5], taxi),
+        ("7.1", [-2,-1,0,1,2], lambda x: 3*x),
+        ("7.2", [1,2,3,4,6,12], lambda x: F(12,x))]:
+    eq("таблица " + task, answer_rows(task), [values, [f(x) for x in values]])
+eq("таблица 7.3в", answer_rows("7.3"), [[s**i for s in (1,2,3)] for i in (1,2,1,3)])
 
 # ---------- состав задач и непересечение с учебником ----------
 for s in ("`90` мешков золота", "за `240` рублей", "со скоростью `30` км/ч", "109 − m", "`s = 30t`", "`x` алмазов", "в `30` км от старта"):

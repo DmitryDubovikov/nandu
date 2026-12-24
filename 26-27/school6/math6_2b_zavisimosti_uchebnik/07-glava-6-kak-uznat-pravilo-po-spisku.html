@@ -328,29 +328,29 @@
   <p class="chapnav"><a href="index.html">все главы</a> · 7 из 7</p>
   <h1>Глава 6. Как узнать правило по списку</h1>
   <p class="sub">Зависимости и функции — Учебник</p>
-<p class="st"><b>Идея главы.</b> До сих пор название главы подсказывало, что искать. Теперь подсказки не будет: выпиши первые случаи и узнай правило сам.</p>
-<p class="st"><b>Задай списку вопросы по порядку:</b></p>
+<p class="st"><b>Идея главы.</b> Название главы больше не подсказывает, какое правило искать. Попробуй узнать его сам. Список даст догадку, а условие поможет её проверить.</p>
+<p class="st"><b>Шесть вопросов к списку.</b> Можно получить несколько подсказок сразу.</p>
 <div class="st"><div class="tw"><table>
-<tr><th>Вопрос к списку</th><th>Если да, то</th></tr>
-<tr><td>1. Прибавки одинаковые?</td><td>рост · <code>x</code> + поправка</td></tr>
-<tr><td>2. Прибавки растут на одно и то же число?</td><td>растут на 2 — сравни с <code>x · x</code>; растут на 1 — сравни с <code>x · (x + 1) : 2</code></td></tr>
-<tr><td>3. Каждое число в одно и то же число раз больше предыдущего?</td><td>умножение на это число; для <code>2, 4, 8</code> и <code>3, 9, 27</code> — степень</td></tr>
-<tr><td>4. Числа идут по кругу?</td><td>период, остаток</td></tr>
-<tr><td>5. Одно и то же число повторяется несколько раз подряд, а потом увеличивается?</td><td>частное, округлённое вверх или вниз</td></tr>
-<tr><td>6. Прибавки повторяются по кругу?</td><td>раздели на группы, посчитай полные группы и остаток</td></tr>
+<tr><th>Вопрос к списку</th><th>Что попробовать</th></tr>
+<tr><td>1. Прибавки одинаковые?</td><td>Найди рост за шаг и поправку.</td></tr>
+<tr><td>2. Прибавки растут на одно и то же число?</td><td>Если на 2, сравни с <code>x · x</code>. Если на 1 — с <code>x · (x + 1) : 2</code>.</td></tr>
+<tr><td>3. Каждый раз умножаем на одно и то же число?</td><td>Посчитай, сколько раз взяли множитель. Вспомни про степень.</td></tr>
+<tr><td>4. Значения идут по кругу?</td><td>Найди период и остаток.</td></tr>
+<tr><td>5. Значения растут одинаковыми ступеньками?</td><td>Раздели на длину ступеньки. Реши, как округлить частное.</td></tr>
+<tr><td>6. Прибавки повторяются по кругу?</td><td>Посчитай прибавку за целый круг. Раздели число шагов на период с остатком.</td></tr>
 </table></div></div>
-<p class="st"><b>Посмотрим на шесть списков.</b> Все они начинаются с <code>x = 1</code> и продолжаются так же, как начались.</p>
+<p class="st"><b>Посмотрим на шесть списков.</b> Прикрой ладонью два правых столбца. Какое правило подходит к каждой строке? Справа — по одному возможному ответу.</p>
 <div class="st"><div class="tw"><table>
 <tr><th><code>x</code></th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>Что видно</th><th>Правило</th></tr>
 <tr><td>А</td><td>5</td><td>9</td><td>13</td><td>17</td><td>21</td><td>прибавки по 4</td><td><code>4x + 1</code></td></tr>
 <tr><td>Б</td><td>3</td><td>6</td><td>11</td><td>18</td><td>27</td><td>прибавки 3, 5, 7, 9</td><td><code>x · x + 2</code></td></tr>
 <tr><td>В</td><td>3</td><td>9</td><td>27</td><td>81</td><td>243</td><td>каждый раз × 3</td><td><code>3<span style="font-size:1.5em;line-height:0">ˣ</span></code></td></tr>
 <tr><td>Г</td><td>5</td><td>7</td><td>5</td><td>7</td><td>5</td><td>по кругу, период 2</td><td><code>x</code> нечётный → 5, чётный → 7</td></tr>
-<tr><td>Д</td><td>1</td><td>1</td><td>1</td><td>2</td><td>2</td><td>каждое число по 3 раза</td><td><code>x : 3</code> с округлением вверх</td></tr>
-<tr><td>Е</td><td>2</td><td>3</td><td>5</td><td>6</td><td>8</td><td>прибавки 1, 2, 1, 2</td><td>за каждые 2 шага + 3</td></tr>
+<tr><td>Д</td><td>1</td><td>1</td><td>1</td><td>2</td><td>2</td><td>похоже на тройки</td><td><code>x : 3</code> с округлением вверх</td></tr>
+<tr><td>Е</td><td>2</td><td>3</td><td>5</td><td>6</td><td>8</td><td>прибавки 1, 2, 1, 2</td><td>начни с 2, прибавляй по очереди 1 и 2</td></tr>
 </table></div></div>
 <h3 class="st">Разбор А. Квадраты из спичек</h3>
-<div class="card task st"><span class="tag">Задача</span><p>Из спичек выкладывают квадраты в ряд. У соседних квадратов одна общая спичка. Сколько квадратов выйдет из 61 спички?</p></div>
+<div class="card task st"><span class="tag">Задача</span><p>Из спичек выкладывают квадраты в ряд, по одной спичке на сторону. У соседних квадратов одна общая спичка. Сколько квадратов выйдет из 61 спички?</p></div>
 <p class="st"><b>Выпишем по порядку:</b></p>
 <div class="st"><div class="tw"><table>
 <tr><th>квадратов <code>x</code></th><th>1</th><th>2</th><th>3</th><th>4</th></tr>
@@ -358,8 +358,8 @@
 </table></div></div>
 <p class="st"><b>Как устроен список.</b> Прибавки одинаковые, по 3. Сравним с <code>3x</code>: в первом столбце <code>3</code>, а нужно <code>4</code>. Поправка 1:</p>
 <div id="a0" data-art="0"><div class="frm st">f(x) = 3x + 1</div></div>
-<p class="st"><b>Что означают числа в формуле.</b> Каждому квадрату хватает трёх новых спичек, потому что четвёртая у него общая с соседом. Единица — это самая первая спичка слева: перед ней соседнего квадрата нет.</p>
-<figure><svg viewBox='0 0 360 140' width='360' height='140' font-family='inherit' font-size='15' style='max-width:400px'><line x1='30' y1='33' x2='30' y2='89' stroke='#f0a83c' stroke-width='6' stroke-linecap='round'/><line x1='39' y1='24' x2='95' y2='24' stroke='#5ba8f5' stroke-width='6' stroke-linecap='round'/><line x1='39' y1='98' x2='95' y2='98' stroke='#5ba8f5' stroke-width='6' stroke-linecap='round'/><line x1='104' y1='33' x2='104' y2='89' stroke='#5ba8f5' stroke-width='6' stroke-linecap='round'/><text x='67.0' y='67.0' text-anchor='middle' fill='#5ba8f5' font-size='18' font-weight='700'>+ 3</text><line x1='113' y1='24' x2='169' y2='24' stroke='#b48cf2' stroke-width='6' stroke-linecap='round'/><line x1='113' y1='98' x2='169' y2='98' stroke='#b48cf2' stroke-width='6' stroke-linecap='round'/><line x1='178' y1='33' x2='178' y2='89' stroke='#b48cf2' stroke-width='6' stroke-linecap='round'/><text x='141.0' y='67.0' text-anchor='middle' fill='#b48cf2' font-size='18' font-weight='700'>+ 3</text><line x1='187' y1='24' x2='243' y2='24' stroke='#4fd1d9' stroke-width='6' stroke-linecap='round'/><line x1='187' y1='98' x2='243' y2='98' stroke='#4fd1d9' stroke-width='6' stroke-linecap='round'/><line x1='252' y1='33' x2='252' y2='89' stroke='#4fd1d9' stroke-width='6' stroke-linecap='round'/><text x='215.0' y='67.0' text-anchor='middle' fill='#4fd1d9' font-size='18' font-weight='700'>+ 3</text><line x1='261' y1='24' x2='317' y2='24' stroke='#5fd38d' stroke-width='6' stroke-linecap='round'/><line x1='261' y1='98' x2='317' y2='98' stroke='#5fd38d' stroke-width='6' stroke-linecap='round'/><line x1='326' y1='33' x2='326' y2='89' stroke='#5fd38d' stroke-width='6' stroke-linecap='round'/><text x='289.0' y='67.0' text-anchor='middle' fill='#5fd38d' font-size='18' font-weight='700'>+ 3</text><text x='30' y='130' text-anchor='middle' fill='#f0a83c' font-size='18' font-weight='700'>1</text></svg><figcaption>Золотая спичка — единица в формуле, цветные тройки — квадраты.</figcaption></figure>
+<p class="st"><b>Что означают числа в формуле.</b> Положим сначала левую спичку первого квадрата. Вот и единица. Дальше на каждый квадрат тратим три спички — верхнюю, нижнюю и правую. Левая уже лежит.</p>
+<figure><svg viewBox='0 0 360 140' width='360' height='140' font-family='inherit' font-size='15' style='max-width:400px'><line x1='30' y1='33' x2='30' y2='89' stroke='#f0a83c' stroke-width='6' stroke-linecap='round'/><line x1='39' y1='24' x2='95' y2='24' stroke='#5ba8f5' stroke-width='6' stroke-linecap='round'/><line x1='39' y1='98' x2='95' y2='98' stroke='#5ba8f5' stroke-width='6' stroke-linecap='round'/><line x1='104' y1='33' x2='104' y2='89' stroke='#5ba8f5' stroke-width='6' stroke-linecap='round'/><text x='67.0' y='67.0' text-anchor='middle' fill='#5ba8f5' font-size='18' font-weight='700'>+ 3</text><line x1='113' y1='24' x2='169' y2='24' stroke='#b48cf2' stroke-width='6' stroke-linecap='round'/><line x1='113' y1='98' x2='169' y2='98' stroke='#b48cf2' stroke-width='6' stroke-linecap='round'/><line x1='178' y1='33' x2='178' y2='89' stroke='#b48cf2' stroke-width='6' stroke-linecap='round'/><text x='141.0' y='67.0' text-anchor='middle' fill='#b48cf2' font-size='18' font-weight='700'>+ 3</text><line x1='187' y1='24' x2='243' y2='24' stroke='#4fd1d9' stroke-width='6' stroke-linecap='round'/><line x1='187' y1='98' x2='243' y2='98' stroke='#4fd1d9' stroke-width='6' stroke-linecap='round'/><line x1='252' y1='33' x2='252' y2='89' stroke='#4fd1d9' stroke-width='6' stroke-linecap='round'/><text x='215.0' y='67.0' text-anchor='middle' fill='#4fd1d9' font-size='18' font-weight='700'>+ 3</text><line x1='261' y1='24' x2='317' y2='24' stroke='#5fd38d' stroke-width='6' stroke-linecap='round'/><line x1='261' y1='98' x2='317' y2='98' stroke='#5fd38d' stroke-width='6' stroke-linecap='round'/><line x1='326' y1='33' x2='326' y2='89' stroke='#5fd38d' stroke-width='6' stroke-linecap='round'/><text x='289.0' y='67.0' text-anchor='middle' fill='#5fd38d' font-size='18' font-weight='700'>+ 3</text><text x='30' y='130' text-anchor='middle' fill='#f0a83c' font-size='18' font-weight='700'>1</text></svg><figcaption>К золотой спичке каждый раз приставляем ещё три. В следующем квадрате правая сторона предыдущего становится левой.</figcaption></figure>
 <p class="st"><b>Проверка на новом случае.</b> Пятый квадрат добавит 3 спички: <code>13 + 3 = 16</code>. По формуле <code>3 · 5 + 1 = 16</code> ✓</p>
 <div id="a1" data-art="1"><div class="frm st">3x + 1 = 61</div></div>
 <div id="a2" data-art="2"><div class="frm st">3x = 60</div></div>
@@ -372,27 +372,178 @@
 <tr><th>вершин <code>x</code></th><th>3</th><th>4</th><th>5</th><th>6</th></tr>
 <tr><td>диагоналей <code>f(x)</code></td><td>0</td><td>2</td><td>5</td><td>9</td></tr>
 </table></div></div>
-<p class="st"><b>Как устроен список.</b> Прибавки <code>2</code>, <code>3</code>, <code>4</code> растут на 1. Так же было у кеглей, а формулу для них дала половина произведения.</p>
-<p class="st"><b>Вопрос: какое произведение взять здесь?</b> Посмотрим на одну вершину. Из неё нельзя провести диагональ в саму себя и в двух соседок, остаётся <code>x − 3</code> диагонали.</p>
+<p class="st"><b>Как устроен список.</b> Прибавки <code>2</code>, <code>3</code>, <code>4</code> растут на 1. Но подставь <code>x = 4</code> в формулу для кеглей — получится 10, а у четырёхугольника только 2 диагонали. Поищем способ посчитать их на самой фигуре.</p>
+<details class="card spoiler st"><summary>Подсказка</summary><p class="st">Выбери вершину шестиугольника. В какие вершины из неё можно провести диагонали? Если так обойти все вершины, сколько раз встретится одна и та же диагональ?</p></details>
+<p class="st"><b>Посмотрим на одну вершину.</b> Из неё нельзя провести диагональ в саму себя и в двух соседок. Из <code>x</code> вершин остаётся <code>x − 3</code>.</p>
 <figure><svg viewBox='0 0 440 218' width='440' height='218' font-family='inherit' font-size='15' style='max-width:440px'><path d='M120.0,24.0 L196.2,68.0 L196.2,156.0 L120.0,200.0 L43.8,156.0 L43.8,68.0 Z' fill='none' stroke='var(--muted)' stroke-width='2' stroke-linejoin='round'/><line x1='120.0' y1='24.0' x2='196.2' y2='156.0' stroke='#5fd38d' stroke-width='2.5'/><line x1='120.0' y1='24.0' x2='120.0' y2='200.0' stroke='#5fd38d' stroke-width='2.5'/><line x1='120.0' y1='24.0' x2='43.8' y2='156.0' stroke='#5fd38d' stroke-width='2.5'/><circle cx='120.0' cy='24.0' r='8' fill='#f0a83c'/><circle cx='196.2' cy='68.0' r='8' fill='#f2686c'/><circle cx='196.2' cy='156.0' r='8' fill='#5fd38d'/><circle cx='120.0' cy='200.0' r='8' fill='#5fd38d'/><circle cx='43.8' cy='156.0' r='8' fill='#5fd38d'/><circle cx='43.8' cy='68.0' r='8' fill='#f2686c'/><circle cx='246.0' cy='72.0' r='7' fill='#f0a83c'/><text x='262' y='78' text-anchor='start' fill='#f0a83c' font-size='17'>сама вершина</text><circle cx='246.0' cy='112.0' r='7' fill='#f2686c'/><text x='262' y='118' text-anchor='start' fill='#f2686c' font-size='17'>две соседки</text><circle cx='246.0' cy='152.0' r='7' fill='#5fd38d'/><text x='262' y='158' text-anchor='start' fill='#5fd38d' font-size='17'>6 − 3 = 3 диагонали</text></svg><figcaption>Шестиугольник: из шести вершин три не годятся.</figcaption></figure>
-<p class="st">Вершин <code>x</code>, и из каждой выходит <code>x − 3</code> диагонали. Каждую диагональ так посчитали дважды, с двух её концов:</p>
-<div id="a4" data-art="4"><div class="frm st">f(x) = x · (x − 3) : 2</div></div>
-<p class="st"><b>Проверка на числах списка:</b> <code>6 · 3 : 2 = 9</code> ✓, <code>5 · 2 : 2 = 5</code> ✓</p>
-<div id="a5" data-art="5"><div class="frm st">f(12) = 12 · 9 : 2 = 54</div></div>
+<div id="a4" data-art="4"><div class="card key st"><span class="tag">Заметь главное</span><p>У каждой диагонали два конца. В шестиугольнике проведём диагональ из первой вершины в третью. Когда дойдём до третьей, та же диагональ встретится ещё раз — теперь она ведёт в первую вершину. Значит, в произведении <code>x · (x − 3)</code> каждую диагональ учли дважды. Поэтому делим на 2.</p></div></div>
+<div id="a5" data-art="5"><div class="frm st">f(x) = x · (x − 3) : 2</div></div>
+<p class="st"><b>Проверка на новом случае.</b> У семиугольника пронумеруем вершины по кругу. Из первой выйдут 4 диагонали, из второй ещё 4. Из третьей только 3 новые — одна уже пришла из первой. Дальше остаётся добавить 2, потом 1. Итого <code>4 + 4 + 3 + 2 + 1 = 14</code>. По формуле <code>7 · 4 : 2 = 14</code> ✓</p>
+<div id="a6" data-art="6"><div class="frm st">f(12) = 12 · 9 : 2 = 54</div></div>
 <p class="st"><b>Ответ на задачу:</b> 54 диагонали.</p>
 <h3 class="st">Если ни один вопрос не подошёл</h3>
-<p class="st">Выпиши ещё несколько случаев и проверь прибавки. Иногда правило состоит из двух: одно для чётных <code>x</code>, другое для нечётных.</p>
-<p class="st">Бывает и так, что простой формулы нет. Выпишем ещё раз, сколько делителей у числа:</p>
+<p class="st">Выпиши ещё несколько случаев. Иногда стоит отдельно посмотреть на чётные и нечётные места.</p>
+<p class="st">А иногда проще задать правило словами. Вспомним, сколько делителей у натурального числа.</p>
 <div class="st"><div class="tw"><table>
 <tr><th><code>x</code></th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th></tr>
 <tr><td>делителей</td><td>1</td><td>2</td><td>2</td><td>3</td><td>2</td><td>4</td><td>2</td><td>4</td><td>3</td></tr>
 </table></div></div>
-<p class="st">Ни один из шести вопросов здесь не помогает. Это всё равно функция: у каждого числа количество делителей одно. Её можно точно задать словами: «количество делителей числа <code>x</code>». Простая формула для этого не обязательна.</p>
+<p class="st">Шесть вопросов не подсказали формулу, а функция всё равно есть. У каждого натурального числа количество делителей одно.</p>
 <h3 class="st">Игра «Чёрный ящик»</h3>
-<p class="st">Играют вдвоём. Один загадывает функцию, например <code>f(x) = 4x − 3</code>, и держит её в секрете. Второй называет <code>x</code>, а первый отвечает числом <code>f(x)</code>.</p>
-<p class="st">Цель второго — назвать формулу, задав как можно меньше вопросов. Прежде чем назвать формулу, он обязан проверить её на новом <code>x</code>, например на <code>10</code>.</p>
-<div id="a6" data-art="6"><div class="card wrong st"><span class="tag">Типичная ошибка №1</span><p>узнавать правило по сюжету, а не по списку. Вывод «если речь о разрезах, то нужно прибавить один» верен для бревна, но у бублика единицы нет, а у сложенной верёвки рост 2.</p></div></div>
-<div id="a7" data-art="7"><div class="card wrong st"><span class="tag">Типичная ошибка №2</span><p>остановиться на трёх числах. Список <code>1</code>, <code>2</code>, <code>4</code> подходит под вопрос 2 и под вопрос 3. Нужно четвёртое число или объяснение, как оно получается.</p></div></div>
+<p class="st">Играют вдвоём. Вместе напишите на карточках несколько разных правил для натуральных <code>x</code>. Например, <code>4x − 3</code>, <code>x · x</code> и <code>2x + 1</code>. Один тайком выбирает карточку. Второй называет <code>x</code> и слышит в ответ <code>f(x)</code>.</p>
+<p class="st">Попробуй угадать карточку, задав как можно меньше вопросов. Выбирай такой <code>x</code>, при котором правила дают разные ответы. Для проверки предскажи ответ ещё на одном входе.</p>
+<details class="card spoiler st"><summary>Опыт · Чёрный ящик</summary><p class="st">В ящике спрятано одно из четырёх правил. Выбери вход, чтобы отсеять как можно больше догадок. Можно ли сразу отличить все четыре правила?</p><figure class="experiment" data-lab="zavisimosti-05"><style>
+  /* Необязательный опыт */
+  details.spoiler.opyt{border-left-color:var(--blue)}
+  details.opyt>summary{color:#8fc5ff}
+  figure.experiment{margin:0;padding:0;background:transparent}
+  .lab{font:16px/1.5 var(--sans);color:var(--ink);margin:15px auto 0;max-width:830px}
+  .lab .row,.lab .foot{display:flex;align-items:center;justify-content:center;gap:9px;flex-wrap:wrap;margin-top:12px}
+  .lab button,.lab input{accent-color:var(--blue);font:inherit;cursor:pointer}
+  .lab button{border-radius:8px;background:#1a2738;color:var(--ink);border:1px solid #405672;min-width:42px;min-height:39px;padding:6px 12px}
+  .lab button:not(:disabled):hover{border-color:#9fcfff;background:#243a56}
+  .lab button[aria-pressed=true],.lab .blue{background:#183856;border-color:var(--blue);color:#a6d6ff}
+  .lab button:disabled{opacity:.5;cursor:default}
+  .lab :focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+  .lab .row>b{min-width:78px}
+  .lab input[type=range]{width:min(350px,50%)}
+  .lab .foot{border-top:1px solid #304053;padding-top:12px;margin-top:17px;justify-content:space-between}
+  .lab output{flex:1;color:#cddcec;font-size:16px}
+  .lab .ok,.lab .foot .ok{color:var(--green)}
+  .lab .gold,.lab button.gold[aria-pressed=true]{background:#372a15;border-color:var(--gold);color:#ffc367}
+  .lab .reset{color:#c0cfde;background:none;font-size:14px;min-height:34px}
+  .lab .notelet{font-size:14px;color:#b6c6d6;text-align:center;margin-top:8px}
+  .lab .math{text-align:center;margin-top:12px;font:19px/1.55 var(--mono);font-variant-numeric:tabular-nums}
+  .lab .tile{display:inline-grid;place-items:center;border:1px solid #59728a;border-radius:7px;min-width:46px;padding:7px 12px;font:20px var(--mono)}
+  .lab svg{display:block;margin:12px auto 0;width:100%;max-width:570px}
+  .lab svg text:not([fill]){fill:var(--ink)}
+  @media (prefers-reduced-motion:no-preference){
+    .lab button,.lab rect,.lab g{transition:background-color .16s,transform .32s,opacity .25s,height .32s,width .32s,y .32s,x .32s}
+  }
+
+</style><div class="lab"></div><script>
+(() => {
+'use strict';
+const figure = document.currentScript.closest('figure');
+const panel = figure.closest('details');
+panel.classList.add('opyt');
+const lab = figure.querySelector('.lab');
+
+function setup(markup, reset) {
+  lab.innerHTML = markup + '<div class="foot"><output aria-live="polite" aria-atomic="true"></output>' +
+    '<button type="button" class="reset">Сначала</button></div>';
+  lab.querySelector('.reset').onclick = reset;
+  reset();
+}
+const get = selector => lab.querySelector(selector);
+const all = selector => Array.from(lab.querySelectorAll(selector));
+function say(message, correct = false) {
+  const out = get('output');
+  out.textContent = message;
+  out.classList.toggle('ok', correct);
+}
+function buttons(values, label, click) {
+  const row = document.createElement('div');
+  row.className = 'row';
+  row.setAttribute('role', 'group');
+  row.setAttribute('aria-label', label);
+  values.forEach((value, i) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.textContent = value;
+    b.onclick = () => click(i, b);
+    row.append(b);
+  });
+  return row;
+}
+function slider(label, min, max, update) {
+  const wrap = document.createElement('div');
+  wrap.className = 'row';
+  wrap.innerHTML = '<b></b><button type="button" aria-label="Уменьшить">−</button>' +
+    '<input type="range"><button type="button" aria-label="Увеличить">+</button>';
+  const bar = wrap.querySelector('input');
+  bar.setAttribute('aria-label', label);
+  bar.min = min;
+  bar.max = max;
+  function set(n) {
+    bar.value = n;
+    const value = bar.valueAsNumber;
+    wrap.querySelector('b').textContent = label + ' = ' + value;
+    wrap.querySelector('button').disabled = value === min;
+    wrap.lastChild.disabled = value === max;
+    update(value);
+  }
+  bar.oninput = () => set(bar.value);
+  wrap.querySelector('button').onclick = () => set(bar.valueAsNumber - 1);
+  wrap.lastChild.onclick = () => set(bar.valueAsNumber + 1);
+  lab.prepend(wrap);
+  return set;
+}
+function mark(b, active) {
+  b.setAttribute('aria-pressed', String(active));
+}
+
+const rules = [
+  ['2x', x => 2 * x],
+  ['x · x + 1', x => x * x + 1],
+  ['2ˣ', x => 2 ** x],
+  ['x + 1', x => x + 1]
+];
+let secret, tested, remaining, solved;
+const ask = buttons([1, 2, 3, 4, 5], 'Узнать значение', i => {
+  tested.push(i + 1);
+  update();
+});
+const pick = buttons(rules.map(r => r[0]), 'Назвать формулу', i => {
+  if (!tested.length) return;
+  const x = tested.find(x => value(i, x) !== value(secret, x));
+  if (x) {
+    say(`При x = ${x} у этого правила выходит ${value(i, x)}, а у ящика ${value(secret, x)}. Проверь другое правило.`);
+  } else if (remaining.length > 1) {
+    say('Эта формула подходит, но есть и другие. Задай ящику ещё один вопрос.');
+  } else {
+    solved = true;
+    update();
+    say('Верно! f(x) = ' + rules[secret][0] + '. Остальные правила дали бы другой ответ хотя бы на одном входе.', true);
+  }
+});
+pick.children[2].innerHTML = '2<sup>x</sup>';
+function value(i, x) {return rules[i][1](x);}
+function update() {
+  remaining = rules.map((r,i) => i).filter(i => tested.every(x => value(i, x) === value(secret, x)));
+  Array.from(ask.querySelectorAll('button')).forEach((b,i) => {b.disabled = solved || tested.includes(i + 1);});
+  Array.from(pick.children).forEach((b,i) => {
+    b.disabled = solved || !tested.length;
+    mark(b, solved && i === secret);
+  });
+  get('.history').innerHTML = tested.length ? tested.map(x =>
+    `<span class="tile">f(${x}) = ${value(secret, x)}</span>`).join('') : 'Ящик ждёт вопроса';
+  get('.next').hidden = !solved;
+  if (!tested.length) say('Выбери x. Какой вход поможет различить все четыре правила?');
+  else if (remaining.length === 1) say('Теперь подходит ровно одно правило. Назови его.');
+  else say('Пока подходит несколько правил. Сравни их значения и выбери другой вход.');
+}
+function resetBox() {
+  secret = Math.floor(Math.random() * rules.length);
+  tested = [];
+  solved = false;
+  update();
+}
+setup(`<div class="queries"></div><div class="row history"></div>
+  <div class="choices"></div><div class="row"><button class="next" type="button">Ещё партия</button></div>`, () => {
+  if (!ask.querySelector('b')) ask.prepend(Object.assign(document.createElement('b'), {textContent:'Вход x'}));
+  get('.queries').replaceChildren(ask);
+  get('.choices').replaceChildren(pick);
+  get('.next').onclick = resetBox;
+  resetBox();
+});
+
+})();
+</script></figure></details>
+<p class="st"><b>★</b> А если разрешено любое правило? Придумай две функции, которые совпадают на первых ста натуральных числах, а на числе 101 расходятся.</p>
+<details class="card spoiler st"><summary>Ответ к ★</summary><p class="st">Пусть <code>x</code> человек хотят попасть в зал. Сравним, сколько войдёт, если места не ограничены и если мест ровно 100. До сотого человека включительно войдут все. Для <code>x = 101</code> ответы уже разные — 101 и 100. Такую пару примеров можно придумать для любого числа мест.</p></details>
+<div id="a7" data-art="7"><div class="card wrong st"><span class="tag">Типичная ошибка №1</span><p>Решить, что для разрезов всегда годится <code>x + 1</code>. При трёх разрезах у бревна 4 куска, у бублика 3, у сложенной вдвое верёвки 7.</p></div></div>
+<div id="a8" data-art="8"><div class="card wrong st"><span class="tag">Типичная ошибка №2</span><p>Считать, что четвёртое число всё решит. Продолжение <code>1</code>, <code>2</code>, <code>4</code>, <code>7</code> исключает удвоение. Но почему дальше должно быть именно 11? Чтобы так сказать, надо знать, что следующая прибавка тоже вырастет на 1.</p></div></div>
 <div class="pager"><a href="06-glava-5-polnye-gruppy-i-ostatok.html">← Глава 5. Полные группы и остаток</a></div>
 </main>
 </div>

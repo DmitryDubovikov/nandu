@@ -328,34 +328,37 @@
   <p class="chapnav"><a href="index.html">все главы</a> · 6 из 7</p>
   <h1>Глава 5. Полные группы и остаток</h1>
   <p class="sub">Зависимости и функции — Учебник</p>
-<p class="st"><b>Идея главы.</b> Деление с остатком даёт два числа. Частное говорит, сколько полных групп прошло, остаток — на каком месте внутри новой группы мы стоим.</p>
+<p class="st"><b>Идея главы.</b> Частное показывает, сколько полных групп получилось. Остаток — сколько осталось сверх них. Когда из-за него понадобится ещё одна группа? А что делать, если остаток равен нулю?</p>
 <h3 class="st">Разбор А. Лодки</h3>
-<div class="card task st"><span class="tag">Задача</span><p>Туристы переправляются через реку на лодках. В лодку помещаются 4 человека:</p><ul class="st"><li><code>f(x)</code> — самое маленькое число лодок, которого хватит на <code>x</code> человек.</li></ul><p>Сколько лодок нужно на 28 человек? А на 30?</p></div>
+<div class="card task st"><span class="tag">Задача</span><p>Туристы переправляются через реку одновременно. В лодке 4 места. Пусть <code>f(x)</code> — наименьшее число лодок для <code>x</code> человек. Сколько лодок нужно на 28 человек? А на 30?</p></div>
 <p class="st"><b>Выпишем по порядку:</b></p>
 <div class="st"><div class="tw"><table>
 <tr><th>человек <code>x</code></th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th></tr>
 <tr><td>лодок <code>f(x)</code></td><td>1</td><td>1</td><td>1</td><td>1</td><td>2</td><td>2</td><td>2</td><td>2</td><td>3</td></tr>
 </table></div></div>
-<p class="st"><b>Как устроен список.</b> Число лодок четыре раза подряд одно и то же, а потом увеличивается на 1. Оно увеличивается тогда, когда начинается новая четвёрка людей.</p>
+<p class="st"><b>Как устроен список.</b> Число лодок четыре раза подряд одно и то же. Оно увеличивается на 1, когда начинается новая четвёрка людей.</p>
 <figure><svg viewBox='0 0 460 160' width='460' height='160' font-family='inherit' font-size='15' style='max-width:460px'><rect x='68' y='94' width='28' height='34' rx='0' fill='#5ba8f5' stroke='#5ba8f5' stroke-width='1.5' fill-opacity='0.35'/><text x='82.0' y='150' text-anchor='middle' fill='var(--muted)' font-size='15'>1</text><text x='82.0' y='86' text-anchor='middle' fill='#5ba8f5' font-size='16' font-weight='700'>1</text><rect x='100' y='94' width='28' height='34' rx='0' fill='#5ba8f5' stroke='#5ba8f5' stroke-width='1.5' fill-opacity='0.35'/><text x='114.0' y='150' text-anchor='middle' fill='var(--muted)' font-size='15'>2</text><text x='114.0' y='86' text-anchor='middle' fill='#5ba8f5' font-size='16' font-weight='700'>1</text><rect x='132' y='94' width='28' height='34' rx='0' fill='#5ba8f5' stroke='#5ba8f5' stroke-width='1.5' fill-opacity='0.35'/><text x='146.0' y='150' text-anchor='middle' fill='var(--muted)' font-size='15'>3</text><text x='146.0' y='86' text-anchor='middle' fill='#5ba8f5' font-size='16' font-weight='700'>1</text><rect x='164' y='94' width='28' height='34' rx='0' fill='#5ba8f5' stroke='#5ba8f5' stroke-width='1.5' fill-opacity='0.35'/><text x='178.0' y='150' text-anchor='middle' fill='var(--muted)' font-size='15'>4</text><text x='178.0' y='86' text-anchor='middle' fill='#5ba8f5' font-size='16' font-weight='700'>1</text><rect x='196' y='60' width='28' height='68' rx='0' fill='#b48cf2' stroke='#b48cf2' stroke-width='1.5' fill-opacity='0.35'/><text x='210.0' y='150' text-anchor='middle' fill='var(--muted)' font-size='15'>5</text><text x='210.0' y='52' text-anchor='middle' fill='#b48cf2' font-size='16' font-weight='700'>2</text><rect x='228' y='60' width='28' height='68' rx='0' fill='#b48cf2' stroke='#b48cf2' stroke-width='1.5' fill-opacity='0.35'/><text x='242.0' y='150' text-anchor='middle' fill='var(--muted)' font-size='15'>6</text><text x='242.0' y='52' text-anchor='middle' fill='#b48cf2' font-size='16' font-weight='700'>2</text><rect x='260' y='60' width='28' height='68' rx='0' fill='#b48cf2' stroke='#b48cf2' stroke-width='1.5' fill-opacity='0.35'/><text x='274.0' y='150' text-anchor='middle' fill='var(--muted)' font-size='15'>7</text><text x='274.0' y='52' text-anchor='middle' fill='#b48cf2' font-size='16' font-weight='700'>2</text><rect x='292' y='60' width='28' height='68' rx='0' fill='#b48cf2' stroke='#b48cf2' stroke-width='1.5' fill-opacity='0.35'/><text x='306.0' y='150' text-anchor='middle' fill='var(--muted)' font-size='15'>8</text><text x='306.0' y='52' text-anchor='middle' fill='#b48cf2' font-size='16' font-weight='700'>2</text><rect x='324' y='26' width='28' height='102' rx='0' fill='#5fd38d' stroke='#5fd38d' stroke-width='1.5' fill-opacity='0.35'/><text x='338.0' y='150' text-anchor='middle' fill='var(--muted)' font-size='15'>9</text><text x='338.0' y='18' text-anchor='middle' fill='#5fd38d' font-size='16' font-weight='700'>3</text><rect x='356' y='26' width='28' height='102' rx='0' fill='#5fd38d' stroke='#5fd38d' stroke-width='1.5' fill-opacity='0.35'/><text x='370.0' y='150' text-anchor='middle' fill='var(--muted)' font-size='15'>10</text><text x='370.0' y='18' text-anchor='middle' fill='#5fd38d' font-size='16' font-weight='700'>3</text><rect x='388' y='26' width='28' height='102' rx='0' fill='#5fd38d' stroke='#5fd38d' stroke-width='1.5' fill-opacity='0.35'/><text x='402.0' y='150' text-anchor='middle' fill='var(--muted)' font-size='15'>11</text><text x='402.0' y='18' text-anchor='middle' fill='#5fd38d' font-size='16' font-weight='700'>3</text><rect x='420' y='26' width='28' height='102' rx='0' fill='#5fd38d' stroke='#5fd38d' stroke-width='1.5' fill-opacity='0.35'/><text x='434.0' y='150' text-anchor='middle' fill='var(--muted)' font-size='15'>12</text><text x='434.0' y='18' text-anchor='middle' fill='#5fd38d' font-size='16' font-weight='700'>3</text><text x='30' y='150' text-anchor='middle' fill='var(--muted)' font-size='15'>людей</text><text x='30' y='116' text-anchor='middle' fill='var(--muted)' font-size='15'>лодок</text><line x1='66' y1='128' x2='450' y2='128' stroke='var(--muted)' stroke-width='1.5'/></svg><figcaption>Пятый человек заставляет взять вторую лодку, девятый — третью.</figcaption></figure>
 <p class="st">Делим людей на четвёрки:</p>
 <div id="a0" data-art="0"><div class="frm st">28 = 4 · 7 + 0</div></div>
 <div id="a1" data-art="1"><div class="frm st">30 = 4 · 7 + 2</div></div>
-<p class="st">У 28 человек остатка нет, и хватает 7 полных лодок. У 30 человек остались двое, им нужна ещё одна лодка: <code>7 + 1 = 8</code>.</p>
+<p class="st">Для 28 человек хватит 7 полных лодок. Если туристов 30, в эти лодки не поместятся двое. Им хватит ещё одной лодки, всего <code>7 + 1 = 8</code>.</p>
 <p class="st"><b>Ответ на задачу:</b> 7 лодок и 8 лодок.</p>
-<div class="note st"><p class="st"><b>Правило.</b> Раздели с остатком. Если остаток 0, ответ — частное. Если остаток не 0, ответ на 1 больше частного. Это называется <b>округлить частное вверх</b>.</p></div>
-<p class="st">Вверх округляют не всегда. Если 30 яблок раскладывают в коробки по 4, то <b>полных</b> коробок 7: последние два яблока коробку не заполнят. Спрашивай себя, что делать с остатком — ему нужно своё место или его отбрасывают.</p>
+<div id="a2" data-art="2"><div class="card key st"><span class="tag">Заметь главное</span><p>Если остались люди, одной дополнительной лодки всегда хватит. Остаток от деления на 4 может быть только 0, 1, 2 или 3. Если бы осталось ещё четверо, мы бы насчитали ещё одну полную лодку.</p></div></div>
+<div class="note st"><p class="st">Чтобы увезти <b>всех</b>, раздели число людей на число мест в лодке. При остатке 0 бери целое частное. При ненулевом остатке прибавь к нему 1. Это называется <b>округлить частное вверх</b>.</p></div>
+<p class="st">А если 30 яблок разложить в коробки по 4, сколько будет <b>полных</b> коробок? Всего 7. Последние два яблока коробку не заполнят. Такое округление называют <b>округлением вниз</b>.</p>
 <h3 class="st">Разбор Б. Купе и место в купе</h3>
 <div class="card task st"><span class="tag">Задача</span><p>В вагоне места пронумерованы подряд, в каждом купе по 4 места:</p><ul class="st"><li>в первом купе места с 1 по 4;</li><li>во втором — с 5 по 8, и так далее.</li></ul><p>В каком купе и каким по счёту в нём стоит место 23? А место 24?</p></div>
 <p class="st"><b>Для места 23:</b></p>
-<div id="a2" data-art="2"><div class="frm st">23 = 4 · 5 + 3</div></div>
-<p class="st">Пять купе заполнены полностью, и после них остаётся ещё 3 места. Значит, место 23 находится в шестом купе и стоит в нём третьим.</p>
+<div id="a3" data-art="3"><div class="frm st">23 = 4 · 5 + 3</div></div>
+<p class="st">В первых пяти купе — места с 1 по 20. За ними идут места 21, 22, 23. Значит, место 23 — третье в шестом купе.</p>
 <p class="st"><b>Для места 24:</b></p>
-<div id="a3" data-art="3"><div class="frm st">24 = 4 · 6 + 0</div></div>
+<div id="a4" data-art="4"><div class="frm st">24 = 4 · 6 + 0</div></div>
 <p class="st">Все 24 места ровно заполняют шесть купе, и в остатке ничего нет. Значит, место 24 — последнее, четвёртое в шестом купе.</p>
 <figure><svg viewBox='0 0 436 166' width='436' height='166' font-family='inherit' font-size='15' style='max-width:446px'><rect x='12' y='34' width='30' height='34' rx='0' fill='#5d6b7c' stroke='var(--muted)' stroke-width='1.5' fill-opacity='0.15'/><text x='27.0' y='57' text-anchor='middle' fill='var(--ink)' font-size='16'>1</text><rect x='42' y='34' width='30' height='34' rx='0' fill='#5d6b7c' stroke='var(--muted)' stroke-width='1.5' fill-opacity='0.15'/><text x='57.0' y='57' text-anchor='middle' fill='var(--ink)' font-size='16'>2</text><rect x='72' y='34' width='30' height='34' rx='0' fill='#5d6b7c' stroke='var(--muted)' stroke-width='1.5' fill-opacity='0.15'/><text x='87.0' y='57' text-anchor='middle' fill='var(--ink)' font-size='16'>3</text><rect x='102' y='34' width='30' height='34' rx='0' fill='#5d6b7c' stroke='var(--muted)' stroke-width='1.5' fill-opacity='0.15'/><text x='117.0' y='57' text-anchor='middle' fill='var(--ink)' font-size='16'>4</text><text x='72' y='25' text-anchor='middle' fill='var(--muted)' font-size='15'>купе 1</text><rect x='158' y='34' width='30' height='34' rx='0' fill='#5d6b7c' stroke='var(--muted)' stroke-width='1.5' fill-opacity='0.15'/><text x='173.0' y='57' text-anchor='middle' fill='var(--ink)' font-size='16'>5</text><rect x='188' y='34' width='30' height='34' rx='0' fill='#5d6b7c' stroke='var(--muted)' stroke-width='1.5' fill-opacity='0.15'/><text x='203.0' y='57' text-anchor='middle' fill='var(--ink)' font-size='16'>6</text><rect x='218' y='34' width='30' height='34' rx='0' fill='#5d6b7c' stroke='var(--muted)' stroke-width='1.5' fill-opacity='0.15'/><text x='233.0' y='57' text-anchor='middle' fill='var(--ink)' font-size='16'>7</text><rect x='248' y='34' width='30' height='34' rx='0' fill='#5d6b7c' stroke='var(--muted)' stroke-width='1.5' fill-opacity='0.15'/><text x='263.0' y='57' text-anchor='middle' fill='var(--ink)' font-size='16'>8</text><text x='218' y='25' text-anchor='middle' fill='var(--muted)' font-size='15'>купе 2</text><rect x='304' y='34' width='30' height='34' rx='0' fill='#5d6b7c' stroke='var(--muted)' stroke-width='1.5' fill-opacity='0.15'/><text x='319.0' y='57' text-anchor='middle' fill='var(--ink)' font-size='16'>9</text><rect x='334' y='34' width='30' height='34' rx='0' fill='#5d6b7c' stroke='var(--muted)' stroke-width='1.5' fill-opacity='0.15'/><text x='349.0' y='57' text-anchor='middle' fill='var(--ink)' font-size='16'>10</text><rect x='364' y='34' width='30' height='34' rx='0' fill='#5d6b7c' stroke='var(--muted)' stroke-width='1.5' fill-opacity='0.15'/><text x='379.0' y='57' text-anchor='middle' fill='var(--ink)' font-size='16'>11</text><rect x='394' y='34' width='30' height='34' rx='0' fill='#5d6b7c' stroke='var(--muted)' stroke-width='1.5' fill-opacity='0.15'/><text x='409.0' y='57' text-anchor='middle' fill='var(--ink)' font-size='16'>12</text><text x='364' y='25' text-anchor='middle' fill='var(--muted)' font-size='15'>купе 3</text><rect x='12' y='118' width='30' height='34' rx='0' fill='#5d6b7c' stroke='var(--muted)' stroke-width='1.5' fill-opacity='0.15'/><text x='27.0' y='141' text-anchor='middle' fill='var(--ink)' font-size='16'>13</text><rect x='42' y='118' width='30' height='34' rx='0' fill='#5d6b7c' stroke='var(--muted)' stroke-width='1.5' fill-opacity='0.15'/><text x='57.0' y='141' text-anchor='middle' fill='var(--ink)' font-size='16'>14</text><rect x='72' y='118' width='30' height='34' rx='0' fill='#5d6b7c' stroke='var(--muted)' stroke-width='1.5' fill-opacity='0.15'/><text x='87.0' y='141' text-anchor='middle' fill='var(--ink)' font-size='16'>15</text><rect x='102' y='118' width='30' height='34' rx='0' fill='#5d6b7c' stroke='var(--muted)' stroke-width='1.5' fill-opacity='0.15'/><text x='117.0' y='141' text-anchor='middle' fill='var(--ink)' font-size='16'>16</text><text x='72' y='109' text-anchor='middle' fill='var(--muted)' font-size='15'>купе 4</text><rect x='158' y='118' width='30' height='34' rx='0' fill='#5d6b7c' stroke='var(--muted)' stroke-width='1.5' fill-opacity='0.15'/><text x='173.0' y='141' text-anchor='middle' fill='var(--ink)' font-size='16'>17</text><rect x='188' y='118' width='30' height='34' rx='0' fill='#5d6b7c' stroke='var(--muted)' stroke-width='1.5' fill-opacity='0.15'/><text x='203.0' y='141' text-anchor='middle' fill='var(--ink)' font-size='16'>18</text><rect x='218' y='118' width='30' height='34' rx='0' fill='#5d6b7c' stroke='var(--muted)' stroke-width='1.5' fill-opacity='0.15'/><text x='233.0' y='141' text-anchor='middle' fill='var(--ink)' font-size='16'>19</text><rect x='248' y='118' width='30' height='34' rx='0' fill='#5d6b7c' stroke='var(--muted)' stroke-width='1.5' fill-opacity='0.15'/><text x='263.0' y='141' text-anchor='middle' fill='var(--ink)' font-size='16'>20</text><text x='218' y='109' text-anchor='middle' fill='var(--muted)' font-size='15'>купе 5</text><rect x='304' y='118' width='30' height='34' rx='0' fill='#5d6b7c' stroke='var(--muted)' stroke-width='1.5' fill-opacity='0.15'/><text x='319.0' y='141' text-anchor='middle' fill='var(--ink)' font-size='16'>21</text><rect x='334' y='118' width='30' height='34' rx='0' fill='#5d6b7c' stroke='var(--muted)' stroke-width='1.5' fill-opacity='0.15'/><text x='349.0' y='141' text-anchor='middle' fill='var(--ink)' font-size='16'>22</text><rect x='364' y='118' width='30' height='34' rx='0' fill='#f0a83c' stroke='#f0a83c' stroke-width='1.5' fill-opacity='0.75'/><text x='379.0' y='141' text-anchor='middle' fill='#0d1117' font-size='16' font-weight='700'>23</text><rect x='394' y='118' width='30' height='34' rx='0' fill='#5fd38d' stroke='#5fd38d' stroke-width='1.5' fill-opacity='0.75'/><text x='409.0' y='141' text-anchor='middle' fill='#0d1117' font-size='16' font-weight='700'>24</text><text x='364' y='109' text-anchor='middle' fill='var(--ink)' font-size='15'>купе 6</text></svg><figcaption>Место 24 закрывает шестое купе: остаток 0 — это последнее место.</figcaption></figure>
 <p class="st"><b>Ответ на задачу:</b> оба места в шестом купе; место 23 — третье, место 24 — четвёртое.</p>
-<p class="st">Номер купе — та же функция, что и число лодок: частное, округлённое вверх. Место внутри купе определяет остаток, и остаток 0 снова означает последнее место.</p>
+<p class="st">Для номера купе годится та же функция, что и для числа лодок. А место внутри купе определяет остаток. Как в круге последних цифр, остаток 0 означает последнее место.</p>
+<p class="st"><b>★</b> Можно ли найти купе и место по одному правилу, без особого случая для нулевого остатка? Попробуй считать места, которые идут до твоего.</p>
+<details class="card spoiler st"><summary>Ответ к ★</summary><p class="st">До места 24 идут 23 места. Делим <code>23 = 4 · 5 + 3</code>. Позади 5 полных купе и ещё 3 места. Значит, нужно купе <code>5 + 1 = 6</code> и место <code>3 + 1 = 4</code>. Это работает всегда. Из номера вычти 1, раздели на 4 с остатком и прибавь по единице к частному и остатку.</p></details>
 <h3 class="st">Разбор В. Белые доски</h3>
 <div class="card task st"><span class="tag">Задача</span><p>Доски забора пронумерованы подряд, начиная с 1:</p><ul class="st"><li>каждую третью доску (3, 6, 9 и так далее) покрасили в красный цвет;</li><li>остальные доски белые;</li><li><code>f(x)</code> — номер <code>x</code>-й по счёту белой доски.</li></ul><p>Какой номер у 50-й белой доски? А у 51-й?</p></div>
 <p class="st"><b>Выпишем по порядку:</b></p>
@@ -363,32 +366,187 @@
 <tr><th>белая по счёту <code>x</code></th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th></tr>
 <tr><td>номер доски <code>f(x)</code></td><td>1</td><td>2</td><td>4</td><td>5</td><td>7</td><td>8</td></tr>
 </table></div></div>
-<p class="st"><b>Как устроен список.</b> Прибавки <code>1</code>, <code>2</code>, <code>1</code>, <code>2</code>, <code>1</code> повторяются. Сами номера не повторяются, но за каждые 2 белые доски номер вырастает на 3.</p>
-<p class="st">Разобьём забор на группы по 3 доски: белая, белая, красная. В каждой группе 2 белые доски, поэтому номер белой доски делим на 2:</p>
+<p class="st"><b>Как устроен список.</b> По кругу идут прибавки <code>1</code>, <code>2</code>, <code>1</code>, <code>2</code>. Сами номера не повторяются. За каждые два шага номер вырастает на 3.</p>
+<details class="card spoiler st"><summary>Подсказка</summary><p class="st">На заборе две нумерации. Посмотри на одну тройку досок. Какие номера мы считаем, когда говорим «50-я белая»?</p></details>
+<p class="st">Разобьём забор на группы по 3 доски. В каждой две белые и одна красная. Нам дали место <b>среди белых</b>, поэтому делим на 2.</p>
 <figure><svg viewBox='0 0 456 178' width='456' height='178' font-family='inherit' font-size='15' style='max-width:460px'><path d='M14.0,40.0 L29.0,24.0 L44.0,40.0 L44.0,118.0 L14.0,118.0 Z' fill='var(--ink)' stroke='var(--ink)' stroke-width='1.6' stroke-linejoin='round' fill-opacity='0.12'/><text x='29' y='84' text-anchor='middle' fill='var(--ink)' font-size='16'>1</text><text x='29' y='142' text-anchor='middle' fill='#5fd38d' font-size='16' font-weight='700'>1</text><path d='M48.0,40.0 L63.0,24.0 L78.0,40.0 L78.0,118.0 L48.0,118.0 Z' fill='var(--ink)' stroke='var(--ink)' stroke-width='1.6' stroke-linejoin='round' fill-opacity='0.12'/><text x='63' y='84' text-anchor='middle' fill='var(--ink)' font-size='16'>2</text><text x='63' y='142' text-anchor='middle' fill='#5fd38d' font-size='16' font-weight='700'>2</text><path d='M82.0,40.0 L97.0,24.0 L112.0,40.0 L112.0,118.0 L82.0,118.0 Z' fill='#f2686c' stroke='#f2686c' stroke-width='1.6' stroke-linejoin='round' fill-opacity='0.55'/><text x='97' y='84' text-anchor='middle' fill='var(--ink)' font-size='16'>3</text><path d='M124.0,40.0 L139.0,24.0 L154.0,40.0 L154.0,118.0 L124.0,118.0 Z' fill='var(--ink)' stroke='var(--ink)' stroke-width='1.6' stroke-linejoin='round' fill-opacity='0.12'/><text x='139' y='84' text-anchor='middle' fill='var(--ink)' font-size='16'>4</text><text x='139' y='142' text-anchor='middle' fill='#5fd38d' font-size='16' font-weight='700'>3</text><path d='M158.0,40.0 L173.0,24.0 L188.0,40.0 L188.0,118.0 L158.0,118.0 Z' fill='var(--ink)' stroke='var(--ink)' stroke-width='1.6' stroke-linejoin='round' fill-opacity='0.12'/><text x='173' y='84' text-anchor='middle' fill='var(--ink)' font-size='16'>5</text><text x='173' y='142' text-anchor='middle' fill='#5fd38d' font-size='16' font-weight='700'>4</text><path d='M192.0,40.0 L207.0,24.0 L222.0,40.0 L222.0,118.0 L192.0,118.0 Z' fill='#f2686c' stroke='#f2686c' stroke-width='1.6' stroke-linejoin='round' fill-opacity='0.55'/><text x='207' y='84' text-anchor='middle' fill='var(--ink)' font-size='16'>6</text><path d='M234.0,40.0 L249.0,24.0 L264.0,40.0 L264.0,118.0 L234.0,118.0 Z' fill='var(--ink)' stroke='var(--ink)' stroke-width='1.6' stroke-linejoin='round' fill-opacity='0.12'/><text x='249' y='84' text-anchor='middle' fill='var(--ink)' font-size='16'>7</text><text x='249' y='142' text-anchor='middle' fill='#5fd38d' font-size='16' font-weight='700'>5</text><path d='M268.0,40.0 L283.0,24.0 L298.0,40.0 L298.0,118.0 L268.0,118.0 Z' fill='var(--ink)' stroke='var(--ink)' stroke-width='1.6' stroke-linejoin='round' fill-opacity='0.12'/><text x='283' y='84' text-anchor='middle' fill='var(--ink)' font-size='16'>8</text><text x='283' y='142' text-anchor='middle' fill='#5fd38d' font-size='16' font-weight='700'>6</text><path d='M302.0,40.0 L317.0,24.0 L332.0,40.0 L332.0,118.0 L302.0,118.0 Z' fill='#f2686c' stroke='#f2686c' stroke-width='1.6' stroke-linejoin='round' fill-opacity='0.55'/><text x='317' y='84' text-anchor='middle' fill='var(--ink)' font-size='16'>9</text><path d='M344.0,40.0 L359.0,24.0 L374.0,40.0 L374.0,118.0 L344.0,118.0 Z' fill='var(--ink)' stroke='var(--ink)' stroke-width='1.6' stroke-linejoin='round' fill-opacity='0.12'/><text x='359' y='84' text-anchor='middle' fill='var(--ink)' font-size='16'>10</text><text x='359' y='142' text-anchor='middle' fill='#5fd38d' font-size='16' font-weight='700'>7</text><path d='M378.0,40.0 L393.0,24.0 L408.0,40.0 L408.0,118.0 L378.0,118.0 Z' fill='var(--ink)' stroke='var(--ink)' stroke-width='1.6' stroke-linejoin='round' fill-opacity='0.12'/><text x='393' y='84' text-anchor='middle' fill='var(--ink)' font-size='16'>11</text><text x='393' y='142' text-anchor='middle' fill='#5fd38d' font-size='16' font-weight='700'>8</text><path d='M412.0,40.0 L427.0,24.0 L442.0,40.0 L442.0,118.0 L412.0,118.0 Z' fill='#f2686c' stroke='#f2686c' stroke-width='1.6' stroke-linejoin='round' fill-opacity='0.55'/><text x='427' y='84' text-anchor='middle' fill='var(--ink)' font-size='16'>12</text><text x='222' y='168' text-anchor='middle' fill='#5fd38d' font-size='15'>зелёным — какая белая по счёту</text></svg><figcaption>В каждой тройке досок две белые.</figcaption></figure>
-<div id="a4" data-art="4"><div class="frm st">50 = 2 · 25 + 0</div></div>
-<div id="a5" data-art="5"><div class="frm st">51 = 2 · 25 + 1</div></div>
+<div id="a5" data-art="5"><div class="frm st">50 = 2 · 25 + 0</div></div>
+<div id="a6" data-art="6"><div class="frm st">51 = 2 · 25 + 1</div></div>
 <p class="st">В 25 группах <code>25 · 3 = 75</code> досок.</p>
 <ul class="st"><li>50-я белая доска — вторая белая в 25-й группе. Доска 75 красная, белая стоит перед ней: номер 74.</li><li>51-я белая доска — первая в следующей группе: номер 76.</li></ul>
 <p class="st"><b>Ответ на задачу:</b> 74 и 76.</p>
 <h3 class="st">Разбор Г. Улитка в колодце</h3>
-<div class="card task st"><span class="tag">Задача</span><p>Улитка выбирается со дна колодца глубиной 10 м:</p><ul class="st"><li>За день она поднимается на 3 м.</li><li>За ночь сползает на 2 м.</li></ul><p>На какой день улитка выберется?</p></div>
+<div class="card task st"><span class="tag">Задача</span><p>Улитка выбирается со дна колодца глубиной 10 м:</p><ul class="st"><li>За день она поднимается на 3 м.</li><li>Ночью сползает на 2 м, если днём ещё не выбралась.</li></ul><p>На какой день улитка выберется?</p></div>
 <p class="st"><b>Выпишем по порядку</b> высоту вечером и на следующее утро:</p>
 <div class="st"><div class="tw"><table>
 <tr><th>день <code>x</code></th><th>1</th><th>2</th><th>3</th><th>4</th></tr>
 <tr><td>вечером, м</td><td>3</td><td>4</td><td>5</td><td>6</td></tr>
 <tr><td>утром после ночи, м</td><td>1</td><td>2</td><td>3</td><td>4</td></tr>
 </table></div></div>
-<p class="st"><b>Как устроен список.</b> За сутки улитка поднимается на 1 м. Выбирается она днём, поэтому нужна строка «вечером». Числа в ней растут на 1, а поправка равна 2:</p>
-<div id="a6" data-art="6"><div class="frm st">f(x) = x + 2</div></div>
-<p class="st">Край колодца на высоте 10 м:</p>
-<div id="a7" data-art="7"><div class="frm st">x + 2 = 10</div></div>
-<div id="a8" data-art="8"><div class="frm st">x = 8</div></div>
-<p class="st"><b>Проверка:</b> за 7 суток улитка окажется на высоте 7 м, а за восьмой день поднимется ещё на 3 м и достигнет 10 м ✓</p>
+<p class="st"><b>Как устроен список.</b> За полные сутки улитка выигрывает <code>3 − 2 = 1</code> м. Последний подъём будет без ночного спуска. Сравни строки в таблице. Вечером улитка на 2 м выше, чем будет утром после спуска. К вечеру дня <code>x</code> позади <code>x</code> подъёмов, а ночей всего <code>x − 1</code>. Значит, для вечерней высоты <code>f(x)</code> к числу дней прибавляем 2.</p>
+<div id="a7" data-art="7"><div class="frm st">f(x) = x + 2</div></div>
+<p class="st">Высота растёт с шагом в метр, поэтому в какой-то день получится ровно 10 м.</p>
+<div id="a8" data-art="8"><div class="frm st">x + 2 = 10</div></div>
+<div id="a9" data-art="9"><div class="frm st">x = 8</div></div>
+<p class="st"><b>Проверка.</b> К вечеру седьмого дня улитка добралась лишь до 9 м. За 7 суток улитка окажется на высоте 7 м. На восьмой день выйдет к краю, ведь <code>7 + 3 = 10</code> ✓</p>
 <figure><svg viewBox='0 0 456 290' width='456' height='290' font-family='inherit' font-size='15' style='max-width:460px'><line x1='44' y1='36' x2='446' y2='36' stroke='#5fd38d' stroke-width='2' stroke-dasharray='6 4'/><text x='38' y='41' text-anchor='end' fill='#5fd38d' font-size='16' font-weight='700'>10</text><line x1='44' y1='236' x2='446' y2='236' stroke='var(--muted)' stroke-width='1.8'/><text x='38' y='241' text-anchor='end' fill='var(--muted)' font-size='16'>0</text><line x1='58' y1='236' x2='78' y2='176' stroke='#f0a83c' stroke-width='3.5'/><text x='68' y='258' text-anchor='middle' fill='#f0a83c' font-size='16'>1</text><text x='90' y='181' text-anchor='middle' fill='#f0a83c' font-size='15'>3</text><line x1='78' y1='176' x2='106' y2='216' stroke='#5ba8f5' stroke-width='2.2' stroke-dasharray='4 4'/><line x1='106' y1='216' x2='126' y2='156' stroke='#f0a83c' stroke-width='3.5'/><text x='116' y='258' text-anchor='middle' fill='#f0a83c' font-size='16'>2</text><text x='138' y='161' text-anchor='middle' fill='#f0a83c' font-size='15'>4</text><line x1='126' y1='156' x2='154' y2='196' stroke='#5ba8f5' stroke-width='2.2' stroke-dasharray='4 4'/><line x1='154' y1='196' x2='174' y2='136' stroke='#f0a83c' stroke-width='3.5'/><text x='164' y='258' text-anchor='middle' fill='#f0a83c' font-size='16'>3</text><text x='186' y='141' text-anchor='middle' fill='#f0a83c' font-size='15'>5</text><line x1='174' y1='136' x2='202' y2='176' stroke='#5ba8f5' stroke-width='2.2' stroke-dasharray='4 4'/><line x1='202' y1='176' x2='222' y2='116' stroke='#f0a83c' stroke-width='3.5'/><text x='212' y='258' text-anchor='middle' fill='#f0a83c' font-size='16'>4</text><text x='234' y='121' text-anchor='middle' fill='#f0a83c' font-size='15'>6</text><line x1='222' y1='116' x2='250' y2='156' stroke='#5ba8f5' stroke-width='2.2' stroke-dasharray='4 4'/><line x1='250' y1='156' x2='270' y2='96' stroke='#f0a83c' stroke-width='3.5'/><text x='260' y='258' text-anchor='middle' fill='#f0a83c' font-size='16'>5</text><text x='282' y='101' text-anchor='middle' fill='#f0a83c' font-size='15'>7</text><line x1='270' y1='96' x2='298' y2='136' stroke='#5ba8f5' stroke-width='2.2' stroke-dasharray='4 4'/><line x1='298' y1='136' x2='318' y2='76' stroke='#f0a83c' stroke-width='3.5'/><text x='308' y='258' text-anchor='middle' fill='#f0a83c' font-size='16'>6</text><text x='330' y='81' text-anchor='middle' fill='#f0a83c' font-size='15'>8</text><line x1='318' y1='76' x2='346' y2='116' stroke='#5ba8f5' stroke-width='2.2' stroke-dasharray='4 4'/><line x1='346' y1='116' x2='366' y2='56' stroke='#f0a83c' stroke-width='3.5'/><text x='356' y='258' text-anchor='middle' fill='#f0a83c' font-size='16'>7</text><text x='378' y='61' text-anchor='middle' fill='#f0a83c' font-size='15'>9</text><line x1='366' y1='56' x2='394' y2='96' stroke='#5ba8f5' stroke-width='2.2' stroke-dasharray='4 4'/><line x1='394' y1='96' x2='414' y2='36' stroke='#f0a83c' stroke-width='3.5'/><text x='404' y='258' text-anchor='middle' fill='#f0a83c' font-size='16'>8</text><circle cx='414.0' cy='36.0' r='6' fill='#5fd38d'/><text x='250' y='282' text-anchor='middle' fill='#f0a83c' font-size='15'>день</text></svg><figcaption>Жёлтым — подъём днём, синим — сползание ночью. Последней ночи нет.</figcaption></figure>
 <p class="st"><b>Ответ на задачу:</b> на восьмой день.</p>
-<div id="a9" data-art="9"><div class="card wrong st"><span class="tag">Типичная ошибка №1</span><p>прибавлять единицу к частному, не посмотрев на остаток. Для места 24 вышло бы <code>6 + 1 = 7</code>, а седьмое купе начинается с места 25.</p></div></div>
-<div id="a10" data-art="10"><div class="card wrong st"><span class="tag">Типичная ошибка №2</span><p>разделить весь путь на сдвиг за сутки. Про улитку хочется сказать <code>10 : 1 = 10</code> дней. Но в последний день сползать уже не надо: выбравшись, улитка ночи в колодце не ждёт.</p></div></div>
+<details class="card spoiler st"><summary>Опыт · Улитка на свободе</summary><p class="st">Поменяй глубину колодца или ночной спуск. Предскажи день выхода и проверь по шагам. Может ли она выйти раньше вечера?</p><figure class="experiment" data-lab="zavisimosti-04"><style>
+  /* Необязательный опыт */
+  details.spoiler.opyt{border-left-color:var(--blue)}
+  details.opyt>summary{color:#8fc5ff}
+  figure.experiment{margin:0;padding:0;background:transparent}
+  .lab{font:16px/1.5 var(--sans);color:var(--ink);margin:15px auto 0;max-width:830px}
+  .lab .row,.lab .foot{display:flex;align-items:center;justify-content:center;gap:9px;flex-wrap:wrap;margin-top:12px}
+  .lab button,.lab input{accent-color:var(--blue);font:inherit;cursor:pointer}
+  .lab button{border-radius:8px;background:#1a2738;color:var(--ink);border:1px solid #405672;min-width:42px;min-height:39px;padding:6px 12px}
+  .lab button:not(:disabled):hover{border-color:#9fcfff;background:#243a56}
+  .lab button[aria-pressed=true],.lab .blue{background:#183856;border-color:var(--blue);color:#a6d6ff}
+  .lab button:disabled{opacity:.5;cursor:default}
+  .lab :focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+  .lab .row>b{min-width:78px}
+  .lab input[type=range]{width:min(350px,50%)}
+  .lab .foot{border-top:1px solid #304053;padding-top:12px;margin-top:17px;justify-content:space-between}
+  .lab output{flex:1;color:#cddcec;font-size:16px}
+  .lab .ok,.lab .foot .ok{color:var(--green)}
+  .lab .gold,.lab button.gold[aria-pressed=true]{background:#372a15;border-color:var(--gold);color:#ffc367}
+  .lab .reset{color:#c0cfde;background:none;font-size:14px;min-height:34px}
+  .lab .notelet{font-size:14px;color:#b6c6d6;text-align:center;margin-top:8px}
+  .lab .math{text-align:center;margin-top:12px;font:19px/1.55 var(--mono);font-variant-numeric:tabular-nums}
+  .lab .tile{display:inline-grid;place-items:center;border:1px solid #59728a;border-radius:7px;min-width:46px;padding:7px 12px;font:20px var(--mono)}
+  .lab svg{display:block;margin:12px auto 0;width:100%;max-width:570px}
+  .lab svg text:not([fill]){fill:var(--ink)}
+  @media (prefers-reduced-motion:no-preference){
+    .lab button,.lab rect,.lab g{transition:background-color .16s,transform .32s,opacity .25s,height .32s,width .32s,y .32s,x .32s}
+  }
+
+</style><div class="lab"></div><script>
+(() => {
+'use strict';
+const figure = document.currentScript.closest('figure');
+const panel = figure.closest('details');
+panel.classList.add('opyt');
+const lab = figure.querySelector('.lab');
+
+function setup(markup, reset) {
+  lab.innerHTML = markup + '<div class="foot"><output aria-live="polite" aria-atomic="true"></output>' +
+    '<button type="button" class="reset">Сначала</button></div>';
+  lab.querySelector('.reset').onclick = reset;
+  reset();
+}
+const get = selector => lab.querySelector(selector);
+const all = selector => Array.from(lab.querySelectorAll(selector));
+function say(message, correct = false) {
+  const out = get('output');
+  out.textContent = message;
+  out.classList.toggle('ok', correct);
+}
+function buttons(values, label, click) {
+  const row = document.createElement('div');
+  row.className = 'row';
+  row.setAttribute('role', 'group');
+  row.setAttribute('aria-label', label);
+  values.forEach((value, i) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.textContent = value;
+    b.onclick = () => click(i, b);
+    row.append(b);
+  });
+  return row;
+}
+function slider(label, min, max, update) {
+  const wrap = document.createElement('div');
+  wrap.className = 'row';
+  wrap.innerHTML = '<b></b><button type="button" aria-label="Уменьшить">−</button>' +
+    '<input type="range"><button type="button" aria-label="Увеличить">+</button>';
+  const bar = wrap.querySelector('input');
+  bar.setAttribute('aria-label', label);
+  bar.min = min;
+  bar.max = max;
+  function set(n) {
+    bar.value = n;
+    const value = bar.valueAsNumber;
+    wrap.querySelector('b').textContent = label + ' = ' + value;
+    wrap.querySelector('button').disabled = value === min;
+    wrap.lastChild.disabled = value === max;
+    update(value);
+  }
+  bar.oninput = () => set(bar.value);
+  wrap.querySelector('button').onclick = () => set(bar.valueAsNumber - 1);
+  wrap.lastChild.onclick = () => set(bar.valueAsNumber + 1);
+  lab.prepend(wrap);
+  return set;
+}
+function mark(b, active) {
+  b.setAttribute('aria-pressed', String(active));
+}
+
+// Ночь появляется только после неудавшегося подъёма.
+let height, down, setHeight, route;
+const slide = buttons(['0 м', '1 м', '2 м'], 'Ночной спуск', i => {
+  down = i;
+  start(height);
+});
+const move = buttons(['День', 'До выхода'], 'Движение улитки', i => {
+  do {
+    const morning = route.length % 2 === 1;
+    const h = route[route.length - 1];
+    route.push(morning ? Math.min(height, h + 3) : h - down);
+  } while (i && route[route.length - 1] < height);
+  draw();
+});
+
+function start(n) {
+  height = n;
+  route = [0];
+  Array.from(slide.querySelectorAll('button')).forEach((b,i) => mark(b, down === i));
+  draw();
+}
+function draw() {
+  const k = route.length - 1, h = route[k], day = Math.floor(k / 2) + 1;
+  const done = h === height;
+  move.firstChild.textContent = done ? 'На воле' : (k % 2 ? 'Ночь ' : 'День ') + day;
+  for (const b of move.children) b.disabled = done;
+  const y = h => 218 - 180 * h / height;
+  const x = i => 56 + i * Math.min(45, 440 / Math.max(1, 2 * (height - 3) + 1));
+  let s = `<text x="40" y="43" text-anchor="end">${height} м</text>
+    <text x="48" y="25">Край колодца</text>
+    <path d="M48 38H510" stroke="#5fd38d" stroke-width="2" stroke-dasharray="6 4"/>
+    <path d="M48 218H510" stroke="#93a1b1"/>
+    <text x="40" y="223" text-anchor="end">0 м</text>`;
+  for (let i = 1; i <= k; i++) {
+    const color = i % 2 ? '#f0a83c' : '#5ba8f5';
+    s += `<path d="M${x(i-1)} ${y(route[i-1])}L${x(i)} ${y(route[i])}" stroke="${color}" stroke-width="3" ${i%2 ? '' : 'stroke-dasharray="5 3"'}/>`;
+    if (i % 2) s += `<text x="${x(i)}" y="241" text-anchor="middle">${(i+1)/2}</text>`;
+  }
+  s += `<circle cx="${x(k)}" cy="${y(h)}" r="6" fill="${done ? '#5fd38d' : '#f0a83c'}"/>`;
+  get('svg').innerHTML = s;
+  get('.math').textContent = !k ? 'Утро первого дня · 0 м' :
+    (k % 2 ? 'День ' : 'Ночь ') + Math.ceil(k / 2) + ' · ' + route[k-1] +
+    (k % 2 ? ' + ' + (h - route[k-1]) : ' − ' + down) + ' = ' + h + ' м';
+  if (done) say(`На ${day}-й день улитка выбралась. ` +
+    (h - route[k-1] < 3 ? 'До края оставалось меньше 3 м. Даже вечера ждать не пришлось!' :
+    'Ночью сползать в колодец уже незачем.'), true);
+  else if (!k) say('За день улитка поднимается на 3 м. На какой день она выйдет?');
+  else say('До края осталось ' + (height - h) + ' м. ' + (k % 2 ?
+    'Впереди ночь.' : 'Сейчас начнётся новый подъём.'));
+}
+setup(`<div class="night"></div><svg viewBox="0 0 520 248" aria-label="Подъёмы и спуски улитки по дням" role="img"></svg>
+   <div class="notelet">Внизу — номера дней. Золотым показан подъём, синим — ночной спуск.</div>
+   <div class="math"></div><div class="steps"></div>`, () => {
+  get('.night').replaceChildren(slide);
+  if (!slide.querySelector('b')) slide.prepend(Object.assign(document.createElement('b'), {textContent:'Ночной спуск'}));
+  get('.steps').replaceChildren(move);
+  down = 2;
+  if (!setHeight) setHeight = slider('Глубина, м', 2, 12, start);
+  setHeight(10);
+});
+
+})();
+</script></figure></details>
+<div id="a10" data-art="10"><div class="card wrong st"><span class="tag">Типичная ошибка №1</span><p>прибавлять единицу к частному, не посмотрев на остаток. Для места 24 вышло бы <code>6 + 1 = 7</code>, а седьмое купе начинается с места 25.</p></div></div>
+<div id="a11" data-art="11"><div class="card wrong st"><span class="tag">Типичная ошибка №2</span><p>разделить весь путь на сдвиг за сутки. Про улитку хочется сказать <code>10 : 1 = 10</code> дней. Но в последний день сползать уже не надо: выбравшись, улитка ночи в колодце не ждёт.</p></div></div>
 <hr>
 <div class="pager"><a href="05-glava-4-znacheniya-funkcii-povtoryayutsya.html">← Глава 4. Значения функции повторяются</a><a href="07-glava-6-kak-uznat-pravilo-po-spisku.html">Глава 6. Как узнать правило по списку →</a></div>
 </main>

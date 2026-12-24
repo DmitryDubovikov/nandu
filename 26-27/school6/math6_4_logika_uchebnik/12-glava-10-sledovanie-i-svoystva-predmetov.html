@@ -328,33 +328,169 @@
   <p class="chapnav"><a href="index.html">все главы</a> · 12 из 12</p>
   <h1>Глава 10. Следование и свойства предметов</h1>
   <p class="sub">Логика — Учебник</p>
-<p class="st">Когда следование связывает два свойства, у его концов есть названия. Пусть верно «если A, то B». Тогда:</p>
-<ul class="st"><li><b>A — достаточное условие для B.</b> Хватает знать A, чтобы утверждать B.</li><li><b>B — необходимое условие для A.</b> Без B никакого A не бывает.</li></ul>
-<p class="st">Житейский пример: «Если человек — вратарь футбольной команды, то он футболист». Быть вратарём футбольной команды <b>достаточно</b>, чтобы быть футболистом. Быть футболистом <b>необходимо</b>, чтобы быть вратарём футбольной команды: не футболист в воротах футбольной команды точно не окажется.</p>
-<p class="st">Математический пример: «Если число делится на <code>6</code>, то оно чётное». Делимость на <code>6</code> — достаточное условие чётности. Чётность — необходимое условие делимости на <code>6</code>.</p>
-<p class="st">Зачем это различие на практике:</p>
+<p class="st">В футбольной команде все вратари — футболисты. Тебе сказали, что Дима — вратарь этой команды. Можно сразу сказать, что он футболист? А если ты знаешь только, что Дима — футболист, можно ли утверждать, что он вратарь?</p>
+<p class="st">Быть вратарём футбольной команды <b>достаточно</b>, чтобы быть футболистом. Быть футболистом <b>необходимо</b>, чтобы быть вратарём футбольной команды. Но футболист может быть и нападающим.</p>
+<p class="st">Теперь про числа. «Если число делится на <code>6</code>, то оно чётное». Достаточно узнать, что <code>18</code> делится на <code>6</code>, и мы уже знаем, что оно чётное. А про нечётное число <code>35</code> мы сразу знаем, что на <code>6</code> оно не делится. Если бы делилось, оно было бы чётным!</p>
+<p class="st">Так одно верное следование «если A, то B» можно прочитать двумя способами.</p>
+<ul class="st"><li><b>A — достаточное условие для B.</b> Знаем A — можем утверждать B.</li><li><b>B — необходимое условие для A.</b> Без B никакого A не бывает.</li></ul>
+<p class="st">Проверим на том же правиле. Здесь A — «делится на <code>6</code>», B — «чётное».</p>
 <div class="st"><div class="tw"><table>
 <tr><th>Что известно</th><th>Что можно сделать</th><th>На числах</th></tr>
 <tr><td>достаточное условие выполнено</td><td>сразу объявить, что свойство есть</td><td><code>18</code> делится на <code>6</code> → <code>18</code> чётное, проверять не нужно</td></tr>
 <tr><td>необходимое условие нарушено</td><td>сразу отбросить: свойства точно нет</td><td><code>35</code> нечётно → на <code>6</code> не делится, делить не нужно</td></tr>
-<tr><td>необходимое условие выполнено</td><td>ничего; проверку это не заканчивает</td><td><code>14</code> чётно, а на <code>6</code> не делится; <code>12</code> чётно и на <code>6</code> делится</td></tr>
-<tr><td>достаточное условие нарушено</td><td>ничего; свойство бывает и без него</td><td><code>10</code> на <code>6</code> не делится, а всё равно чётное</td></tr>
+<tr><td>необходимое условие выполнено</td><td>этого может не хватить</td><td><code>14</code> чётно, а на <code>6</code> не делится. <code>12</code> чётно и на <code>6</code> делится</td></tr>
+<tr><td>достаточное условие не выполнено</td><td>свойство всё ещё может быть</td><td><code>10</code> на <code>6</code> не делится, а всё равно чётное. <code>35</code> тоже на <code>6</code> не делится, но оно нечётное</td></tr>
 </table></div></div>
-<p class="st">Работают только первые две строки. Третья и четвёртая не дают ничего: из «чётное» не получить «делится на <code>6</code>», из «не делится на <code>6</code>» не получить «нечётное».</p>
-<figure><svg viewBox='0 0 400 215' width='400' height='215' font-family='inherit' font-size='15'><rect x='10' y='30' width='380' height='175' rx='10' fill='none' stroke='var(--muted)' stroke-width='1.4'/><text x='22' y='50' text-anchor='start' fill='var(--muted)' font-size='14'>числа</text><ellipse cx='232' cy='120' rx='140' ry='74' fill='#b48cf2' fill-opacity='0.10' stroke='#b48cf2' stroke-width='2'/><text x='180' y='70' text-anchor='middle' fill='#b48cf2' font-size='14' font-weight='600'>чётные</text><ellipse cx='282' cy='128' rx='76' ry='44' fill='#4fd1d9' fill-opacity='0.10' stroke='#4fd1d9' stroke-width='2'/><text x='282' y='112' text-anchor='middle' fill='#4fd1d9' font-size='14' font-weight='600'>делятся на 6</text><text x='262' y='143.6' text-anchor='middle' fill='#5fd38d' font-size='16' font-weight='700'>18</text><text x='304' y='143.6' text-anchor='middle' fill='#f0a83c' font-size='16' font-weight='700'>12</text><text x='140' y='113.6' text-anchor='middle' fill='#f0a83c' font-size='16' font-weight='700'>14</text><text x='152' y='153.6' text-anchor='middle' fill='#f0a83c' font-size='16' font-weight='700'>10</text><text x='50' y='125.6' text-anchor='middle' fill='#f2686c' font-size='16' font-weight='700'>35</text></svg><figcaption>Почему третья и четвёртая строки ничего не дают. «Чётное» — весь большой овал, а в нём есть и кольцо (14, 10), и малый овал (12). «Не делится на 6» — всё вне малого овала, а там лежат и чётное 10, и нечётное 35.</figcaption></figure>
-<p class="st">Необходимое условие в обычной речи часто говорят словом «только»: «на <code>6</code> делятся <b>только</b> чётные числа», «в воротах стоят <b>только</b> футболисты». Первая фраза — то же самое следование «если число делится на <code>6</code>, то оно чётное», сказанное другими словами. Условием в нём стоит делимость на <code>6</code>, а не чётность.</p>
+<p class="st">В первых двух строках ответ даёт само следование. В третьей и четвёртой строках одного этого правила мало. Например, про <code>14</code> и <code>12</code> знаем одно и то же — оба чётные. А на вопрос о делимости на <code>6</code> ответы разные.</p>
+<figure><svg viewBox='0 0 400 215' width='400' height='215' font-family='inherit' font-size='15'><rect x='10' y='30' width='380' height='175' rx='10' fill='none' stroke='var(--muted)' stroke-width='1.4'/><text x='22' y='50' text-anchor='start' fill='var(--muted)' font-size='14'>числа</text><ellipse cx='232' cy='120' rx='140' ry='74' fill='#b48cf2' fill-opacity='0.10' stroke='#b48cf2' stroke-width='2'/><text x='180' y='70' text-anchor='middle' fill='#b48cf2' font-size='14' font-weight='600'>чётные</text><ellipse cx='282' cy='128' rx='76' ry='44' fill='#4fd1d9' fill-opacity='0.10' stroke='#4fd1d9' stroke-width='2'/><text x='282' y='112' text-anchor='middle' fill='#4fd1d9' font-size='14' font-weight='600'>делятся на 6</text><text x='262' y='143.6' text-anchor='middle' fill='#5fd38d' font-size='16' font-weight='700'>18</text><text x='304' y='143.6' text-anchor='middle' fill='#f0a83c' font-size='16' font-weight='700'>12</text><text x='140' y='113.6' text-anchor='middle' fill='#f0a83c' font-size='16' font-weight='700'>14</text><text x='152' y='153.6' text-anchor='middle' fill='#f0a83c' font-size='16' font-weight='700'>10</text><text x='50' y='125.6' text-anchor='middle' fill='#f2686c' font-size='16' font-weight='700'>35</text></svg><figcaption>Почему в третьей и четвёртой строках нужно больше сведений? «Чётное» — весь большой овал, а в нём есть и кольцо (14, 10), и малый овал (12). «Не делится на 6» — всё вне малого овала, а там лежат и чётное 10, и нечётное 35.</figcaption></figure>
+<p class="st">Слово <b>«только»</b> часто указывает на необходимое условие. Сравни две фразы.</p>
+<ul class="st"><li>«На <code>6</code> делятся <b>только чётные</b> числа». Берём любое кратное <code>6</code>. Оно обязано быть чётным. Верно.</li><li>«На <code>6</code> делятся <b>все чётные</b> числа». Теперь берём любое чётное число. Оно обязано делиться на <code>6</code>? Уже <code>2</code> опровергает такое правило.</li></ul>
 <p class="st">Если условие сразу и необходимое, и достаточное, — это и есть равносильность.</p>
 <h3 class="st">Разбор</h3>
-<p class="st">Для каждого условия определи, достаточное оно для делимости числа на <code>12</code>, необходимое, и то и другое или ни то ни другое: (а) число делится на <code>24</code>; (б) число чётное; (в) число делится на <code>3</code> и на <code>4</code>.</p>
-<div id="a0" data-art="0"><div class="card key st"><span class="tag">Заметь главное</span><p>«Достаточное» и «необходимое» — это просто два направления одного следования. Поэтому каждый вердикт получается из двух отдельных проверок: «условие → делится на <code>12</code>?» даёт достаточность, «делится на <code>12</code> → условие?» даёт необходимость. Первую проверку буду дальше называть коротко <b>вперёд</b>, вторую — <b>назад</b>.</p></div></div>
-<p class="step st"><b>Шаг 1 — план.</b> Нужны три вердикта. Каждый собирается из ответов на два вопроса; сочетание ответов и даёт название.</p>
-<div id="a1" data-art="1"><div class="plan st"><p class="st"><b>План готов:</b> Ответ = для каждого условия пара ответов «достаточно? / необходимо?», переведённая в слово.</p></div></div>
-<p class="step st"><b>Шаг 2 — условие (а): делится на <code>24</code>.</b> Нужно проверить обе стороны. Вперёд: <code>24 = 12 × 2</code>, значит всякое кратное <code>24</code> кратно и <code>12</code> — достаточно. Назад: число <code>12</code> делится на <code>12</code>, но не делится на <code>24</code> — не необходимо. → <b>(а) достаточное, но не необходимое</b></p>
-<p class="step st"><b>Шаг 3 — условие (б): число чётное.</b> Нужно узнать, что чётность даёт и чего не даёт. Проверяю обе стороны. Вперёд: <code>2</code> чётно, а на <code>12</code> не делится — не достаточно. Назад: всякое кратное <code>12</code> содержит множитель <code>2</code>, значит чётно — необходимо. → <b>(б) необходимое, но не достаточное</b></p>
-<p class="step st"><b>Шаг 4 — условие (в): делится на <code>3</code> и на <code>4</code>.</b> Нужно проверить обе стороны для пары делимостей сразу. Вперёд: <code>3</code> и <code>4</code> взаимно просты, поэтому число с обоими множителями делится на <code>12</code> — достаточно. Назад: всякое кратное <code>12</code> кратно и <code>3</code>, и <code>4</code>, ведь <code>12 = 3 × 4</code> — необходимо. → <b>(в) и достаточное, и необходимое; это условие равносильно делимости на <code>12</code></b></p>
+<p class="st">Нас интересует делимость числа на <code>12</code>. Для каждого из трёх условий выясни, достаточно ли его и необходимо ли оно.</p>
+<p class="st">(а) Число делится на <code>24</code>.</p>
+<p class="st">(б) Число чётное.</p>
+<p class="st">(в) Число делится на <code>3</code> и на <code>4</code>.</p>
+<p class="st">Здесь легко перепутать, что из чего следует. Попробуй задать по два вопроса к каждому пункту.</p>
+<details class="card spoiler st"><summary>Подсказка</summary><p class="st">В пункте (а) возьми сначала число, которое делится на <code>24</code>. Обязано ли оно делиться на <code>12</code>? Теперь начни с числа, которое делится на <code>12</code>. Обязано ли оно делиться на <code>24</code>?</p></details>
+<div id="a0" data-art="0"><div class="card key st"><span class="tag">Заметь главное</span><p>Теперь цель одна — «число делится на <code>12</code>». А вот роль каждого условия заранее неизвестна. Проверяем два направления.</p></div></div>
+<ul class="st"><li><b>Достаточно?</b> Если условие выполнено, обязательно ли число делится на <code>12</code>? Буду называть эту проверку «вперёд».</li><li><b>Необходимо?</b> Если число делится на <code>12</code>, обязательно ли выполнено условие? Это проверка «назад».</li></ul>
+<p class="step st"><b>Шаг 1 — условие (а), делимость на <code>24</code>.</b> Нужно проверить обе стороны. Вперёд: <code>24 = 12 × 2</code>, значит всякое кратное <code>24</code> кратно и <code>12</code> — достаточно. Назад: число <code>12</code> делится на <code>12</code>, но не делится на <code>24</code> — не необходимо. → <b>(а) достаточное, но не необходимое</b></p>
+<p class="step st"><b>Шаг 2 — условие (б), чётность.</b> Нужно узнать, что чётность даёт и чего не даёт. Проверяю обе стороны. Вперёд: <code>2</code> чётно, а на <code>12</code> не делится. Одной чётности недостаточно. Назад: всякое кратное <code>12</code> содержит множитель <code>2</code>, значит чётно — необходимо. → <b>(б) необходимое, но не достаточное</b></p>
+<p class="step st"><b>Шаг 3 — условие (в), делимость на <code>3</code> и на <code>4</code>.</b> Нужно проверить обе стороны для пары делимостей сразу. Вперёд: если число делится на <code>4</code>, оно равно <code>4 × k</code>. Чтобы оно делилось и на <code>3</code>, тройка должна быть в <code>k</code>, ведь <code>4 = 2 × 2</code>. Получаем множители <code>4</code> и <code>3</code>, а вместе это <code>12</code> — достаточно. Назад: всякое кратное <code>12</code> кратно и <code>3</code>, и <code>4</code>, ведь <code>12 = 3 × 4</code> — необходимо. → <b>(в) и достаточное, и необходимое; это условие равносильно делимости на <code>12</code></b></p>
 <p class="st"><b>Ответ на задачу:</b> (а) достаточное, не необходимое. (б) необходимое, не достаточное. (в) и то и другое, то есть равносильное.</p>
-<figure><svg viewBox='0 0 400 300' width='400' height='300' font-family='inherit' font-size='15'><ellipse cx='200' cy='118' rx='186' ry='96' fill='#4fd1d9' fill-opacity='0.10' stroke='#4fd1d9' stroke-width='2'/><text x='200' y='42' text-anchor='middle' fill='#4fd1d9' font-size='14' font-weight='600'>(б) чётные</text><ellipse cx='228' cy='132' rx='132' ry='66' fill='#f0a83c' fill-opacity='0.10' stroke='#f0a83c' stroke-width='2'/><text x='214' y='90' text-anchor='middle' fill='#f0a83c' font-size='14' font-weight='600'>делятся на 12</text><ellipse cx='228' cy='132' rx='137' ry='71' fill='none' stroke='#4fd1d9' stroke-width='2' stroke-dasharray='6 4'/><text x='214' y='108' text-anchor='middle' fill='#4fd1d9' font-size='14' font-weight='600'>= (в) на 3 и на 4</text><ellipse cx='262' cy='150' rx='72' ry='30' fill='#4fd1d9' fill-opacity='0.10' stroke='#4fd1d9' stroke-width='2'/><text x='262' y='155' text-anchor='middle' fill='#4fd1d9' font-size='14' font-weight='600'>(а) делятся на 24</text><text x='52' y='125.6' text-anchor='middle' fill='var(--ink)' font-size='16' font-weight='700'>2</text><text x='140' y='155.6' text-anchor='middle' fill='var(--ink)' font-size='16' font-weight='700'>12</text><text x='20' y='240' text-anchor='start' fill='var(--ink)' font-size='14' font-weight='600'>(а) внутри «на 12» — <tspan fill='#5fd38d'>достаточное</tspan></text><text x='20' y='262' text-anchor='start' fill='var(--ink)' font-size='14' font-weight='600'>(б) содержит «на 12» — <tspan fill='#5fd38d'>необходимое</tspan></text><text x='20' y='284' text-anchor='start' fill='var(--ink)' font-size='14' font-weight='600'>(в) совпал с «на 12» — <tspan fill='#5fd38d'>и то и другое</tspan></text></svg><figcaption>Ответ — это где лежит овал условия относительно овала «на 12»; 2 и 12 — контрпримеры из разбора, каждый на своём месте.</figcaption></figure>
-<div class="card wrong st"><span class="tag">Типичная ошибка</span><p>принять необходимое условие за достаточное. «Чётность необходима для делимости на <code>12</code>» — верно. Отсюда делают вывод: «число <code>10</code> чётное, значит делится на <code>12</code>» — а <code>10</code> на <code>12</code> не делится. Необходимое условие годится только на то, чтобы <b>отбрасывать</b>, а не чтобы подтверждать.</p></div>
+<figure><svg viewBox='0 0 400 300' width='400' height='300' font-family='inherit' font-size='15'><ellipse cx='200' cy='118' rx='186' ry='96' fill='#4fd1d9' fill-opacity='0.10' stroke='#4fd1d9' stroke-width='2'/><text x='200' y='42' text-anchor='middle' fill='#4fd1d9' font-size='14' font-weight='600'>(б) чётные</text><ellipse cx='228' cy='132' rx='132' ry='66' fill='#f0a83c' fill-opacity='0.10' stroke='#f0a83c' stroke-width='2'/><text x='214' y='90' text-anchor='middle' fill='#f0a83c' font-size='14' font-weight='600'>делятся на 12</text><ellipse cx='228' cy='132' rx='132' ry='66' fill='none' stroke='#4fd1d9' stroke-width='2.5' stroke-dasharray='8 8'/><text x='214' y='108' text-anchor='middle' fill='#4fd1d9' font-size='14' font-weight='600'>= (в) на 3 и на 4</text><ellipse cx='262' cy='150' rx='72' ry='30' fill='#4fd1d9' fill-opacity='0.10' stroke='#4fd1d9' stroke-width='2'/><text x='262' y='155' text-anchor='middle' fill='#4fd1d9' font-size='14' font-weight='600'>(а) делятся на 24</text><text x='52' y='125.6' text-anchor='middle' fill='var(--ink)' font-size='16' font-weight='700'>2</text><text x='140' y='155.6' text-anchor='middle' fill='var(--ink)' font-size='16' font-weight='700'>12</text><text x='20' y='240' text-anchor='start' fill='var(--ink)' font-size='14' font-weight='600'>(а) внутри «на 12» — <tspan fill='#5fd38d'>достаточное</tspan></text><text x='20' y='262' text-anchor='start' fill='var(--ink)' font-size='14' font-weight='600'>(б) содержит «на 12» — <tspan fill='#5fd38d'>необходимое</tspan></text><text x='20' y='284' text-anchor='start' fill='var(--ink)' font-size='14' font-weight='600'>(в) совпадает с «на 12» — <tspan fill='#5fd38d'>и то и другое</tspan></text></svg><figcaption>Число 2 снаружи золотого овала показывает, что одной чётности мало. Число 12 внутри него, но вне малого овала показывает, что делимость на 24 не обязательна.</figcaption></figure>
+<details class="card spoiler st"><summary>Опыт · Хватит ли одного условия?</summary><p class="st">Выбирай делитель и предсказывай, достаточно ли делимости на него для делимости на двенадцать и необходима ли она. Найди четвёртый случай, которого не было в разборе.</p><figure class="experiment" data-lab="logika-04"><style>
+  /* Необязательный опыт */
+  details.spoiler.opyt{border-left-color:var(--blue)}
+  details.opyt>summary{color:#8fc5ff}
+  figure.experiment{margin:0;padding:0;background:transparent}
+  .lab{font:16px/1.5 var(--sans);color:var(--ink);margin:15px auto 0;max-width:830px}
+  .lab .row,.lab .foot{display:flex;align-items:center;justify-content:center;gap:9px;flex-wrap:wrap;margin-top:12px}
+  .lab button,.lab input{accent-color:var(--blue);font:inherit;cursor:pointer}
+  .lab button{border-radius:8px;background:#1a2738;color:var(--ink);border:1px solid #405672;min-width:42px;min-height:39px;padding:6px 12px}
+  .lab button:not(:disabled):hover{border-color:#9fcfff;background:#243a56}
+  .lab button[aria-pressed=true],.lab .blue{background:#183856;border-color:var(--blue);color:#a6d6ff}
+  .lab button:disabled{opacity:.5;cursor:default}
+  .lab :focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+  .lab .row>b{min-width:78px}
+  .lab input[type=range]{width:min(350px,50%)}
+  .lab .foot{border-top:1px solid #304053;padding-top:12px;margin-top:17px;justify-content:space-between}
+  .lab output{flex:1;color:#cddcec;font-size:16px}
+  .lab .ok,.lab .foot .ok{color:var(--green)}
+  .lab .gold,.lab button.gold[aria-pressed=true]{background:#372a15;border-color:var(--gold);color:#ffc367}
+  .lab .reset{color:#c0cfde;background:none;font-size:14px;min-height:34px}
+  .lab .notelet{font-size:14px;color:#b6c6d6;text-align:center;margin-top:8px}
+  .lab .math{text-align:center;margin-top:12px;font:19px/1.55 var(--mono);font-variant-numeric:tabular-nums}
+  .lab .tile{display:inline-grid;place-items:center;border:1px solid #59728a;border-radius:7px;min-width:46px;padding:7px 12px;font:20px var(--mono)}
+  .lab svg{display:block;margin:12px auto 0;width:100%;max-width:570px}
+  .lab svg text:not([fill]){fill:var(--ink)}
+  @media (prefers-reduced-motion:no-preference){
+    .lab button,.lab rect,.lab g{transition:background-color .16s,transform .32s,opacity .25s,height .32s,width .32s,y .32s,x .32s}
+  }
+
+</style><div class="lab"></div><script>
+(() => {
+'use strict';
+const figure = document.currentScript.closest('figure');
+const panel = figure.closest('details');
+panel.classList.add('opyt');
+const lab = figure.querySelector('.lab');
+
+function setup(markup, reset) {
+  lab.innerHTML = markup + '<div class="foot"><output aria-live="polite" aria-atomic="true"></output>' +
+    '<button type="button" class="reset">Сначала</button></div>';
+  lab.querySelector('.reset').onclick = reset;
+  reset();
+}
+const get = selector => lab.querySelector(selector);
+const all = selector => Array.from(lab.querySelectorAll(selector));
+function say(message, correct = false) {
+  const out = get('output');
+  out.textContent = message;
+  out.classList.toggle('ok', correct);
+}
+function buttons(values, label, click) {
+  const row = document.createElement('div');
+  row.className = 'row';
+  row.setAttribute('role', 'group');
+  row.setAttribute('aria-label', label);
+  values.forEach((value, i) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.textContent = value;
+    b.onclick = () => click(i, b);
+    row.append(b);
+  });
+  return row;
+}
+function slider(label, min, max, update) {
+  const wrap = document.createElement('div');
+  wrap.className = 'row';
+  wrap.innerHTML = '<b></b><button type="button" aria-label="Уменьшить">−</button>' +
+    '<input type="range"><button type="button" aria-label="Увеличить">+</button>';
+  const bar = wrap.querySelector('input');
+  bar.setAttribute('aria-label', label);
+  bar.min = min;
+  bar.max = max;
+  function set(n) {
+    bar.value = n;
+    const value = bar.valueAsNumber;
+    wrap.querySelector('b').textContent = label + ' = ' + value;
+    wrap.querySelector('button').disabled = value === min;
+    wrap.lastChild.disabled = value === max;
+    update(value);
+  }
+  bar.oninput = () => set(bar.value);
+  wrap.querySelector('button').onclick = () => set(bar.valueAsNumber - 1);
+  wrap.lastChild.onclick = () => set(bar.valueAsNumber + 1);
+  lab.prepend(wrap);
+  return set;
+}
+function mark(b, active) {
+  b.setAttribute('aria-pressed', String(active));
+}
+
+let divisor, setDivisor;
+const choices = buttons(['Только достаточно', 'Только необходимо', 'И то и другое', 'Ни то ни другое'],
+  'Мой прогноз', test);
+function select(d) {
+  divisor = d;
+  Array.from(choices.children).forEach(b => mark(b, false));
+  get('.math').textContent = 'Условие — число делится на ' + d + '. Цель — число делится на 12.';
+  get('.forward').textContent = '';
+  get('.backward').textContent = '';
+  say('Выбери прогноз. Представь два числа — ' + d + ' и 12. Может ли какое-нибудь из них стать контрпримером?');
+}
+function explain(from, to) {
+  if (from === to) return 'Да. Это одно и то же условие.';
+  if (from % to) return 'Нет. Число ' + from + ' делится на ' + from + ', но не делится на ' + to + '.';
+  return 'Да. ' + from + ' = ' + to + ' × ' + from / to + ', поэтому любое кратное ' + from + ' делится на ' + to + '.';
+}
+function test(i) {
+  const enough = divisor % 12 === 0;
+  const needed = 12 % divisor === 0;
+  const correct = enough ? (needed ? 2 : 0) : (needed ? 1 : 3);
+  Array.from(choices.children).forEach((b, j) => mark(b, i === j));
+  get('.forward').textContent = 'Достаточно? ' + explain(divisor, 12);
+  get('.backward').textContent = 'Необходимо? ' + explain(12, divisor);
+  if (i === correct) say('Верно! ' + (correct === 3 ? 'Вот и четвёртый случай. Для каждого направления есть свой контрпример.' :
+    'Попробуй изменить делитель и получить другой ответ.'), true);
+  else say('Посмотри на обе проверки и выбери ответ ещё раз.');
+}
+function reset() {
+  if (!setDivisor) setDivisor = slider('Делитель', 2, 24, select);
+  setDivisor(6);
+}
+setup('<div class="math"></div><div class="choices"></div>' +
+  '<div class="row forward"></div><div class="row backward"></div>', reset);
+get('.choices').append(choices);
+
+})();
+</script></figure></details>
+<p class="st"><b>★</b> Как выглядит на рисунке случай, когда условие и не необходимо, и не достаточно? Обязательно ли овалы совсем не пересекаются?</p>
+<details class="card spoiler st"><summary>Ответ к ★</summary><p class="st">Из каждого овала должно хоть что-нибудь выглядывать наружу. Например, сравни кратные <code>5</code> и кратные <code>12</code>. Число <code>5</code> опровергает достаточность делимости на <code>5</code>, а <code>12</code> — её необходимость. Но общая часть есть, в неё попадает <code>60</code>.</p></details>
+<div class="card wrong st"><span class="tag">Типичная ошибка</span><p>принять необходимое условие за достаточное. «Чётность необходима для делимости на <code>12</code>» — верно. Отсюда делают вывод: «число <code>10</code> чётное, значит делится на <code>12</code>» — а <code>10</code> на <code>12</code> не делится. Если необходимое условие не выполнено, число можно сразу отбросить. Если выполнено, спроси ещё, достаточно ли его. Чётности здесь мало. А вот делимости на <code>3</code> и на <code>4</code> вместе хватает.</p></div>
 <div class="pager"><a href="11-glava-9-sledovanie-i-ravnosilnost.html">← Глава 9. Следование и равносильность</a></div>
 </main>
 </div>

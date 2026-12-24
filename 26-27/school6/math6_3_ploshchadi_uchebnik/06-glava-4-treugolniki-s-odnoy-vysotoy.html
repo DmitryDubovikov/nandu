@@ -180,6 +180,10 @@
   .cols2>.col>:first-child{margin-top:0}
   details.spoiler{background:var(--bg2);border-left:3px solid var(--muted);padding:12px 18px 14px} details.spoiler summary{cursor:pointer;color:var(--muted);font-weight:600} details.spoiler[open] summary{margin-bottom:8px}
   .card.box{background:var(--bg2);border-left:3px solid var(--muted);padding:14px 18px 16px} .card.box p,.card.box .frm{margin-top:10px} .card.box figure{background:transparent;padding:8px 0 0}
+  .card.priem{background:#10201a;border:1px solid #2f6b4a;border-left:4px solid var(--green);border-radius:12px;padding:14px 20px 18px}
+  .card.priem .tag{color:var(--green)} .card.priem .hook{font-size:clamp(20px,2.1vw,25px);line-height:1.3;font-weight:700;color:var(--green);margin-top:4px}
+  .card.priem p,.card.priem .frm{margin-top:10px} .card.priem .frm{border-left-color:var(--green)} .card.priem figure{background:transparent;padding:8px 0 0}
+  .card.priem.split~p.sec,.card.priem.split~p.sec b{color:var(--green)}
   @media (max-width:700px){.cols2{grid-template-columns:1fr}}
   .num{display:inline-flex;vertical-align:middle}
   ol.num{display:block}
@@ -324,7 +328,7 @@
   <p class="chapnav"><a href="index.html">все главы</a> · 6 из 10</p>
   <h1>Глава 4. Треугольники с одной высотой</h1>
   <p class="sub">Площади — Учебник</p>
-<p class="st">Часто площади двух треугольников надо <b>сравнить</b>, а высота неизвестна.</p>
+<p class="st">Часто площади двух треугольников надо <b>сравнить</b>, а высота неизвестна. Можно ли, например, узнать, во сколько раз одна площадь больше другой, не вычисляя ни той ни другой?</p>
 <div id="a0" data-art="0"><div class="card key st"><span class="tag">Заметь главное</span><p>Пусть у двух треугольников общая вершина, а основания лежат на одной прямой. Тогда высота у них одна и та же — перпендикуляр из общей вершины на эту прямую.</p></div></div>
 <figure><svg viewBox='0 0 420 196' width='420' height='196' font-family='inherit' font-size='15'><line x1='11.6' y1='170' x2='386' y2='170' stroke='var(--muted)' stroke-width='1.5'/><path d='M40.4,170.0 L141.2,170.0 L328.4,40.4 Z' fill='#f0a83c' stroke='#f0a83c' stroke-width='1.8' stroke-linejoin='round' fill-opacity='0.25'/><path d='M162.8,170.0 L270.8,170.0 L328.4,40.4 Z' fill='#4fd1d9' stroke='#4fd1d9' stroke-width='1.8' stroke-linejoin='round' fill-opacity='0.22'/><path d='M40.4,170.0 L141.2,170.0' fill='none' stroke='#f0a83c' stroke-width='5' stroke-linejoin='round'/><path d='M162.8,170.0 L270.8,170.0' fill='none' stroke='#4fd1d9' stroke-width='5' stroke-linejoin='round'/><path d='M328.4,40.4 L328.4,170.0' fill='none' stroke='#5fd38d' stroke-width='2' stroke-linejoin='round' stroke-dasharray='5 4'/><path d='M328.4,159.0 L317.4,159.0 L317.4,170.0' fill='none' stroke='#5fd38d' stroke-width='1.8' stroke-linejoin='round'/><circle cx='328.4' cy='40.4' r='4.5' fill='var(--ink)'/><text x='362.4' y='110.8' text-anchor='middle' fill='#5fd38d' font-size='16' font-weight='600'>одна</text><text x='364.4' y='128.8' text-anchor='middle' fill='#5fd38d' font-size='16' font-weight='600'>высота</text></svg><figcaption>Перпендикуляр из общей вершины — высота обоих треугольников, даже если он падает мимо оснований.</figcaption></figure>
 <p class="st">Например, основания <code>2</code> см и <code>8</code> см, общая высота <code>5</code> см:</p>
@@ -332,13 +336,14 @@
 <div id="a2" data-art="2"><div class="frm st">S₂ = 8 · 5 : 2 = 20</div></div>
 <div id="a3" data-art="3"><div class="frm st">S₁ : S₂ = 5 : 20 = 1 : 4</div></div>
 <p class="st">Основания относятся так же: <code>2 : 8 = 1 : 4</code>.</p>
-<p class="st">Возьму другую общую высоту, <code>3</code> см:</p>
+<p class="st">А если опустить общую вершину ниже? Попробуй предсказать, что будет с отношением площадей.</p>
+<p class="st">Возьму другую общую высоту, <code>3</code> см.</p>
 <div id="a4" data-art="4"><div class="frm st">S₁ = 2 · 3 : 2 = 3</div></div>
 <div id="a5" data-art="5"><div class="frm st">S₂ = 8 · 3 : 2 = 12</div></div>
 <div id="a6" data-art="6"><div class="frm st">S₁ : S₂ = 3 : 12 = 1 : 4</div></div>
 <p class="st">Площади другие, а отношение то же.</p>
 <figure class="fx"><svg viewBox='0 0 420 262' width='420' height='262' font-family='inherit' font-size='15'><path d='M40.0,196.0 L100.0,196.0 L145.0,46.0 Z' fill='#5d6b7c' stroke='#5d6b7c' stroke-width='1.4' stroke-linejoin='round' stroke-dasharray='5 4' fill-opacity='0'/><path d='M100.0,196.0 L340.0,196.0 L145.0,46.0 Z' fill='#5d6b7c' stroke='#5d6b7c' stroke-width='1.4' stroke-linejoin='round' stroke-dasharray='5 4' fill-opacity='0'/><g transform='translate(0.0,196.0)'><g class='sl' style='--d:0.8s;--to:scale(1,0.6)'><g transform='translate(0.0,-196.0)'><path d='M40.0,196.0 L100.0,196.0 L145.0,46.0 Z' fill='#f0a83c' stroke='var(--ink)' stroke-width='2' stroke-linejoin='round' fill-opacity='0.3' vector-effect='non-scaling-stroke'/><path d='M100.0,196.0 L340.0,196.0 L145.0,46.0 Z' fill='#4fd1d9' stroke='var(--ink)' stroke-width='2' stroke-linejoin='round' fill-opacity='0.25' vector-effect='non-scaling-stroke'/><path d='M145.0,46.0 L145.0,196.0' fill='none' stroke='#f0a83c' stroke-width='2' stroke-linejoin='round' stroke-dasharray='5 4' vector-effect='non-scaling-stroke'/></g></g></g><path d='M145.0,186.0 L155.0,186.0 L155.0,196.0' fill='none' stroke='#f0a83c' stroke-width='1.8' stroke-linejoin='round'/><text x='70.0' y='221.3' text-anchor='middle' fill='#f0a83c' font-size='18' font-weight='600'>2</text><text x='220.0' y='221.3' text-anchor='middle' fill='#4fd1d9' font-size='18' font-weight='600'>8</text><g class='fo' style='--d:0.8s;--o:0'><text x='161.0' y='127.3' text-anchor='middle' fill='#f0a83c' font-size='18' font-weight='600'>5</text></g><g class='fi' style='--d:2.0s'><text x='161.0' y='157.3' text-anchor='middle' fill='#f0a83c' font-size='18' font-weight='600'>3</text></g><g class='fo' style='--d:0.8s;--o:0'><text x='90' y='252.3' text-anchor='middle' fill='#f0a83c' font-size='18' font-weight='600'>S₁ = 5</text><text x='210' y='252.3' text-anchor='middle' fill='#4fd1d9' font-size='18' font-weight='600'>S₂ = 20</text></g><g class='fi' style='--d:2.0s'><text x='90' y='252.3' text-anchor='middle' fill='#f0a83c' font-size='18' font-weight='600'>S₁ = 3</text><text x='210' y='252.3' text-anchor='middle' fill='#4fd1d9' font-size='18' font-weight='600'>S₂ = 12</text></g><text x='340' y='252.3' text-anchor='middle' fill='#5fd38d' font-size='18' font-weight='600'>S₁ : S₂ = 1 : 4</text></svg><figcaption>Вершину опустили: обе площади стали меньше, отношение осталось.</figcaption></figure>
-<p class="st">Высота входит в обе площади одинаково — множителем «<code>· h : 2</code>», — поэтому на отношение она не влияет. С буквами, для оснований <code>a₁</code> и <code>a₂</code> и общей высоты <code>h</code>:</p>
+<p class="st">Чтобы получить площади, каждое основание умножили на одно и то же число <code>h : 2</code>. А если обе части отношения умножить на одно и то же положительное число, отношение не изменится. С буквами, для оснований <code>a₁</code> и <code>a₂</code> и общей высоты <code>h</code>:</p>
 <div id="a7" data-art="7"><div class="frm st">S₁ : S₂ = (a₁ · h : 2) : (a₂ · h : 2) = a₁ : a₂</div></div>
 <p class="st"><b>При одной и той же высоте площади относятся как основания.</b> Саму высоту знать не нужно.</p>
 <p class="st"><b>Разбор.</b> В треугольнике <code>ABC</code> точка <code>D</code> лежит на стороне <code>AC</code>, <code>AD : DC = 2 : 3</code>. <code>S(ABC) = 40</code> см². Найди <code>S(ABD)</code> и <code>S(DBC)</code>.</p>
@@ -349,9 +354,11 @@
       /     /      \
    A ───── D ──────── C
        2   :    3</pre>
+<p class="st">Какие стороны двух маленьких треугольников удобно взять за основания?</p>
+<details class="card spoiler st"><summary>Подсказка</summary><p class="st">В условии дано отношение <code>AD : DC</code>. Откуда придётся опускать высоту, если выбрать именно эти основания?</p></details>
 <p class="step st"><b>Шаг 1 — план.</b> Отрезок <code>BD</code> режет <code>ABC</code> на два треугольника, <code>ABD</code> и <code>DBC</code>:</p>
 <div class="frm st">S(ABD) + S(DBC) = 40</div>
-<p class="st">Вершина <code>B</code> у них общая, основания <code>AD</code> и <code>DC</code> лежат на одной прямой <code>AC</code>. Значит, высота у них одна — перпендикуляр из <code>B</code> на прямую <code>AC</code>. Сам отрезок <code>BD</code> наклонный, это не высота, и длина высоты неизвестна. Она и не нужна: площади относятся как основания.</p>
+<p class="st">Вершина <code>B</code> у них общая, основания <code>AD</code> и <code>DC</code> лежат на одной прямой <code>AC</code>. Значит, высота у них одна — перпендикуляр из <code>B</code> на прямую <code>AC</code>. На нашем рисунке <code>BD</code> наклонён к <code>AC</code>. В условии не сказано, перпендикулярен ли <code>BD</code> прямой <code>AC</code>. Это и не важно. При любой общей высоте площади относятся как основания.</p>
 <figure><svg viewBox='0 0 390 220' width='390' height='220' font-family='inherit' font-size='15'><path d='M30.0,190.0 L228.4,30.0 L158.0,190.0 Z' fill='#f0a83c' stroke='var(--ink)' stroke-width='2' stroke-linejoin='round' fill-opacity='0.3'/><path d='M158.0,190.0 L228.4,30.0 L350.0,190.0 Z' fill='#5ba8f5' stroke='var(--ink)' stroke-width='2' stroke-linejoin='round' fill-opacity='0.28'/><path d='M228.4,30.0 L228.4,190.0' fill='none' stroke='#5fd38d' stroke-width='2' stroke-linejoin='round' stroke-dasharray='5 4'/><path d='M228.4,179.0 L217.4,179.0 L217.4,190.0' fill='none' stroke='#5fd38d' stroke-width='1.8' stroke-linejoin='round'/><path d='M228.4,30.0 L158.0,190.0' fill='none' stroke='#f2686c' stroke-width='3' stroke-linejoin='round'/><text x='16.6' y='199.7' text-anchor='middle' fill='var(--ink)' font-size='16' font-weight='600'>A</text><text x='231.7' y='22.0' text-anchor='middle' fill='var(--ink)' font-size='16' font-weight='600'>B</text><text x='363.2' y='200.4' text-anchor='middle' fill='var(--ink)' font-size='16' font-weight='600'>C</text><text x='158' y='213.6' text-anchor='middle' fill='var(--ink)' font-size='16' font-weight='600'>D</text><text x='135.6' y='146.9' text-anchor='middle' fill='#f2686c' font-size='14' font-weight='600'>не высота</text><text x='268.4' y='143.7' text-anchor='middle' fill='#5fd38d' font-size='14' font-weight='600'>высота</text></svg><figcaption>У ABD и DBC одна высота — перпендикуляр из B на AC.</figcaption></figure>
 <div class="frm st">S(ABD) : S(DBC) = AD : DC = 2 : 3</div>
 <div id="a8" data-art="8"><div class="plan st"><p class="st"><b>План готов:</b> <code>S(ABD) : S(DBC) = 2 : 3</code> и <code>S(ABD) + S(DBC) = 40</code>.</p></div></div>
@@ -362,11 +369,140 @@
 <div class="frm st">S(ABD) = 2 · 8 = 16</div>
 <div class="frm st">S(DBC) = 3 · 8 = 24</div>
 <p class="st">→ <b><code>16</code> см² и <code>24</code> см²</b> ✅</p>
-<p class="st"><b>Равные основания — равные площади.</b> Если бы точка <code>D</code> была серединой <code>AC</code>, основания были бы равны, отношение площадей — <code>1 : 1</code>, и каждая часть была бы <code>40 : 2 = 20</code> см². Отрезок из вершины треугольника в середину противоположной стороны называется <b>медианой</b>. Медиана делит треугольник на две части равной площади.</p>
-<figure><div style='display:flex;flex-wrap:wrap;gap:24px;align-items:flex-end'><div style='flex:1 1 200px;min-width:0'><svg viewBox='0 0 220 220' width='220' height='220' font-family='inherit' font-size='15' style='max-width:220px'><path d='M20.0,172.0 L154.4,52.0 L116.0,172.0 Z' fill='#5fd38d' stroke='var(--ink)' stroke-width='2' stroke-linejoin='round' fill-opacity='0.3'/><path d='M116.0,172.0 L154.4,52.0 L212.0,172.0 Z' fill='#5fd38d' stroke='var(--ink)' stroke-width='2' stroke-linejoin='round' fill-opacity='0.3'/><path d='M154.4,52.0 L116.0,172.0' fill='none' stroke='#5fd38d' stroke-width='3.2' stroke-linejoin='round'/><text x='6.9' y='182.1' text-anchor='middle' fill='var(--ink)' font-size='15' font-weight='600'>A</text><text x='158.7' y='43.9' text-anchor='middle' fill='var(--ink)' font-size='15' font-weight='600'>B</text><text x='224.6' y='183.3' text-anchor='middle' fill='var(--ink)' font-size='15' font-weight='600'>C</text><text x='116' y='195.2' text-anchor='middle' fill='var(--ink)' font-size='15' font-weight='600'>D</text><line x1='68.0' y1='165.0' x2='68.0' y2='179.0' stroke='#5fd38d' stroke-width='2'/><line x1='164.0' y1='165.0' x2='164.0' y2='179.0' stroke='#5fd38d' stroke-width='2'/><text x='110' y='20' text-anchor='middle' fill='#5fd38d' font-size='15'>✓ медиана</text></svg></div><div style='flex:1 1 200px;min-width:0'><svg viewBox='0 0 220 220' width='220' height='220' font-family='inherit' font-size='15' style='max-width:220px'><path d='M20.0,172.0 L154.4,52.0 L96.8,172.0 Z' fill='#f2686c' stroke='var(--ink)' stroke-width='2' stroke-linejoin='round' fill-opacity='0.3'/><path d='M96.8,172.0 L154.4,52.0 L212.0,172.0 Z' fill='#5ba8f5' stroke='var(--ink)' stroke-width='2' stroke-linejoin='round' fill-opacity='0.25'/><path d='M154.4,52.0 L96.8,172.0' fill='none' stroke='#f2686c' stroke-width='3.2' stroke-linejoin='round'/><text x='6.9' y='182.1' text-anchor='middle' fill='var(--ink)' font-size='15' font-weight='600'>A</text><text x='158.7' y='43.9' text-anchor='middle' fill='var(--ink)' font-size='15' font-weight='600'>B</text><text x='224.6' y='183.3' text-anchor='middle' fill='var(--ink)' font-size='15' font-weight='600'>C</text><text x='96.8' y='195.2' text-anchor='middle' fill='var(--ink)' font-size='15' font-weight='600'>D</text><text x='58.4' y='215.2' text-anchor='middle' fill='#f2686c' font-size='15' font-weight='600'>2</text><text x='96.8' y='215.2' text-anchor='middle' fill='var(--muted)' font-size='15' font-weight='600'>:</text><text x='154.4' y='215.2' text-anchor='middle' fill='#5ba8f5' font-size='15' font-weight='600'>3</text><text x='110' y='20' text-anchor='middle' fill='#f2686c' font-size='15'>✗ не медиана</text></svg></div></div><figcaption>Медиана приходит в середину стороны — две половины с равными основаниями и общей высотой.</figcaption></figure>
-<div id="a9" data-art="9"><div class="card wrong st"><span class="tag">Типичная ошибка №1</span><p>перевернуть отношение. Больше площадь у того треугольника, у которого больше основание: <code>DC</code> длиннее <code>AD</code>, значит и <code>S(DBC)</code> больше.</p></div></div>
-<div id="a10" data-art="10"><div class="card wrong st"><span class="tag">Типичная ошибка №2</span><p>применить приём, когда основания лежат на разных прямых. Высота одна только тогда, когда вершина общая, а основания на одной прямой.</p></div></div>
-<figure><svg viewBox='0 0 400 200' width='400' height='200' font-family='inherit' font-size='15'><path d='M10.4,170.0 L212.0,170.0' fill='none' stroke='var(--muted)' stroke-width='1.5' stroke-linejoin='round'/><path d='M199.2,182.8 L282.4,16.4' fill='none' stroke='var(--muted)' stroke-width='1.5' stroke-linejoin='round'/><path d='M39.2,170.0 L135.2,170.0 L180.0,35.6 Z' fill='#f0a83c' stroke='#f0a83c' stroke-width='1.8' stroke-linejoin='round' fill-opacity='0.25'/><path d='M220.0,141.2 L261.6,58.0 L180.0,35.6 Z' fill='#4fd1d9' stroke='#4fd1d9' stroke-width='1.8' stroke-linejoin='round' fill-opacity='0.22'/><path d='M39.2,170.0 L135.2,170.0' fill='none' stroke='#f0a83c' stroke-width='5' stroke-linejoin='round'/><path d='M220.0,141.2 L261.6,58.0' fill='none' stroke='#4fd1d9' stroke-width='5' stroke-linejoin='round'/><path d='M180.0,35.6 L180.0,170.0' fill='none' stroke='#f2686c' stroke-width='2' stroke-linejoin='round' stroke-dasharray='5 4'/><path d='M180.0,159.0 L169.0,159.0 L169.0,170.0' fill='none' stroke='#f2686c' stroke-width='1.8' stroke-linejoin='round'/><path d='M180.0,35.6 L254.2,72.7' fill='none' stroke='#f2686c' stroke-width='2' stroke-linejoin='round' stroke-dasharray='5 4'/><path d='M244.4,67.8 L239.5,77.6 L249.3,82.6' fill='none' stroke='#f2686c' stroke-width='1.8' stroke-linejoin='round'/><circle cx='180.0' cy='35.6' r='4.5' fill='var(--ink)'/></svg><figcaption>Основания на разных прямых — из общей вершины две разные высоты.</figcaption></figure>
+<p class="st"><b>Если высота общая, то равным основаниям отвечают равные площади.</b> Если бы точка <code>D</code> была серединой <code>AC</code>, основания были бы равны, отношение площадей — <code>1 : 1</code>, и каждая часть была бы <code>40 : 2 = 20</code> см². Отрезок из вершины треугольника в середину противоположной стороны называется <b>медианой</b>. Медиана делит треугольник на две части равной площади.</p>
+<figure><div style='display:flex;flex-wrap:wrap;gap:24px;align-items:flex-end'><div style='flex:1 1 200px;min-width:0'><svg viewBox='0 0 240 228' width='240' height='228' font-family='inherit' font-size='15' style='max-width:240px'><path d='M28.0,172.0 L156.8,57.0 L120.0,172.0 Z' fill='#5fd38d' stroke='var(--ink)' stroke-width='2' stroke-linejoin='round' fill-opacity='0.3'/><path d='M120.0,172.0 L156.8,57.0 L212.0,172.0 Z' fill='#5fd38d' stroke='var(--ink)' stroke-width='2' stroke-linejoin='round' fill-opacity='0.3'/><path d='M156.8,57.0 L120.0,172.0' fill='none' stroke='#5fd38d' stroke-width='3.2' stroke-linejoin='round'/><text x='14.9' y='182.1' text-anchor='middle' fill='var(--ink)' font-size='15' font-weight='600'>A</text><text x='161.1' y='48.9' text-anchor='middle' fill='var(--ink)' font-size='15' font-weight='600'>B</text><text x='224.6' y='183.3' text-anchor='middle' fill='var(--ink)' font-size='15' font-weight='600'>C</text><text x='120' y='195.2' text-anchor='middle' fill='var(--ink)' font-size='15' font-weight='600'>D</text><line x1='74.0' y1='165.0' x2='74.0' y2='179.0' stroke='#5fd38d' stroke-width='2'/><line x1='166.0' y1='165.0' x2='166.0' y2='179.0' stroke='#5fd38d' stroke-width='2'/><text x='110' y='20' text-anchor='middle' fill='#5fd38d' font-size='15'>✓ медиана</text></svg></div><div style='flex:1 1 200px;min-width:0'><svg viewBox='0 0 240 228' width='240' height='228' font-family='inherit' font-size='15' style='max-width:240px'><path d='M28.0,172.0 L156.8,57.0 L101.6,172.0 Z' fill='#f2686c' stroke='var(--ink)' stroke-width='2' stroke-linejoin='round' fill-opacity='0.3'/><path d='M101.6,172.0 L156.8,57.0 L212.0,172.0 Z' fill='#5ba8f5' stroke='var(--ink)' stroke-width='2' stroke-linejoin='round' fill-opacity='0.25'/><path d='M156.8,57.0 L101.6,172.0' fill='none' stroke='#f2686c' stroke-width='3.2' stroke-linejoin='round'/><text x='14.9' y='182.1' text-anchor='middle' fill='var(--ink)' font-size='15' font-weight='600'>A</text><text x='161.1' y='48.9' text-anchor='middle' fill='var(--ink)' font-size='15' font-weight='600'>B</text><text x='224.6' y='183.3' text-anchor='middle' fill='var(--ink)' font-size='15' font-weight='600'>C</text><text x='101.6' y='195.2' text-anchor='middle' fill='var(--ink)' font-size='15' font-weight='600'>D</text><text x='64.8' y='215.2' text-anchor='middle' fill='#f2686c' font-size='15' font-weight='600'>2</text><text x='101.6' y='215.2' text-anchor='middle' fill='var(--muted)' font-size='15' font-weight='600'>:</text><text x='156.8' y='215.2' text-anchor='middle' fill='#5ba8f5' font-size='15' font-weight='600'>3</text><text x='110' y='20' text-anchor='middle' fill='#f2686c' font-size='15'>✗ не медиана</text></svg></div></div><figcaption>Медиана приходит в середину стороны — две половины с равными основаниями и общей высотой.</figcaption></figure>
+<details class="card spoiler st"><summary>Опыт · Поймай медиану</summary><p class="st">Передвинь D так, чтобы площади сравнялись. Удвой высоту, оставив D на месте. Останутся ли площади равными? А где поставить D, чтобы площадь слева была втрое больше площади справа?</p><figure class="experiment" data-lab="ploshchadi-03"><style>
+  /* Необязательный опыт */
+  details.spoiler.opyt{border-left-color:var(--blue)}
+  details.opyt>summary{color:#8fc5ff}
+  figure.experiment{margin:0;padding:0;background:transparent}
+  .lab{font:16px/1.5 var(--sans);color:var(--ink);margin:15px auto 0;max-width:830px}
+  .lab .row,.lab .foot{display:flex;align-items:center;justify-content:center;gap:9px;flex-wrap:wrap;margin-top:12px}
+  .lab button,.lab input{accent-color:var(--blue);font:inherit;cursor:pointer}
+  .lab button{border-radius:8px;background:#1a2738;color:var(--ink);border:1px solid #405672;min-width:42px;min-height:39px;padding:6px 12px}
+  .lab button:not(:disabled):hover{border-color:#9fcfff;background:#243a56}
+  .lab button[aria-pressed=true],.lab .blue{background:#183856;border-color:var(--blue);color:#a6d6ff}
+  .lab button:disabled{opacity:.5;cursor:default}
+  .lab :focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+  .lab .row>b{min-width:78px}
+  .lab input[type=range]{width:min(350px,50%)}
+  .lab .foot{border-top:1px solid #304053;padding-top:12px;margin-top:17px;justify-content:space-between}
+  .lab output{flex:1;color:#cddcec;font-size:16px}
+  .lab .ok,.lab .foot .ok{color:var(--green)}
+  .lab .gold,.lab button.gold[aria-pressed=true]{background:#372a15;border-color:var(--gold);color:#ffc367}
+  .lab .reset{color:#c0cfde;background:none;font-size:14px;min-height:34px}
+  .lab .notelet{font-size:14px;color:#b6c6d6;text-align:center;margin-top:8px}
+  .lab .math{text-align:center;margin-top:12px;font:19px/1.55 var(--mono);font-variant-numeric:tabular-nums}
+  .lab .tile{display:inline-grid;place-items:center;border:1px solid #59728a;border-radius:7px;min-width:46px;padding:7px 12px;font:20px var(--mono)}
+  .lab svg{display:block;margin:12px auto 0;width:100%;max-width:570px}
+  .lab svg text:not([fill]){fill:var(--ink)}
+  @media (prefers-reduced-motion:no-preference){
+    .lab button,.lab rect,.lab g{transition:background-color .16s,transform .32s,opacity .25s,height .32s,width .32s,y .32s,x .32s}
+  }
+
+</style><div class="lab"></div><script>
+(() => {
+'use strict';
+const figure = document.currentScript.closest('figure');
+const panel = figure.closest('details');
+panel.classList.add('opyt');
+const lab = figure.querySelector('.lab');
+
+function setup(markup, reset) {
+  lab.innerHTML = markup + '<div class="foot"><output aria-live="polite" aria-atomic="true"></output>' +
+    '<button type="button" class="reset">Сначала</button></div>';
+  lab.querySelector('.reset').onclick = reset;
+  reset();
+}
+const get = selector => lab.querySelector(selector);
+const all = selector => Array.from(lab.querySelectorAll(selector));
+function say(message, correct = false) {
+  const out = get('output');
+  out.textContent = message;
+  out.classList.toggle('ok', correct);
+}
+function buttons(values, label, click) {
+  const row = document.createElement('div');
+  row.className = 'row';
+  row.setAttribute('role', 'group');
+  row.setAttribute('aria-label', label);
+  values.forEach((value, i) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.textContent = value;
+    b.onclick = () => click(i, b);
+    row.append(b);
+  });
+  return row;
+}
+function slider(label, min, max, update) {
+  const wrap = document.createElement('div');
+  wrap.className = 'row';
+  wrap.innerHTML = '<b></b><button type="button" aria-label="Уменьшить">−</button>' +
+    '<input type="range"><button type="button" aria-label="Увеличить">+</button>';
+  const bar = wrap.querySelector('input');
+  bar.setAttribute('aria-label', label);
+  bar.min = min;
+  bar.max = max;
+  function set(n) {
+    bar.value = n;
+    const value = bar.valueAsNumber;
+    wrap.querySelector('b').textContent = label + ' = ' + value;
+    wrap.querySelector('button').disabled = value === min;
+    wrap.lastChild.disabled = value === max;
+    update(value);
+  }
+  bar.oninput = () => set(bar.value);
+  wrap.querySelector('button').onclick = () => set(bar.valueAsNumber - 1);
+  wrap.lastChild.onclick = () => set(bar.valueAsNumber + 1);
+  lab.prepend(wrap);
+  return set;
+}
+function mark(b, active) {
+  b.setAttribute('aria-pressed', String(active));
+}
+
+let setD, setH, d, h;
+function draw() {
+  const D = 55 + d*46, y = 310 - 46*h, x = 308;
+  const a = d*h/2, b = (8-d)*h/2;
+  const fmt = n => String(n).replace('.', ',');
+  let ticks = '';
+  for(let i=1;i<8;i++) ticks += '<path stroke="#aebcd0" d="M'+(55+46*i)+' 310v5"/>';
+  get('svg').innerHTML =
+    '<polygon points="55,310 '+x+','+y+' '+D+',310" fill="#ffb84a" fill-opacity=".36" stroke="#ffb84a" stroke-width="2"/>'+
+    '<polygon points="423,310 '+x+','+y+' '+D+',310" fill="#60b3ff" fill-opacity=".36" stroke="#60b3ff" stroke-width="2"/>'+
+    '<path d="M'+D+' 310L'+x+' '+y+'" stroke="#f2f6ff" stroke-width="3"/>' +
+    '<path d="M308 '+y+'V310" stroke="#76edc4" stroke-width="2" stroke-dasharray="6 5"/>' +
+    '<path d="M308 300h10v10" fill="none" stroke="#76edc4" stroke-width="2"/>'+ticks+
+    '<g text-anchor="middle" font-size="17"><text x="'+x+'" y="'+(y-12)+'">B</text>' +
+    '<text x="55" y="333">A</text><text x="'+D+'" y="333">D</text><text x="423" y="333">C</text>' +
+    '<text x="'+((55+D)/2)+'" y="355" fill="#ffc266">'+d+' см</text>' +
+    '<text x="'+((D+423)/2)+'" y="355" fill="#8ecbff">'+(8-d)+' см</text></g>';
+  get('.calc').innerHTML = '<div style="color:#ffc266">S(ABD) = '+d+' · '+h+' : 2 = '+fmt(a)+' см²</div>'+
+    '<div style="color:#8ecbff">S(DBC) = '+(8-d)+' · '+h+' : 2 = '+fmt(b)+' см²</div>';
+  say(a === b ? 'Поровну! BD — медиана. Измени высоту и сравни площади снова.' :
+    a === 3*b ? 'Слева втрое больше! Отношение площадей 3 : 1 при любой высоте.' :
+    'Площади относятся как '+d+' : '+(8-d)+'. '+(a<b ? 'Слева меньше.' : 'Справа меньше.'), a === b || a === 3*b);
+}
+setup('<svg viewBox="0 0 478 370" role="img" aria-label="Треугольник ABC с подвижной точкой D на стороне AC"></svg>'+
+  '<div class="calc math"></div>', () => {
+  if (!setD) {
+    setH = slider('Высота, см', 2, 6, n => { h = n; draw(); });
+    setD = slider('AD, см', 1, 7, n => { d = n; draw(); });
+  }
+  h = 3;
+  setD(2);
+  setH(3);
+});
+
+})();
+</script></figure></details>
+<p class="st"><b>★</b> Если отрезок из вершины к противоположной стороне разделил треугольник на две равные по площади части, обязательно ли это медиана?</p>
+<details class="card spoiler st"><summary>Ответ к ★</summary><p class="st">Да. У частей общая высота. Раз площади относятся как <code>1 : 1</code>, то и основания относятся как <code>1 : 1</code>. Значит, отрезок пришёл в середину стороны. Условие «из вершины» здесь важно.</p></details>
+<div id="a9" data-art="9"><div class="card wrong st"><span class="tag">Типичная ошибка №1</span><p>перевернуть отношение и отдать <code>24</code> см² треугольнику <code>ABD</code>. При одной высоте больше площадь у того треугольника, у которого длиннее основание. Здесь <code>DC</code> длиннее <code>AD</code>, значит, <code>24</code> см² достаются <code>DBC</code>.</p></div></div>
+<div id="a10" data-art="10"><div class="card wrong st"><span class="tag">Типичная ошибка №2</span><p>увидеть общую вершину и сразу сравнить основания. Если основания на разных прямых, высоты могут оказаться разными. Например, пусть основания равны, а от общей вершины до одной прямой <code>4</code> см, до другой <code>2</code> см. Тогда первая площадь вдвое больше второй! Сравнивать только основания можно, когда ты уже знаешь, что высоты равны.</p></div></div>
+<figure><svg viewBox='0 0 340 210' width='340' height='210' font-family='inherit' font-size='15'><path d='M21.2,185.0 L248.0,185.0' fill='none' stroke='var(--muted)' stroke-width='1.5' stroke-linejoin='round'/><path d='M284.0,195.8 L284.0,12.2' fill='none' stroke='var(--muted)' stroke-width='1.5' stroke-linejoin='round'/><path d='M50.0,185.0 L158.0,185.0 L212.0,41.0 Z' fill='#f0a83c' stroke='#f0a83c' stroke-width='1.8' stroke-linejoin='round' fill-opacity='0.25'/><path d='M284.0,167.0 L284.0,59.0 L212.0,41.0 Z' fill='#4fd1d9' stroke='#4fd1d9' stroke-width='1.8' stroke-linejoin='round' fill-opacity='0.22'/><path d='M50.0,185.0 L158.0,185.0' fill='none' stroke='#f0a83c' stroke-width='5' stroke-linejoin='round'/><path d='M284.0,167.0 L284.0,59.0' fill='none' stroke='#4fd1d9' stroke-width='5' stroke-linejoin='round'/><path d='M212.0,41.0 L212.0,185.0' fill='none' stroke='#f2686c' stroke-width='2' stroke-linejoin='round' stroke-dasharray='5 4'/><path d='M212.0,174.0 L201.0,174.0 L201.0,185.0' fill='none' stroke='#f2686c' stroke-width='1.8' stroke-linejoin='round'/><path d='M212.0,41.0 L284.0,41.0' fill='none' stroke='#f2686c' stroke-width='2' stroke-linejoin='round' stroke-dasharray='5 4'/><path d='M273.0,41.0 L273.0,52.0 L284.0,52.0' fill='none' stroke='#f2686c' stroke-width='1.8' stroke-linejoin='round'/><circle cx='212.0' cy='41.0' r='4.5' fill='var(--ink)'/><text x='231.8' y='118.2' text-anchor='middle' fill='#f2686c' font-size='15' font-weight='600'>4 см</text><text x='248' y='28.2' text-anchor='middle' fill='#f2686c' font-size='15' font-weight='600'>2 см</text><line x1='104.0' y1='178.0' x2='104.0' y2='192.0' stroke='#f0a83c' stroke-width='2'/><line x1='277.0' y1='113.0' x2='291.0' y2='113.0' stroke='#4fd1d9' stroke-width='2'/></svg><figcaption>На этом рисунке основания равны, а высоты отличаются вдвое.</figcaption></figure>
 <hr>
 <div class="pager"><a href="05-glava-3-ploschad-lyubogo-treugolnika-osnovanie-i.html">← Глава 3. Площадь любого треугольника: основание и высота</a><a href="07-glava-5-treugolniki-s-obschim-osnovaniem.html">Глава 5. Треугольники с общим основанием →</a></div>
 </main>

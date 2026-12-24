@@ -180,6 +180,10 @@
   .cols2>.col>:first-child{margin-top:0}
   details.spoiler{background:var(--bg2);border-left:3px solid var(--muted);padding:12px 18px 14px} details.spoiler summary{cursor:pointer;color:var(--muted);font-weight:600} details.spoiler[open] summary{margin-bottom:8px}
   .card.box{background:var(--bg2);border-left:3px solid var(--muted);padding:14px 18px 16px} .card.box p,.card.box .frm{margin-top:10px} .card.box figure{background:transparent;padding:8px 0 0}
+  .card.priem{background:#10201a;border:1px solid #2f6b4a;border-left:4px solid var(--green);border-radius:12px;padding:14px 20px 18px}
+  .card.priem .tag{color:var(--green)} .card.priem .hook{font-size:clamp(20px,2.1vw,25px);line-height:1.3;font-weight:700;color:var(--green);margin-top:4px}
+  .card.priem p,.card.priem .frm{margin-top:10px} .card.priem .frm{border-left-color:var(--green)} .card.priem figure{background:transparent;padding:8px 0 0}
+  .card.priem.split~p.sec,.card.priem.split~p.sec b{color:var(--green)}
   @media (max-width:700px){.cols2{grid-template-columns:1fr}}
   .num{display:inline-flex;vertical-align:middle}
   ol.num{display:block}
@@ -324,8 +328,9 @@
   <p class="chapnav"><a href="index.html">все главы</a> · 5 из 10</p>
   <h1>Глава 3. Площадь любого треугольника: основание и высота</h1>
   <p class="sub">Площади — Учебник</p>
-<p class="st">У треугольника без прямого угла катетов нет. Выбирают любую сторону — её называют <b>основанием</b>, — и из противоположной вершины опускают перпендикуляр на прямую основания. Этот перпендикуляр — <b>высота</b> треугольника.</p>
-<div id="a0" data-art="0"><div class="card key st"><span class="tag">Заметь главное</span><p>Высота режет треугольник на два прямоугольных, а их площади считаются по формуле главы 1.</p></div></div>
+<p class="st">У треугольника без прямого угла катетов нет. Как всё же воспользоваться формулой главы 1?</p>
+<p class="st">Выбери любую сторону — <b>основание</b>. Если это <code>AB</code>, проведи через <code>A</code> и <code>B</code> прямую и опусти на неё перпендикуляр из противоположной вершины <code>C</code>. Точку встречи обозначь <code>H</code>. Отрезок <code>CH</code> — <b>высота</b> к основанию <code>AB</code>. Высотой называют и длину этого отрезка.</p>
+<div id="a0" data-art="0"><div class="card key st"><span class="tag">Заметь главное</span><p>Если <code>H</code> попала <b>между</b> <code>A</code> и <code>B</code>, высота режет треугольник на два прямоугольных. Их площади мы уже умеем считать.</p></div></div>
 <figure class="zamena"><svg viewBox='0 0 360 254' width='360' height='254' font-family='inherit' font-size='15'><path d='M40.0,200.0 L120.0,200.0 L120.0,40.0 Z' fill='#f0a83c' stroke='var(--ink)' stroke-width='0' stroke-linejoin='round' fill-opacity='0.3'/><path d='M120.0,200.0 L320.0,200.0 L120.0,40.0 Z' fill='#5ba8f5' stroke='var(--ink)' stroke-width='0' stroke-linejoin='round' fill-opacity='0.28'/><path d='M40.0,200.0 L320.0,200.0 L120.0,40.0 Z' fill='#f0a83c' stroke='var(--ink)' stroke-width='2.2' stroke-linejoin='round' fill-opacity='0'/><path d='M120.0,40.0 L120.0,200.0' fill='none' stroke='#f0a83c' stroke-width='2' stroke-linejoin='round' stroke-dasharray='5 4'/><path d='M120.0,189.0 L131.0,189.0 L131.0,200.0' fill='none' stroke='#f0a83c' stroke-width='1.8' stroke-linejoin='round'/><text x='27.2' y='211.3' text-anchor='middle' fill='var(--ink)' font-size='16' font-weight='600'>A</text><text x='333.3' y='210.0' text-anchor='middle' fill='var(--ink)' font-size='16' font-weight='600'>B</text><text x='115.1' y='32.5' text-anchor='middle' fill='var(--ink)' font-size='16' font-weight='600'>C</text><text x='120' y='223.6' text-anchor='middle' fill='var(--ink)' font-size='16' font-weight='600'>H</text><line x1='40.0' y1='234.0' x2='120.0' y2='234.0' stroke='var(--muted)' stroke-width='1.2'/><line x1='40.0' y1='239.0' x2='40.0' y2='229.0' stroke='var(--muted)' stroke-width='1.2'/><line x1='120.0' y1='239.0' x2='120.0' y2='229.0' stroke='var(--muted)' stroke-width='1.2'/><text x='80.0' y='226.9' text-anchor='middle' fill='var(--ink)' font-size='14'>2</text><line x1='120.0' y1='234.0' x2='320.0' y2='234.0' stroke='var(--muted)' stroke-width='1.2'/><line x1='120.0' y1='239.0' x2='120.0' y2='229.0' stroke='var(--muted)' stroke-width='1.2'/><line x1='320.0' y1='239.0' x2='320.0' y2='229.0' stroke='var(--muted)' stroke-width='1.2'/><text x='220.0' y='226.9' text-anchor='middle' fill='var(--ink)' font-size='14'>5</text><text x='134' y='125.6' text-anchor='middle' fill='#f0a83c' font-size='16' font-weight='600'>4</text></svg></figure>
 <pre class="ascii st zam" hidden>        C
        /|  \
@@ -341,7 +346,7 @@
 <div id="a4" data-art="4"><div class="frm st">2 · 4 : 2 + 5 · 4 : 2 = (2 + 5) · 4 : 2 = 7 · 4 : 2 = 14</div></div>
 <p class="st">Получилось «всё основание · высота <code>: 2</code>». С буквами то же самое: высота <code>h</code> делит основание <code>a</code> на куски <code>a₁</code> и <code>a₂</code>,</p>
 <div id="a5" data-art="5"><div class="frm st">S = a₁ · h : 2 + a₂ · h : 2 = (a₁ + a₂) · h : 2 = a · h : 2</div></div>
-<p class="st"><b>Площадь треугольника равна половине произведения основания на высоту:</b> <code>S = a · h : 2</code>.</p>
+<p class="st">Получили формулу для случая, когда <code>H</code> внутри отрезка <code>AB</code>. А если <code>H</code> совпала с <code>A</code> или с <code>B</code>? Тогда треугольник уже прямоугольный. Основание и высота — два его катета, и снова <code>S = a · h : 2</code>.</p>
 <p class="st">У тупоугольного треугольника высота из вершины может упасть <b>за основание</b> — на его продолжение. Формула от этого не меняется, и разбор показывает почему.</p>
 <p class="st"><b>Разбор.</b> У треугольника <code>ABC</code> основание <code>AB = 6</code> см. Высота <code>CH</code> падает на продолжение <code>AB</code> за точку <code>B</code>: <code>CH = 4</code> см, <code>BH = 3</code> см. Найди <code>S(ABC)</code>.</p>
 <figure class="zamena"><svg viewBox='0 0 360 222' width='360' height='222' font-family='inherit' font-size='15'><path d='M30.0,170.0 L222.0,170.0 L318.0,42.0 Z' fill='#f0a83c' stroke='var(--ink)' stroke-width='2.2' stroke-linejoin='round' fill-opacity='0.25'/><path d='M222.0,170.0 L318.0,170.0' fill='none' stroke='var(--muted)' stroke-width='1.5' stroke-linejoin='round' stroke-dasharray='4 4'/><path d='M318.0,42.0 L318.0,170.0' fill='none' stroke='#f0a83c' stroke-width='2' stroke-linejoin='round' stroke-dasharray='5 4'/><path d='M318.0,159.0 L307.0,159.0 L307.0,170.0' fill='none' stroke='#f0a83c' stroke-width='1.8' stroke-linejoin='round'/><text x='16.5' y='179.2' text-anchor='middle' fill='var(--ink)' font-size='16' font-weight='600'>A</text><text x='230.4' y='186.8' text-anchor='middle' fill='var(--ink)' font-size='16' font-weight='600'>B</text><text x='329.7' y='39.8' text-anchor='middle' fill='var(--ink)' font-size='16' font-weight='600'>C</text><text x='332' y='181.6' text-anchor='middle' fill='var(--ink)' font-size='16' font-weight='600'>H</text><line x1='30.0' y1='200.0' x2='222.0' y2='200.0' stroke='var(--muted)' stroke-width='1.2'/><line x1='30.0' y1='205.0' x2='30.0' y2='195.0' stroke='var(--muted)' stroke-width='1.2'/><line x1='222.0' y1='205.0' x2='222.0' y2='195.0' stroke='var(--muted)' stroke-width='1.2'/><text x='126.0' y='192.9' text-anchor='middle' fill='var(--ink)' font-size='14'>6</text><line x1='222.0' y1='200.0' x2='318.0' y2='200.0' stroke='var(--muted)' stroke-width='1.2'/><line x1='222.0' y1='205.0' x2='222.0' y2='195.0' stroke='var(--muted)' stroke-width='1.2'/><line x1='318.0' y1='205.0' x2='318.0' y2='195.0' stroke='var(--muted)' stroke-width='1.2'/><text x='270.0' y='192.9' text-anchor='middle' fill='var(--ink)' font-size='14'>3</text><text x='334' y='111.6' text-anchor='middle' fill='#f0a83c' font-size='16' font-weight='600'>4</text></svg></figure>
@@ -351,6 +356,8 @@
        .  &#x27;              /    | 4
  A ─────────────────── B ┄┄┄┄ H
  └───────── 6 ─────────┘└─ 3 ─┘</pre>
+<p class="st">На этот раз попробуй найти площадь через два прямоугольных треугольника. Площади придётся сложить или вычесть одну из другой?</p>
+<details class="card spoiler st"><summary>Подсказка</summary><p class="st">Обведи пальцем треугольник <code>AHC</code>. Какая его часть лишняя?</p></details>
 <p class="step st"><b>Шаг 1 — план.</b> Высота <code>CH</code> лежит снаружи треугольника <code>ABC</code> и на два прямоугольных его не режет. Зато она достраивает его до прямоугольного: треугольник <code>ABC</code> — это прямоугольный <code>AHC</code> без прямоугольного <code>BHC</code>, оба с прямым углом при <code>H</code>.</p>
 <div id="a6" data-art="6"><div class="plan st"><p class="st"><b>План готов:</b> <code>S(ABC) = S(AHC) − S(BHC)</code>.</p></div></div>
 <figure class="fx"><svg viewBox='0 0 450 200' width='450' height='200' font-family='inherit' font-size='15'><path d='M30.0,170.0 L222.0,170.0 L318.0,42.0 Z' fill='#f0a83c' stroke='var(--ink)' stroke-width='0' stroke-linejoin='round' fill-opacity='0.3'/><g class='fi' style='--d:2.4s'><path d='M30.0,170.0 L222.0,170.0 L318.0,42.0 Z' fill='#5fd38d' stroke='#5fd38d' stroke-width='0' stroke-linejoin='round' fill-opacity='0.45'/></g><g class='sl' style='--d:1.0s;--to:translate(112px,0px)'><g class='fo' style='--d:1.0s;--o:0'><path d='M222.0,170.0 L318.0,170.0 L318.0,42.0 Z' fill='#f0a83c' stroke='var(--ink)' stroke-width='0' stroke-linejoin='round' fill-opacity='0.3'/></g><g class='fi' style='--d:1.0s'><path d='M222.0,170.0 L318.0,170.0 L318.0,42.0 Z' fill='#5d6b7c' stroke='#5d6b7c' stroke-width='2' stroke-linejoin='round' stroke-dasharray='6 4' fill-opacity='0.45'/></g></g><path d='M30.0,170.0 L318.0,170.0 L318.0,42.0 Z' fill='none' stroke='var(--ink)' stroke-width='2.2' stroke-linejoin='round' fill-opacity='0'/><path d='M222.0,170.0 L318.0,42.0' fill='none' stroke='var(--ink)' stroke-width='2.2' stroke-linejoin='round'/><path d='M222.0,170.0 L318.0,170.0' fill='none' stroke='var(--muted)' stroke-width='1.5' stroke-linejoin='round' stroke-dasharray='4 4'/><path d='M318.0,42.0 L318.0,170.0' fill='none' stroke='#f0a83c' stroke-width='2' stroke-linejoin='round' stroke-dasharray='5 4'/><path d='M318.0,159.0 L307.0,159.0 L307.0,170.0' fill='none' stroke='#f0a83c' stroke-width='1.8' stroke-linejoin='round'/><text x='16.5' y='179.2' text-anchor='middle' fill='var(--ink)' font-size='16' font-weight='600'>A</text><text x='230.4' y='186.8' text-anchor='middle' fill='var(--ink)' font-size='16' font-weight='600'>B</text><text x='329.7' y='39.8' text-anchor='middle' fill='var(--ink)' font-size='16' font-weight='600'>C</text><text x='316' y='193.6' text-anchor='middle' fill='var(--ink)' font-size='16' font-weight='600'>H</text></svg><figcaption>Из прямоугольного AHC убрали прямоугольный BHC — остался ABC.</figcaption></figure>
@@ -367,7 +374,142 @@
 <div class="frm st">AB · CH : 2 = 6 · 4 : 2 = 12</div>
 <p class="st">Совпадение не случайное. У <code>AHC</code> и <code>BHC</code> один и тот же катет <code>CH = 4</code>, поэтому вычитаются только вторые катеты:</p>
 <div class="frm st">9 · 4 : 2 − 3 · 4 : 2 = (9 − 3) · 4 : 2 = 6 · 4 : 2</div>
-<p class="st">От <code>AH = 9</code> отнялся кусок <code>BH = 3</code>, осталось основание <code>AB = 6</code>. Значит, формула <code>S = a · h : 2</code> верна и тогда, когда высота падает за основание.</p>
+<p class="st">От <code>AH = 9</code> отнялся кусок <code>BH = 3</code>, осталось основание <code>AB = 6</code>. Так будет при любых длинах. У обоих прямоугольных треугольников одинаковая высота <code>h</code>, а разность оснований равна <code>AB</code>. Если <code>H</code> окажется за точкой <code>A</code>, большим будет <code>BHC</code>. Тогда <code>BH − AH = AB</code>, и результат тот же.</p>
+<p class="st"><b>Площадь любого треугольника равна половине произведения основания на высоту к нему.</b> В записи <code>S = a · h : 2</code> буква <code>a</code> обозначает длину выбранного основания, а <code>h</code> — длину высоты именно к нему.</p>
+<details class="card spoiler st"><summary>Опыт · Куда упадёт высота?</summary><p class="st">Веди вершину C вправо. Поймай момент, когда из двух прямоугольных треугольников останется один. Что станет со знаком в вычислении, если сделать ещё шаг? Следи за площадью ABC.</p><figure class="experiment" data-lab="ploshchadi-02"><style>
+  /* Необязательный опыт */
+  details.spoiler.opyt{border-left-color:var(--blue)}
+  details.opyt>summary{color:#8fc5ff}
+  figure.experiment{margin:0;padding:0;background:transparent}
+  .lab{font:16px/1.5 var(--sans);color:var(--ink);margin:15px auto 0;max-width:830px}
+  .lab .row,.lab .foot{display:flex;align-items:center;justify-content:center;gap:9px;flex-wrap:wrap;margin-top:12px}
+  .lab button,.lab input{accent-color:var(--blue);font:inherit;cursor:pointer}
+  .lab button{border-radius:8px;background:#1a2738;color:var(--ink);border:1px solid #405672;min-width:42px;min-height:39px;padding:6px 12px}
+  .lab button:not(:disabled):hover{border-color:#9fcfff;background:#243a56}
+  .lab button[aria-pressed=true],.lab .blue{background:#183856;border-color:var(--blue);color:#a6d6ff}
+  .lab button:disabled{opacity:.5;cursor:default}
+  .lab :focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+  .lab .row>b{min-width:78px}
+  .lab input[type=range]{width:min(350px,50%)}
+  .lab .foot{border-top:1px solid #304053;padding-top:12px;margin-top:17px;justify-content:space-between}
+  .lab output{flex:1;color:#cddcec;font-size:16px}
+  .lab .ok,.lab .foot .ok{color:var(--green)}
+  .lab .gold,.lab button.gold[aria-pressed=true]{background:#372a15;border-color:var(--gold);color:#ffc367}
+  .lab .reset{color:#c0cfde;background:none;font-size:14px;min-height:34px}
+  .lab .notelet{font-size:14px;color:#b6c6d6;text-align:center;margin-top:8px}
+  .lab .math{text-align:center;margin-top:12px;font:19px/1.55 var(--mono);font-variant-numeric:tabular-nums}
+  .lab .tile{display:inline-grid;place-items:center;border:1px solid #59728a;border-radius:7px;min-width:46px;padding:7px 12px;font:20px var(--mono)}
+  .lab svg{display:block;margin:12px auto 0;width:100%;max-width:570px}
+  .lab svg text:not([fill]){fill:var(--ink)}
+  @media (prefers-reduced-motion:no-preference){
+    .lab button,.lab rect,.lab g{transition:background-color .16s,transform .32s,opacity .25s,height .32s,width .32s,y .32s,x .32s}
+  }
+
+</style><div class="lab"></div><script>
+(() => {
+'use strict';
+const figure = document.currentScript.closest('figure');
+const panel = figure.closest('details');
+panel.classList.add('opyt');
+const lab = figure.querySelector('.lab');
+
+function setup(markup, reset) {
+  lab.innerHTML = markup + '<div class="foot"><output aria-live="polite" aria-atomic="true"></output>' +
+    '<button type="button" class="reset">Сначала</button></div>';
+  lab.querySelector('.reset').onclick = reset;
+  reset();
+}
+const get = selector => lab.querySelector(selector);
+const all = selector => Array.from(lab.querySelectorAll(selector));
+function say(message, correct = false) {
+  const out = get('output');
+  out.textContent = message;
+  out.classList.toggle('ok', correct);
+}
+function buttons(values, label, click) {
+  const row = document.createElement('div');
+  row.className = 'row';
+  row.setAttribute('role', 'group');
+  row.setAttribute('aria-label', label);
+  values.forEach((value, i) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.textContent = value;
+    b.onclick = () => click(i, b);
+    row.append(b);
+  });
+  return row;
+}
+function slider(label, min, max, update) {
+  const wrap = document.createElement('div');
+  wrap.className = 'row';
+  wrap.innerHTML = '<b></b><button type="button" aria-label="Уменьшить">−</button>' +
+    '<input type="range"><button type="button" aria-label="Увеличить">+</button>';
+  const bar = wrap.querySelector('input');
+  bar.setAttribute('aria-label', label);
+  bar.min = min;
+  bar.max = max;
+  function set(n) {
+    bar.value = n;
+    const value = bar.valueAsNumber;
+    wrap.querySelector('b').textContent = label + ' = ' + value;
+    wrap.querySelector('button').disabled = value === min;
+    wrap.lastChild.disabled = value === max;
+    update(value);
+  }
+  bar.oninput = () => set(bar.value);
+  wrap.querySelector('button').onclick = () => set(bar.valueAsNumber - 1);
+  wrap.lastChild.onclick = () => set(bar.valueAsNumber + 1);
+  lab.prepend(wrap);
+  return set;
+}
+function mark(b, active) {
+  b.setAttribute('aria-pressed', String(active));
+}
+
+let move;
+function draw(n) {
+  // Сетка шириной 12 см. Точки A и B на третьей и девятой отметках.
+  const x = 42 + 34*n, A = 144, B = 348, y = 170;
+  const atEnd = x === A || x === B, inside = A < x && x < B;
+  let svg = '';
+  for (let i = 0; i <= 12; i++) svg += '<path stroke="#37465d" d="M'+(42+34*i)+' 34V170"/>';
+  for (let j = 0; j <= 4; j++) svg += '<path stroke="#37465d" d="M42 '+(34+34*j)+'H450"/>';
+  svg += '<path d="M42 170H450" stroke="#aab9d4" stroke-dasharray="5 5"/>';
+  if (!atEnd) {
+    const side = inside || x < A ? A : B;
+    svg += '<polygon points="'+side+',170 '+x+',170 '+x+',34" fill="'+(inside ? '#ffc367' : '#f58c94')+
+      '" fill-opacity=".34" stroke="'+(inside ? '#ffc367' : '#f58c94')+'"/>';
+  }
+  const p = inside ? x : A;
+  svg += '<polygon points="'+p+',170 '+B+',170 '+x+',34" fill="#5ba8f5" fill-opacity=".35"/>' +
+    '<polygon points="144,170 348,170 '+x+',34" fill="none" stroke="#edf2ff" stroke-width="2.5"/>';
+  const dir = x <= A ? 12 : -12;
+  svg += '<path d="M'+x+' 34V170" stroke="#7ae5b5" stroke-width="2.5" stroke-dasharray="6 4"/>' +
+    '<path d="M'+x+' 158h'+dir+'v12" stroke="#7ae5b5" fill="none" stroke-width="2"/>' +
+    '<g text-anchor="middle" font-size="16"><text x="'+x+'" y="23">C</text>' +
+    '<text x="144" y="192">'+(x===A ? 'A = H' : 'A')+'</text>' +
+    '<text x="348" y="192">'+(x===B ? 'B = H' : 'B')+'</text>' +
+    (atEnd ? '' : '<text x="'+x+'" y="192" fill="#7ae5b5">H</text>') +
+    '<text x="246" y="218">AB = 6 см · CH = 4 см</text></g>';
+  get('svg').innerHTML = svg;
+  const ah = Math.abs(n-3), bh = Math.abs(n-9);
+  const large = Math.max(ah,bh), small = Math.min(ah,bh);
+  const calc = inside ? ah+' · 4 : 2 + '+bh+' · 4 : 2 = '+(2*ah)+' + '+(2*bh)
+    : atEnd ? '6 · 4 : 2' : large+' · 4 : 2 − '+small+' · 4 : 2 = '+(2*large)+' − '+(2*small);
+  get('.math').textContent = calc+' = 12 см²';
+  say(inside ? 'H между A и B. Складываем площади золотого и синего треугольников.' :
+    atEnd ? 'Высота совпала с катетом '+(x === B ? 'BC' : 'AC')+'. Получился один прямоугольный треугольник.' :
+    'H за точкой '+(x < A ? 'A' : 'B')+'. Из площади '+(x < A ? 'BHC' : 'AHC')+
+    ' вычитаем площадь красного треугольника '+(x < A ? 'AHC' : 'BHC')+'. Синий ABC по-прежнему занимает 12 см².', atEnd);
+}
+setup('<svg viewBox="0 0 492 230" role="img" aria-label="Высота CH к основанию AB и разбиение по высоте"></svg><div class="math"></div>', () => {
+  if (!move) move = slider('Клеток до C от левого края сетки', 0, 12, draw);
+  move(5);
+});
+
+})();
+</script></figure></details>
 <p class="st"><b>Любую сторону можно взять основанием</b> — у каждой своя высота, а площадь одна. Поэтому, зная площадь и сторону, находят высоту к этой стороне.</p>
 <p class="st">Пусть у того же треугольника <code>ABC</code> известна ещё сторона <code>BC = 5</code> см. Площадь уже найдена: <code>12</code> см². Возьму основанием <code>BC</code>, высоту к нему (перпендикуляр из <code>A</code> на прямую <code>BC</code>) обозначу <code>h</code>:</p>
 <figure><svg viewBox='0 0 340 240' width='340' height='240' font-family='inherit' font-size='15'><path d='M30.0,140.0 L210.0,140.0 L300.0,20.0 Z' fill='#f0a83c' stroke='var(--ink)' stroke-width='2' stroke-linejoin='round' fill-opacity='0.15'/><path d='M210.0,140.0 L300.0,140.0' fill='none' stroke='#5d6b7c' stroke-width='1.5' stroke-linejoin='round' stroke-dasharray='4 4'/><path d='M300.0,20.0 L300.0,140.0' fill='none' stroke='#5d6b7c' stroke-width='2' stroke-linejoin='round' stroke-dasharray='5 4'/><path d='M300.0,129.0 L289.0,129.0 L289.0,140.0' fill='none' stroke='#5d6b7c' stroke-width='1.8' stroke-linejoin='round'/><path d='M210.0,140.0 L300.0,20.0' fill='none' stroke='#f0a83c' stroke-width='4.5' stroke-linejoin='round'/><path d='M210.0,140.0 L145.2,226.4' fill='none' stroke='var(--muted)' stroke-width='1.5' stroke-linejoin='round' stroke-dasharray='4 4'/><path d='M30.0,140.0 L145.2,226.4' fill='none' stroke='#f0a83c' stroke-width='2' stroke-linejoin='round' stroke-dasharray='5 4'/><path d='M136.4,219.8 L143.0,211.0 L151.8,217.6' fill='none' stroke='#f0a83c' stroke-width='1.8' stroke-linejoin='round'/><text x='80.4' y='197.8' text-anchor='middle' fill='#f0a83c' font-size='15'>h</text><text x='16.5' y='149.2' text-anchor='middle' fill='var(--ink)' font-size='16' font-weight='600'>A</text><text x='218.4' y='156.8' text-anchor='middle' fill='var(--ink)' font-size='16' font-weight='600'>B</text><text x='311.6' y='17.8' text-anchor='middle' fill='var(--ink)' font-size='16' font-weight='600'>C</text><text x='314' y='151.2' text-anchor='middle' fill='#5d6b7c' font-size='15' font-weight='600'>H</text><text x='273.0' y='89.6' text-anchor='middle' fill='#f0a83c' font-size='16' font-weight='600'>5</text></svg><figcaption>Высота к BC тоже падает на продолжение — за точку B.</figcaption></figure>
@@ -375,7 +517,7 @@
 <div class="frm st">5 · h = 24</div>
 <div class="frm st">h = 24 : 5 = 4,8</div>
 <p class="st">→ высота к стороне <code>BC</code> равна <code>4,8</code> см.</p>
-<div id="a7" data-art="7"><div class="card wrong st"><span class="tag">Типичная ошибка №1</span><p>взять высотой наклонную боковую сторону. Высота — только перпендикуляр к прямой основания.</p></div></div>
+<div id="a7" data-art="7"><div class="card wrong st"><span class="tag">Типичная ошибка №1</span><p>принять <code>BC = 5</code> см за высоту к <code>AB</code>. Вышло бы <code>6 · 5 : 2 = 15</code> см². Но <code>BC</code> идёт наискось к <code>AB</code>. Нужен перпендикуляр <code>CH = 4</code> см, и площадь равна <code>12</code> см².</p></div></div>
 <div id="a8" data-art="8"><div class="card wrong st"><span class="tag">Типичная ошибка №2</span><p>когда высота падает за основание, умножить на весь отрезок <code>AH</code>, а не на основание <code>AB</code>. В разборе вышло бы <code>9 · 4 : 2 = 18</code> — это площадь <code>AHC</code>, в ней лишний кусок <code>BHC</code>.</p></div></div>
 <hr>
 <div class="pager"><a href="04-glava-2-razrezat-i-dostroit-vse-minus-ugly.html">← Глава 2. Разрезать и достроить: «всё минус углы»</a><a href="06-glava-4-treugolniki-s-odnoy-vysotoy.html">Глава 4. Треугольники с одной высотой →</a></div>

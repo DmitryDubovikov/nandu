@@ -328,9 +328,154 @@
   <p class="chapnav"><a href="index.html">все главы</a> · 8 из 12</p>
   <h1>Глава 6. Понятие логического следования</h1>
   <p class="sub">Логика — Учебник</p>
-<p class="st">Запись «если A, то B» называется <b>следованием</b>: из A следует B. Здесь A — <b>условие</b>, B — <b>заключение</b>.</p>
-<p class="st">Следование — это обещание: <b>всякий раз, когда верно A, верно и B</b>. Больше оно ничего не обещает.</p>
-<p class="st">Из этого выходит важное: <b>про случаи, когда A неверно, следование молчит.</b> «Если ты уберёшь комнату, я куплю мороженое» — это обещание не запрещает купить мороженое просто так. Нарушено оно будет только в одном случае: комнату убрали, а мороженого нет.</p>
+<p class="st">«Если ты уберёшь комнату, я куплю мороженое». Представь, что комнату ты так и не убрал, а мороженое тебе всё-таки купили. Можно ли теперь обвинить родителей в том, что они нарушили обещание?</p>
+<p class="st">В обещании есть две части. Слова «ты уберёшь комнату» — <b>условие</b>. Обозначим его буквой A. Слова «я куплю мороженое» — <b>заключение</b>. Обозначим его буквой B.</p>
+<p class="st">Утверждение вида «если A, то B» называют <b>следованием</b>. Его удобно читать как обещание. <b>Всякий раз, когда верно A, верно и B.</b></p>
+<p class="st">Попробуй найти единственный способ нарушить обещание. Для каждого из четырёх случаев сначала реши, что ты скажешь родителям, и только потом смотри в последний столбец.</p>
+<details class="card spoiler st"><summary>Опыт · Договор про мороженое</summary><p class="st">Устрой три разных дня так, чтобы за все три дня обещание нарушили ровно один раз. Потом исправь нарушение, не покупая мороженого.</p><figure class="experiment" data-lab="logika-03"><style>
+  /* Необязательный опыт */
+  details.spoiler.opyt{border-left-color:var(--blue)}
+  details.opyt>summary{color:#8fc5ff}
+  figure.experiment{margin:0;padding:0;background:transparent}
+  .lab{font:16px/1.5 var(--sans);color:var(--ink);margin:15px auto 0;max-width:830px}
+  .lab .row,.lab .foot{display:flex;align-items:center;justify-content:center;gap:9px;flex-wrap:wrap;margin-top:12px}
+  .lab button,.lab input{accent-color:var(--blue);font:inherit;cursor:pointer}
+  .lab button{border-radius:8px;background:#1a2738;color:var(--ink);border:1px solid #405672;min-width:42px;min-height:39px;padding:6px 12px}
+  .lab button:not(:disabled):hover{border-color:#9fcfff;background:#243a56}
+  .lab button[aria-pressed=true],.lab .blue{background:#183856;border-color:var(--blue);color:#a6d6ff}
+  .lab button:disabled{opacity:.5;cursor:default}
+  .lab :focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+  .lab .row>b{min-width:78px}
+  .lab input[type=range]{width:min(350px,50%)}
+  .lab .foot{border-top:1px solid #304053;padding-top:12px;margin-top:17px;justify-content:space-between}
+  .lab output{flex:1;color:#cddcec;font-size:16px}
+  .lab .ok,.lab .foot .ok{color:var(--green)}
+  .lab .gold,.lab button.gold[aria-pressed=true]{background:#372a15;border-color:var(--gold);color:#ffc367}
+  .lab .reset{color:#c0cfde;background:none;font-size:14px;min-height:34px}
+  .lab .notelet{font-size:14px;color:#b6c6d6;text-align:center;margin-top:8px}
+  .lab .math{text-align:center;margin-top:12px;font:19px/1.55 var(--mono);font-variant-numeric:tabular-nums}
+  .lab .tile{display:inline-grid;place-items:center;border:1px solid #59728a;border-radius:7px;min-width:46px;padding:7px 12px;font:20px var(--mono)}
+  .lab svg{display:block;margin:12px auto 0;width:100%;max-width:570px}
+  .lab svg text:not([fill]){fill:var(--ink)}
+  @media (prefers-reduced-motion:no-preference){
+    .lab button,.lab rect,.lab g{transition:background-color .16s,transform .32s,opacity .25s,height .32s,width .32s,y .32s,x .32s}
+  }
+
+</style><div class="lab"></div><script>
+(() => {
+'use strict';
+const figure = document.currentScript.closest('figure');
+const panel = figure.closest('details');
+panel.classList.add('opyt');
+const lab = figure.querySelector('.lab');
+
+function setup(markup, reset) {
+  lab.innerHTML = markup + '<div class="foot"><output aria-live="polite" aria-atomic="true"></output>' +
+    '<button type="button" class="reset">Сначала</button></div>';
+  lab.querySelector('.reset').onclick = reset;
+  reset();
+}
+const get = selector => lab.querySelector(selector);
+const all = selector => Array.from(lab.querySelectorAll(selector));
+function say(message, correct = false) {
+  const out = get('output');
+  out.textContent = message;
+  out.classList.toggle('ok', correct);
+}
+function buttons(values, label, click) {
+  const row = document.createElement('div');
+  row.className = 'row';
+  row.setAttribute('role', 'group');
+  row.setAttribute('aria-label', label);
+  values.forEach((value, i) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.textContent = value;
+    b.onclick = () => click(i, b);
+    row.append(b);
+  });
+  return row;
+}
+function slider(label, min, max, update) {
+  const wrap = document.createElement('div');
+  wrap.className = 'row';
+  wrap.innerHTML = '<b></b><button type="button" aria-label="Уменьшить">−</button>' +
+    '<input type="range"><button type="button" aria-label="Увеличить">+</button>';
+  const bar = wrap.querySelector('input');
+  bar.setAttribute('aria-label', label);
+  bar.min = min;
+  bar.max = max;
+  function set(n) {
+    bar.value = n;
+    const value = bar.valueAsNumber;
+    wrap.querySelector('b').textContent = label + ' = ' + value;
+    wrap.querySelector('button').disabled = value === min;
+    wrap.lastChild.disabled = value === max;
+    update(value);
+  }
+  bar.oninput = () => set(bar.value);
+  wrap.querySelector('button').onclick = () => set(bar.valueAsNumber - 1);
+  wrap.lastChild.onclick = () => set(bar.valueAsNumber + 1);
+  lab.prepend(wrap);
+  return set;
+}
+function mark(b, active) {
+  b.setAttribute('aria-pressed', String(active));
+}
+
+const days = ['Понедельник', 'Вторник', 'Среда'];
+const questions = ['Комната убрана', 'Мороженое куплено'];
+let week, broken;
+function draw() {
+  const mistakes = [];
+  week.forEach(([clean, ice], i) => {
+    const row = get('.day' + i);
+    const result = row.querySelector('strong');
+    [clean, ice].forEach((v, j) => {
+      const b = row.querySelectorAll('button')[j];
+      mark(b, v);
+      b.textContent = questions[j] + (v ? ' — да' : ' — нет');
+    });
+    const fail = clean && !ice;
+    if (fail) mistakes.push(i);
+    result.textContent = fail ? 'Нарушено' : 'Не нарушено';
+    result.style.color = fail ? 'var(--red)' : 'var(--green)';
+  });
+  const count = new Set(week.map(day => day.join())).size;
+  if (broken !== null && !mistakes.length) {
+    const fixed = !week[broken][0] && !week[broken][1];
+    say(fixed ? 'Получилось! Комнату не убрали. На этот случай обещание ничего не требовало.' :
+      'Обещание теперь сдержано, но мороженое пришлось купить. Попробуй исправить нарушение другим способом.', fixed);
+    broken = null;
+  } else if (mistakes.length === 1 && count === 3) {
+    broken = mistakes[0];
+    say('Три разных дня и одно нарушение! Как изменить этот день, чтобы обещание осталось в силе, даже если мороженое не купили?', true);
+  } else {
+    broken = null;
+    const note = mistakes.length ? 'Нарушение есть только там, где комнату убрали, а мороженое не купили.' :
+      'Пока обещание ни разу не нарушено.';
+    say(note + (count < 3 ? ' Сделай так, чтобы ни одна пара ответов не повторялась.' :
+      ' Добейся ровно одного нарушения.'));
+  }
+}
+setup('<div class="notelet">«Если ты уберёшь комнату, я куплю мороженое». Нажимай на кнопки, чтобы менять ответы.</div>' +
+  days.map((day, i) => '<div class="day' + i + '" role="group" aria-label="' + day + '">' +
+    '<div class="row"><b>' + day + '</b><strong></strong></div>' +
+    '<div class="row"><button type="button"></button><button type="button"></button></div></div>').join(''), () => {
+    week = days.map(() => [false, false]);
+    broken = null;
+    draw();
+  });
+all('button:not(.reset)').forEach((b, i) => {
+  b.onclick = () => {
+    const day = week[Math.floor(i / 2)];
+    day[i % 2] = !day[i % 2];
+    draw();
+  };
+});
+
+})();
+</script></figure></details>
 <div class="st"><div class="tw"><table>
 <tr><th>Комната убрана (A)</th><th>Мороженое куплено (B)</th><th>Обещание</th></tr>
 <tr><td>да</td><td>да</td><td>выполнено</td></tr>
@@ -338,8 +483,9 @@
 <tr><td>нет</td><td>да</td><td>не нарушено — про этот случай речи не было</td></tr>
 <tr><td>нет</td><td>нет</td><td>не нарушено — про этот случай речи не было</td></tr>
 </table></div></div>
-<p class="st">Эта таблица годится для любого следования, не только про мороженое. Следование «если A, то B» называют <b>верным</b>, если нет ни одного объекта, у которого A есть, а B нет (строки «нарушено»), и <b>неверным</b>, если такой объект нашёлся хотя бы один. Дальше «обещание нарушено» и «следование неверно» значат одно и то же.</p>
-<p class="st">Прочитаем так следование про числа: «Если число делится на <code>6</code>, то оно делится на <code>3</code>». Объекты здесь — числа; возьмём первые шесть по порядку.</p>
+<div id="a0" data-art="0"><div class="card key st"><span class="tag">Заметь главное</span><p>Про случаи, когда A неверно, следование молчит. Купить мороженое просто так можно. Нарушение ровно одно — комнату убрали, а мороженого нет.</p></div></div>
+<p class="st">Когда мы говорим о числах или фигурах, за «если» обычно прячется знакомое слово «каждый». Фраза «Если число делится на <code>6</code>, то оно делится на <code>3</code>» означает «<b>Каждое</b> число, которое делится на <code>6</code>, делится и на <code>3</code>». Чтобы назвать следование <b>верным</b>, надо исключить нарушение для всех чисел. Чтобы назвать его <b>неверным</b>, хватит хотя бы одного нарушителя.</p>
+<p class="st">Поищем нарушителя среди первых шести натуральных чисел.</p>
 <div class="st"><div class="tw"><table>
 <tr><th>Число</th><th>A: делится на <code>6</code></th><th>B: делится на <code>3</code></th><th>Обещание</th></tr>
 <tr><td><code>1</code></td><td>нет</td><td>нет</td><td>не нарушено</td></tr>
@@ -350,20 +496,30 @@
 <tr><td><code>6</code></td><td>да</td><td>да</td><td>выполнено</td></tr>
 </table></div></div>
 <p class="st">Посмотри на строку числа <code>3</code>: A нет, а B есть — и обещание цело. Нарушила бы его только строка «A — да, B — нет», а такой здесь нет.</p>
-<figure><svg viewBox='0 0 400 240' width='400' height='240' font-family='inherit' font-size='15'><rect x='10' y='30' width='380' height='200' rx='10' fill='none' stroke='var(--muted)' stroke-width='1.4'/><text x='22' y='50' text-anchor='start' fill='var(--muted)' font-size='14'>числа</text><ellipse cx='240' cy='132' rx='132' ry='88' fill='#b48cf2' fill-opacity='0.10' stroke='#b48cf2' stroke-width='2'/><text x='226' y='76' text-anchor='middle' fill='#b48cf2' font-size='14' font-weight='600'>B: делятся на 3</text><ellipse cx='290' cy='140' rx='70' ry='56' fill='#4fd1d9' fill-opacity='0.10' stroke='#4fd1d9' stroke-width='2'/><text x='290' y='116' text-anchor='middle' fill='#4fd1d9' font-size='14' font-weight='600'>A:</text><text x='290' y='133' text-anchor='middle' fill='#4fd1d9' font-size='14' font-weight='600'>делятся на 6</text><text x='290' y='161.6' text-anchor='middle' fill='#5fd38d' font-size='16' font-weight='700'>6</text><text x='290' y='180' text-anchor='middle' fill='#5fd38d' font-size='14' font-weight='600'>выполнено</text><text x='165' y='133.6' text-anchor='middle' fill='#f0a83c' font-size='16' font-weight='700'>3</text><text x='165' y='154' text-anchor='middle' fill='#f0a83c' font-size='14' font-weight='600'>не нарушено</text><text x='40' y='117.6' text-anchor='middle' fill='var(--ink)' font-size='16' font-weight='700'>1</text><text x='80' y='117.6' text-anchor='middle' fill='var(--ink)' font-size='16' font-weight='700'>2</text><text x='40' y='157.6' text-anchor='middle' fill='var(--ink)' font-size='16' font-weight='700'>4</text><text x='80' y='157.6' text-anchor='middle' fill='var(--ink)' font-size='16' font-weight='700'>5</text><text x='62' y='196' text-anchor='middle' fill='var(--muted)' font-size='14' font-weight='600'>не нарушено</text></svg><figcaption>Каждая строка таблицы — своё место на картинке: 6 — в A и в B, 3 — в B вне A, 1, 2, 4, 5 — вне обоих. Строка «A — да, B — нет» — это кусок A вне B; ни одно из шести чисел туда не попало.</figcaption></figure>
-<p class="st">Шесть строк — это ещё не все числа, так что таблица следование не доказывает; она показывает, какую строку искать. Чтобы назвать следование верным, нужна причина, по которой такой строки нет ни у одного числа.</p>
+<p class="st">Таблица подсказывает, какую строку искать. Но шесть строк — ещё не все числа. Почему нарушителя не будет и дальше?</p>
+<p class="st">Любое число, которое делится на <code>6</code>, — это <code>6 × k</code>, где <code>k</code> — натуральное число. А <code>6 × k = 3 × (2 × k)</code>. Получилось целое число троек. Вот почему все кратные <code>6</code> можно поместить внутрь овала «делятся на <code>3</code>».</p>
+<figure><svg viewBox='0 0 400 240' width='400' height='240' font-family='inherit' font-size='15'><rect x='10' y='30' width='380' height='200' rx='10' fill='none' stroke='var(--muted)' stroke-width='1.4'/><text x='22' y='50' text-anchor='start' fill='var(--muted)' font-size='14'>числа</text><ellipse cx='240' cy='132' rx='132' ry='88' fill='#b48cf2' fill-opacity='0.10' stroke='#b48cf2' stroke-width='2'/><text x='226' y='76' text-anchor='middle' fill='#b48cf2' font-size='14' font-weight='600'>B: делятся на 3</text><ellipse cx='290' cy='140' rx='70' ry='56' fill='#4fd1d9' fill-opacity='0.10' stroke='#4fd1d9' stroke-width='2'/><text x='290' y='116' text-anchor='middle' fill='#4fd1d9' font-size='14' font-weight='600'>A:</text><text x='290' y='133' text-anchor='middle' fill='#4fd1d9' font-size='14' font-weight='600'>делятся на 6</text><text x='290' y='161.6' text-anchor='middle' fill='#5fd38d' font-size='16' font-weight='700'>6</text><text x='290' y='180' text-anchor='middle' fill='#5fd38d' font-size='14' font-weight='600'>выполнено</text><text x='165' y='133.6' text-anchor='middle' fill='#f0a83c' font-size='16' font-weight='700'>3</text><text x='165' y='154' text-anchor='middle' fill='#f0a83c' font-size='14' font-weight='600'>не нарушено</text><text x='40' y='117.6' text-anchor='middle' fill='var(--ink)' font-size='16' font-weight='700'>1</text><text x='80' y='117.6' text-anchor='middle' fill='var(--ink)' font-size='16' font-weight='700'>2</text><text x='40' y='157.6' text-anchor='middle' fill='var(--ink)' font-size='16' font-weight='700'>4</text><text x='80' y='157.6' text-anchor='middle' fill='var(--ink)' font-size='16' font-weight='700'>5</text><text x='62' y='196' text-anchor='middle' fill='var(--muted)' font-size='14' font-weight='600'>не нарушено</text></svg><figcaption>Каждая строка таблицы — своё место на картинке: 6 — в A и в B, 3 — в B вне A, 1, 2, 4, 5 — вне обоих. Для нарушения нужно число внутри A, но снаружи B. При таком расположении овалов ему негде быть.</figcaption></figure>
 <p class="st">А вот в следовании «Если число чётное, то оно делится на <code>4</code>» строка «A — да, B — нет» находится сразу: число <code>2</code> чётное, а на <code>4</code> не делится. Это следование неверно, <code>2</code> — контрпример (годятся и <code>6</code>, <code>10</code>).</p>
 <figure><svg viewBox='0 0 400 215' width='400' height='215' font-family='inherit' font-size='15'><ellipse cx='200' cy='118' rx='182' ry='84' fill='#4fd1d9' fill-opacity='0.10' stroke='#4fd1d9' stroke-width='2'/><text x='200' y='56' text-anchor='middle' fill='#4fd1d9' font-size='14' font-weight='600'>A: чётные</text><ellipse cx='282' cy='128' rx='84' ry='46' fill='#b48cf2' fill-opacity='0.10' stroke='#b48cf2' stroke-width='2'/><text x='282' y='133' text-anchor='middle' fill='#b48cf2' font-size='14' font-weight='600'>B: делятся на 4</text><text x='72' y='123.6' text-anchor='middle' fill='#f2686c' font-size='16' font-weight='700'>2</text><text x='112' y='123.6' text-anchor='middle' fill='#f2686c' font-size='16' font-weight='700'>6</text><text x='152' y='123.6' text-anchor='middle' fill='#f2686c' font-size='16' font-weight='700'>10</text><text x='112' y='148' text-anchor='middle' fill='#f2686c' font-size='14' font-weight='600'>контрпримеры</text></svg><figcaption>Следование неверно: овал A не помещается в B. Все три контрпримера лежат в одном куске — A вне B.</figcaption></figure>
-<p class="st">Следования бывают и не про числа: «Если фигура — квадрат, то она прямоугольник» (верно).</p>
+<p class="st">«Если фигура — квадрат, то она прямоугольник» — тоже верное следование. У квадрата четыре прямых угла. Этого уже достаточно, чтобы назвать такой четырёхугольник прямоугольником.</p>
 <h3 class="st">Разбор</h3>
 <p class="st">Верно ли следование «Если число делится на <code>12</code>, то оно делится на <code>6</code>»?</p>
-<p class="step st"><b>Шаг 1 — план.</b> Нужен вердикт «верно / неверно». Следование верно, если <b>всякое</b> число, делящееся на <code>12</code>, делится и на <code>6</code>. Чисел, делящихся на <code>12</code>, бесконечно много, значит перебором не обойтись — нужна общая причина, годная сразу для всех. А неверным следование было бы, только если бы нашёлся контрпример — число, которое делится на <code>12</code>, но не делится на <code>6</code>.</p>
-<div id="a0" data-art="0"><div class="plan st"><p class="st"><b>План готов:</b> Ответ = «верно», если найдётся причина, годная сразу для всех чисел, делящихся на <code>12</code></p>
-<p class="st">Осталось найти: такую причину.</p></div></div>
-<p class="step st"><b>Шаг 2 — записать условие A через множители.</b> Нужно понять, что вообще значит «делится на <code>12</code>». Это значит, что число можно записать как <code>12</code> умножить на какое-то натуральное число: <code>12</code>, <code>24</code>, <code>36</code>, <code>48</code>, … → <b>число имеет вид «<code>12</code> умножить на что-то»</b></p>
-<p class="step st"><b>Шаг 3 — вытащить из этого делимость на <code>6</code>.</b> Нужно увидеть в числе множитель <code>6</code>. Раскладываю сам множитель: <code>12 = 6 × 2</code>. Значит число равно «<code>6</code> умножить на <code>2</code> умножить на что-то» — множитель <code>6</code> в нём есть при любом выборе. → <b>всякое число, делящееся на <code>12</code>, делится и на <code>6</code></b></p>
-<p class="step st"><b>Шаг 4 — сборка.</b> Причина найдена и работает для всех чисел с условием A сразу, контрпримеру взяться неоткуда.</p>
+<p class="st">Дюжина — это двенадцать штук. Сколько шестёрок в одной дюжине? А в нескольких дюжинах?</p>
+<p class="step st"><b>Шаг 1 — записать условие A через множители.</b> Нужно понять, что вообще значит «делится на <code>12</code>». Выпишу первые кратные <code>12</code> и попробую разглядеть в них шестёрки.</p>
+<div class="st"><div class="tw"><table>
+<tr><th>Число</th><th>Разбили на дюжины</th><th>Разбили на шестёрки</th></tr>
+<tr><td><code>12</code></td><td><code>12 × 1</code></td><td><code>6 × 2</code></td></tr>
+<tr><td><code>24</code></td><td><code>12 × 2</code></td><td><code>6 × 4</code></td></tr>
+<tr><td><code>36</code></td><td><code>12 × 3</code></td><td><code>6 × 6</code></td></tr>
+<tr><td><code>48</code></td><td><code>12 × 4</code></td><td><code>6 × 8</code></td></tr>
+</table></div></div>
+<p class="st">В каждом числе таких шестёрок вдвое больше, чем дюжин. Если дюжин <code>k</code>, то как запишется число? → <b>число имеет вид <code>12 × k</code>, где <code>k</code> — натуральное число</b></p>
+<p class="step st"><b>Шаг 2 — увидеть множитель <code>6</code>.</b> Заменяю каждую дюжину двумя шестёрками.</p>
+<p class="st"><code>12 × k = (6 × 2) × k = 6 × (2 × k)</code>.</p>
+<p class="st">Получилось ровно <code>2 × k</code> шестёрок. Это работает при любом натуральном <code>k</code>. → <b>всякое число, делящееся на <code>12</code>, делится и на <code>6</code></b></p>
 <p class="st"><b>Ответ на задачу:</b> следование верно.</p>
+<p class="st"><b>★</b> Берём только числа от <code>1</code> до <code>5</code>. Верно ли для них следование «Если число делится на <code>6</code>, то оно больше <code>100</code>»? А если добавить <code>6</code>?</p>
+<details class="card spoiler st"><summary>Ответ к ★</summary><p class="st">Среди первых пяти чисел нет ни одного, для которого выполнено условие. Нарушить обещание некому, так что на этом наборе следование верно. Никто при этом не утверждает, что хоть одно из пяти чисел больше <code>100</code>. Как только добавим <code>6</code>, появится контрпример.</p></details>
 <div class="card wrong st"><span class="tag">Типичная ошибка</span><p>считать, что следование запрещает случай «A неверно, а B верно». Из «Если число делится на <code>12</code>, то оно делится на <code>6</code>» никак не следует, что число <code>18</code> не делится на <code>6</code>. Число <code>18</code> на <code>12</code> не делится, значит наше следование про него ничего не обещало — и <code>18</code> спокойно делится на <code>6</code>.</p></div>
 <hr>
 <div class="pager"><a href="07-glava-5-otricanie-utverzhdeniy-s-kvantorami.html">← Глава 5. Отрицание утверждений с кванторами</a><a href="09-glava-7-otricanie-sledovaniya.html">Глава 7. Отрицание следования →</a></div>

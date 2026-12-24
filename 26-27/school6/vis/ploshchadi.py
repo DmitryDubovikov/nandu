@@ -113,7 +113,7 @@ def wrap_to(c, d, to, body):
 # ——— вводный раздел и ритуалы ———
 
 def v1_perelozhit():
-    need('Куски можно переложить по-другому: площадь от этого не меняется')
+    need('Куски можно переложить по-другому. Если использовать все куски и не накладывать их друг на друга, площадь сохранится')
     c = 30
     A = [(i, j) for i in range(3) for j in range(2)]          # кусок 3 × 2 (клетки, j вниз)
     B = [(0, -1), (0, -2)]                                     # кусок 1 × 2 над левым столбцом
@@ -136,7 +136,7 @@ def v1_perelozhit():
 
 
 def r1_vysota():
-    need('Наклонная сторона высотой не бывает')
+    need('Ищи прямой угол, даже если весь чертёж повёрнут боком')
     gm = G(28, 46, 140)
     A, B, C = (0, 0), (6, 0), (3.6, 3.6)
     def base(col):
@@ -149,14 +149,14 @@ def r1_vysota():
     bad += T((mid[0] - 42, mid[1]), 'высота', RED, 15)
     bad += T((gm((3, 0))[0], 20), '✗', RED, 22)
     w, h = 224, 156
-    return fig(row(rsvg(w, h, ok), rsvg(w, h, bad)), 'Высота встречает прямую основания под прямым углом; наклонная сторона — нет.')
+    return fig(row(rsvg(w, h, ok), rsvg(w, h, bad)), 'У основания слева отмечен прямой угол. Справа угол между красной стороной и основанием острый.')
 
 
 # ——— глава 1 ———
 
 def g1_diagonal():
     need('6 клеток на 3 клетки', '6 · 3 = 18')
-    c, ox, oy = 40, 46, 34
+    c, ox, oy = 36, 88, 84
     W, H = 6, 3
     assert W * H == 18
     A, B, Cc, D = (ox, oy), (ox + W * c, oy), (ox + W * c, oy + H * c), (ox, oy + H * c)
@@ -167,11 +167,15 @@ def g1_diagonal():
     b.append(turn(ctr, 180, poly([A, B, Cc], GOLD, 0.35, GOLD, 3, dash='7 5'), 0.6))
     for p, s in ((A, 'A'), (B, 'B'), (Cc, 'C'), (D, 'D')):
         b.append(label(p, s, ctr, 16))
-    b.append(T((ox + W * c / 2, oy + H * c + 30), '6', MUTED, 15))
+    # Рамка вмещает всю окружность, по которой при повороте идут вершины.
+    radius = dist(A, ctr)
+    assert radius < min(ctr[0],ctr[1])
+    b.append(dot(*ctr, 3.5, GOLD))
+    b.append(fi(1.9, T((ox + W * c / 2, oy + H * c + 30), '6', MUTED, 15)))
     b.append(T((ox + W * c + 30, oy + H * c / 2), '3', MUTED, 15))
     body = ''.join(b)
     ascii_cover('A · · · · · B', body)
-    return fig(svg(ox + W * c + 50, oy + H * c + 46, body), 'Копия ABC после пол-оборота легла ровно на ACD.',
+    return fig(svg(2 * ox + W * c, 2 * oy + H * c, body), 'Копия ABC после пол-оборота легла ровно на ACD.',
                fx=True, zamena=True)
 
 
@@ -179,7 +183,7 @@ def g1_any():
     need('Формула годится для любого прямоугольного треугольника', 'гипотенуза — диагональю')
     th = math.radians(20)
     u, v = (math.cos(th), -math.sin(th)), (-math.sin(th), -math.cos(th))
-    R = (78, 206)
+    R = (110, 206)
     a, bl = 220, 120
     P1 = (R[0] + a * u[0], R[1] + a * u[1])
     P2 = (R[0] + bl * v[0], R[1] + bl * v[1])
@@ -193,13 +197,14 @@ def g1_any():
     mb = ((R[0] + P2[0]) / 2 - 44, (R[1] + P2[1]) / 2 + 4)
     b.append(T(ma, 'катет a', GOLD, 15))
     b.append(T(mb, 'катет b', GOLD, 15))
-    b.append(T((ctr[0] + 4, ctr[1] - 14), 'гипотенуза', INK, 15))
-    return fig(svg(330, 236, ''.join(b)), 'Вторая такая же половина достраивает любой прямоугольный треугольник до прямоугольника.')
+    b.append(T((ctr[0] + 4, ctr[1] - 18), 'гипотенуза', INK, 15))
+    return fig(svg(360, 236, ''.join(b)), 'Вторая такая же половина достраивает любой прямоугольный треугольник до прямоугольника.')
 
 
 def g1_task():
     need('Прямоугольный треугольник с катетами 8 см и 5 см', 'один катет тоже 5 см, а площадь 30 см²')
-    k = 18
+    k = 16
+    assert 8 * 5 / 2 == 20 and 12 * 5 / 2 == 30
     def rt(a_px, b_px, la, lb, inside=None, col_a=INK, col_b=INK):
         x0, y0 = 30, 26 + 5 * k
         R, P, Q = (x0, y0), (x0 + a_px, y0), (x0, y0 - b_px)
@@ -209,9 +214,9 @@ def g1_task():
             out += T((x0 + a_px * 0.3, y0 - b_px * 0.28), inside, GOLD, 14)
         return out
     a = t(20, 18, '(а)', MUTED, 15, anchor='start') + rt(8 * k, 5 * k, '8', '5')
-    b2 = t(20, 18, '(б)', MUTED, 15, anchor='start') + rt(170, 5 * k, 'x', '5', 'S = 30', GOLD)
+    b2 = t(20, 18, '(б)', MUTED, 15, anchor='start') + rt(12 * k, 5 * k, 'x', '5', 'S = 30', GOLD)
     h = 26 + 5 * k + 30
-    return fig(row(rsvg(200, h, a), rsvg(215, h, b2)))
+    return fig(row(rsvg(200, h, a), rsvg(240, h, b2)))
 
 
 # ——— глава 2 ———
@@ -260,7 +265,7 @@ def g2_plan():
     b.append(fi(2.0, f"<circle cx='{kx}' cy='{ky}' r='9' fill='none' stroke='{GOLD}' stroke-width='2.5'/>"
                 + T((kx, ky + 32), 'угла нет', GOLD, 14)))
     return fig(svg(56 + 40 * W2 + 50, 50 + 40 * H2 + 50, ''.join(b)),
-               'Обвели по сетке — между треугольником и прямоугольником три угла; вынули их — остался KLM.', fx=True)
+               'У K вычитать нечего. Остальные три угла выходят за синюю рамку, внутри остаётся KLM.', fx=True)
 
 
 def g2_legs():
@@ -295,9 +300,10 @@ def g2_legs():
 
 def g2_trap():
     need('назвать «углом» кусок, который не прямоугольный треугольник (например, трапецию)',
-         'Такой кусок сначала режут на прямоугольник и треугольник')
+         'Получатся прямоугольник и треугольник. Вместе они занимают 3 · 2 + 3 · 2 : 2 = 9 клеток')
     P, Q, R, S = (0, 0), (6, 1), (3, 4), (3, 2)
     trap = [(0, 4), R, S, P]
+    assert area(trap) == 3 * 2 + 3 * 2 / 2 == 9
     def base(gm):
         x0, y0 = gm((0, 4))
         return (cells(x0, y0, 6, 4, gm.k) + tri(gm, [P, Q, R, S], GOLD, 0.3, INK, 2.2)
@@ -311,7 +317,7 @@ def g2_trap():
     right += t(16 + 90, 20, '✓', GREEN, 20)
     w, h = 210, 168
     return fig(row(rsvg(w, h, left), rsvg(w, h, right)),
-               'Вершина внутри прямоугольника — кусок у края не треугольник; разрез по сетке делит его на прямоугольник и угол.')
+               'Слева красная трапеция. Справа синий разрез отделил прямоугольник площадью 6 клеток от треугольника площадью 3 клетки.')
 
 
 # ——— глава 3 ———
@@ -473,7 +479,7 @@ def g4_task():
 
 
 def g4_plan():
-    need('Сам отрезок BD наклонный, это не высота')
+    need('На нашем рисунке BD наклонён к AC')
     gm = g4_geo()
     ctr = cen([A4, B4, C4])
     hv, foot = height(gm(B4), gm(A4), gm(C4), GREEN)
@@ -504,7 +510,7 @@ def g4_bar():
 
 def g4_median():
     need('Отрезок из вершины треугольника в середину противоположной стороны называется медианой')
-    gm = G(24, 20, 172)
+    gm = G(23, 28, 172)
     A, C, B = (0, 0), (8, 0), (5.6, 5)
     def one(Dx, col, ok):
         D = (Dx, 0)
@@ -524,28 +530,30 @@ def g4_median():
             out += t(110, 20, '✗ не медиана', RED, 15)
         return out
     assert abs(3.2 / (8 - 3.2) - 2 / 3) < 1e-9
-    return fig(row(rsvg(220, 220, one(4, GREEN, True)), rsvg(220, 220, one(3.2, RED, False))),
+    return fig(row(rsvg(240, 228, one(4, GREEN, True)), rsvg(240, 228, one(3.2, RED, False))),
                'Медиана приходит в середину стороны — две половины с равными основаниями и общей высотой.')
 
 
 def g4_two_lines():
-    need('Высота одна только тогда, когда вершина общая, а основания на одной прямой')
-    gm = G(32, 20, 170)
-    V = (5, 4.2)
+    need('Если основания на разных прямых, высоты могут оказаться разными')
+    gm = G(36, 32, 185)
+    V = (5, 4)
     l1 = ((-0.3, 0), (6, 0))
-    l2 = ((5.6, -0.4), (8.2, 4.8))
-    b1 = ((0.6, 0), (3.6, 0))
-    def on2(s):
-        return (l2[0][0] + s * (l2[1][0] - l2[0][0]), l2[0][1] + s * (l2[1][1] - l2[0][1]))
-    b2 = (on2(0.25), on2(0.75))
+    l2 = ((7, -0.3), (7, 4.8))
+    b1 = ((0.5, 0), (3.5, 0))
+    b2 = ((7, 0.5), (7, 3.5))
+    assert dist(*b1) == dist(*b2) == 3
+    assert area([*b1, V]) == 2 * area([*b2, V]) == 6
     b = [path(gm.ps(l1), MUTED, 1.5, closed=False), path(gm.ps(l2), MUTED, 1.5, closed=False)]
     b.append(tri(gm, [b1[0], b1[1], V], GOLD, 0.25, GOLD, 1.8) + tri(gm, [b2[0], b2[1], V], CYAN, 0.22, CYAN, 1.8))
     b.append(path(gm.ps(b1), GOLD, 5, closed=False) + path(gm.ps(b2), CYAN, 5, closed=False))
     h1, f1 = height(gm(V), gm(l1[0]), gm(l1[1]), RED)
     h2, f2 = height(gm(V), gm(l2[0]), gm(l2[1]), RED)
-    assert abs(dist(f1, gm(V)) - dist(f2, gm(V))) > 25          # высоты видимо разные
+    assert dist(f1, gm(V)) == gm.k * 4 and dist(f2, gm(V)) == gm.k * 2          # высоты видимо разные
     b += [h1, h2, dot(*gm(V), 4.5, INK)]
-    return fig(svg(400, 200, ''.join(b)), 'Основания на разных прямых — из общей вершины две разные высоты.')
+    b += [T(gm((5.55, 2)), '4 см', RED), T(gm((6, 4.5)), '2 см', RED),
+          ticks(gm(b1[0]), gm(b1[1]), 1, GOLD), ticks(gm(b2[0]), gm(b2[1]), 1, CYAN)]
+    return fig(svg(340, 210, ''.join(b)), 'На этом рисунке основания равны, а высоты отличаются вдвое.')
 
 
 # ——— глава 5 ———
@@ -560,7 +568,7 @@ def g5_general():
     h1, f1 = height(gm(V1), gm(P), gm(Q), GOLD)
     h2, f2 = height(gm(V2), gm(P), gm(Q), CYAN, ext=MUTED)
     b += [h1, h2]
-    b.append(T((gm(V1)[0] - 20, (gm(V1)[1] + f1[1]) / 2), 'h₁', GOLD, 19))
+    b.append(T((gm(V1)[0] + 21, (gm(V1)[1] + f1[1]) / 2), 'h₁', GOLD, 19))
     b.append(T((gm(V2)[0] + 22, (gm(V2)[1] + f2[1]) / 2), 'h₂', CYAN, 19))
     b.append(T((gm((3, 0))[0], gm(P)[1] + 20), 'a', INK, 16))
     return fig(svg(400, 190, ''.join(b)), 'Основание одно, высоты две: вторая падает на продолжение основания.')
@@ -599,24 +607,24 @@ def g5_side():
     yAD = D5[1] / D5[0] * Bin[0]
     assert Bin[1] < 0 and yAD < Bin[1]
     assert area([A5, C5, B5]) == 15 and area([A5, C5, D5]) == 25 and area([A5, Bin, C5, D5]) == 10
-    gm = G(18, 16, 96)
+    gm = G(18, 26, 96)
     left = (tri(gm, [A5, B5, C5], GOLD, 0.35, GOLD, 0) + tri(gm, [A5, C5, D5], BLUE, 0.3, BLUE, 0) + g5_quad(gm, numbers=False)
-            + T(gm((6.2, 1.0)), '15', GOLD, 15, 700) + T(gm(cen([A5, C5, D5])), '25', BLUE, 15, 700)
-            + T((106, 214), '15 + 25 = 40', GREEN, 15))
+            + T(gm((6.2, 1.0)), '15', GOLD, 15, 700) + T(gm((5.05, -1.5)), '25', BLUE, 15, 700)
+            + T((116, 222), '15 + 25 = 40', GREEN, 15))
     right = (tri(gm, [A5, Bin, C5, D5], GOLD, 0.35, INK, 2.2)
              + tri(gm, [A5, C5, Bin], GREY, 0.35, GREY, 1.8, dash='5 4') + path(gm.ps([A5, C5]), GREY, 1.4, closed=False)
-             + T(gm((5.6, -1.0)), '15', INK, 15, 700) + T(gm((6.4, -3.6)), '10', GOLD, 15, 700)
-             + T((106, 214), '25 − 15 = 10', RED, 15))
+             + T(gm((5.9, -1.0)), '15', INK, 15, 700) + T(gm((6.4, -3.55)), '10', GOLD, 15, 700)
+             + T((116, 222), '25 − 15 = 10', RED, 15))
     for p, s in ((A5, 'A'), (Bin, 'B'), (C5, 'C'), (D5, 'D')):
         right += L(gm, p, s, (5, -1) if p != Bin else (Bin[0], -10), size=15)
-    return fig(row(rsvg(212, 226, left), rsvg(212, 226, right)),
+    return fig(row(rsvg(232, 240, left), rsvg(232, 240, right)),
                'Справа B и D по одну сторону от AC: диагональ не режет фигуру, и ABC вырезан из ACD.')
 
 
 # ——— глава 6 ———
 
 def g6_slide():
-    need('Все точки прямой, параллельной основанию, отстоят от основания на одно и то же расстояние',
+    need('Все точки одной из двух параллельных прямых находятся на одинаковом расстоянии от другой прямой',
          'куда бы ни уехала вершина')
     gm = G(32, 30, 150)
     P, Q, V = (0, 0), (4.4, 0), (1.2, 3.2)
@@ -630,7 +638,11 @@ def g6_slide():
     ang = -math.degrees(math.atan(shift / V[1]))
     b.append(wrap_to((0, yb), 0.6, f'skewX({ang:.2f}deg)', poly(gm.ps([P, Q, V]), GOLD, 0.35, INK, 2, extra=f' {NS}')))
     hgt = path(gm.ps([V, (V[0], 0)]), GOLD, 2.2, closed=False, dash='5 4') + right_angle(gm((V[0], 0)), gm(V), gm(Q), 10, GOLD)
-    b.append(sl(0.6, round(shift * gm.k, 1), 0, hgt))
+    # Обычный translateX шёл бы равномерно по расстоянию, а skewX — по углу.
+    # Два встречных наклона вокруг основания и вершины переносят высоту
+    # на то же расстояние, что и вершину, в каждом промежуточном кадре.
+    straight = wrap_to((0, gm(V)[1]), 0.6, f'skewX({-ang:.2f}deg)', hgt)
+    b.append(wrap_to((0, yb), 0.6, f'skewX({ang:.2f}deg)', straight))
     b.append(path(gm.ps([P, Q]), INK, 4, closed=False))
     return fig(svg(430, 176, ''.join(b)), 'Вершина едет по параллельной прямой — высота не меняется, площадь тоже.', fx=True)
 
@@ -664,7 +676,7 @@ def g6_plan():
          tri(gm, [P6, C6, D6], BLUE, 0.25, INK, 0), g6_rect(gm), hv,
          path(gm.ps([A6, B6]), GOLD, 4, closed=False),
          ticks(gm(A6), gm(B6), 2, GOLD), ticks(foot, gm(P6), 2, GOLD), dim(gm(A6), gm(B6), '6', 22)]
-    return fig(svg(380, 250, ''.join(b)), 'Высота APD из P и сторона AB — оба отрезка между параллельными BC и AD.')
+    return fig(svg(380, 250, ''.join(b)), 'Из P и B опустили перпендикуляры к AD. Получились две равные стороны прямоугольника.')
 
 
 A6t, D6t, B6t, C6t = (0, 0), (10, 0), (2, 5), (6.6, 5)
@@ -699,7 +711,7 @@ def g6_trap_task():
 def g6_trap_minus():
     need('S(AOB) = S(ABD) − S(AOD) = S(ACD) − S(AOD) = S(COD)')
     def one(which):
-        gm = G(20, 16, 130)
+        gm = G(20, 26, 130)
         ctr = (5, 2.5)
         keep, was, now = (([A6t, B6t, O6], 'S(ABD)', 'S(AOB)') if which == 'B'
                           else ([C6t, D6t, O6], 'S(ACD)', 'S(COD)'))
@@ -714,9 +726,9 @@ def g6_trap_minus():
         out += T((gm(O6)[0], gm(O6)[1] + (16 if which == 'B' else -15)), 'O', INK, 14)
         x = gm((5, 0))[0]
         out += fo(1.0, T((x, 162), was, GOLD, 15), 0) + fi(2.2, T((x, 162), now, GREEN, 15))
-        return rsvg(232, 176, out)
+        return rsvg(252, 180, out)
     return fig(row(one('B'), one('C'), gap=32),
-               'Из равных ABD и ACD убрали общий AOD — остались AOB и COD, равные по площади.', fx=True)
+               'У ABD и ACD одинаковая площадь. Вычитаем общий кусок AOD, и у зелёных треугольников площади тоже равны.', fx=True)
 
 
 # ——— глава 7 ———
@@ -825,7 +837,7 @@ def g8_squeeze():
              + line(x26 - 2, lo.y + 23, x26 + 24, lo.y + 23, RED, 2.2))
     b.append(dot(lo.x(24), lo.y, 6, GREEN) + t(round(lo.x(24), 1) - 6, lo.y + 29, 24, GREEN, 18, anchor='end', weight=700))
     b.append(t(20, up.y + 5, 'x²', INK, 16) + t(20, lo.y + 5, 'x', INK, 16))
-    return fig(svg(380, 196, ''.join(b)), '576 меньше 625 — значит, корень левее 25; из 24 и 26 остаётся 24.')
+    return fig(svg(380, 196, ''.join(b)), '576 меньше 625, поэтому корень левее 25. Из двух кандидатов остаётся 24.')
 
 
 A8, B8, C8, D8, E8 = (0, 3), (4, 3), (4, 0), (0, 0), (2, 0)
@@ -852,14 +864,14 @@ def g8_task():
 
 FIGS = {
     'Куски можно переложить по-другому': v1_perelozhit,
-    'Наклонная сторона высотой не бывает': r1_vysota,
+    'Ищи прямой угол, даже если весь чертёж повёрнут боком': r1_vysota,
     'A · · · · · B': g1_diagonal,
     'Формула годится для любого прямоугольного треугольника': g1_any,
-    'Прямоугольный треугольник с катетами 8 см и 5 см': g1_task,
+    'один катет тоже 5 см, а площадь 30 см²': g1_task,
     'K · · · · · ·': g2_task,
     'Четвёртого нет: в левом нижнем углу стоит сама вершина K': g2_plan,
     'справа снизу — от M до вершины прямоугольника 1 клетка': g2_legs,
-    'Такой кусок сначала режут на прямоугольник и треугольник': g2_trap,
+    'Получатся прямоугольник и треугольник. Вместе они занимают 3 · 2 + 3 · 2 : 2 = 9 клеток': g2_trap,
     'A ──H': g3_acute,
     'B ┄┄┄┄ H': g3_obtuse,
     'S(ABC) = S(AHC) − S(BHC)': g3_minus,
@@ -867,10 +879,10 @@ FIGS = {
     'Тогда высота у них одна и та же — перпендикуляр из общей вершины': g4_general,
     'Площади другие, а отношение то же': g4_ratio,
     'A ───── D': g4_task,
-    'Сам отрезок BD наклонный, это не высота': g4_plan,
+    'На нашем рисунке BD наклонён к AC': g4_plan,
     'На одну часть приходится 40 : 5 = 8': g4_bar,
     'Медиана делит треугольник на две части равной площади': g4_median,
-    'Высота одна только тогда, когда вершина общая': g4_two_lines,
+    'Если основания на разных прямых, высоты могут оказаться разными': g4_two_lines,
     'При общем основании площади относятся как высоты': g5_general,
     'A ────┴─┬': g5_task,
     'площади вычитают, 25 − 15 = 10': g5_side,
@@ -895,8 +907,10 @@ def main():
         a = anchor[1:] if anchor.startswith('=') else anchor
         assert a in norm(MD), f'якорь не найден: {anchor!r}'
         out[anchor] = fn()
+    from opyty import dobavit
+    dobavit(out, MD, 'ploshchadi')
     json.dump(out, open(VIS, 'w'), ensure_ascii=False, indent=1)
-    print(f'{len(out)} рисунков → {os.path.relpath(VIS)}')
+    print(f'{len(FIGS)} рисунков и {len(out)-len(FIGS)} опытов → {os.path.relpath(VIS)}')
 
 
 if __name__ == '__main__':

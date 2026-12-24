@@ -180,6 +180,10 @@
   .cols2>.col>:first-child{margin-top:0}
   details.spoiler{background:var(--bg2);border-left:3px solid var(--muted);padding:12px 18px 14px} details.spoiler summary{cursor:pointer;color:var(--muted);font-weight:600} details.spoiler[open] summary{margin-bottom:8px}
   .card.box{background:var(--bg2);border-left:3px solid var(--muted);padding:14px 18px 16px} .card.box p,.card.box .frm{margin-top:10px} .card.box figure{background:transparent;padding:8px 0 0}
+  .card.priem{background:#10201a;border:1px solid #2f6b4a;border-left:4px solid var(--green);border-radius:12px;padding:14px 20px 18px}
+  .card.priem .tag{color:var(--green)} .card.priem .hook{font-size:clamp(20px,2.1vw,25px);line-height:1.3;font-weight:700;color:var(--green);margin-top:4px}
+  .card.priem p,.card.priem .frm{margin-top:10px} .card.priem .frm{border-left-color:var(--green)} .card.priem figure{background:transparent;padding:8px 0 0}
+  .card.priem.split~p.sec,.card.priem.split~p.sec b{color:var(--green)}
   @media (max-width:700px){.cols2{grid-template-columns:1fr}}
   .num{display:inline-flex;vertical-align:middle}
   ol.num{display:block}
@@ -324,14 +328,160 @@
   <p class="chapnav"><a href="index.html">все главы</a> · 2 из 4</p>
   <h1>Глава 1. Совместные действия с обыкновенными и десятичными дробями</h1>
   <p class="sub">Дроби вместе, движение по реке, среднее арифметическое — Учебник</p>
-<p class="st"><b>Идея главы.</b> Новых действий нет ни одного. Есть одно новое решение, которое принимается <b>до</b> счёта: в какой записи работать. От этого решения зависит, будет ли пример коротким или бесконечным.</p>
+<p class="st"><b>Идея главы.</b> Новых действий нет ни одного. Есть выбор, который мы делаем до счёта. Как записать числа, чтобы считать было удобно и по дороге не потерялась точность?</p>
 <p class="st"><b>Две дороги.</b></p>
 <div class="st"><div class="tw"><table>
-<tr><th>Дорога</th><th>Когда выбирают</th><th>Что делают</th></tr>
-<tr><td>всё в обыкновенные</td><td>в выражении есть дробь, которая не переводится (<code><span class="fr"><span class="fn">1</span><span class="fd">3</span></span></code>, <code><span class="fr"><span class="fn">1</span><span class="fd">6</span></span></code>, <code><span class="fr"><span class="fn">2</span><span class="fd">7</span></span></code>, <code><span class="fr"><span class="fn">5</span><span class="fd">9</span></span></code>)</td><td>каждую десятичную записывают обыкновенной</td></tr>
-<tr><td>всё в десятичные</td><td>у всех обыкновенных дробей знаменатели из двоек и пятёрок (<code>2</code>, <code>4</code>, <code>5</code>, <code>8</code>, <code>20</code>, <code>25</code>)</td><td>каждую обыкновенную записывают десятичной</td></tr>
+<tr><th>Дорога</th><th>Когда удобно</th><th>Что делают</th></tr>
+<tr><td>всё в обыкновенные</td><td>при умножении можно сократить множители или встретилась дробь вроде <code><span class="fr"><span class="fn">1</span><span class="fd">3</span></span></code>, <code><span class="fr"><span class="fn">1</span><span class="fd">6</span></span></code>, <code><span class="fr"><span class="fn">2</span><span class="fd">7</span></span></code>, <code><span class="fr"><span class="fn">5</span><span class="fd">9</span></span></code></td><td>каждую конечную десятичную дробь записывают обыкновенной</td></tr>
+<tr><td>всё в десятичные</td><td>надо в основном складывать и вычитать, а у всех дробей после сокращения знаменатели из двоек и пятёрок (<code>2</code>, <code>4</code>, <code>5</code>, <code>8</code>, <code>20</code>, <code>25</code>)</td><td>каждую обыкновенную дробь записывают конечной десятичной</td></tr>
 </table></div></div>
-<p class="st">Правило выбора одно: <b>если хоть одна дробь не переводится в десятичную — идём в обыкновенные.</b> Только проверять это надо у сокращённых дробей: множитель знаменателя, который уходит при сокращении, переводу не мешает. Если переводятся все, годятся обе дороги, и выбирают по удобству: умножение и деление обычно легче в обыкновенных (там сокращают), сложение и вычитание — в десятичных (там столбик).</p>
+<p class="st">Если обе дороги открыты, выбирай короткую. Можно и сменить запись по ходу дела. Скажем, <code><span class="fr"><span class="fn">1</span><span class="fd">3</span></span> × 3</code> сразу даёт <code>1</code>. Теперь к этой единице легко прибавить <code>0,25</code>.</p>
+<details class="card spoiler st"><summary>Опыт · Что решает числитель?</summary><p class="st">Оставь знаменатель 24 и меняй только числитель. Найди три дроби подряд, у которых десятичная запись то бесконечная, то конечная, то опять бесконечная. Предскажи результат для каждой дроби и проверь себя.</p><figure class="experiment" data-lab="drobi_dvizhenie_srednee-01"><style>
+  /* Необязательный опыт */
+  details.spoiler.opyt{border-left-color:var(--blue)}
+  details.opyt>summary{color:#8fc5ff}
+  figure.experiment{margin:0;padding:0;background:transparent}
+  .lab{font:16px/1.5 var(--sans);color:var(--ink);margin:15px auto 0;max-width:830px}
+  .lab .row,.lab .foot{display:flex;align-items:center;justify-content:center;gap:9px;flex-wrap:wrap;margin-top:12px}
+  .lab button,.lab input{accent-color:var(--blue);font:inherit;cursor:pointer}
+  .lab button{border-radius:8px;background:#1a2738;color:var(--ink);border:1px solid #405672;min-width:42px;min-height:39px;padding:6px 12px}
+  .lab button:not(:disabled):hover{border-color:#9fcfff;background:#243a56}
+  .lab button[aria-pressed=true],.lab .blue{background:#183856;border-color:var(--blue);color:#a6d6ff}
+  .lab button:disabled{opacity:.5;cursor:default}
+  .lab :focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+  .lab .row>b{min-width:78px}
+  .lab input[type=range]{width:min(350px,50%)}
+  .lab .foot{border-top:1px solid #304053;padding-top:12px;margin-top:17px;justify-content:space-between}
+  .lab output{flex:1;color:#cddcec;font-size:16px}
+  .lab .ok,.lab .foot .ok{color:var(--green)}
+  .lab .gold,.lab button.gold[aria-pressed=true]{background:#372a15;border-color:var(--gold);color:#ffc367}
+  .lab .reset{color:#c0cfde;background:none;font-size:14px;min-height:34px}
+  .lab .notelet{font-size:14px;color:#b6c6d6;text-align:center;margin-top:8px}
+  .lab .math{text-align:center;margin-top:12px;font:19px/1.55 var(--mono);font-variant-numeric:tabular-nums}
+  .lab .tile{display:inline-grid;place-items:center;border:1px solid #59728a;border-radius:7px;min-width:46px;padding:7px 12px;font:20px var(--mono)}
+  .lab svg{display:block;margin:12px auto 0;width:100%;max-width:570px}
+  .lab svg text:not([fill]){fill:var(--ink)}
+  @media (prefers-reduced-motion:no-preference){
+    .lab button,.lab rect,.lab g{transition:background-color .16s,transform .32s,opacity .25s,height .32s,width .32s,y .32s,x .32s}
+  }
+
+</style><div class="lab"></div><script>
+(() => {
+'use strict';
+const figure = document.currentScript.closest('figure');
+const panel = figure.closest('details');
+panel.classList.add('opyt');
+const lab = figure.querySelector('.lab');
+
+function setup(markup, reset) {
+  lab.innerHTML = markup + '<div class="foot"><output aria-live="polite" aria-atomic="true"></output>' +
+    '<button type="button" class="reset">Сначала</button></div>';
+  lab.querySelector('.reset').onclick = reset;
+  reset();
+}
+const get = selector => lab.querySelector(selector);
+const all = selector => Array.from(lab.querySelectorAll(selector));
+function say(message, correct = false) {
+  const out = get('output');
+  out.textContent = message;
+  out.classList.toggle('ok', correct);
+}
+function buttons(values, label, click) {
+  const row = document.createElement('div');
+  row.className = 'row';
+  row.setAttribute('role', 'group');
+  row.setAttribute('aria-label', label);
+  values.forEach((value, i) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.textContent = value;
+    b.onclick = () => click(i, b);
+    row.append(b);
+  });
+  return row;
+}
+function slider(label, min, max, update) {
+  const wrap = document.createElement('div');
+  wrap.className = 'row';
+  wrap.innerHTML = '<b></b><button type="button" aria-label="Уменьшить">−</button>' +
+    '<input type="range"><button type="button" aria-label="Увеличить">+</button>';
+  const bar = wrap.querySelector('input');
+  bar.setAttribute('aria-label', label);
+  bar.min = min;
+  bar.max = max;
+  function set(n) {
+    bar.value = n;
+    const value = bar.valueAsNumber;
+    wrap.querySelector('b').textContent = label + ' = ' + value;
+    wrap.querySelector('button').disabled = value === min;
+    wrap.lastChild.disabled = value === max;
+    update(value);
+  }
+  bar.oninput = () => set(bar.value);
+  wrap.querySelector('button').onclick = () => set(bar.valueAsNumber - 1);
+  wrap.lastChild.onclick = () => set(bar.valueAsNumber + 1);
+  lab.prepend(wrap);
+  return set;
+}
+function mark(b, active) {
+  b.setAttribute('aria-pressed', String(active));
+}
+
+// Закрашиваем по одной из 24 долей. После ответа объединяем их в равные группы.
+let numerator, select, history;
+const gcd = (a, b) => b ? gcd(b, a % b) : a;
+
+function draw(group = 1) {
+  const n = numerator;
+  const bar = (y, step) => Array.from({length: 24 / step}, (_, i) =>
+    `<rect x="${24 + i * step * 20}" y="${y}" width="${20 * step}" height="32"
+           fill="${i * step < n ? '#386794' : '#1b2939'}" stroke="#b8cce0"/>`).join('');
+  get('svg').innerHTML = bar(6, 1) + bar(56, group);
+  get('svg').setAttribute('aria-label', `Закрашено ${n} из 24 долей. Внизу закрашено ${n/group} из ${24/group}.`);
+  get('.record').textContent = `${n}/24` + (group > 1 ? ` = ${n/group}/${24/group}` : '');
+}
+
+function change(n) {
+  numerator = n;
+  draw();
+  all('.prediction button').forEach(b => mark(b, false));
+  say('Какой будет десятичная запись этой дроби?');
+}
+
+function answer(i, selected) {
+  const n = numerator, g = gcd(n, 24), d = 24 / g;
+  const finite = d % 3 !== 0;
+  draw(g);
+  all('.prediction button').forEach(b => mark(b, b === selected));
+  if (finite) get('.record').textContent += ' = ' + String(n / 24).replace('.', ',');
+  history[n] = finite;
+  // Сохраняем результаты для соседних числителей.
+  get('.history').textContent = Object.keys(history).map(k => k + (history[k] ? ' ✓' : ' …')).join('   ·   ');
+  const correct = (i === 0) === finite;
+  const why = finite ? `Сократили на ${g}. Остался знаменатель ${d}. Среди его простых множителей есть только двойки.` :
+    (g === 1 ? 'Сократить нечем.' : `Сократили на ${g}.`) + ` В знаменателе ${d} по-прежнему есть множитель 3.`;
+  const found = Object.keys(history).some(k => history[k] && history[k-1] === false && history[+k+1] === false);
+  say((correct ? 'Верно! ' : 'Проверь знаменатель. ') + why +
+    (found ? ' Тройка соседних дробей найдена. При знаменателе 24 цифры кончаются, когда числитель делится на 3.' : ''), correct);
+}
+
+function reset() {
+  history = {};
+  get('.history').textContent = 'Пока нет ответов';
+  if (!select) {
+    get('.prediction').append(buttons(['Конечная', 'Бесконечная'], 'Десятичная запись', answer));
+    select = slider('Числитель', 1, 23, change);
+  }
+  select(8);
+}
+setup(`<div class="math record"></div><svg viewBox="0 0 528 94" role="img"></svg>
+  <div class="notelet">Наверху — 24 доли. Внизу после твоего ответа объединим доли, если дробь можно сократить.</div>
+  <div class="prediction"></div>
+  <div class="notelet">Проверенные числители · ✓ конечная запись · … бесконечная</div>
+  <div class="row history"></div>`, reset);
+
+})();
+</script></figure></details>
 <p class="st"><b>Что стоит знать наизусть.</b> Эти переводы встречаются постоянно, и их считают не каждый раз, а узнают:</p>
 <div class="st"><div class="tw"><table>
 <tr><th>Обыкновенная</th><th>Десятичная</th></tr>
@@ -349,30 +499,34 @@
 <p class="st">А <code><span class="fr"><span class="fn">1</span><span class="fd">3</span></span></code> в этой таблице нет и не будет: <code><span class="fr"><span class="fn">1</span><span class="fd">3</span></span> = 0,333…</code> — цифры не кончаются.</p>
 <hr>
 <p class="exam st"><b>Пример А.</b> Вычисли: <code><span class="fr"><span class="fn">1</span><span class="fd">3</span></span> + 0,25 × <span class="fr"><span class="fn">2</span><span class="fd">5</span></span></code></p>
-<div id="a0" data-art="0"><div class="card key st"><span class="tag">Заметь главное</span><p>В выражении стоит <code><span class="fr"><span class="fn">1</span><span class="fd">3</span></span></code>. Точно записать <code><span class="fr"><span class="fn">1</span><span class="fd">3</span></span></code> десятичной дробью нельзя, цифры не кончаются — значит дорога выбрана без раздумий: всё переводим в обыкновенные, и десятичная <code>0,25</code> тоже станет обыкновенной.</p></div></div>
+<p class="st">С какого действия начнёшь? Какую дробь выгоднее перевести?</p>
+<details class="card spoiler st"><summary>Подсказка</summary><p class="st">Какую часть единицы составляет <code>0,25</code>? Пригодится ли она для умножения на <code><span class="fr"><span class="fn">2</span><span class="fd">5</span></span></code>?</p></details>
+<div id="a0" data-art="0"><div class="card key st"><span class="tag">Заметь главное</span><p>В сумме стоит <code><span class="fr"><span class="fn">1</span><span class="fd">3</span></span></code>. У неё бесконечная десятичная запись. Чтобы получить точный ответ, удобно считать в обыкновенных дробях.</p></div></div>
 <p class="step st"><b>Шаг 1 — план.</b> Нужно понять, что с чем считается. По порядку действий сначала произведение <code>0,25 × <span class="fr"><span class="fn">2</span><span class="fd">5</span></span></code>, потом сумма.</p>
 <div id="a1" data-art="1"><div class="plan st"><p class="st"><b>План готов:</b> Ответ = <code><span class="fr"><span class="fn">1</span><span class="fd">3</span></span></code> + произведение, где произведение = <code>0,25 × <span class="fr"><span class="fn">2</span><span class="fd">5</span></span></code> в обыкновенных дробях.</p></div></div>
 <p class="step st"><b>Шаг 2 — привести оба множителя к одной записи.</b> Для этого перевожу десятичную в обыкновенную: <code>0,25 = <span class="fr"><span class="fn">25</span><span class="fd">100</span></span> = <span class="fr"><span class="fn">1</span><span class="fd">4</span></span></code>. → <b>произведение = <code><span class="fr"><span class="fn">1</span><span class="fd">4</span></span> × <span class="fr"><span class="fn">2</span><span class="fd">5</span></span></code></b></p>
-<p class="step st"><b>Шаг 3 — посчитать произведение.</b> Перемножаю числители и знаменатели, сократив по дороге. Числитель <code>2</code> и знаменатель <code>4</code> делятся на <code>2</code>: вместо <code>2</code> остаётся <code>1</code>, вместо <code>4</code> остаётся <code>2</code>.</p>
+<p class="step st"><b>Шаг 3 — посчитать произведение.</b> В числителе произведения будет <code>1 × 2</code>, в знаменателе — <code>4 × 5</code>. Значит, можно сразу разделить множители <code>2</code> в числителе и <code>4</code> в знаменателе на <code>2</code>. Получатся <code>1</code> и <code>2</code>.</p>
 <div class="frm st">1/4 × 2/5 = 1/2 × 1/5 = 1/10</div>
 <p class="st">→ <b>произведение = <code><span class="fr"><span class="fn">1</span><span class="fd">10</span></span></code></b></p>
-<p class="step st"><b>Шаг 4 — сборка.</b> Подставляю в план произведение. Знаменатели <code>3</code> и <code>10</code> общих множителей не имеют, поэтому общий знаменатель — <code>3 × 10 = 30</code>.</p>
+<p class="step st"><b>Шаг 4 — сборка.</b> Подставляю в план произведение. У знаменателей <code>3</code> и <code>10</code> нет общего делителя больше единицы. Беру общий знаменатель <code>3 × 10 = 30</code>. В одной трети десять тридцатых, а в одной десятой — три.</p>
 <div class="frm st">1/3 + 1/10 = 10/30 + 3/30 = 13/30</div>
 <p class="st">→ <b>Ответ: <code><span class="fr"><span class="fn">13</span><span class="fd">30</span></span></code></b> ✅</p>
-<p class="st">Прикидка обещала около <code>0,4</code> — чуть меньше половины; вышло <code><span class="fr"><span class="fn">13</span><span class="fd">30</span></span></code>, а половина — это <code><span class="fr"><span class="fn">15</span><span class="fd">30</span></span></code>. Сошлось.</p>
-<figure><svg viewBox='0 0 420 152' width='420' height='152' font-family='inherit' font-size='15'><line x1='12' y1='96' x2='368' y2='96' stroke='var(--muted)' stroke-width='1.8'/><line x1='24.0' y1='90' x2='24.0' y2='102' stroke='var(--muted)' stroke-width='1.4'/><line x1='46.1' y1='90' x2='46.1' y2='102' stroke='var(--muted)' stroke-width='1.4'/><line x1='68.3' y1='90' x2='68.3' y2='102' stroke='var(--muted)' stroke-width='1.4'/><line x1='90.4' y1='90' x2='90.4' y2='102' stroke='var(--muted)' stroke-width='1.4'/><line x1='112.5' y1='90' x2='112.5' y2='102' stroke='var(--muted)' stroke-width='1.4'/><line x1='134.7' y1='90' x2='134.7' y2='102' stroke='var(--muted)' stroke-width='1.4'/><line x1='156.8' y1='90' x2='156.8' y2='102' stroke='var(--muted)' stroke-width='1.4'/><line x1='178.9' y1='90' x2='178.9' y2='102' stroke='var(--muted)' stroke-width='1.4'/><line x1='201.1' y1='90' x2='201.1' y2='102' stroke='var(--muted)' stroke-width='1.4'/><line x1='223.2' y1='90' x2='223.2' y2='102' stroke='var(--muted)' stroke-width='1.4'/><line x1='245.3' y1='90' x2='245.3' y2='102' stroke='var(--muted)' stroke-width='1.4'/><line x1='267.5' y1='90' x2='267.5' y2='102' stroke='var(--muted)' stroke-width='1.4'/><line x1='289.6' y1='90' x2='289.6' y2='102' stroke='var(--muted)' stroke-width='1.4'/><line x1='311.7' y1='90' x2='311.7' y2='102' stroke='var(--muted)' stroke-width='1.4'/><line x1='333.9' y1='90' x2='333.9' y2='102' stroke='var(--muted)' stroke-width='1.4'/><line x1='356.0' y1='90' x2='356.0' y2='102' stroke='var(--muted)' stroke-width='1.4'/><text x='24.0' y='120' text-anchor='middle' fill='var(--ink)' font-size='16'>0</text><circle cx='289.6' cy='96.0' r='5' fill='#f0a83c'/><text x='281.6' y='80' text-anchor='end' fill='#f0a83c' font-size='16' font-weight='600'>прикидка 0,4</text><circle cx='311.7' cy='96.0' r='5' fill='#5fd38d'/><text x='311.73333333333335' y='54' text-anchor='middle' fill='#5fd38d' font-size='17' font-weight='600'>13/30</text><line x1='311.73333333333335' y1='60' x2='311.73333333333335' y2='88' stroke='#5fd38d' stroke-width='1.2' stroke-dasharray='3 3'/><circle cx='356.0' cy='96.0' r='4' fill='var(--muted)'/><text x='356.0' y='122' text-anchor='middle' fill='var(--muted)' font-size='16'>15/30</text><text x='344.0' y='142' text-anchor='middle' fill='var(--muted)' font-size='16'>половина</text></svg><figcaption>Деления — тридцатые. Ответ на одно деление правее прикидки и на два левее половины: «чуть меньше половины».</figcaption></figure>
+<p class="st">Прикидка обещала около <code>0,4</code>. Это <code><span class="fr"><span class="fn">4</span><span class="fd">10</span></span> = <span class="fr"><span class="fn">12</span><span class="fd">30</span></span></code>. У нас вышло <code><span class="fr"><span class="fn">13</span><span class="fd">30</span></span></code>, а половина — это <code><span class="fr"><span class="fn">15</span><span class="fd">30</span></span></code>. Сошлось.</p>
+<figure><svg viewBox='0 0 420 152' width='420' height='152' font-family='inherit' font-size='15'><line x1='12' y1='96' x2='368' y2='96' stroke='var(--muted)' stroke-width='1.8'/><line x1='24.0' y1='90' x2='24.0' y2='102' stroke='var(--muted)' stroke-width='1.4'/><line x1='46.1' y1='90' x2='46.1' y2='102' stroke='var(--muted)' stroke-width='1.4'/><line x1='68.3' y1='90' x2='68.3' y2='102' stroke='var(--muted)' stroke-width='1.4'/><line x1='90.4' y1='90' x2='90.4' y2='102' stroke='var(--muted)' stroke-width='1.4'/><line x1='112.5' y1='90' x2='112.5' y2='102' stroke='var(--muted)' stroke-width='1.4'/><line x1='134.7' y1='90' x2='134.7' y2='102' stroke='var(--muted)' stroke-width='1.4'/><line x1='156.8' y1='90' x2='156.8' y2='102' stroke='var(--muted)' stroke-width='1.4'/><line x1='178.9' y1='90' x2='178.9' y2='102' stroke='var(--muted)' stroke-width='1.4'/><line x1='201.1' y1='90' x2='201.1' y2='102' stroke='var(--muted)' stroke-width='1.4'/><line x1='223.2' y1='90' x2='223.2' y2='102' stroke='var(--muted)' stroke-width='1.4'/><line x1='245.3' y1='90' x2='245.3' y2='102' stroke='var(--muted)' stroke-width='1.4'/><line x1='267.5' y1='90' x2='267.5' y2='102' stroke='var(--muted)' stroke-width='1.4'/><line x1='289.6' y1='90' x2='289.6' y2='102' stroke='var(--muted)' stroke-width='1.4'/><line x1='311.7' y1='90' x2='311.7' y2='102' stroke='var(--muted)' stroke-width='1.4'/><line x1='333.9' y1='90' x2='333.9' y2='102' stroke='var(--muted)' stroke-width='1.4'/><line x1='356.0' y1='90' x2='356.0' y2='102' stroke='var(--muted)' stroke-width='1.4'/><text x='24.0' y='120' text-anchor='middle' fill='var(--ink)' font-size='16'>0</text><circle cx='289.6' cy='96.0' r='5' fill='#f0a83c'/><text x='281.6' y='80' text-anchor='end' fill='#f0a83c' font-size='16' font-weight='600'>прикидка 0,4</text><circle cx='311.7' cy='96.0' r='5' fill='#5fd38d'/><text x='311.73333333333335' y='54' text-anchor='middle' fill='#5fd38d' font-size='17' font-weight='600'>13/30</text><line x1='311.73333333333335' y1='60' x2='311.73333333333335' y2='88' stroke='#5fd38d' stroke-width='1.2' stroke-dasharray='3 3'/><circle cx='356.0' cy='96.0' r='4' fill='var(--muted)'/><text x='356.0' y='122' text-anchor='middle' fill='var(--muted)' font-size='16'>15/30</text><text x='344.0' y='142' text-anchor='middle' fill='var(--muted)' font-size='16'>половина</text></svg><figcaption>Одно деление — одна тридцатая. Ответ на одно деление правее прикидки и на два левее половины.</figcaption></figure>
 <hr>
 <p class="exam st"><b>Пример Б.</b> Вычисли: <code>(2,5 − <span class="fw">1</span><span class="fr"><span class="fn">1</span><span class="fd">4</span></span>) : 0,5 + 0,3</code></p>
-<p class="step st"><b>Шаг 1 — план.</b> Нужно понять порядок: сначала скобка, потом деление, потом сложение.</p>
+<p class="st">Сначала прикинь, что произойдёт после деления на <code>0,5</code>. Число станет больше или меньше?</p>
+<details class="card spoiler st"><summary>Подсказка</summary><p class="st">Сколько половинок в одной целой булочке? А в двух?</p></details>
+<p class="step st"><b>Шаг 1 — план.</b> Сначала вычисляю разность в скобках, потом делю её на <code>0,5</code> и прибавляю <code>0,3</code>.</p>
 <div id="a2" data-art="2"><div class="plan st"><p class="st"><b>План готов:</b> Ответ = (скобка : <code>0,5</code>) + <code>0,3</code>.</p></div></div>
-<p class="step st"><b>Шаг 2 — выбрать дорогу.</b> Нужно решить, в какой записи считать, — для этого смотрю на дробную часть смешанного числа <code><span class="fw">1</span><span class="fr"><span class="fn">1</span><span class="fd">4</span></span></code>: это единственная обыкновенная дробь в примере.</p>
-<p class="st">Её знаменатель <code>4</code>, а <code>4 = 2 × 2</code> — одни двойки, значит дробь переводится, и открыты обе дороги.</p>
-<p class="st">Выбираю по удобству: в примере два сложения-вычитания и одно деление на <code>0,5</code> — десятичная дорога тут короче.</p>
-<p class="st">Перевожу: целая часть остаётся целой, а <code><span class="fr"><span class="fn">1</span><span class="fd">4</span></span></code> из таблицы наизусть равно <code>0,25</code>, поэтому <code><span class="fw">1</span><span class="fr"><span class="fn">1</span><span class="fd">4</span></span> = 1,25</code>. → <b>считаем в десятичных, <code><span class="fw">1</span><span class="fr"><span class="fn">1</span><span class="fd">4</span></span> = 1,25</code></b></p>
-<p class="step st"><b>Шаг 3 — посчитать скобку.</b> <code>2,5 − 1,25 = 1,25</code>. → <b>скобка = <code>1,25</code></b></p>
-<p class="step st"><b>Шаг 4 — разделить скобку на <code>0,5</code>.</b> Разделить на <code>0,5</code> — значит узнать, сколько половинок помещается в числе. В каждой единице их две, поэтому делить на <code>0,5</code> — то же самое, что умножать на <code>2</code>:</p>
+<p class="step st"><b>Шаг 2 — выбрать дорогу.</b> В смешанном числе <code><span class="fw">1</span><span class="fr"><span class="fn">1</span><span class="fd">4</span></span></code> спряталась единственная обыкновенная дробь примера. В знаменателе <code>4 = 2 × 2</code>, значит, открыты обе дороги.</p>
+<p class="st">Четверть легко узнать по таблице. Перепишу её как <code>0,25</code>, а целую часть оставлю на месте. Тогда и вычитать, и прибавлять можно будет в десятичных дробях.</p>
+<p class="st">→ <b>считаем в десятичных, <code><span class="fw">1</span><span class="fr"><span class="fn">1</span><span class="fd">4</span></span> = 1,25</code></b></p>
+<p class="step st"><b>Шаг 3 — посчитать скобку.</b> Допишу ноль, чтобы сразу видеть сотые. Получаю <code>2,50 − 1,25 = 1,25</code>.</p>
+<p class="st">→ <b>скобка = <code>1,25</code></b></p>
+<p class="step st"><b>Шаг 4 — разделить разность на <code>0,5</code>.</b> Разделить на <code>0,5</code> — значит узнать, сколько половинок помещается в числе. В каждой единице их две. От <code>1,25</code> после двух половинок остаётся <code>0,25</code> — ещё половина такой мерки! Всего в <code>1,25</code> укладываются две с половиной мерки. Число при делении увеличилось вдвое, ведь мы делим на <code><span class="fr"><span class="fn">1</span><span class="fd">2</span></span></code>.</p>
 <div class="frm st">1,25 : 0,5 = 1,25 × 2 = 2,5</div>
-<figure class="fx"><svg viewBox='0 0 420 176' width='420' height='176' font-family='inherit' font-size='15'><defs><marker id='d5c1h0' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto'><path d='M0,0 L10,5 L0,10 z' fill='#5ba8f5'/></marker></defs><line x1='12' y1='92' x2='362' y2='92' stroke='var(--muted)' stroke-width='1.8'/><line x1='24.0' y1='86' x2='24.0' y2='98' stroke='var(--muted)' stroke-width='1.4'/><line x1='78.3' y1='86' x2='78.3' y2='98' stroke='var(--muted)' stroke-width='1.4'/><line x1='132.7' y1='86' x2='132.7' y2='98' stroke='var(--muted)' stroke-width='1.4'/><line x1='187.0' y1='86' x2='187.0' y2='98' stroke='var(--muted)' stroke-width='1.4'/><line x1='241.3' y1='86' x2='241.3' y2='98' stroke='var(--muted)' stroke-width='1.4'/><line x1='295.7' y1='86' x2='295.7' y2='98' stroke='var(--muted)' stroke-width='1.4'/><line x1='350.0' y1='86' x2='350.0' y2='98' stroke='var(--muted)' stroke-width='1.4'/><text x='24.0' y='116' text-anchor='middle' fill='var(--ink)' font-size='16'>0</text><text x='132.7' y='116' text-anchor='middle' fill='var(--muted)' font-size='16'>0,5</text><text x='241.3' y='116' text-anchor='middle' fill='var(--muted)' font-size='16'>1</text><text x='350.0' y='116' text-anchor='middle' fill='var(--muted)' font-size='16'>1,5</text><line x1='24.0' y1='92' x2='295.7' y2='92' stroke='#f0a83c' stroke-width='6' stroke-linecap='round'/><circle cx='295.7' cy='92.0' r='5' fill='#f0a83c'/><text x='295.6666666666667' y='138' text-anchor='middle' fill='#f0a83c' font-size='17' font-weight='600'>1,25</text><path d='M24.0 126 q0 8 8 8 L126.66666666666669 134 q6 0 6 8 q0 -8 6 -8 L233.33333333333334 134 q8 0 8 -8' fill='none' stroke='var(--muted)' stroke-width='1.5'/><text x='132.7' y='160' text-anchor='middle' fill='var(--muted)' font-size='16'>в единице — две</text><g class='fi' style='--d:0.4s'><path d='M24.0,88 Q78.3,44 132.7,88' fill='none' stroke='#5ba8f5' stroke-width='2' marker-end='url(#d5c1h0)'/><text x='78.3' y='62' text-anchor='middle' fill='#5ba8f5' font-size='18'>1</text></g><g class='fi' style='--d:1.3s'><path d='M132.7,88 Q187.0,44 241.3,88' fill='none' stroke='#5ba8f5' stroke-width='2' marker-end='url(#d5c1h0)'/><text x='187.0' y='62' text-anchor='middle' fill='#5ba8f5' font-size='18'>2</text></g><g class='fi' style='--d:2.2s'><path d='M241.3,88 Q268.5,44 295.7,88' fill='none' stroke='#5ba8f5' stroke-width='2' marker-end='url(#d5c1h0)'/><text x='268.5' y='62' text-anchor='middle' fill='#5ba8f5' font-size='18'>½</text></g><g class='fi' style='--d:2.2s'><path d='M295.7,88 Q322.8,44 350.0,88' fill='none' stroke='#5d6b7c' stroke-width='2' stroke-dasharray='4 4'/></g><g class='fi' style='--d:3.0s'><text x='364.0' y='62' text-anchor='start' fill='#5fd38d' font-size='19' font-weight='700'>= 2,5</text></g></svg><figcaption>Сколько раз мерка 0,5 уложилась в 1,25 — таково и частное: две целые мерки и ещё половина третьей.</figcaption></figure>
+<figure class="fx"><svg viewBox='0 0 420 176' width='420' height='176' font-family='inherit' font-size='15'><defs><marker id='d5c1h0' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto'><path d='M0,0 L10,5 L0,10 z' fill='#5ba8f5'/></marker></defs><line x1='12' y1='92' x2='362' y2='92' stroke='var(--muted)' stroke-width='1.8'/><line x1='24.0' y1='86' x2='24.0' y2='98' stroke='var(--muted)' stroke-width='1.4'/><line x1='78.3' y1='86' x2='78.3' y2='98' stroke='var(--muted)' stroke-width='1.4'/><line x1='132.7' y1='86' x2='132.7' y2='98' stroke='var(--muted)' stroke-width='1.4'/><line x1='187.0' y1='86' x2='187.0' y2='98' stroke='var(--muted)' stroke-width='1.4'/><line x1='241.3' y1='86' x2='241.3' y2='98' stroke='var(--muted)' stroke-width='1.4'/><line x1='295.7' y1='86' x2='295.7' y2='98' stroke='var(--muted)' stroke-width='1.4'/><line x1='350.0' y1='86' x2='350.0' y2='98' stroke='var(--muted)' stroke-width='1.4'/><text x='24.0' y='116' text-anchor='middle' fill='var(--ink)' font-size='16'>0</text><text x='132.7' y='116' text-anchor='middle' fill='var(--muted)' font-size='16'>0,5</text><text x='241.3' y='116' text-anchor='middle' fill='var(--muted)' font-size='16'>1</text><text x='350.0' y='116' text-anchor='middle' fill='var(--muted)' font-size='16'>1,5</text><line x1='24.0' y1='92' x2='295.7' y2='92' stroke='#f0a83c' stroke-width='6' stroke-linecap='round'/><circle cx='295.7' cy='92.0' r='5' fill='#f0a83c'/><text x='295.6666666666667' y='138' text-anchor='middle' fill='#f0a83c' font-size='17' font-weight='600'>1,25</text><path d='M24.0 126 q0 8 8 8 L126.66666666666669 134 q6 0 6 8 q0 -8 6 -8 L233.33333333333334 134 q8 0 8 -8' fill='none' stroke='var(--muted)' stroke-width='1.5'/><text x='132.7' y='160' text-anchor='middle' fill='var(--muted)' font-size='16'>в единице — две</text><g class='fi' style='--d:0.4s'><path d='M24.0,88 Q78.3,44 132.7,88' fill='none' stroke='#5ba8f5' stroke-width='2' marker-end='url(#d5c1h0)'/><text x='78.3' y='62' text-anchor='middle' fill='#5ba8f5' font-size='18'>1</text></g><g class='fi' style='--d:1.3s'><path d='M132.7,88 Q187.0,44 241.3,88' fill='none' stroke='#5ba8f5' stroke-width='2' marker-end='url(#d5c1h0)'/><text x='187.0' y='62' text-anchor='middle' fill='#5ba8f5' font-size='18'>+ 1</text></g><g class='fi' style='--d:2.2s'><path d='M241.3,88 Q268.5,44 295.7,88' fill='none' stroke='#5ba8f5' stroke-width='2' marker-end='url(#d5c1h0)'/><text x='268.5' y='62' text-anchor='middle' fill='#5ba8f5' font-size='18'>+ ½</text></g><g class='fi' style='--d:2.2s'><path d='M295.7,88 Q322.8,44 350.0,88' fill='none' stroke='#5d6b7c' stroke-width='2' stroke-dasharray='4 4'/></g><g class='fi' style='--d:3.0s'><text x='187.0' y='21' text-anchor='middle' fill='#5fd38d' font-size='18' font-weight='700'>1 + 1 + ½ = 2,5</text></g></svg><figcaption>В 1,25 укладываются две целые мерки по 0,5 и ещё половина третьей. Серым показано, сколько до неё не хватает.</figcaption></figure>
 <p class="st">→ <b>частное = <code>2,5</code></b></p>
 <p class="step st"><b>Шаг 5 — сборка.</b> Подставляю в план: <code>2,5 + 0,3 = 2,8</code>. → <b>Ответ: <code>2,8</code></b> ✅</p>
 <p class="st">Проверка второй дорогой — в обыкновенных. Сначала переписываю все числа: <code>2,5 = <span class="fr"><span class="fn">5</span><span class="fd">2</span></span></code>, <code><span class="fw">1</span><span class="fr"><span class="fn">1</span><span class="fd">4</span></span> = <span class="fr"><span class="fn">5</span><span class="fd">4</span></span></code>, <code>0,5 = <span class="fr"><span class="fn">1</span><span class="fd">2</span></span></code>, <code>0,3 = <span class="fr"><span class="fn">3</span><span class="fd">10</span></span></code>.</p>
@@ -382,8 +536,10 @@
 <div class="frm st">5/4 : 1/2 = 5/4 × 2 = 5/2</div>
 <p class="st">Сумма:</p>
 <p class="st"><code><span class="fr"><span class="fn">5</span><span class="fd">2</span></span> + <span class="fr"><span class="fn">3</span><span class="fd">10</span></span> = <span class="fr"><span class="fn">25</span><span class="fd">10</span></span> + <span class="fr"><span class="fn">3</span><span class="fd">10</span></span> = <span class="fr"><span class="fn">28</span><span class="fd">10</span></span> = 2,8</code> ✓</p>
-<p class="st">Обе дороги ведут в одну точку — это и есть смысл выбора: он про удобство, а не про ответ.</p>
-<div id="a3" data-art="3"><div class="card wrong st"><span class="tag">Типичная ошибка №1</span><p>заменить <code><span class="fr"><span class="fn">1</span><span class="fd">3</span></span></code> на <code>0,33</code> и считать дальше. Тогда в примере А выходит <code>0,33 + 0,1 = 0,43</code> — прикидка вместо точного <code><span class="fr"><span class="fn">13</span><span class="fd">30</span></span></code>. Непереводимую дробь не округляют: её оставляют обыкновенной, а десятичные подтягивают к ней.</p></div></div>
+<p class="st">Обе дороги ведут в одну точку. Запись выбрали разную, число получили одно и то же.</p>
+<p class="st"><b>★</b> У двух чисел конечные десятичные записи. Обязательно ли их частное тоже можно записать конечной десятичной дробью, если делитель не равен нулю?</p>
+<details class="card spoiler st"><summary>Ответ к ★</summary><p class="st">Нет. Например, <code>0,1 : 0,3 = 1 : 3 = <span class="fr"><span class="fn">1</span><span class="fd">3</span></span></code>. При делении в знаменатель может попасть тройка. Тут самое время сменить дорогу и оставить ответ обыкновенной дробью.</p></details>
+<div id="a3" data-art="3"><div class="card wrong st"><span class="tag">Типичная ошибка №1</span><p>заменить <code><span class="fr"><span class="fn">1</span><span class="fd">3</span></span></code> на <code>0,33</code> и считать дальше. Тогда в примере А выходит <code>0,33 + 0,1 = 0,43</code> — прикидка вместо точного <code><span class="fr"><span class="fn">13</span><span class="fd">30</span></span></code>. Погрешность маленькая, но она есть. Три раза по <code>0,33</code> дают <code>0,99</code>, а три трети дают ровно <code>1</code>.</p></div></div>
 <div id="a4" data-art="4"><div class="card wrong st"><span class="tag">Типичная ошибка №2</span><p>считать слева направо, не глядя на ступени. В <code><span class="fr"><span class="fn">1</span><span class="fd">3</span></span> + 0,25 × <span class="fr"><span class="fn">2</span><span class="fd">5</span></span></code> так получилось бы:</p></div></div>
 <div class="frm st">(1/3 + 1/4) × 2/5 = 7/12 × 2/5 = 7/30</div>
 <p class="st">Это другое число: верный ответ — <code><span class="fr"><span class="fn">13</span><span class="fd">30</span></span></code>. Умножение сильнее сложения, даже если стоит правее.</p>

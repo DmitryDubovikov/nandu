@@ -66,7 +66,7 @@ def v_chaynik():
     b += bar(x0, 106, 5 * u, 32, BLUE, 'чайник') + bar(x0, 142, 3 * u, 32, GOLD, 'бутерброд')
     b += axis(x0, 186, u, [0, 3, 5, 8], unit='минуты')
     b += line(x0 + 8 * u, 26, x0 + 8 * u, 186, RED, 1.5, " stroke-dasharray='5 4'") + line(x0 + 5 * u, 102, x0 + 5 * u, 186, GREEN, 2, " stroke-dasharray='5 4'")
-    return fig(svg(456, 232, b, maxw=456), 'Полоски одна под другой идут в одно и то же время.')
+    return fig(svg(456, 232, b, maxw=456), 'Три минуты на бутерброд укладываются в пять минут, за которые закипит вода.')
 
 
 # ——— глава 1 ———
@@ -101,7 +101,7 @@ def v_strelki():
         c, w = j in crit, 96 if j == 'завернуть' else W
         b += rect(x - w / 2, y - 24, w, 48, GOLD if c else GREY, GOLD if c else MUTED, 2 if c else 1.5, 8, extra=" fill-opacity='0.2'")
         b += t(x, y - 3, j, INK, 15) + t(x, y + 17, JOBS[j][0], GOLD if c else MUTED, 16, weight=700)
-    return fig(svg(456, 222, b, maxw=456), 'Стрелка идёт от работы к той, которая её ждёт. У чая стрелок нет: он не ждёт никого, и его никто не ждёт.')
+    return fig(svg(456, 222, b, maxw=456), 'В каждой рамке указана длительность в минутах. Заваривать чай можно независимо от остальных дел. Но к завтраку и чай должен быть готов.')
 
 
 def v_zavtrak():
@@ -149,19 +149,28 @@ def v_dva_poryadka():
             y = y0 + 32 * k
             s += e
             if e > d:
-                b += bar(x0, y, (e - d) * u, 26, GREY, 'ждёт' if e - d > 2 else '', 15, 0.2, MUTED)
+                b += bar(x0, y, (e - d) * u, 26, GREY, 'очередь' if (e-d)*u >= 75 else '', 15, 0.2, MUTED)
             b += bar(x0 + (e - d) * u, y, d * u, 26, c) + t(x0 - 8, y + 19, nm, c, 15, anchor='end') + t(x0 + e * u + 8, y + 19, e, INK, 16, anchor='start', weight=700)
         b += line(x0, y0 + 98, x0 + 14 * u, y0 + 98, MUTED, 1.5)
         b += t(x0, y0 + 120, f'сумма ожиданий {s}', (RED, GREEN)[m], 17, anchor='start', weight=700)
-    return fig(svg(430, 302, b, maxw=440), 'Когда рыба первая, её 10 минут входят в ожидание каждого из троих.')
+    return fig(svg(430, 302, b, maxw=440), 'Серым показано время в очереди, цветом — приготовление блюда. Гость ждёт всё это время до самого конца полоски.')
 
 
-def swap(x0, u, y, h, first, a, b_, d=2.2):
-    """Соседи a (длинный/раньше) и b_ меняются местами: a уезжает вправо, b_ влево. first — начало пары."""
+def swap(x0, u, y, h, first, a, b_):
+    """Длинная полоска сдвигается вбок, короткая обходит её сверху."""
     (da, sa, ca), (db, sb, cb) = a, b_
-    A = g('sl', d, bar(x0 + first * u, y, da * u, h, ca, sa), f';--to:translate({db * u}px,0px)')
-    B = g('sl', d, bar(x0 + (first + da) * u, y, db * u, h, cb, sb), f';--to:translate({-da * u}px,0px)')
-    return A + B
+    delta = h + 7
+    parts = []
+    for duration, name, color, start, dx in ((da, sa, ca, first, db), (db, sb, cb, first+da, -da)):
+        item = bar(x0 + start*u, y, duration*u, h, color, name)
+        short = duration == min(da, db)
+        if short:
+            item = g('sl', 0.4, item, f';--to:translate(0px,{-delta}px)')
+        item = g('sl', 1.6, item, f';--to:translate({dx*u}px,0px)')
+        if short:
+            item = g('sl', 2.8, item, f';--to:translate(0px,{delta}px)')
+        parts.append(item)
+    return ''.join(parts)
 
 
 def v_obmen():
@@ -169,11 +178,11 @@ def v_obmen():
     u, x0 = 28, 26
     b = t(x0, 18, 'было', MUTED, 16, anchor='start') + bar(x0, 26, u, 34, GREEN) + bar(x0 + u, 26, 10 * u, 34, BLUE, 'рыба') + bar(x0 + 11 * u, 26, 3 * u, 34, GOLD, 'яичница')
     b += axis(x0, 66, u, [0, 1, 11, 14])
-    b += t(x0, 122, 'стало', MUTED, 16, anchor='start') + bar(x0, 130, u, 34, GREEN)
-    b += swap(x0, u, 130, 34, 1, (10, 'рыба', BLUE), (3, 'яичница', GOLD))
-    b += axis(x0, 170, u, [0, 14]) + g('fi', 2.6, t(x0 + 4 * u, 192, 4, GOLD, 16, weight=700) + t(x0 + u, 192, 1, MUTED, 15)
-                                       + t(x0 + 4 * u, 216, 'на 10 раньше', GOLD, 16) + t(x0 + 14 * u, 216, 'на 3 позже', BLUE, 16, anchor='end'))
-    return fig(svg(440, 228, b, maxw=440), 'Пара соседей занимает одно и то же место на шкале, поэтому тосту (зелёная полоска) всё равно.', fx=True)
+    b += t(x0, 118, 'стало', MUTED, 16, anchor='start') + bar(x0, 172, u, 34, GREEN)
+    b += swap(x0, u, 172, 34, 1, (10, 'рыба', BLUE), (3, 'яичница', GOLD))
+    b += axis(x0, 212, u, [0, 14]) + g('fi', 4.0, t(x0 + 4 * u, 234, 4, GOLD, 16, weight=700) + t(x0 + u, 234, 1, MUTED, 15)
+                                       + t(x0 + 4 * u, 258, 'на 10 раньше', GOLD, 16) + t(x0 + 14 * u, 258, 'на 3 позже', BLUE, 16, anchor='end'))
+    return fig(svg(440, 270, b, maxw=440), 'Зелёная полоска — тост. Рыба и яичница вместе занимают одни и те же 13 минут. Зато один гость выиграл 10 минут, а другой потерял всего 3.', fx=True)
 
 
 # ——— глава 3 ———
@@ -204,16 +213,17 @@ def v_sroki():
 def v_obmen_sroki():
     need('готова на 11-й, опоздание 1', 'готов на 10-й, опоздание 2')
     u, x0, b = 34, 34, ''
-    for k, y in (('было', 48), ('стало', 158)):
+    for k, y in (('было', 43), ('стало', 207)):
         b += t(x0, y - 14, k, MUTED, 16, anchor='start') + bar(x0, y, 4 * u, 34, VIOLET, 'плащ')
         for s, c in ((8, BLUE), (10, GREEN)):
-            b += line(x0 + s * u, y - 8, x0 + s * u, y + 42, c, 2.5, " stroke-dasharray='5 4'") + t(x0 + s * u, y - 13, f'срок {s}', c, 15)
-    b += bar(x0 + 4 * u, 48, u, 34, GREEN, 'ш') + bar(x0 + 5 * u, 48, 6 * u, 34, BLUE, 'дракон')
-    b += line(x0 + 8 * u, 96, x0 + 11 * u, 96, RED, 4) + t(x0 + 9.5 * u, 116, 'опоздание 3', RED, 15)
-    b += swap(x0, u, 158, 34, 4, (1, 'ш', GREEN), (6, 'дракон', BLUE))
-    b += g('fi', 2.6, line(x0 + 8 * u, 204, x0 + 10 * u, 204, BLUE, 4) + line(x0 + 10 * u, 213, x0 + 11 * u, 213, GREEN, 4)
-           + t(x0 + 9.1 * u, 234, 'опоздание 2', BLUE, 15, anchor='end') + t(x0 + 11 * u, 234, 'и 1', GREEN, 15, anchor='end'))
-    return fig(svg(438, 246, b, maxw=440), 'Пара кончается в тот же день, но теперь последней стоит шляпа, а у неё срок позже.', fx=True)
+            b += line(x0 + s * u, y - 8, x0 + s * u, y + 42, c, 2, " stroke-dasharray='5 4'")
+            b += t(x0 + s * u, y - (13 if k == 'было' else 55), f'срок {s}', c, 15)
+    b += bar(x0 + 4 * u, 43, u, 34, GREEN, 'ш') + bar(x0 + 5 * u, 43, 6 * u, 34, BLUE, 'дракон')
+    b += line(x0 + 8 * u, 91, x0 + 11 * u, 91, RED, 4) + t(x0 + 9.5 * u, 111, 'опоздание 3', RED, 15)
+    b += swap(x0, u, 207, 34, 4, (1, 'ш', GREEN), (6, 'дракон', BLUE))
+    b += g('fi', 4.0, line(x0 + 8 * u, 253, x0 + 10 * u, 253, BLUE, 4) + line(x0 + 10 * u, 262, x0 + 11 * u, 262, GREEN, 4)
+           + t(x0 + 10 * u, 286, 'опоздание 2', BLUE, 15, anchor='end') + t(x0 + 11 * u, 286, 'и 1', GREEN, 15, anchor='end'))
+    return fig(svg(438, 298, b, maxw=440), 'Дракон и шляпа поменялись местами, а сроки остались на месте. Пару по-прежнему заканчивают на 11-й день.', fx=True)
 
 
 # ——— глава 4 ———
@@ -258,8 +268,8 @@ def v_pravila():
         for nm, a, z in got:
             b += bar(x0 + (a - 10) * u, y + 8, (z - a) * u, 28, col, nm, 15)
         y += 66
-    b += hours(x0, u, y - 24, 30, range(10, 21))
-    return fig(svg(448, y, b, maxw=448), '')
+    b = hours(x0, u, y - 24, 30, range(10, 21)) + b
+    return fig(svg(448, y, b, maxw=448), 'Выбрав «Муху», теряем сразу два сеанса. Между «Котом-сыщиком» и «Пиратами» нет ни минуты перерыва, зато успеваем на оба фильма.')
 
 
 def v_zamena():
@@ -267,12 +277,13 @@ def v_zamena():
     x0, u = 24, 40
     b = hours(x0, u, 170, 26, range(10, 21))
     b += t(x0, 18, 'программа друга', MUTED, 16, anchor='start')
-    b += line(x0 + 4 * u, 26, x0 + 4 * u, 170, GREEN, 2.5, " stroke-dasharray='6 4'")
-    b += g('fo', 2.4, bar(x0 + 3 * u, 40, 2 * u, 32, RED, 'Муха', 15), ';--o:.25')
+    b += g('fi', 2.0, line(x0 + 4 * u, 76, x0 + 4 * u, 170, GREEN, 2.5, " stroke-dasharray='6 4'"))
+    b += bar(x0 + 3 * u, 40, 2 * u, 32, RED, 'Муха', 15)
     b += bar(x0 + 7 * u, 40, 3 * u, 32, BLUE, 'Пельмень', 15)
     b += t(x0, 100, 'после замены', MUTED, 16, anchor='start')
-    b += g('fi', 2.4, bar(x0 + u, 112, 3 * u, 32, GREEN, 'Кот-сыщик', 15)) + bar(x0 + 7 * u, 112, 3 * u, 32, BLUE, 'Пельмень', 15)
-    return fig(svg(448, 196, b, maxw=448), 'Замена годится для любой программы, не только для лучшей. Здесь друг начал с «Мухи»: «Кот-сыщик» кончается раньше неё, поэтому не мешает тому, что идёт после.', fx=True)
+    b += g('fo', 1.3, bar(x0 + 3 * u, 112, 2 * u, 32, RED, 'Муха', 15))
+    b += g('fi', 2.0, bar(x0 + u, 112, 3 * u, 32, GREEN, 'Кот-сыщик', 15)) + bar(x0 + 7 * u, 112, 3 * u, 32, BLUE, 'Пельмень', 15)
+    return fig(svg(448, 196, b, maxw=448), 'В обоих случаях смотрим два фильма. После замены освобождаемся к 14 часам, на час раньше, и по-прежнему успеваем на «Пельмень».', fx=True)
 
 
 # ——— глава 5 ———
@@ -306,7 +317,7 @@ def v_dve_partii():
         b += rect(x0 + a * u + 2, y + 2, (z - a) * u - 4, 28, 'none', RED, 1.5, 4, extra=" stroke-dasharray='4 4'")
         if z - a > 20:
             b += t(x0 + (a + z) / 2 * u, y + 22, 'простой', RED, 15)
-    return fig(svg(456, 264, b, maxw=456), 'Красный пунктир — простой: сушилка ждёт в начале, стиральная машина стоит в конце.')
+    return fig(svg(456, 264, b, maxw=456), '«к» — коврик, «ш» — штора. Красным пунктиром обведены простои обеих машин. Чтобы найти время до конца сушки, достаточно посмотреть на одну сушилку.')
 
 
 def v_chetyre():
@@ -318,7 +329,27 @@ def v_chetyre():
     b += axis(x0, 114, u, [0, 20, 70, 150, 210, 250], unit='минуты')
     b += t(x0 + 110 * u, 22, 'вся стирка 220', GOLD, 15) + t(x0 + 235 * u, 22, '+ 30', GREEN, 15, weight=700)
     b += line(x0, 28, x0 + 220 * u, 28, GOLD, 2) + line(x0 + 221 * u, 28, x0 + 250 * u, 28, GREEN, 3)
-    return fig(svg(456, 162, b, maxw=456), 'Стиральная машина работает без перерыва, а последней сохнет партия с самой быстрой сушкой. Сократить нечего.')
+    return fig(svg(456, 162, b, maxw=456), 'На узких полосках оставили первые буквы названий. Между сушкой скатертей и сушкой рубашек виден просвет в 10 минут. Убрать его не получится — рубашки ещё стираются.')
+
+
+def v_odeyalo():
+    jobs = [('платки', 10, 10, BLUE), ('одеяло', 100, 100, GOLD), ('платки', 10, 10, VIOLET)]
+    first, blanket, last = flow(jobs)
+    assert blanket[2:] == (10, 110, 110, 210)
+    assert first[-1] <= blanket[3] and last[3] <= blanket[-1] and last[-1] == 220
+    need('стирают с 10-й до 110-й минуты и сушат до 210-й', '200 + 10 + 10 = 220')
+    u, x0 = 1.68, 66
+    split = blanket[3]
+    b = dve_mashiny(x0, u, 46, jobs)
+    b += axis(x0, 127, u, [0, split, last[-1]], unit='минуты')
+    b += line(x0 + split*u, 27, x0 + split*u, 130, GREEN, 2.5, " stroke-dasharray='5 3'")
+    for j, y in ((first, 46), (last, 84)):
+        k = 2 if j == first else 4
+        x = x0 + j[k]*u
+        b += rect(x - 2, y - 3, 10*u+4, 38, 'none', GREEN, 2, 4)
+    b += t(x0+55*u, 21, '10 + 100', GREEN, 16, weight=700)
+    b += t(x0+165*u, 21, '100 + 10', GREEN, 16, weight=700)
+    return fig(svg(456, 176, b, maxw=456), 'Слева от черты считаем время стирки, справа — сушки. Зелёные рамки показывают, какие 10 минут добавила каждая партия платков.')
 
 
 # ——— глава 6 ———
@@ -340,10 +371,10 @@ def v_povara():
 
 
 FIGS = {
-    'Такой рисунок называется диаграмма Гантта': v_chaynik,
-    'Проведём стрелки: от работы': v_strelki,
+    'Такой рисунок называют диаграммой Гантта': v_chaynik,
+    'Обе стрелки ведут к работе': v_strelki,
     'Чтобы начать заворачивать': v_zavtrak,
-    'Ровно 36 минут! Значит': v_odin,
+    'Всё сходится, и один повар': v_odin,
     'А сумма ожиданий меняется почти вдвое': v_dva_poryadka,
     'Тост ничего не заметил': v_obmen,
     'Опоздавших стало двое': v_sroki,
@@ -353,6 +384,7 @@ FIGS = {
     'Число фильмов не изменилось': v_zamena,
     'Когда штора была первой': v_dve_partii,
     'Быстрее всех сохнут рубашки': v_chetyre,
+    'Получилось ровно 220 минут': v_odeyalo,
     'дало 7 и ошиблось': v_povara,
 }
 
@@ -371,5 +403,7 @@ if __name__ == '__main__':
         hits = [b for b in blocks if anchor in b]
         assert len(hits) == 1, f'якорь «{anchor}» встречается в {len(hits)} блоках'
         out[anchor] = f()
+    from opyty import dobavit
+    dobavit(out, MD, 'raspisaniya')
     json.dump(out, open(VIS, 'w'), ensure_ascii=False, indent=2)
-    print(len(out), 'рисунков,', sum('class="fx' in v for v in out.values()), 'анимаций →', os.path.relpath(VIS))
+    print(len(FIGS), 'рисунков,', len(out) - len(FIGS), 'опытов,', sum('class="fx' in v for v in out.values()), 'анимаций →', os.path.relpath(VIS))

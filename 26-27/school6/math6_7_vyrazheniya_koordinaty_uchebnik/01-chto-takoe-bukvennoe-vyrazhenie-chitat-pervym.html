@@ -180,6 +180,10 @@
   .cols2>.col>:first-child{margin-top:0}
   details.spoiler{background:var(--bg2);border-left:3px solid var(--muted);padding:12px 18px 14px} details.spoiler summary{cursor:pointer;color:var(--muted);font-weight:600} details.spoiler[open] summary{margin-bottom:8px}
   .card.box{background:var(--bg2);border-left:3px solid var(--muted);padding:14px 18px 16px} .card.box p,.card.box .frm{margin-top:10px} .card.box figure{background:transparent;padding:8px 0 0}
+  .card.priem{background:#10201a;border:1px solid #2f6b4a;border-left:4px solid var(--green);border-radius:12px;padding:14px 20px 18px}
+  .card.priem .tag{color:var(--green)} .card.priem .hook{font-size:clamp(20px,2.1vw,25px);line-height:1.3;font-weight:700;color:var(--green);margin-top:4px}
+  .card.priem p,.card.priem .frm{margin-top:10px} .card.priem .frm{border-left-color:var(--green)} .card.priem figure{background:transparent;padding:8px 0 0}
+  .card.priem.split~p.sec,.card.priem.split~p.sec b{color:var(--green)}
   @media (max-width:700px){.cols2{grid-template-columns:1fr}}
   .num{display:inline-flex;vertical-align:middle}
   ol.num{display:block}
@@ -324,8 +328,10 @@
   <p class="chapnav"><a href="index.html">все главы</a> · 1 из 10</p>
   <h1>Что такое буквенное выражение — читать первым</h1>
   <p class="sub">Буквенные выражения и координаты — Учебник</p>
-<p class="st"><b>Зачем в выражении буква.</b> Запись <code>20 − 7</code> говорит про один-единственный случай. Запись <code>20 − x</code> говорит сразу про все: подставь вместо <code>x</code> любое число — получишь свой ответ. Выражение, в котором кроме чисел есть буквы, называют <b>буквенным выражением</b>. Буква в нём — это пустое место, куда потом подставят число.</p>
-<p class="st"><b>Знак умножения между числом и буквой не пишут.</b> <code>3x</code> — это <code>3 · x</code>. <code>7a</code> — это <code>7 · a</code>. <code>xy</code> — это <code>x · y</code>. Точку убирают только там, где её не с чем спутать: между двумя числами она обязательна (<code>3 · 5</code> никак не написать как <code>35</code>), а между числом и буквой путаницы не бывает, поэтому её и опускают. Перед скобкой точку тоже опускают: <code>3(x + 4)</code> — это <code>3 · (x + 4)</code>.</p>
+<p class="st"><b>Зачем в выражении буква.</b> В копилке <code>20</code> рублей. Если взять оттуда <code>7</code> рублей, останется <code>20 − 7 = 13</code> рублей. А если ты ещё не решил, сколько взять? Назови эту сумму <code>x</code>. В копилке останется <code>20 − x</code> рублей. Одна запись годится и для <code>x = 7</code>, и для <code>x = 9</code>, и даже для <code>x = 0</code>, если ты передумал.</p>
+<p class="st">Выражение с буквами, вместо которых можно подставлять числа, называют <b>буквенным выражением</b>. Записи <code>20 − x</code>, <code>xy</code> и даже <code>x</code> — буквенные выражения, а <code>20 − 7</code> — числовое. В одной подстановке одна и та же буква всюду обозначает одно и то же число. Если <code>x = 7</code>, то <code>x + x = 7 + 7</code>.</p>
+<p class="st"><b>Какие числа годятся?</b> В выражении <code>20 − x</code> вычислить разность можно и при <code>x = 25</code>. Получится <code>−5</code>. А вот взять <code>25</code> рублей из копилки, где лежит <code>20</code>, нельзя. В задаче всегда сверяйся с условием.</p>
+<p class="st"><b>Знак умножения можно опустить.</b> <code>3x</code> — это <code>3 · x</code>. <code>7a</code> — это <code>7 · a</code>. <code>xy</code> — это <code>x · y</code>. Точку убирают только там, где её не с чем спутать: между двумя числами она обязательна (<code>3 · 5</code> никак не написать как <code>35</code>), а между числом и буквой путаницы не бывает, поэтому её и опускают. Перед скобкой точку тоже опускают: <code>3(x + 4)</code> — это <code>3 · (x + 4)</code>.</p>
 <p class="st"><b>Слагаемые в буквенном выражении</b> считают так же, как в обычной сумме. Вычесть <code>3x</code> — то же самое, что прибавить <code>−3x</code>:</p>
 <div id="a0" data-art="0"><div class="frm st">5 − 3x + 7 = 5 + (−3x) + 7</div></div>
 <p class="st">Поэтому в <code>5 − 3x + 7</code> слагаемых три: <code>5</code>, <code>−3x</code> и <code>+7</code>.</p>

@@ -27,5 +27,7 @@ if __name__ == '__main__':
             miss = ascii_tokens(anchor) - set(re.findall(r'[A-Za-zА-Яа-яЁё0-9₀-₉]+', svg_text(body)))
             assert not miss, f'замена «{anchor}»: на SVG нет {miss}'
         out[anchor] = fig(body, cap, fx=fx, zamena=zam)
+    from opyty import dobavit
+    dobavit(out, MD, 'geometriya')
     json.dump(out, open(VIS, 'w'), ensure_ascii=False, indent=2)
-    print(len(out), 'рисунков,', sum(1 for _, fx, _ in FIGS.values() if fx), 'анимаций →', os.path.relpath(VIS))
+    print(len(FIGS), 'рисунков,', sum(1 for _, fx, _ in FIGS.values() if fx), 'анимаций →', os.path.relpath(VIS))

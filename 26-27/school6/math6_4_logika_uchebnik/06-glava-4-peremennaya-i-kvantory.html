@@ -328,7 +328,7 @@
   <p class="chapnav"><a href="index.html">все главы</a> · 6 из 12</p>
   <h1>Глава 4. Переменная и кванторы</h1>
   <p class="sub">Логика — Учебник</p>
-<p class="st">Предложение с переменной — например, «число <code>n</code> делится на <code>3</code>» — высказыванием не является, пока не сказано, что за <code>n</code>. Превратить его в высказывание можно двумя способами.</p>
+<p class="st">Возьми знакомую заготовку «число <code>n</code> делится на <code>3</code>». Как из неё получить высказывание?</p>
 <p class="st"><b>Способ 1 — подставить значение.</b> «<code>12</code> делится на <code>3</code>» — истинно. «<code>13</code> делится на <code>3</code>» — ложно.</p>
 <p class="st"><b>Способ 2 — поставить квантор.</b> Квантор — это слово, которое говорит, про сколько значений переменной идёт речь: про все или хотя бы про одно.</p>
 <div class="st"><div class="tw"><table>
@@ -337,7 +337,7 @@
 <tr><td>квантор существования</td><td>«существует», «найдётся», «некоторые»</td><td>«Существует натуральное <code>n</code>, которое делится на <code>3</code>» — истинно, пример <code>n = 3</code></td></tr>
 </table></div></div>
 <p class="st">Это те самые «все» и «найдётся» из глав про общие высказывания и про существование — только теперь у них есть имя и рядом стоит переменная.</p>
-<p class="st"><b>Обязательно говори, откуда берётся переменная.</b> Без этого высказывание неполное, и вердикт может перевернуться. Возьмём «Для любого числа <code>x</code> верно, что <code>x</code> умножить на <code>x</code> не меньше <code>x</code>» и подставим числа по порядку.</p>
+<p class="st"><b>Обязательно говори, откуда берётся переменная.</b> От набора разрешённых значений может зависеть ответ. Возьмём «Для любого числа <code>x</code> верно, что <code>x</code> умножить на <code>x</code> не меньше <code>x</code>». Проверим три натуральных числа и одну дробь.</p>
 <div class="st"><div class="tw"><table>
 <tr><th><code>x</code></th><th><code>x</code> умножить на <code>x</code></th><th>не меньше <code>x</code>?</th></tr>
 <tr><td><code>1</code></td><td><code>1</code></td><td>да: <code>1</code> равно <code>1</code></td></tr>
@@ -345,17 +345,156 @@
 <tr><td><code>3</code></td><td><code>9</code></td><td>да</td></tr>
 <tr><td><code><span class="fr"><span class="fn">1</span><span class="fd">2</span></span></code></td><td><code><span class="fr"><span class="fn">1</span><span class="fd">4</span></span></code></td><td><b>нет</b>: <code><span class="fr"><span class="fn">1</span><span class="fd">4</span></span></code> меньше <code><span class="fr"><span class="fn">1</span><span class="fd">2</span></span></code></td></tr>
 </table></div></div>
-<p class="st">Для натуральных <code>x</code> высказывание истинно: <code>x</code> не меньше <code>1</code>, а умножение на число, которое не меньше <code>1</code>, не уменьшает. А если разрешить дроби, оно ложно — контрпример <code>x = <span class="fr"><span class="fn">1</span><span class="fd">2</span></span></code>. Фраза одна и та же, вердикты разные.</p>
-<figure><div style='display:flex;flex-wrap:wrap;gap:24px;align-items:flex-end'><div style='flex:1 1 200px;min-width:0'><svg viewBox='0 0 230 252' width='230' height='252' font-family='inherit' font-size='15' style='max-width:230px'><text x='115' y='16' text-anchor='middle' fill='var(--ink)' font-size='14' font-weight='600'>натуральные: <tspan fill='#5fd38d'>верно</tspan></text><ellipse cx='95' cy='124' rx='85' ry='62' fill='#b48cf2' fill-opacity='0.10' stroke='#b48cf2' stroke-width='2'/><text x='95' y='36' text-anchor='middle' fill='#b48cf2' font-size='14' font-weight='600'>x умножить на x</text><text x='95' y='53' text-anchor='middle' fill='#b48cf2' font-size='14' font-weight='600'>не меньше x</text><ellipse cx='95' cy='136' rx='72' ry='36' fill='#4fd1d9' fill-opacity='0.10' stroke='#4fd1d9' stroke-width='2'/><text x='95' y='132' text-anchor='middle' fill='#4fd1d9' font-size='14' font-weight='600'>x — натуральное</text><text x='71' y='161.6' text-anchor='middle' fill='#5fd38d' font-size='16' font-weight='700'>1</text><text x='95' y='161.6' text-anchor='middle' fill='#5fd38d' font-size='16' font-weight='700'>2</text><text x='119' y='161.6' text-anchor='middle' fill='#5fd38d' font-size='16' font-weight='700'>3</text></svg></div><div style='flex:1 1 200px;min-width:0'><svg viewBox='0 0 230 252' width='230' height='252' font-family='inherit' font-size='15' style='max-width:230px'><text x='115' y='16' text-anchor='middle' fill='var(--ink)' font-size='14' font-weight='600'>с дробями: <tspan fill='#f2686c'>неверно</tspan></text><ellipse cx='95' cy='124' rx='85' ry='62' fill='#b48cf2' fill-opacity='0.10' stroke='#b48cf2' stroke-width='2'/><text x='95' y='36' text-anchor='middle' fill='#b48cf2' font-size='14' font-weight='600'>x умножить на x</text><text x='95' y='53' text-anchor='middle' fill='#b48cf2' font-size='14' font-weight='600'>не меньше x</text><ellipse cx='130' cy='152' rx='92' ry='52' fill='#4fd1d9' fill-opacity='0.10' stroke='#4fd1d9' stroke-width='2'/><text x='130' y='224' text-anchor='middle' fill='#4fd1d9' font-size='14' font-weight='600'>x — и дроби тоже</text><text x='70' y='140.6' text-anchor='middle' fill='var(--ink)' font-size='16' font-weight='700'>1</text><text x='94' y='140.6' text-anchor='middle' fill='var(--ink)' font-size='16' font-weight='700'>2</text><text x='118' y='140.6' text-anchor='middle' fill='var(--ink)' font-size='16' font-weight='700'>3</text><text x='198' y='144' text-anchor='middle' fill='#f2686c' font-size='15' font-weight='600'>1</text><line x1='189.35' y1='150' x2='206.65' y2='150' stroke='#f2686c' stroke-width='2'/><text x='198' y='167' text-anchor='middle' fill='#f2686c' font-size='15' font-weight='600'>2</text><text x='175' y='246' text-anchor='middle' fill='#f2686c' font-size='14' font-weight='600'>контрпример: ½</text></svg></div></div><figcaption>Откуда берётся переменная — это какой овал A взят. Фраза-B одна и та же, а вердикт решает, помещается ли выбранный A внутрь B.</figcaption></figure>
+<p class="st">Для натуральных <code>x</code> высказывание истинно. Произведение <code>x × x</code> — это сумма, в которой слагаемое <code>x</code> взяли <code>x</code> раз, то есть хотя бы один раз. Меньше, чем одно такое слагаемое, сумма не станет. А теперь разрешим ещё одно значение — половину. Высказывание станет ложным — вот контрпример <code>x = <span class="fr"><span class="fn">1</span><span class="fd">2</span></span></code>. Фраза одна и та же, вердикты разные.</p>
+<figure><div style='display:flex;flex-wrap:wrap;gap:24px;align-items:flex-end'><div style='flex:1 1 200px;min-width:0'><svg viewBox='0 0 230 252' width='230' height='252' font-family='inherit' font-size='15' style='max-width:230px'><text x='115' y='16' text-anchor='middle' fill='var(--ink)' font-size='14' font-weight='600'>натуральные: <tspan fill='#5fd38d'>верно</tspan></text><ellipse cx='95' cy='124' rx='85' ry='62' fill='#b48cf2' fill-opacity='0.10' stroke='#b48cf2' stroke-width='2'/><text x='95' y='36' text-anchor='middle' fill='#b48cf2' font-size='14' font-weight='600'>x умножить на x</text><text x='95' y='53' text-anchor='middle' fill='#b48cf2' font-size='14' font-weight='600'>не меньше x</text><ellipse cx='95' cy='136' rx='72' ry='36' fill='#4fd1d9' fill-opacity='0.10' stroke='#4fd1d9' stroke-width='2'/><text x='95' y='132' text-anchor='middle' fill='#4fd1d9' font-size='14' font-weight='600'>x — натуральное</text><text x='71' y='161.6' text-anchor='middle' fill='#5fd38d' font-size='16' font-weight='700'>1</text><text x='95' y='161.6' text-anchor='middle' fill='#5fd38d' font-size='16' font-weight='700'>2</text><text x='119' y='161.6' text-anchor='middle' fill='#5fd38d' font-size='16' font-weight='700'>3</text></svg></div><div style='flex:1 1 200px;min-width:0'><svg viewBox='0 0 230 252' width='230' height='252' font-family='inherit' font-size='15' style='max-width:230px'><text x='115' y='16' text-anchor='middle' fill='var(--ink)' font-size='14' font-weight='600'>добавили ½: <tspan fill='#f2686c'>неверно</tspan></text><ellipse cx='95' cy='124' rx='85' ry='62' fill='#b48cf2' fill-opacity='0.10' stroke='#b48cf2' stroke-width='2'/><text x='95' y='36' text-anchor='middle' fill='#b48cf2' font-size='14' font-weight='600'>x умножить на x</text><text x='95' y='53' text-anchor='middle' fill='#b48cf2' font-size='14' font-weight='600'>не меньше x</text><ellipse cx='130' cy='152' rx='92' ry='52' fill='#4fd1d9' fill-opacity='0.10' stroke='#4fd1d9' stroke-width='2'/><text x='130' y='224' text-anchor='middle' fill='#4fd1d9' font-size='14' font-weight='600'>натуральные и ½</text><text x='70' y='140.6' text-anchor='middle' fill='var(--ink)' font-size='16' font-weight='700'>1</text><text x='94' y='140.6' text-anchor='middle' fill='var(--ink)' font-size='16' font-weight='700'>2</text><text x='118' y='140.6' text-anchor='middle' fill='var(--ink)' font-size='16' font-weight='700'>3</text><text x='198' y='144' text-anchor='middle' fill='#f2686c' font-size='15' font-weight='600'>1</text><line x1='189.35' y1='150' x2='206.65' y2='150' stroke='#f2686c' stroke-width='2'/><text x='198' y='167' text-anchor='middle' fill='#f2686c' font-size='15' font-weight='600'>2</text><text x='175' y='246' text-anchor='middle' fill='#f2686c' font-size='14' font-weight='600'>контрпример: ½</text></svg></div></div><figcaption>В голубом овале — разрешённые значения. В фиолетовом — все числа, которые при умножении на себя не уменьшаются. Слева все разрешённые значения подходят. Справа ½ осталось за границей фиолетового овала.</figcaption></figure>
 <h3 class="st">Разбор</h3>
-<p class="st">Дано предложение с переменной «<code>x</code> — делитель числа <code>12</code>», где <code>x</code> — натуральное число от <code>1</code> до <code>6</code>. Поставь оба квантора и определи истинность каждого получившегося высказывания.</p>
-<div id="a0" data-art="0"><div class="card key st"><span class="tag">Заметь главное</span><p>Из одного предложения с переменной рождаются два разных высказывания, и их вердикты друг от друга не зависят: бывает, что всеобщее ложно, а существование истинно. Поэтому каждое проверяется отдельно.</p></div></div>
-<p class="st">Для всеобщности вердикт даёт полная проверка всех шести значений (или один контрпример), для существования — один подходящий пример.</p>
+<p class="st">Дано предложение с переменной «<code>x</code> — делитель числа <code>12</code>», где <code>x</code> — натуральное число от <code>1</code> до <code>6</code> включительно. Поставь оба квантора и определи истинность каждого получившегося высказывания.</p>
+<p class="st">Сколько проверок потребуется в каждом случае? Выбирай, что ищешь, — подходящий пример или исключение.</p>
 <p class="step st"><b>Шаг 1 — квантор всеобщности.</b> Слово «каждое» накрывает все значения от <code>1</code> до <code>6</code>: «Каждое натуральное число от <code>1</code> до <code>6</code> является делителем числа <code>12</code>». Проверяю подряд: <code>1</code> — да, <code>2</code> — да, <code>3</code> — да, <code>4</code> — да, <code>5</code> — нет. → <b>ложно, контрпример <code>x = 5</code></b></p>
 <p class="step st"><b>Шаг 2 — квантор существования.</b> Нужен один подходящий <code>x</code>. Высказывание: «Среди натуральных чисел от <code>1</code> до <code>6</code> найдётся делитель числа <code>12</code>». Беру <code>x = 1</code>: единица делит всё. → <b>истинно, пример <code>x = 1</code></b></p>
 <p class="st"><b>Ответ на задачу:</b> «Каждое натуральное число от <code>1</code> до <code>6</code> является делителем числа <code>12</code>» — ложно (контрпример <code>5</code>); «Среди натуральных чисел от <code>1</code> до <code>6</code> найдётся делитель числа <code>12</code>» — истинно (пример <code>1</code>). Из одного предложения — два высказывания с разными вердиктами.</p>
-<figure><svg viewBox='0 0 400 235' width='400' height='235' font-family='inherit' font-size='15'><ellipse cx='148' cy='120' rx='122' ry='66' fill='#4fd1d9' fill-opacity='0.10' stroke='#4fd1d9' stroke-width='2'/><text x='110' y='44' text-anchor='middle' fill='#4fd1d9' font-size='14' font-weight='600'>x от 1 до 6</text><ellipse cx='272' cy='120' rx='112' ry='76' fill='#b48cf2' fill-opacity='0.10' stroke='#b48cf2' stroke-width='2'/><text x='300' y='36' text-anchor='middle' fill='#b48cf2' font-size='14' font-weight='600'>делители 12</text><text x='184' y='103.6' text-anchor='middle' fill='#5fd38d' font-size='16' font-weight='700'>1</text><text x='212' y='103.6' text-anchor='middle' fill='var(--ink)' font-size='16' font-weight='700'>2</text><text x='240' y='103.6' text-anchor='middle' fill='var(--ink)' font-size='16' font-weight='700'>3</text><text x='198' y='141.6' text-anchor='middle' fill='var(--ink)' font-size='16' font-weight='700'>4</text><text x='228' y='141.6' text-anchor='middle' fill='var(--ink)' font-size='16' font-weight='700'>6</text><text x='82' y='117.6' text-anchor='middle' fill='#f2686c' font-size='16' font-weight='700'>5</text><text x='82' y='140' text-anchor='middle' fill='#f2686c' font-size='14' font-weight='600'>контрпример</text><text x='110' y='214' text-anchor='middle' fill='var(--ink)' font-size='14' font-weight='600'>каждое: <tspan fill='#f2686c'>ложно (5)</tspan></text><text x='290' y='214' text-anchor='middle' fill='var(--ink)' font-size='14' font-weight='600'>найдётся: <tspan fill='#5fd38d'>истинно (1)</tspan></text></svg><figcaption>Оба вердикта читаются с одной картинки: «найдётся» спрашивает, есть ли число в общей части, «каждое» — есть ли число в A вне B.</figcaption></figure>
-<div class="card wrong st"><span class="tag">Типичная ошибка</span><p>спорить о вердикте, не указав множество, из которого берётся переменная. «Для любого числа <code>x</code> верно, что <code>x</code> больше <code>0</code>» для натуральных чисел истинно, а если разрешить <code>x = 0</code>, — ложно: пока не сказано, откуда берётся <code>x</code>, вердикта нет.</p></div>
+<figure><svg viewBox='0 0 400 235' width='400' height='235' font-family='inherit' font-size='15'><ellipse cx='148' cy='120' rx='122' ry='66' fill='#4fd1d9' fill-opacity='0.10' stroke='#4fd1d9' stroke-width='2'/><text x='110' y='44' text-anchor='middle' fill='#4fd1d9' font-size='14' font-weight='600'>x от 1 до 6</text><ellipse cx='272' cy='120' rx='112' ry='76' fill='#b48cf2' fill-opacity='0.10' stroke='#b48cf2' stroke-width='2'/><text x='300' y='36' text-anchor='middle' fill='#b48cf2' font-size='14' font-weight='600'>делители 12</text><text x='184' y='103.6' text-anchor='middle' fill='#5fd38d' font-size='16' font-weight='700'>1</text><text x='212' y='103.6' text-anchor='middle' fill='var(--ink)' font-size='16' font-weight='700'>2</text><text x='240' y='103.6' text-anchor='middle' fill='var(--ink)' font-size='16' font-weight='700'>3</text><text x='198' y='141.6' text-anchor='middle' fill='var(--ink)' font-size='16' font-weight='700'>4</text><text x='228' y='141.6' text-anchor='middle' fill='var(--ink)' font-size='16' font-weight='700'>6</text><text x='82' y='117.6' text-anchor='middle' fill='#f2686c' font-size='16' font-weight='700'>5</text><text x='82' y='140' text-anchor='middle' fill='#f2686c' font-size='14' font-weight='600'>контрпример</text><text x='110' y='214' text-anchor='middle' fill='var(--ink)' font-size='14' font-weight='600'>каждое: <tspan fill='#f2686c'>ложно (5)</tspan></text><text x='290' y='214' text-anchor='middle' fill='var(--ink)' font-size='14' font-weight='600'>найдётся: <tspan fill='#5fd38d'>истинно (1)</tspan></text></svg><figcaption>Для «найдётся» хватает единицы в общей части. Для «каждое» надо, чтобы туда попали все шесть чисел. Пятёрка осталась снаружи.</figcaption></figure>
+<p class="st">На пятёрке мы остановились, но в наборе была и шестёрка. Она тоже подходит, ведь <code>12 : 6 = 2</code>. Как изменятся ответы, если оставить только подходящие числа? А если оставить одну пятёрку?</p>
+<details class="card spoiler st"><summary>Опыт · Один набор, два квантора</summary><p class="st">Убирай и возвращай числа. Добейся, чтобы оба утверждения стали истинными, потом оба ложными. Получится ли сделать истинным только «каждое»?</p><figure class="experiment" data-lab="logika-02"><style>
+  /* Необязательный опыт */
+  details.spoiler.opyt{border-left-color:var(--blue)}
+  details.opyt>summary{color:#8fc5ff}
+  figure.experiment{margin:0;padding:0;background:transparent}
+  .lab{font:16px/1.5 var(--sans);color:var(--ink);margin:15px auto 0;max-width:830px}
+  .lab .row,.lab .foot{display:flex;align-items:center;justify-content:center;gap:9px;flex-wrap:wrap;margin-top:12px}
+  .lab button,.lab input{accent-color:var(--blue);font:inherit;cursor:pointer}
+  .lab button{border-radius:8px;background:#1a2738;color:var(--ink);border:1px solid #405672;min-width:42px;min-height:39px;padding:6px 12px}
+  .lab button:not(:disabled):hover{border-color:#9fcfff;background:#243a56}
+  .lab button[aria-pressed=true],.lab .blue{background:#183856;border-color:var(--blue);color:#a6d6ff}
+  .lab button:disabled{opacity:.5;cursor:default}
+  .lab :focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+  .lab .row>b{min-width:78px}
+  .lab input[type=range]{width:min(350px,50%)}
+  .lab .foot{border-top:1px solid #304053;padding-top:12px;margin-top:17px;justify-content:space-between}
+  .lab output{flex:1;color:#cddcec;font-size:16px}
+  .lab .ok,.lab .foot .ok{color:var(--green)}
+  .lab .gold,.lab button.gold[aria-pressed=true]{background:#372a15;border-color:var(--gold);color:#ffc367}
+  .lab .reset{color:#c0cfde;background:none;font-size:14px;min-height:34px}
+  .lab .notelet{font-size:14px;color:#b6c6d6;text-align:center;margin-top:8px}
+  .lab .math{text-align:center;margin-top:12px;font:19px/1.55 var(--mono);font-variant-numeric:tabular-nums}
+  .lab .tile{display:inline-grid;place-items:center;border:1px solid #59728a;border-radius:7px;min-width:46px;padding:7px 12px;font:20px var(--mono)}
+  .lab svg{display:block;margin:12px auto 0;width:100%;max-width:570px}
+  .lab svg text:not([fill]){fill:var(--ink)}
+  @media (prefers-reduced-motion:no-preference){
+    .lab button,.lab rect,.lab g{transition:background-color .16s,transform .32s,opacity .25s,height .32s,width .32s,y .32s,x .32s}
+  }
+
+</style><div class="lab"></div><script>
+(() => {
+'use strict';
+const figure = document.currentScript.closest('figure');
+const panel = figure.closest('details');
+panel.classList.add('opyt');
+const lab = figure.querySelector('.lab');
+
+function setup(markup, reset) {
+  lab.innerHTML = markup + '<div class="foot"><output aria-live="polite" aria-atomic="true"></output>' +
+    '<button type="button" class="reset">Сначала</button></div>';
+  lab.querySelector('.reset').onclick = reset;
+  reset();
+}
+const get = selector => lab.querySelector(selector);
+const all = selector => Array.from(lab.querySelectorAll(selector));
+function say(message, correct = false) {
+  const out = get('output');
+  out.textContent = message;
+  out.classList.toggle('ok', correct);
+}
+function buttons(values, label, click) {
+  const row = document.createElement('div');
+  row.className = 'row';
+  row.setAttribute('role', 'group');
+  row.setAttribute('aria-label', label);
+  values.forEach((value, i) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.textContent = value;
+    b.onclick = () => click(i, b);
+    row.append(b);
+  });
+  return row;
+}
+function slider(label, min, max, update) {
+  const wrap = document.createElement('div');
+  wrap.className = 'row';
+  wrap.innerHTML = '<b></b><button type="button" aria-label="Уменьшить">−</button>' +
+    '<input type="range"><button type="button" aria-label="Увеличить">+</button>';
+  const bar = wrap.querySelector('input');
+  bar.setAttribute('aria-label', label);
+  bar.min = min;
+  bar.max = max;
+  function set(n) {
+    bar.value = n;
+    const value = bar.valueAsNumber;
+    wrap.querySelector('b').textContent = label + ' = ' + value;
+    wrap.querySelector('button').disabled = value === min;
+    wrap.lastChild.disabled = value === max;
+    update(value);
+  }
+  bar.oninput = () => set(bar.value);
+  wrap.querySelector('button').onclick = () => set(bar.valueAsNumber - 1);
+  wrap.lastChild.onclick = () => set(bar.valueAsNumber + 1);
+  lab.prepend(wrap);
+  return set;
+}
+function mark(b, active) {
+  b.setAttribute('aria-pressed', String(active));
+}
+
+const numbers = [1, 2, 3, 4, 5, 6];
+let active;
+const picks = buttons(numbers, 'Числа в наборе', i => {
+  if (active.size === 1 && active.has(numbers[i])) {
+    say('Оставь в наборе хотя бы одно число. Чтобы сменить его, сначала добавь другое.');
+    return;
+  }
+  if (active.has(numbers[i])) active.delete(numbers[i]);
+  else active.add(numbers[i]);
+  draw();
+});
+function draw() {
+  Array.from(picks.children).forEach((b, j) => mark(b, active.has(numbers[j])));
+  const group = numbers.filter(n => active.has(n));
+  const yes = group.find(n => 12 % n === 0);
+  const no = group.find(n => 12 % n !== 0);
+  get('.set').textContent = 'В наборе ' + group.join(', ');
+  const answer = (target, ok) => {
+    const slot = get(target);
+    slot.textContent = ok ? 'Истинно' : 'Ложно';
+    slot.classList.toggle('ok', ok);
+  };
+  answer('.every', !no);
+  answer('.some', !!yes);
+  if (no && yes) say('Число ' + no + ' опровергает «каждое». А ' + yes +
+    ' подтверждает «найдётся», ведь 12 : ' + yes + ' = ' + 12 / yes + '.');
+  else if (yes) say('Подходят все. Значит, и один пример уже есть — хотя бы ' + yes + '.', true);
+  else say('В наборе осталось только 5. Оно не делит 12, других чисел в наборе нет. Оба утверждения ложны.', true);
+}
+setup('<div class="notelet">Нажми на число, чтобы убрать или вернуть его. В наборе должно остаться хотя бы одно число.</div>' +
+  '<div class="picks"></div><div class="math set"></div>' +
+  '<div class="row">Каждое число из набора делит 12. <strong class="every"></strong></div>' +
+  '<div class="row">В наборе найдётся делитель числа 12. <strong class="some"></strong></div>', () => {
+    active = new Set(numbers);
+    draw();
+  });
+get('.picks').append(picks);
+
+})();
+</script></figure></details>
+<p class="st">Сравни три набора.</p>
+<div class="st"><div class="tw"><table>
+<tr><th>Взяли числа</th><th>Каждое делит <code>12</code>?</th><th>Найдётся делитель <code>12</code>?</th></tr>
+<tr><td><code>1</code>, <code>2</code>, <code>3</code>, <code>4</code>, <code>6</code></td><td>да</td><td>да, например <code>1</code></td></tr>
+<tr><td>все от <code>1</code> до <code>6</code></td><td>нет, мешает <code>5</code></td><td>да, например <code>1</code></td></tr>
+<tr><td>только <code>5</code></td><td>нет</td><td>нет</td></tr>
+</table></div></div>
+<div id="a0" data-art="0"><div class="card key st"><span class="tag">Заметь главное</span><p>Если в наборе есть хотя бы одно число и подходят <b>все</b>, то подходящее число <b>найдётся</b>. Бери любое! А в другую сторону такой вывод не работает. В нашем примере <code>1</code> подходит, но <code>5</code> мешает сказать «каждое». Поэтому из четырёх сочетаний ответов для непустого набора возможны только три.</p></div></div>
+<div class="card wrong st"><span class="tag">Типичная ошибка</span><p>спорить о вердикте, не указав множество, из которого берётся переменная. «Для любого числа <code>x</code> верно, что <code>x</code> больше <code>0</code>» для натуральных чисел истинно, а если разрешить <code>x = 0</code>, — ложно: нужна договорённость о том, откуда берётся <code>x</code>.</p></div>
 <hr>
 <div class="pager"><a href="05-glava-3-otricanie-vyskazyvaniy-o-suschestvovanii.html">← Глава 3. Отрицание высказываний о существовании</a><a href="07-glava-5-otricanie-utverzhdeniy-s-kvantorami.html">Глава 5. Отрицание утверждений с кванторами →</a></div>
 </main>

@@ -3,7 +3,7 @@
 
 Сквозные цвета: GREEN — плюс (выигрышная позиция), RED — минус (проигрышная), GOLD — то, на что смотрим,
 BLUE — ход Первого, VIOLET — ход Второго. Знаки на досках и полосах считаются здесь перебором, а не вписываются руками.
-Движение одно: лучи из найденного минуса расставляют плюсы (v_ferz).
+Анимации показывают лучи ферзя, зеркальный ответ и доказательство периода.
 
 Запуск: python3 26-27/school6/vis/igry.py
 """
@@ -112,7 +112,7 @@ def v_troiki():
     need('`17 = 3 · 5 + 2`')
     b, r, d = [], 9, 24
     y = 40
-    x = 20
+    x = 40
     for k in range(2):
         b.append(circle(x + k * d, y, r, BLUE, 2, BLUE))
     b.append(t(x + d / 2, y + 44, 'первый ход', BLUE, 15))
@@ -125,7 +125,7 @@ def v_troiki():
             b.append(circle(xx + k * d, yy, r, col, 2, col))
         b.append(box(xx - 16, yy - 17, 2 * d + 32, 34, MUTED, 0, 1.5, 12))
         b.append(t(xx + d, yy + 44, f'{a} + {3 - a}', INK, 17))
-    b.append(t(x + 270, y + 97, '= 15', INK, 20, weight=700))
+    b.append(t(x + 236, y + 98, '5 · 3 = 15', INK, 18, weight=700))
     return fig(svg(424, 186, ''.join(b), maxw=440), 'Фиолетовые взял соперник, синие — Первый. В каждой рамке вместе всегда три, как бы соперник ни выбирал.')
 
 
@@ -142,7 +142,7 @@ def v_sorok():
         b.append(t(X((a + z) / 2), 44, f'+{z - a}', BLUE if a == 0 else GOLD, 16))
     for v in xs:
         b += [dot(X(v), 78, 5, MUTED if v == 0 else RED), t(X(v), 106, v, INK, 17)]
-    return fig(svg(448, 116, ''.join(b), maxw=460), 'Шаги по 6 отложены от 40 назад. Лишние 4 остались в самом начале — их и забирает первый ход.')
+    return fig(svg(448, 116, ''.join(b), maxw=460), 'Синяя дуга — первый ход. Каждая золотая дуга — два хода вместе. Например, чтобы от 4 дойти до 10, один игрок прибавил 2, другой — 4.')
 
 
 # ——— глава 3 ———
@@ -172,7 +172,9 @@ def sq(p, win):
 
 def check_ascii(win, k):
     blk = re.findall(r'```\n(.*?)```', MD, re.S)[k].strip().split('\n')
+    assert len(blk) == N + 1 and blk[-1].split() == list(map(str, range(N)))
     for y in range(N):
+        assert blk[N - 1 - y].split('|')[0].strip() == str(y)
         assert re.findall('[+−]', blk[N - 1 - y]) == ['−+'[win((x, y))] for x in range(N)]
 
 
@@ -189,10 +191,23 @@ def v_ferz():
     check_ascii(w, 1)
     b = [box(BX + x * C, BY + y * C, C, C, GREY, 0.08, 1) for x in range(N) for y in range(N)]
     b.append(numbers())
+    # Сначала нарисуем фон всех клеток и лучи, поверх них — по одному знаку.
+    signs = []
+    def reveal(group, delay):
+        if not group:
+            return
+        tiles, tokens = [], []
+        for x, y in group:
+            col = GREEN if w((x, y)) else RED
+            tiles.append(box(BX + x * C, BY + (N - 1 - y) * C, C, C, col, .32 if col == GREEN else .6, 1.2))
+            tokens.append(t(PX(x), PY(y) + 7, '+' if col == GREEN else '−', INK, 21, weight=700,
+                            extra=" stroke='#0d1117' stroke-width='4' paint-order='stroke'"))
+        b.append(g('fi', round(delay, 1), ''.join(tiles)))
+        signs.append(g('fi', round(delay, 1), ''.join(tokens)))
     seen, d = set(), 0.3
     for group in ([(0, 0)], [(1, 2), (2, 1)], [(3, 5), (5, 3)]):
         assert all(not w(m) and m not in seen for m in group)
-        b.append(g('fi', round(d, 1), ''.join(sq(m, w) for m in group)))
+        reveal(group, d)
         seen |= set(group)
         rays, new = '', []
         for m in group:
@@ -207,13 +222,15 @@ def v_ferz():
                         seen.add(q)
                 if k:
                     rays += line(PX(m[0]), PY(m[1]), PX(m[0] + dx * k), PY(m[1] + dy * k), GOLD, 2, " stroke-opacity='0.55'")
-        b.append(g('fi', round(d + 0.8, 1), ''.join(sq(q, w) for q in new) + rays + ''.join(
-            t(PX(q[0]), PY(q[1]) + 7, '+' if w(q) else '−', INK, 21, weight=700, extra=" stroke='#0d1117' stroke-width='5' paint-order='stroke'") for q in sorted(seen))))
+        if rays:
+            b.append(g('fi', round(d + .6, 1), rays))
+        reveal(new, d + .95)
         d += 1.8
     assert len(seen) == N * N
+    b.extend(signs)
     b.append(circle(PX(5), PY(4), 19, INK, 2.5, dash='5 4'))
     return fig(svg(312, 306, ''.join(b), maxw=340),
-               'Жёлтые лучи выходят из минусов. Клетка на луче — плюс: по этому же лучу ферзь придёт в минус. Пунктиром обведена клетка, где он стоит.', fx=True, zamena=True)
+               'Жёлтые лучи выходят из минусов. Двигаясь по лучу обратно к его началу, ферзь одним ходом попадает в минус. Пунктиром обведена клетка, где он стоит.', fx=True, zamena=True)
 
 
 # ——— глава 4 ———
@@ -227,12 +244,14 @@ def v_lampy():
     need('включили 1 и 2 — он включает 9 и 8, включили 6 — он включает 4')
     X = lambda k: 24 + (k - 1) * 48
     b, y = [arrow_defs_p('ig4l', [MUTED])], 84
-    col = {5: GOLD, 1: VIOLET, 2: VIOLET, 8: BLUE, 9: BLUE}
-    b += [bulb(X(k), y, k, col.get(k)) for k in range(1, 10)]
+    b += [bulb(X(k), y, k) for k in range(1, 10)]
+    # Загорается середина, потом две слева. Лишь затем виден ответ.
+    for group, color, delay in (((5,), GOLD, .3), ((1, 2), VIOLET, 1.25), ((9, 8), BLUE, 3.25)):
+        b.append(g('fi', delay, ''.join(circle(X(k), y, 15, color, 2, color) for k in group)))
     for a, h in ((1, 30), (2, 20)):
-        b.append(arc(X(a), X(10 - a), y - 22, h, MUTED, 'ig4l0'))
+        b.append(g('fi', 2.05 + (a - 1) * .35, arc(X(a), X(10 - a), y - 22, h, MUTED, 'ig4l0')))
     b.append(line(X(5), y - 34, X(5), y + 18, GOLD, 2, " stroke-dasharray='5 4'"))
-    return fig(svg(432, 138, ''.join(b), maxw=450), 'Фиолетовые включил соперник, синие — ответ Первого. Средняя лампочка занята заранее, поэтому половины друг другу не мешают.')
+    return fig(svg(432, 138, ''.join(b), maxw=450), 'Средняя лампочка делит ряд пополам. Фиолетовые включил соперник. Синие — зеркальный ответ Первого.', fx=True)
 
 
 def chair(x, y, k, state=None):
@@ -248,9 +267,9 @@ def chair(x, y, k, state=None):
 def v_stul_slom():
     need('Отражение — стул 4, но он соседний')
     X = lambda k: 40 + (k - 1) * 62
-    b = [chair(X(k), 60, k, {3: 'm', 4: 'x'}.get(k)) for k in range(1, 7)]
+    b = [chair(X(k), 60, k, {2: 'x', 3: 'm', 4: 'x'}.get(k)) for k in range(1, 7)]
     b.append(line((X(3) + X(4)) / 2, 14, (X(3) + X(4)) / 2, 106, GOLD, 2, " stroke-dasharray='5 4'"))
-    return fig(svg(390, 112, ''.join(b), maxw=410), 'Ось проходит между стульями 3 и 4. Медведь на стуле 3 сам запрещает своё отражение.')
+    return fig(svg(390, 112, ''.join(b), maxw=410), 'Медведь на стуле 3 занял бы в зеркале стул 4. Но оба соседних стула, 2 и 4, уже под запретом.')
 
 
 def v_stul_kray():
@@ -258,7 +277,7 @@ def v_stul_kray():
     X = lambda k: 40 + (k - 1) * 62
     b = [chair(X(k), 40, k, {1: 'm', 2: 'x'}.get(k)) for k in range(1, 7)]
     b.append(brace(X(3) - 20, X(6) + 20, 92, 'ещё ровно 2 хода', up=False, col=GREEN, size=16))
-    return fig(svg(390, 136, ''.join(b), maxw=410), 'Крайний медведь портит только один соседний стул, и остаётся участок, где число ходов известно.')
+    return fig(svg(390, 136, ''.join(b), maxw=410), 'У крайнего медведя только один соседний стул, и остаётся участок, где число ходов известно.')
 
 
 # ——— глава 5 ———
@@ -326,7 +345,7 @@ def v_perestroyka():
         k = sum(q in parts(h) for h in b1)
         assert k % 2 == 0
         b += t(xs[q] + q * u / 2, y2 + 3 * 36 + 18, f'{k} шт.', GREEN, 16, weight=600)
-    return fig(svg(320, y2 + 138, b, maxw=350), 'Вверху красным отмечены части без пары. Меняется одна нижняя кучка, и пары есть у всех.')
+    return fig(svg(320, y2 + 138, b, maxw=350), 'Вверху красным отмечены части без пары. Убираем три камешка из нижней кучки. Вместо четвёрки осталась единица, и у каждой части есть пара.')
 
 
 # ——— глава 6 ———
@@ -338,7 +357,7 @@ def v_misere():
     assert all(a(k) == m(k + 1) for k in range(50))
     b = [t(x0, 20, 'последний выигрывает', MUTED, 16, anchor='start'), strip(x0, 30, c, a, 10),
          t(x0, 124, 'последний проигрывает', MUTED, 16, anchor='start'), strip(x0, 134, c, m, 10)]
-    return fig(svg(444, 204, ''.join(b), maxw=460), 'Нижняя полоса — та же верхняя, только впереди добавилась клетка 0.')
+    return fig(svg(444, 204, ''.join(b), maxw=460), 'У нуля в нижней строке плюс. Каждый знак верхней строки сдвинулся на место вправо. Сравни 0 вверху и 1 внизу, затем 1 вверху и 2 внизу.')
 
 
 def v_period():
@@ -346,12 +365,37 @@ def v_period():
     w, c = solver(heap((1, 3, 4))), 31
     b = [strip(6, 40, c, w, 14)]
     for k in (0, 7):
-        b.append(brace(6 + k * c + 2, 6 + (k + 7) * c - 2, 34, 'период 7', col=GOLD, size=16))
-    return fig(svg(446, 104, ''.join(b), maxw=460), 'Минусы внутри периода стоят на первом и третьем местах — это остатки 0 и 2.')
+        b.append(brace(6 + k * c + 2, 6 + (k + 7) * c - 2, 34, 'по 7 знаков', col=GOLD, size=16))
+    return fig(svg(446, 104, ''.join(b), maxw=460), 'В обеих семёрках минусы стоят на первом и третьем местах. Чтобы предсказать, что будет дальше, разберём, откуда берётся каждый новый знак.')
+
+
+def v_shift():
+    """Совпавшие четвёрки без пропусков определяют следующую клетку."""
+    need('Для 4 смотрим на 3, 1 и 0.', 'Для 11 смотрим на 10, 8 и 7.')
+    w, c, x0 = solver(heap((1, 3, 4))), 44, 44
+    b = []
+    for offset, y in ((0, 14), (7, 108)):
+        for i in range(7):
+            k, x = offset + i, x0 + i * c
+            assert w(k) == w(i)
+            b.append(t(x + c / 2, y + c + 23, k))
+            if i < 4:
+                b.append(cell(x, y, c, w(k)))
+            else:
+                b.append(box(x, y, c, c, GREY, .06, 1))
+                b.append(g('fi', .65 + (i - 4) * 1.8, cell(x, y, c, w(k))))
+        frame = rect(x0 - 3, y - 3, 4 * c + 6, c + 6, 'none', GOLD, 3, 4)
+        for j, delay in enumerate((0, 1.4, 3.2)):
+            shifted = f'<g transform="translate({j * c} 0)">{frame}</g>'
+            if j < 2:
+                shifted = g('fo', delay + 1.15, shifted)
+            b.append(g('fi', delay, shifted) if j else shifted)
+    return fig(svg(396, 187, ''.join(b), maxw=414),
+               'В обеих рамках одинаковые знаки. Поэтому и справа от рамок появятся одинаковые знаки. Сдвигаем обе рамки на клетку и повторяем.', fx=True)
 
 
 FIGS = {
-    'Каждый ход берёт один кусок и делает из него два': v_marki,
+    'За один ход из одного куска получаются два': v_marki,
     'это числа, которые делятся на 3.': v_polosa,
     'Остаток 2, поэтому 17 — это +': v_troiki,
     '4, 10, 16, 22, 28, 34, 40': v_sorok,
@@ -365,6 +409,7 @@ FIGS = {
     'Осталось 1, 2, 3. Это минус!': v_perestroyka,
     'Всё сдвинулось на одну клетку': v_misere,
     'Семь знаков': v_period,
+    'Период 7 доказан.': v_shift,
 }
 
 
@@ -383,5 +428,7 @@ if __name__ == '__main__':
         hits = [b for b in blocks if key in b]
         assert len(hits) == 1, f'якорь «{key}» встречается в {len(hits)} блоках'
         out[key] = f()
+    from opyty import dobavit
+    dobavit(out, MD, 'igry')
     json.dump(out, open(VIS, 'w'), ensure_ascii=False, indent=2)
-    print(len(out), 'рисунков,', sum('class="fx' in v for v in out.values()), 'анимаций →', os.path.relpath(VIS))
+    print(len(FIGS), 'рисунков,', len(out) - len(FIGS), 'опытов,', sum('class="fx' in v for v in out.values()), 'анимаций →', os.path.relpath(VIS))

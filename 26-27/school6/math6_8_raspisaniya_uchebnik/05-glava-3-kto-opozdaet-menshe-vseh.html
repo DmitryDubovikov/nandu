@@ -328,8 +328,10 @@
   <p class="chapnav"><a href="index.html">все главы</a> · 5 из 8</p>
   <h1>Глава 3. Кто опоздает меньше всех</h1>
   <p class="sub">Теория расписаний — Учебник</p>
-<p class="st"><b>Идея главы.</b> Чтобы самое большое опоздание стало как можно меньше, работы делают по порядку сроков. На длительности при этом не смотрят.</p>
-<div class="card task st"><span class="tag">Задача</span><p>Портниха шьёт костюмы к карнавалу, по одному за раз. Начинает она с утра 1-го дня:</p><ul class="st"><li>шляпа — 1 день работы, срок — конец 10-го дня;</li><li>плащ — 4 дня работы, срок — конец 5-го дня;</li><li>дракон — 6 дней работы, срок — конец 8-го дня.</li></ul><p>Опоздание — это на сколько дней костюм готов позже срока; если успели, оно равно 0. В каком порядке шить, чтобы самое большое из трёх опозданий было как можно меньше?</p></div>
+<p class="st"><b>Идея главы.</b> Можно всех обслужить по очереди от самого быстрого заказа до самого долгого, а потом обнаружить, что дракон опоздал на карнавал. Что делать, если у каждого заказа есть срок?</p>
+<div class="card task st"><span class="tag">Задача</span><p>Портниха шьёт костюмы к карнавалу, по одному за раз. Утром 1-го дня она получила три заказа:</p><ul class="st"><li>шляпа — 1 день работы, срок — конец 10-го дня;</li><li>плащ — 4 дня работы, срок — конец 5-го дня;</li><li>дракон — 6 дней работы, срок — конец 8-го дня.</li></ul><p>Будем считать <b>опозданием</b> число дней, на которое портниха задержала заказ. Если успела к сроку или раньше, опоздание равно 0. В каком порядке шить, чтобы самое большое из трёх опозданий было как можно меньше?</p></div>
+<p class="st">Например, сдать дракона в конце 8-го дня — как раз вовремя. Сдать в конце 11-го — опоздать на <code>11 − 8 = 3</code> дня.</p>
+<p class="st">Сравним два порядка. Начнём в первый же день и будем шить без перерывов, ведь перерыв не поможет сдать ни один заказ раньше.</p>
 <p class="st"><b>Попробуем «сначала короткие».</b></p>
 <div class="st"><div class="tw"><table>
 <tr><th>костюм</th><th>готов в конце дня</th><th>срок</th><th>опоздание</th></tr>
@@ -337,7 +339,9 @@
 <tr><td>плащ</td><td>5</td><td>5</td><td>0</td></tr>
 <tr><td>дракон</td><td>11</td><td>8</td><td>3</td></tr>
 </table></div></div>
-<p class="st">Самое большое опоздание — 3 дня. Правило из прошлой главы совсем не смотрит на сроки: шляпу сшили первой, хотя ей спешить некуда.</p>
+<p class="st">Самое большое опоздание — 3 дня. Правило из прошлой главы дало наименьшую сумму ожиданий, <code>1 + 5 + 11 = 17</code> дней. Но оно совсем не учитывает сроки. Шляпу сшили первой, хотя ей спешить некуда.</p>
+<p class="st">Попробуй отложить шляпу и спасти карнавал. Кому она уступит место? Проверь сроки и дракона, и шляпы.</p>
+<details class="card spoiler st"><summary>Подсказка</summary><p class="st">Раньше всего, к концу 5-го дня, нужен плащ. Следующий срок у дракона. Найди, в какой день портниха закончит эти два заказа.</p></details>
 <p class="st"><b>Попробуем по срокам: 5, 8, 10.</b></p>
 <div class="st"><div class="tw"><table>
 <tr><th>костюм</th><th>готов в конце дня</th><th>срок</th><th>опоздание</th></tr>
@@ -345,11 +349,143 @@
 <tr><td>дракон</td><td>10</td><td>8</td><td>2</td></tr>
 <tr><td>шляпа</td><td>11</td><td>10</td><td>1</td></tr>
 </table></div></div>
-<p class="st">Самое большое опоздание — 2 дня. Опоздавших стало двое, но цель другая: чтобы самый невезучий опоздал как можно меньше.</p>
+<div id="a0" data-art="0"><div class="card key st"><span class="tag">Заметь главное</span><p>Самое большое опоздание теперь 2 дня. Опоздавших стало двое, но самый невезучий ждёт сверх срока на день меньше. А сумма ожиданий выросла до <code>4 + 10 + 11 = 25</code> дней.</p></div></div>
 <figure><svg viewBox='0 0 438 290' width='438' height='290' font-family='inherit' font-size='15' style='max-width:440px'><text x='34' y='20' text-anchor='start' fill='var(--muted)' font-size='16'>сначала короткие</text><rect x='35' y='58' width='32' height='36' rx='4' fill='#5fd38d' stroke='#5fd38d' stroke-width='1.5' fill-opacity='0.4'/><text x='51.0' y='82.0' text-anchor='middle' fill='var(--ink)' font-size='16'>ш</text><line x1='374' y1='50' x2='374' y2='100' stroke='#5fd38d' stroke-width='2.5' stroke-dasharray='5 4'/><text x='374' y='45' text-anchor='middle' fill='#5fd38d' font-size='15'>срок 10</text><rect x='69' y='58' width='134' height='36' rx='4' fill='#b48cf2' stroke='#b48cf2' stroke-width='1.5' fill-opacity='0.4'/><text x='136.0' y='82.0' text-anchor='middle' fill='var(--ink)' font-size='16'>плащ</text><line x1='204' y1='50' x2='204' y2='100' stroke='#b48cf2' stroke-width='2.5' stroke-dasharray='5 4'/><text x='204' y='45' text-anchor='middle' fill='#b48cf2' font-size='15'>срок 5</text><rect x='205' y='58' width='202' height='36' rx='4' fill='#5ba8f5' stroke='#5ba8f5' stroke-width='1.5' fill-opacity='0.4'/><text x='255.0' y='82.0' text-anchor='middle' fill='var(--ink)' font-size='16'>дракон</text><line x1='306' y1='50' x2='306' y2='100' stroke='#5ba8f5' stroke-width='2.5' stroke-dasharray='5 4'/><text x='306' y='45' text-anchor='middle' fill='#5ba8f5' font-size='15'>срок 8</text><line x1='306' y1='106' x2='408' y2='106' stroke='#f2686c' stroke-width='4'/><text x='34' y='130' text-anchor='start' fill='#f2686c' font-size='16' font-weight='700'>самое большое опоздание — 3</text><text x='34' y='170' text-anchor='start' fill='var(--muted)' font-size='16'>по срокам</text><rect x='35' y='208' width='134' height='36' rx='4' fill='#b48cf2' stroke='#b48cf2' stroke-width='1.5' fill-opacity='0.4'/><text x='102.0' y='232.0' text-anchor='middle' fill='var(--ink)' font-size='16'>плащ</text><line x1='204' y1='200' x2='204' y2='250' stroke='#b48cf2' stroke-width='2.5' stroke-dasharray='5 4'/><text x='204' y='195' text-anchor='middle' fill='#b48cf2' font-size='15'>срок 5</text><rect x='171' y='208' width='202' height='36' rx='4' fill='#5ba8f5' stroke='#5ba8f5' stroke-width='1.5' fill-opacity='0.4'/><text x='255.7' y='232.0' text-anchor='middle' fill='var(--ink)' font-size='16'>дракон</text><line x1='306' y1='200' x2='306' y2='250' stroke='#5ba8f5' stroke-width='2.5' stroke-dasharray='5 4'/><text x='306' y='195' text-anchor='middle' fill='#5ba8f5' font-size='15'>срок 8</text><line x1='306' y1='256' x2='374' y2='256' stroke='#f2686c' stroke-width='4'/><rect x='375' y='208' width='32' height='36' rx='4' fill='#5fd38d' stroke='#5fd38d' stroke-width='1.5' fill-opacity='0.4'/><text x='391.0' y='232.0' text-anchor='middle' fill='var(--ink)' font-size='16'>ш</text><line x1='374' y1='200' x2='374' y2='250' stroke='#5fd38d' stroke-width='2.5' stroke-dasharray='5 4'/><text x='374' y='195' text-anchor='middle' fill='#5fd38d' font-size='15'>срок 10</text><line x1='374' y1='265' x2='408' y2='265' stroke='#f2686c' stroke-width='4'/><text x='34' y='280' text-anchor='start' fill='#5fd38d' font-size='16' font-weight='700'>самое большое опоздание — 2</text></svg><figcaption>Пунктир — срок костюма того же цвета, красная черта — опоздание; «ш» — шляпа.</figcaption></figure>
-<div class="note st"><p class="st"><b>Раньше тот, у кого раньше срок.</b> Один мастер, все работы можно начинать сразу. Самое большое опоздание окажется наименьшим, если делать работы по порядку сроков.</p></div>
+<details class="card spoiler st"><summary>Опыт · Два способа оценить одну очередь</summary><p class="st">Меняй местами соседние заказы портнихи. Попробуй за один обмен уменьшить самое большое опоздание. Проследи, что при этом случится с суммой ожиданий. Можно ли добиться обоих лучших результатов сразу?</p><figure class="experiment" data-lab="raspisaniya-02"><style>
+  /* Необязательный опыт */
+  details.spoiler.opyt{border-left-color:var(--blue)}
+  details.opyt>summary{color:#8fc5ff}
+  figure.experiment{margin:0;padding:0;background:transparent}
+  .lab{font:16px/1.5 var(--sans);color:var(--ink);margin:15px auto 0;max-width:830px}
+  .lab .row,.lab .foot{display:flex;align-items:center;justify-content:center;gap:9px;flex-wrap:wrap;margin-top:12px}
+  .lab button,.lab input{accent-color:var(--blue);font:inherit;cursor:pointer}
+  .lab button{border-radius:8px;background:#1a2738;color:var(--ink);border:1px solid #405672;min-width:42px;min-height:39px;padding:6px 12px}
+  .lab button:not(:disabled):hover{border-color:#9fcfff;background:#243a56}
+  .lab button[aria-pressed=true],.lab .blue{background:#183856;border-color:var(--blue);color:#a6d6ff}
+  .lab button:disabled{opacity:.5;cursor:default}
+  .lab :focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+  .lab .row>b{min-width:78px}
+  .lab input[type=range]{width:min(350px,50%)}
+  .lab .foot{border-top:1px solid #304053;padding-top:12px;margin-top:17px;justify-content:space-between}
+  .lab output{flex:1;color:#cddcec;font-size:16px}
+  .lab .ok,.lab .foot .ok{color:var(--green)}
+  .lab .gold,.lab button.gold[aria-pressed=true]{background:#372a15;border-color:var(--gold);color:#ffc367}
+  .lab .reset{color:#c0cfde;background:none;font-size:14px;min-height:34px}
+  .lab .notelet{font-size:14px;color:#b6c6d6;text-align:center;margin-top:8px}
+  .lab .math{text-align:center;margin-top:12px;font:19px/1.55 var(--mono);font-variant-numeric:tabular-nums}
+  .lab .tile{display:inline-grid;place-items:center;border:1px solid #59728a;border-radius:7px;min-width:46px;padding:7px 12px;font:20px var(--mono)}
+  .lab svg{display:block;margin:12px auto 0;width:100%;max-width:570px}
+  .lab svg text:not([fill]){fill:var(--ink)}
+  @media (prefers-reduced-motion:no-preference){
+    .lab button,.lab rect,.lab g{transition:background-color .16s,transform .32s,opacity .25s,height .32s,width .32s,y .32s,x .32s}
+  }
+
+</style><div class="lab"></div><script>
+(() => {
+'use strict';
+const figure = document.currentScript.closest('figure');
+const panel = figure.closest('details');
+panel.classList.add('opyt');
+const lab = figure.querySelector('.lab');
+
+function setup(markup, reset) {
+  lab.innerHTML = markup + '<div class="foot"><output aria-live="polite" aria-atomic="true"></output>' +
+    '<button type="button" class="reset">Сначала</button></div>';
+  lab.querySelector('.reset').onclick = reset;
+  reset();
+}
+const get = selector => lab.querySelector(selector);
+const all = selector => Array.from(lab.querySelectorAll(selector));
+function say(message, correct = false) {
+  const out = get('output');
+  out.textContent = message;
+  out.classList.toggle('ok', correct);
+}
+function buttons(values, label, click) {
+  const row = document.createElement('div');
+  row.className = 'row';
+  row.setAttribute('role', 'group');
+  row.setAttribute('aria-label', label);
+  values.forEach((value, i) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.textContent = value;
+    b.onclick = () => click(i, b);
+    row.append(b);
+  });
+  return row;
+}
+function slider(label, min, max, update) {
+  const wrap = document.createElement('div');
+  wrap.className = 'row';
+  wrap.innerHTML = '<b></b><button type="button" aria-label="Уменьшить">−</button>' +
+    '<input type="range"><button type="button" aria-label="Увеличить">+</button>';
+  const bar = wrap.querySelector('input');
+  bar.setAttribute('aria-label', label);
+  bar.min = min;
+  bar.max = max;
+  function set(n) {
+    bar.value = n;
+    const value = bar.valueAsNumber;
+    wrap.querySelector('b').textContent = label + ' = ' + value;
+    wrap.querySelector('button').disabled = value === min;
+    wrap.lastChild.disabled = value === max;
+    update(value);
+  }
+  bar.oninput = () => set(bar.value);
+  wrap.querySelector('button').onclick = () => set(bar.valueAsNumber - 1);
+  wrap.lastChild.onclick = () => set(bar.valueAsNumber + 1);
+  lab.prepend(wrap);
+  return set;
+}
+function mark(b, active) {
+  b.setAttribute('aria-pressed', String(active));
+}
+
+const items = [['плащ', 4, 5, '#bd9cf7'], ['шляпа', 1, 10, '#5fd38d'], ['дракон', 6, 8, '#78bdff']];
+let order;
+function draw(previous) {
+  let days = 0, chart = '';
+  const waits = [], delays = [];
+  const label = (x,y,v,fill='#e8eef6') => `<text x="${x}" y="${y}" text-anchor="middle" fill="${fill}">${v}</text>`;
+  ['Очередь','Дней работы','Срок','Готово','Опоздание'].forEach((s,i) => {
+    chart += label([67,190,299,395,495][i],20,s,'#b6c6d6');
+  });
+  order.forEach((index,i) => {
+    const [name,time,due,color] = items[index], y = 54 + 34*i;
+    days += time;
+    waits.push(days);
+    const late = Math.max(0, days-due);
+    delays.push(late);
+    chart += label(67,y,(i+1)+'. '+name,color) + label(190,y,time) + label(299,y,due) +
+      label(395,y,days) + label(495,y,late,late ? '#ff9396' : '#5fd38d');
+  });
+  get('svg').innerHTML = chart;
+  const sum = waits.reduce((a,b) => a+b), worst = Math.max(...delays);
+  get('.math').textContent = 'Сумма ожиданий: '+waits.join(' + ')+' = '+sum+' дн.';
+  get('.worst').textContent = 'Самое большое опоздание: '+worst+' дн.';
+  const result = sum === 17 ? 'Сумма ожиданий самая маленькая. А что с опозданием?' :
+    worst === 2 ? 'Опоздать меньше нельзя. А для суммы 17 дней шляпу пришлось бы шить первой.' :
+    'Проверь, у кого из соседей срок раньше.';
+  say((previous ? `До обмена сумма ожиданий была ${previous.sum} дн., самое большое опоздание ${previous.worst} дн. ` : '') + result, worst===2 || sum===17);
+  return {sum, worst};
+}
+let current;
+setup('<svg viewBox="0 0 555 139" font-size="16" role="img" aria-label="Очередь, длительности, сроки, дни готовности и опоздания"></svg>' +
+  '<div class="controls"></div><div class="math"></div><div class="math worst"></div>', () => {
+  order = [0,1,2];
+  current = draw();
+});
+get('.controls').append(buttons(['Поменять 1 и 2','Поменять 2 и 3'],'Обмен соседей',i => {
+  [order[i],order[i+1]] = [order[i+1],order[i]];
+  current = draw(current);
+}));
+
+})();
+</script></figure></details>
+<div class="note st"><p class="st"><b>Раньше тот, у кого раньше срок.</b> Один мастер, все заказы уже получены. Самое большое опоздание окажется наименьшим, если делать работы по порядку сроков.</p></div>
 <h3 class="st">Почему это верно: снова обмен соседей</h3>
-<p class="st"><b>Возьмём порядок плащ, шляпа, дракон.</b> Шляпа стоит прямо перед драконом, хотя её срок позже. Поменяем их:</p>
+<p class="st"><b>Возьмём порядок плащ, шляпа, дракон.</b> Шляпа стоит прямо перед драконом, хотя её срок позже. Поменяем их. Плащ по-прежнему готов в конце 4-го дня. Вот что изменилось у соседей.</p>
 <div class="st"><div class="tw"><table>
 <tr><th></th><th>шляпа (срок 10)</th><th>дракон (срок 8)</th><th>самое большое</th></tr>
 <tr><td>было: шляпа, дракон</td><td>готова на 5-й, опоздание 0</td><td>готов на 11-й, опоздание 3</td><td>3</td></tr>
@@ -357,13 +493,16 @@
 </table></div></div>
 <ul class="st"><li>Дракон готов раньше, чем был. Его опоздание не вырастет.</li><li>Шляпа теперь готова на 11-й день — ровно тогда, когда раньше был готов дракон. Но её срок позже, поэтому опоздает она меньше, чем опаздывал он: на 1 день, а не на 3.</li></ul>
 <p class="st">Оба новых опоздания не больше, чем старое опоздание дракона. Остальные работы обмена не заметили. Значит, самое большое опоздание не выросло.</p>
-<figure class="fx"><svg viewBox='0 0 438 246' width='438' height='246' font-family='inherit' font-size='15' style='max-width:440px'><text x='34' y='34' text-anchor='start' fill='var(--muted)' font-size='16'>было</text><rect x='35' y='48' width='134' height='34' rx='4' fill='#b48cf2' stroke='#b48cf2' stroke-width='1.5' fill-opacity='0.4'/><text x='102.0' y='71.0' text-anchor='middle' fill='var(--ink)' font-size='16'>плащ</text><line x1='306' y1='40' x2='306' y2='90' stroke='#5ba8f5' stroke-width='2.5' stroke-dasharray='5 4'/><text x='306' y='35' text-anchor='middle' fill='#5ba8f5' font-size='15'>срок 8</text><line x1='374' y1='40' x2='374' y2='90' stroke='#5fd38d' stroke-width='2.5' stroke-dasharray='5 4'/><text x='374' y='35' text-anchor='middle' fill='#5fd38d' font-size='15'>срок 10</text><text x='34' y='144' text-anchor='start' fill='var(--muted)' font-size='16'>стало</text><rect x='35' y='158' width='134' height='34' rx='4' fill='#b48cf2' stroke='#b48cf2' stroke-width='1.5' fill-opacity='0.4'/><text x='102.0' y='181.0' text-anchor='middle' fill='var(--ink)' font-size='16'>плащ</text><line x1='306' y1='150' x2='306' y2='200' stroke='#5ba8f5' stroke-width='2.5' stroke-dasharray='5 4'/><text x='306' y='145' text-anchor='middle' fill='#5ba8f5' font-size='15'>срок 8</text><line x1='374' y1='150' x2='374' y2='200' stroke='#5fd38d' stroke-width='2.5' stroke-dasharray='5 4'/><text x='374' y='145' text-anchor='middle' fill='#5fd38d' font-size='15'>срок 10</text><rect x='171' y='48' width='32' height='34' rx='4' fill='#5fd38d' stroke='#5fd38d' stroke-width='1.5' fill-opacity='0.4'/><text x='187.0' y='71.0' text-anchor='middle' fill='var(--ink)' font-size='16'>ш</text><rect x='205' y='48' width='202' height='34' rx='4' fill='#5ba8f5' stroke='#5ba8f5' stroke-width='1.5' fill-opacity='0.4'/><text x='255.0' y='71.0' text-anchor='middle' fill='var(--ink)' font-size='16'>дракон</text><line x1='306' y1='96' x2='408' y2='96' stroke='#f2686c' stroke-width='4'/><text x='357.0' y='116' text-anchor='middle' fill='#f2686c' font-size='15'>опоздание 3</text><g class='sl' style='--d:2.2s;--to:translate(204px,0px)'><rect x='171' y='158' width='32' height='34' rx='4' fill='#5fd38d' stroke='#5fd38d' stroke-width='1.5' fill-opacity='0.4'/><text x='187.0' y='181.0' text-anchor='middle' fill='var(--ink)' font-size='16'>ш</text></g><g class='sl' style='--d:2.2s;--to:translate(-34px,0px)'><rect x='205' y='158' width='202' height='34' rx='4' fill='#5ba8f5' stroke='#5ba8f5' stroke-width='1.5' fill-opacity='0.4'/><text x='255.0' y='181.0' text-anchor='middle' fill='var(--ink)' font-size='16'>дракон</text></g><g class='fi' style='--d:2.6s'><line x1='306' y1='204' x2='374' y2='204' stroke='#5ba8f5' stroke-width='4'/><line x1='374' y1='213' x2='408' y2='213' stroke='#5fd38d' stroke-width='4'/><text x='343.4' y='234' text-anchor='end' fill='#5ba8f5' font-size='15'>опоздание 2</text><text x='408' y='234' text-anchor='end' fill='#5fd38d' font-size='15'>и 1</text></g></svg><figcaption>Пара кончается в тот же день, но теперь последней стоит шляпа, а у неё срок позже.</figcaption></figure>
-<p class="st"><b>Так с любыми соседями.</b> Обмен, который ставит вперёд соседа с более ранним сроком, никогда не вредит. Возьмём любой порядок и будем делать такие обмены, пока они возможны. Бесконечно это длиться не может: каждый обмен ставит в правильный порядок ещё одну пару работ, а порядок в остальных парах не меняет. Когда менять больше нечего, работы стоят по срокам. По дороге ни разу не стало хуже, поэтому порядок по срокам не хуже любого другого.</p>
-<p class="st">Если сроки у двух соседей равны, их можно ставить как угодно: самое большое опоздание от этого не изменится.</p>
-<p class="st"><b>Ответ на задачу:</b> плащ, дракон, шляпа; самое большое опоздание — 2 дня.</p>
-<p class="st"><b>Полезное следствие.</b> Хочешь узнать, можно ли вообще успеть всё в срок? Проверь один порядок — по срокам. Если даже в нём кто-то опоздал, не успеть ни в каком: наименьшее возможное опоздание больше нуля.</p>
-<div id="a0" data-art="0"><div class="card wrong st"><span class="tag">Типичная ошибка №1</span><p>складывать опоздания. Здесь спрашивают про самое большое, а не про сумму. По срокам опоздания 0, 2 и 1: ответ 2, а не 3.</p></div></div>
-<div id="a1" data-art="1"><div class="card wrong st"><span class="tag">Типичная ошибка №2</span><p>начинать с того, у кого меньше запас — срок минус длительность. Звучит разумно, но проверим на двух работах: первая — 1 день, срок 2; вторая — 10 дней, срок 10. Запасы равны 1 и 0, поэтому первой пойдёт вторая работа. Она успеет ровно в срок, а первая будет готова на 11-й день и опоздает на 9 дней. По срокам вышло бы так: первая готова на 1-й день, вторая — на 11-й, самое большое опоздание 1 день.</p></div></div>
+<figure class="fx"><svg viewBox='0 0 438 298' width='438' height='298' font-family='inherit' font-size='15' style='max-width:440px'><text x='34' y='29' text-anchor='start' fill='var(--muted)' font-size='16'>было</text><rect x='35' y='43' width='134' height='34' rx='4' fill='#b48cf2' stroke='#b48cf2' stroke-width='1.5' fill-opacity='0.4'/><text x='102.0' y='66.0' text-anchor='middle' fill='var(--ink)' font-size='16'>плащ</text><line x1='306' y1='35' x2='306' y2='85' stroke='#5ba8f5' stroke-width='2' stroke-dasharray='5 4'/><text x='306' y='30' text-anchor='middle' fill='#5ba8f5' font-size='15'>срок 8</text><line x1='374' y1='35' x2='374' y2='85' stroke='#5fd38d' stroke-width='2' stroke-dasharray='5 4'/><text x='374' y='30' text-anchor='middle' fill='#5fd38d' font-size='15'>срок 10</text><text x='34' y='193' text-anchor='start' fill='var(--muted)' font-size='16'>стало</text><rect x='35' y='207' width='134' height='34' rx='4' fill='#b48cf2' stroke='#b48cf2' stroke-width='1.5' fill-opacity='0.4'/><text x='102.0' y='230.0' text-anchor='middle' fill='var(--ink)' font-size='16'>плащ</text><line x1='306' y1='199' x2='306' y2='249' stroke='#5ba8f5' stroke-width='2' stroke-dasharray='5 4'/><text x='306' y='152' text-anchor='middle' fill='#5ba8f5' font-size='15'>срок 8</text><line x1='374' y1='199' x2='374' y2='249' stroke='#5fd38d' stroke-width='2' stroke-dasharray='5 4'/><text x='374' y='152' text-anchor='middle' fill='#5fd38d' font-size='15'>срок 10</text><rect x='171' y='43' width='32' height='34' rx='4' fill='#5fd38d' stroke='#5fd38d' stroke-width='1.5' fill-opacity='0.4'/><text x='187.0' y='66.0' text-anchor='middle' fill='var(--ink)' font-size='16'>ш</text><rect x='205' y='43' width='202' height='34' rx='4' fill='#5ba8f5' stroke='#5ba8f5' stroke-width='1.5' fill-opacity='0.4'/><text x='255.0' y='66.0' text-anchor='middle' fill='var(--ink)' font-size='16'>дракон</text><line x1='306' y1='91' x2='408' y2='91' stroke='#f2686c' stroke-width='4'/><text x='357.0' y='111' text-anchor='middle' fill='#f2686c' font-size='15'>опоздание 3</text><g class='sl' style='--d:2.8s;--to:translate(0px,41px)'><g class='sl' style='--d:1.6s;--to:translate(204px,0px)'><g class='sl' style='--d:0.4s;--to:translate(0px,-41px)'><rect x='171' y='207' width='32' height='34' rx='4' fill='#5fd38d' stroke='#5fd38d' stroke-width='1.5' fill-opacity='0.4'/><text x='187.0' y='230.0' text-anchor='middle' fill='var(--ink)' font-size='16'>ш</text></g></g></g><g class='sl' style='--d:1.6s;--to:translate(-34px,0px)'><rect x='205' y='207' width='202' height='34' rx='4' fill='#5ba8f5' stroke='#5ba8f5' stroke-width='1.5' fill-opacity='0.4'/><text x='255.0' y='230.0' text-anchor='middle' fill='var(--ink)' font-size='16'>дракон</text></g><g class='fi' style='--d:4.0s'><line x1='306' y1='253' x2='374' y2='253' stroke='#5ba8f5' stroke-width='4'/><line x1='374' y1='262' x2='408' y2='262' stroke='#5fd38d' stroke-width='4'/><text x='374' y='286' text-anchor='end' fill='#5ba8f5' font-size='15'>опоздание 2</text><text x='408' y='286' text-anchor='end' fill='#5fd38d' font-size='15'>и 1</text></g></svg><figcaption>Дракон и шляпа поменялись местами, а сроки остались на месте. Пару по-прежнему заканчивают на 11-й день.</figcaption></figure>
+<p class="st"><b>Так с любыми соседями.</b> Пусть у двух соседних работ сроки перепутаны. Выдвинем вперёд ту, у которой срок раньше. Её сдадим раньше, а вторую — в старый день окончания пары. Если эту дату сравнить с более поздним сроком, опоздание либо уменьшится, либо останется прежним. Значит, ни одно из двух новых опозданий не превысит старого опоздания работы с ранним сроком.</p>
+<p class="st"><b>А если работ сто?</b> Возьмём любой порядок и будем обменивать соседей, если их сроки идут задом наперёд. Одна такая перестановка исправляет ровно одну пару. Все остальные работы стояли до этой пары или после неё и там же остались. Значит, число пар с перепутанными сроками каждый раз уменьшается. Когда обменивать уже нечего, сроки идут по порядку. Ни на одном шаге самое большое опоздание не выросло. Выходит, порядок по срокам не хуже того, с которого мы начали. А начинать можно было с любого!</p>
+<p class="st">Если сроки у двух соседей равны, их можно ставить как угодно. Важен только день, когда закончат вторую из этих работ, ведь она и опоздает сильнее, если хоть кто-то из двух опоздает. При обмене этот день не меняется.</p>
+<p class="st"><b>Ответ на задачу.</b> Плащ, дракон, шляпа. Самое большое опоздание — 2 дня.</p>
+<p class="st"><b>Полезное следствие.</b> Хочешь узнать, можно ли вообще успеть всё в срок? Проверь один порядок — по срокам. Если даже в нём кто-то опоздал, любой другой порядок даст такое же или большее опоздание. Добиться нуля не получится.</p>
+<p class="st"><b>★</b> Можно ли ещё до составления расписания понять, что хотя бы один заказ опоздает на 2 дня или больше?</p>
+<details class="card spoiler st"><summary>Ответ к ★</summary><p class="st">Да. Плащ и дракон вместе требуют <code>4 + 6 = 10</code> дней. Даже если портниха забудет про шляпу, последнюю из этих двух вещей она сдаст не раньше конца 10-го дня. А обе нужны самое позднее к концу 8-го. Вот и вышло хотя бы <code>10 − 8 = 2</code> дня опоздания.</p></details>
+<div id="a1" data-art="1"><div class="card wrong st"><span class="tag">Типичная ошибка №1</span><p>складывать опоздания. Здесь спрашивают про самое большое, а не про сумму. По срокам опоздания 0, 2 и 1: ответ 2, а не 3.</p></div></div>
+<div id="a2" data-art="2"><div class="card wrong st"><span class="tag">Типичная ошибка №2</span><p>начинать с того, у кого меньше запас — срок минус длительность. Звучит разумно, но проверим на двух работах: первая — 1 день, срок 2; вторая — 10 дней, срок 10. Запасы равны 1 и 0, поэтому первой пойдёт вторая работа. Она успеет ровно в срок, а первая будет готова на 11-й день и опоздает на 9 дней. По срокам вышло бы так: первая готова на 1-й день, вторая — на 11-й, самое большое опоздание 1 день.</p></div></div>
 <hr>
 <div class="pager"><a href="04-glava-2-odna-skovorodka-mnogo-zakazov.html">← Глава 2. Одна сковородка, много заказов</a><a href="06-glava-4-pobolshe-filmov.html">Глава 4. Побольше фильмов →</a></div>
 </main>
