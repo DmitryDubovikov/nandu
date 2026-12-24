@@ -328,17 +328,153 @@
   <p class="chapnav"><a href="index.html">все главы</a> · 10 из 10</p>
   <h1>Глава 8. Много опытов</h1>
   <p class="sub">Вероятность — Учебник</p>
-<p class="st"><b>Идея главы.</b> Один опыт предсказать нельзя. Но если повторять его много раз, доля удач почти наверняка окажется близко к вероятности — хотя монета ничего не помнит.</p>
+<p class="st"><b>Идея главы.</b> У честной монеты орёл и решка равновозможны. А в первых десяти бросках орёл может выпасть и семь раз, и все десять. Почему в длинной серии доля орлов обычно близка к половине?</p>
 <p class="st"><b>Вопрос.</b> Монета точно честная, и она упала орлом пять раз подряд. Что вероятнее в шестой раз: орёл, потому что ему везёт, или решка, потому что ей пора?</p>
 <h3 class="st">Разбор. Шестой бросок</h3>
 <div class="card task st"><span class="tag">Задача</span><p>Монету бросают шесть раз:</p><ul class="st"><li>результат записывают цепочкой из шести букв О и Р;</li><li>все такие цепочки равновозможны.</li></ul><p>Вопросы:</p><ul class="st"><li>а) Какова вероятность, что выпадут шесть орлов подряд?</li><li>б) Первые пять бросков уже дали орлов. Какова вероятность орла в шестой раз?</li></ul></div>
 <p class="st"><b>а)</b> Всех цепочек <code>2 · 2 · 2 · 2 · 2 · 2 = 64</code>, подходит одна:</p>
 <div id="a0" data-art="0"><div class="frm st">P(шесть орлов) = 1/64</div></div>
-<p class="st"><b>б)</b> Мы узнали, что первые пять — орлы. Вычёркиваем остальные цепочки. Из 64 осталось две:</p>
-<p class="st">ОООООО и ОООООР</p>
+<p class="st"><b>б)</b> Теперь откроем первые пять букв по очереди. Каждый раз вычёркивай цепочки, в которых на открытом месте стоит решка. Сколько цепочек останется после каждого шага?</p>
+<figure class="prb" data-lab="chains" aria-label="Какие из 64 цепочек остались?" hidden><style>/* Только опыты учебника вероятности. Цвета и шрифты из шаблона книги. */
+.prb {font:16px/1.48 var(--sans);font-variant-numeric:tabular-nums;padding:22px 26px;
+  border:1px solid #2a394e;background:linear-gradient(115deg,#131e2c,#111822 66%)}
+.prb .lab-head {display:flex;gap:14px;align-items:baseline;flex-wrap:wrap;margin-bottom:16px}
+.prb .lab-head strong {font-size:19px;font-weight:600;letter-spacing:-.01em}
+.prb .lab-head span {font-size:12px;color:var(--gold);letter-spacing:.12em;text-transform:uppercase}
+.prb .lab-cols {display:grid;grid-template-columns:minmax(0,1.45fr) minmax(270px,1fr);gap:28px;align-items:center}
+.prb .row {display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:12px 0}
+.prb button {font:500 15px/1.35 var(--sans);background:#182433;border:1px solid #384c63;
+  padding:8px 14px;border-radius:8px;color:var(--ink);cursor:pointer;transition:.18s}
+.prb button:hover:enabled {border-color:var(--blue);background:#1f3249}
+.prb button[aria-pressed=true],.prb button.primary {background:#193b5b;border-color:var(--blue);color:#d6edff}
+.prb button:active:enabled {transform:translateY(1px)}
+.prb button:disabled {opacity:.5;cursor:default}
+.prb :focus-visible {outline:2px solid var(--gold);outline-offset:3px}
+.prb .faces {display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin:6px 0}
+.prb .faces button {padding:6px;width:100%;aspect-ratio:1/1;border-radius:15%}
+.prb .faces button[aria-pressed=true] {background:#173b33;border-color:var(--green);color:var(--green)}
+.prb .faces button.drawn {outline:3px double var(--gold);outline-offset:3px}
+.prb .pick {display:flex;justify-content:center;align-items:center;gap:9px;width:fit-content;
+  border-radius:40px;border:1.5px solid var(--green);padding:9px 16px;margin:17px auto;min-height:62px;min-width:88px}
+.prb .pick span {display:grid;place-items:center;color:var(--green);font-weight:600;
+  width:40px;height:40px;background:#173b33;border-radius:50%}
+.prb .pick span.drawn {box-shadow:0 0 0 2px var(--gold);color:var(--gold)}
+.prb .read {border-top:1px solid #2a3c4d;padding-top:12px;margin-top:14px;line-height:1.65}
+.prb .read b {color:var(--green)}
+.prb .hint,.prb figcaption {color:#b2c2d4;font-size:14px}
+.prb .gold {color:var(--gold)}
+.prb .blue {color:var(--blue)}
+.prb .range {display:grid;grid-template-columns:1fr auto;gap:4px 16px;align-items:center;margin:12px 0}
+.prb input[type=range] {grid-column:1/-1;width:100%;margin:3px 0;height:20px;accent-color:var(--blue);cursor:pointer}
+.prb output {color:var(--gold);font-weight:600}
+.prb svg {max-width:100%;display:block;width:100%;overflow:visible}
+.prb .plot {max-width:820px;margin:0 auto}
+.prb .boxes {display:flex;justify-content:center;gap:16px;padding:8px 0}
+.prb .boxes button {opacity:1;width:30%;padding:6px 5px;font-size:14px}
+.prb .boxes button[aria-pressed=true] {border-color:var(--gold);color:var(--gold);background:#322817}
+.prb .boxes svg {width:100%;max-width:134px}
+.prb .legend {display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+.prb .scale {display:flex;gap:2px;background:#27364a;height:18px;border-radius:5px;overflow:hidden;margin:7px 0 14px}
+.prb .scale i {display:block;transition:width .35s ease}
+.prb .chains {display:grid;grid-template-columns:repeat(8,1fr);gap:6px;margin:16px 0}
+.prb .chains span {font:16px/1.75 var(--mono);letter-spacing:.05em;text-align:center;
+  background:#1b334c;color:#c8e4ff;border-radius:5px;transition:opacity .35s,background .35s}
+.prb .chains span.out {opacity:.18}
+.prb .chains span.kept {background:#193d33;color:var(--green)}
+@media(max-width:1000px){.prb .lab-cols{gap:15px}.prb .chains span{font-size:13px}}
+@media(max-width:800px){.prb .lab-cols{grid-template-columns:1fr}.prb .chains{grid-template-columns:repeat(4,1fr)}}
+@media print{.prb {display:none}}
+</style><div class="lab-head"><span>Опыт</span><strong>Какие из 64 цепочек остались?</strong></div><div class="lab-body"></div><figcaption>Тусклые цепочки противоречат открытым буквам. Все оставшиеся цепочки равновозможны.</figcaption><script>(()=>{
+"use strict";
+
+const root = document.currentScript.closest('.prb');
+const $ = sel => root.querySelector(sel);
+const all = sel => Array.from(root.querySelectorAll(sel));
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const series = (n, fn) => Array.from({length:n}, (_,i) => fn(i)).join('');
+const num = (n, digits=2) => n.toLocaleString('ru-RU',{maximumFractionDigits:digits});
+const pct = (n,d=1) => num(n*100,d)+' %';
+const gcd = (a,b) => b ? gcd(b, a%b) : a;
+function fraction(n,d) {
+  if (!n || n===d) return String(n/d);
+  const k=gcd(n,d);
+  return n+'/'+d+(k>1 ? ' = '+n/k+'/'+d/k : '');
+}
+function svg(w,h,content,label) {
+  return `<svg role="img" aria-label="${label}" viewBox="0 0 ${w} ${h}">${content}</svg>`;
+}
+function text(x,y,str,color='var(--ink)',size=16,align='middle') {
+  return `<text x="${x}" y="${y}" text-anchor="${align}" font-size="${size}" fill="${color}">${str}</text>`;
+}
+function line(x,y,u,v,color='#415469',width=1,dash='') {
+  return `<line x1="${x}" y1="${y}" x2="${u}" y2="${v}" stroke="${color}" stroke-width="${width}" stroke-dasharray="${dash||'none'}"/>`;
+}
+const button = (id,title,primary=false) => `<button type="button" data-do="${id}" class="${primary?'primary':''}">${title}</button>`;
+const choice = labels => `<div class="row">${labels.map((x,i)=>button(i,x)).join('')}</div>`;
+function select(i) {
+  all('button[data-do]').filter(b=>/^\d+$/.test(b.dataset.do)).forEach(b=>b.setAttribute('aria-pressed',Number(b.dataset.do)===i));
+}
+function slider(id,title,min,max,value,step=1) {
+  return `<label class="range">${title}<output></output><input aria-label="${title}" type="range" data-key="${id}" min="${min}" max="${max}" step="${step}" value="${value}"></label>`;
+}
+function value(id,format=num) {
+  const s=$(`[data-key="${id}"]`);
+  s.previousElementSibling.value=format(+s.value);
+  return +s.value;
+}
+const read = '<div class="read" aria-live="polite"></div>';
+function init(html,click,update) {
+  $('.lab-body').innerHTML=html;
+  root.addEventListener('click',e=>{
+    const b=e.target.closest('[data-do]');
+    if(b && !b.disabled) click(b.dataset.do,b);
+  });
+  if(update) root.addEventListener('input',update);
+}
+function whenVisible(fn) {
+  if(reduced || !('IntersectionObserver' in window)) return;
+  const io=new IntersectionObserver(entries=>{
+    if(entries.some(e=>e.intersectionRatio>=.5)) {io.disconnect();fn();}
+  },{threshold:.5});
+  io.observe(root);
+}
+const gold='var(--gold)', green='var(--green)', blue='var(--blue)', muted='#afc1d4';
+
+
+const words=Array.from({length:64},(_,i)=>i.toString(2).padStart(6,'0').replaceAll('0','О').replaceAll('1','Р'));
+init(`<div class="row">${button('prev','Назад')}${button('next','Открыть следующую букву',true)}${button('play','Показать все шаги')}${button('reset','Сначала')}</div>
+ <div class="chains" aria-hidden="true">${words.map(w=>`<span>${w}</span>`).join('')}</div>${read}`,act);
+let step=0,timer;
+function act(id){
+  clearInterval(timer);
+  if(id==='next') step++;
+  else if(id==='prev') step--;
+  else step=0;
+  if(id==='play') timer=setInterval(()=>{step++;draw();if(step===5) clearInterval(timer);},850);
+  draw();
+}
+function draw(){
+  const prefix='О'.repeat(step);
+  let count=0;
+  all('.chains span').forEach((el,i)=>{
+    const keep=words[i].startsWith(prefix);
+    if(keep) count++;
+    el.className=!keep?'out':step?'kept':'';
+  });
+  $('[data-do="prev"]').disabled=step===0;
+  $('[data-do="next"]').disabled=step===5;
+  $('.read').innerHTML=`Известно <b>${prefix}${'·'.repeat(6-step)}</b> &nbsp; Осталось цепочек — <b>${count}</b> из 64.
+   ${step===5?'Одна цепочка заканчивается орлом, другая — решкой. Вероятность орла равна 1/2.':''}`;
+}
+draw();
+
+
+root.hidden=false;
+})();</script></figure>
+<p class="st">После пяти орлов остались две равновозможные цепочки — ОООООО и ОООООР.</p>
 <div id="a1" data-art="1"><div class="frm st">P(орёл в шестой раз) = 1/2</div></div>
 <p class="st"><b>Ответ на задачу:</b> а) <code><span class="fr"><span class="fn">1</span><span class="fd">64</span></span></code>; б) <code><span class="fr"><span class="fn">1</span><span class="fd">2</span></span></code>. Пять орлов подряд — редкость, но они уже случились. Шестой бросок такой же, как первый.</p>
-<p class="st">У монеты нет памяти: ей нечем узнать, что было раньше. Решке не «пора», а орлу не «везёт».</p>
+<p class="st">Сравни два вопроса. До начала опыта требовалось угадать шесть букв. После подсказки осталась одна неизвестная буква. Независимость бросков означает, что у орла и решки снова равные шансы.</p>
 <h3 class="st">Частота</h3>
 <p class="st">Как же тогда получается, что при многих бросках орлов примерно половина? Посмотрим на запись опыта: программа 10 000 раз выбирала О или Р с равными шансами, как честная монета.</p>
 <div class="st"><div class="tw"><table>
@@ -347,10 +483,183 @@
 <tr><td>доля орлов</td><td>0,7</td><td>0,54</td><td>0,492</td><td>0,5051</td></tr>
 <tr><td>разница между числом орлов и решек</td><td>4</td><td>8</td><td>16</td><td>102</td></tr>
 </table></div></div>
-<p class="st">Доля удач среди проведённых опытов называется <b>частотой</b>. Частоту считают после опытов. А вероятность орла мы знали ещё до них — из равных шансов.</p>
-<p class="st"><b>Что видно.</b> Частота подошла к <code><span class="fr"><span class="fn">1</span><span class="fd">2</span></span></code>. А разница между орлами и решками не исчезла: здесь она даже выросла, с 4 до 102.</p>
+<p class="st"><b>Частота</b> события — доля опытов, в которых оно произошло. Её вычисляют по результатам серии. Вероятность орла мы знали из условия ещё до первого броска.</p>
+<p class="st"><b>Что видно.</b> Частота приблизилась к <code><span class="fr"><span class="fn">1</span><span class="fd">2</span></span></code>. А разница между числом орлов и числом решек выросла с 4 до 102. После 1000 бросков впереди были решки, после 10 000 — орлы. В последней строке мы указываем величину разницы без знака.</p>
 <figure class="fx"><svg viewBox='0 0 446 252' width='446' height='252' font-family='inherit' font-size='15' style='max-width:446px'><line x1='58' y1='194' x2='436' y2='194' stroke='var(--muted)' stroke-width='1.5'/><line x1='58' y1='194' x2='58' y2='16' stroke='var(--muted)' stroke-width='1.5'/><line x1='58' y1='109.0' x2='436' y2='109.0' stroke='#5fd38d' stroke-width='2' stroke-dasharray='6 4'/><text x='50' y='114.0' text-anchor='end' fill='#5fd38d' font-size='16'>0,5</text><text x='50' y='29' text-anchor='end' fill='var(--muted)' font-size='16'>1</text><text x='50' y='199' text-anchor='end' fill='var(--muted)' font-size='16'>0</text><path d='M58.0,24.0 L85.8,24.0 L102.1,24.0 L113.7,24.0 L122.7,24.0 L130.0,24.0 L136.2,48.3 L141.5,66.5 L146.3,80.7 L150.5,75.0 L154.3,85.8 L157.8,80.7 L161.0,76.3 L164.0,72.6 L166.8,69.3 L169.4,77.1 L171.8,84.0 L174.1,90.1 L176.3,95.6 L178.3,92.0 L180.3,88.8 L182.2,93.5 L184.0,97.9 L185.7,101.9 L187.3,105.6 L188.9,102.5 L190.4,105.9 L191.9,109.0 L193.3,111.9 L194.6,109.0 L196.0,106.3 L197.2,103.7 L198.5,106.4 L199.7,109.0 L200.8,111.4 L202.0,109.0 L203.1,111.3 L204.1,113.5 L205.2,115.5 L206.2,117.5 L207.2,119.4 L208.2,117.1 L209.1,118.9 L210.0,116.7 L210.9,114.7 L211.8,112.7 L212.7,114.4 L213.5,112.5 L214.3,110.7 L215.2,112.4 L216.0,110.7 L216.7,112.3 L217.5,110.6 L218.2,109.0 L219.0,110.5 L219.7,109.0 L220.4,107.5 L221.1,106.1 L221.8,107.6 L222.5,106.2 L223.1,104.8 L223.8,106.3 L224.4,105.0 L225.1,106.3 L225.7,107.7 L226.3,106.4 L226.9,105.2 L227.5,104.0 L228.1,105.3 L228.7,106.6 L229.2,105.4 L229.8,104.3 L230.4,103.2 L230.9,102.1 L231.4,101.1 L232.0,102.3 L232.5,103.5 L233.0,104.6 L233.5,105.8 L234.0,106.9 L234.5,105.9 L235.0,104.9 L235.5,105.9 L236.0,107.0 L236.5,106.0 L236.9,107.0 L237.4,108.0 L237.9,109.0 L238.3,108.0 L238.8,107.1 L239.2,106.2 L239.7,105.3 L240.1,104.4 L240.5,105.4 L240.9,104.5 L241.4,103.7 L241.8,102.9 L242.2,102.1 L242.6,103.0 L243.0,102.2 L243.4,101.4 L243.8,100.7 L244.2,101.6 L244.6,100.8 L245.0,100.1 L245.3,99.4 L245.7,98.7 L246.1,98.0 L246.5,98.9 L246.8,98.2 L247.2,97.5 L247.6,96.9 L247.9,96.2 L248.3,97.1 L248.6,96.4 L249.0,97.3 L249.3,98.1 L249.6,97.5 L250.0,98.3 L250.3,97.7 L251.0,96.5 L251.6,95.3 L252.3,95.5 L252.9,95.7 L253.5,94.6 L254.2,93.5 L254.8,93.8 L255.4,92.8 L255.9,94.2 L256.5,94.4 L257.1,95.8 L257.6,97.2 L258.2,96.2 L258.7,96.4 L259.3,97.7 L259.8,97.8 L260.3,99.1 L260.9,100.3 L261.4,101.5 L261.9,101.6 L262.4,101.7 L262.9,102.8 L263.4,102.9 L263.8,102.9 L264.3,104.0 L264.8,103.1 L265.3,104.1 L265.7,105.1 L266.2,104.2 L266.6,104.3 L267.3,104.8 L267.9,106.3 L268.6,106.8 L269.2,107.2 L269.8,106.8 L270.4,106.4 L271.0,106.9 L271.6,107.3 L272.2,107.8 L272.8,107.4 L273.4,107.0 L273.9,106.6 L274.5,107.1 L275.0,107.5 L275.6,107.9 L276.1,107.5 L276.6,107.2 L277.2,106.8 L277.7,106.5 L278.2,106.9 L278.8,106.9 L279.5,106.3 L280.1,107.0 L280.8,107.7 L281.4,107.7 L282.0,107.7 L282.6,107.7 L283.2,107.1 L283.8,107.2 L284.4,107.2 L284.9,106.6 L285.5,106.6 L286.0,107.3 L286.6,107.9 L287.1,108.4 L287.8,109.3 L288.5,110.1 L289.1,109.8 L289.7,109.5 L290.3,109.3 L291.0,109.5 L291.6,110.3 L292.2,109.5 L292.7,109.2 L293.3,110.0 L293.9,109.7 L294.5,109.0 L295.1,109.9 L295.8,111.3 L296.4,110.8 L297.1,110.8 L297.7,110.3 L298.3,110.3 L298.9,110.7 L299.5,111.5 L300.1,111.9 L300.7,112.2 L301.3,112.8 L302.0,113.7 L302.6,113.4 L303.2,113.9 L303.9,114.4 L304.5,114.2 L305.1,113.9 L305.7,114.0 L306.0,114.0 L306.7,114.2 L307.3,113.8 L308.0,113.4 L308.6,113.0 L309.2,113.2 L309.8,112.5 L310.4,112.8 L310.7,113.1 L311.4,112.9 L312.1,112.7 L312.7,112.4 L313.3,112.2 L314.0,111.2 L314.6,111.3 L315.0,111.5 L315.6,110.7 L316.3,110.9 L316.9,111.2 L317.6,111.4 L318.2,111.1 L318.8,110.8 L319.5,111.2 L320.1,111.2 L320.8,110.8 L321.4,110.9 L322.0,111.5 L322.3,110.9 L323.0,110.4 L323.6,110.1 L324.3,109.9 L324.9,109.9 L325.5,109.2 L326.2,110.0 L326.8,110.1 L327.5,109.7 L328.1,110.4 L328.5,110.8 L329.2,111.0 L329.8,110.6 L330.5,110.3 L331.1,110.5 L331.3,110.7 L331.9,110.4 L332.6,111.0 L333.2,110.9 L333.9,110.6 L334.5,110.6 L335.2,110.9 L335.5,110.4 L335.8,110.2 L336.3,110.0 L337.0,109.7 L337.6,110.0 L338.3,110.2 L338.6,109.9 L339.3,109.9 L339.9,110.2 L340.6,110.5 L340.8,110.2 L341.4,109.8 L342.1,110.0 L342.7,110.1 L342.8,110.1 L343.5,110.5 L344.1,111.1 L344.8,110.8 L345.4,110.5 L346.1,110.2 L346.7,110.4 L347.3,110.4 L348.0,110.2 L348.4,110.5 L349.1,110.0 L349.8,110.1 L350.1,110.1 L350.8,110.0 L351.5,110.6 L351.8,110.8 L352.5,111.2 L353.1,111.3 L353.4,111.3 L354.0,111.7 L354.7,111.5 L354.9,111.2 L355.5,111.2 L356.2,111.5 L356.3,111.4 L357.0,111.2 L357.7,111.8 L357.8,111.6 L358.4,111.3 L359.1,110.6 L359.1,110.7 L359.8,110.3 L360.4,110.5 L361.1,110.4 L361.7,110.5 L362.4,110.7 L362.9,110.9 L363.6,110.9 L364.1,110.9 L364.8,111.0 L365.3,111.0 L366.0,111.0 L366.4,110.7 L367.1,110.3 L367.5,110.4 L368.2,110.4 L368.6,110.5 L369.3,110.5 L369.7,110.7 L370.3,110.5 L370.7,110.4 L371.3,110.6 L371.7,110.6 L372.3,110.5 L372.6,110.6 L373.3,110.5 L373.6,110.4 L374.2,110.2 L374.5,110.2 L375.2,110.3 L375.4,110.2 L376.1,110.4 L376.3,110.2 L376.9,110.3 L377.1,110.1 L377.8,110.2 L378.0,110.2 L378.7,110.3 L378.8,110.4 L379.5,110.2 L379.6,110.1 L380.3,110.2 L380.4,110.2 L381.1,109.9 L381.2,109.9 L381.9,109.8 L382.0,109.7 L382.6,109.8 L382.7,109.7 L383.4,109.6 L383.5,109.5 L384.1,109.5 L384.2,109.4 L384.9,109.4 L384.9,109.4 L385.6,109.3 L385.6,109.2 L386.3,109.0 L386.3,109.0 L386.9,109.2 L387.0,109.2 L387.6,109.0 L388.3,109.1 L388.9,109.4 L389.6,109.5 L390.2,109.1 L390.8,109.1 L391.4,109.0 L392.0,108.9 L392.6,108.7 L393.2,108.8 L393.7,109.0 L394.3,109.0 L394.8,108.8 L395.4,108.8 L395.9,108.7 L396.5,108.7 L397.0,108.8 L397.5,108.9 L398.0,108.9 L398.5,109.0 L399.0,108.9 L399.5,109.0 L400.0,109.0 L400.5,109.2 L401.0,109.1 L401.4,109.1 L401.9,109.0 L402.3,108.9 L402.8,109.0 L403.2,109.1 L403.7,109.2 L404.1,109.1 L404.6,109.3 L405.0,109.4 L405.4,109.2 L405.8,109.3 L406.3,109.2 L406.7,109.1 L407.1,109.1 L407.5,109.3 L407.9,109.4 L408.3,109.4 L408.7,109.4 L409.1,109.5 L409.4,109.6 L409.8,109.5 L410.2,109.4 L410.6,109.4 L410.9,109.3 L411.3,109.2 L411.7,109.1 L412.0,109.3 L412.4,109.2 L412.7,109.3 L413.1,109.2 L413.4,109.2 L413.8,109.3 L414.1,109.4 L414.5,109.4 L414.8,109.3 L415.1,109.1 L415.5,109.2 L415.8,109.1 L416.1,109.0 L416.4,109.0 L416.8,108.9 L417.1,108.8 L417.4,108.7 L417.7,108.7 L418.0,108.8 L418.3,108.7 L418.6,108.7 L418.9,108.6 L419.2,108.5 L419.5,108.5 L419.8,108.3 L420.1,108.3 L420.4,108.2 L420.7,108.2 L421.0,108.3 L421.3,108.3 L421.6,108.4 L421.8,108.4 L422.1,108.5 L422.4,108.5 L422.7,108.5 L423.0,108.3 L423.2,108.2 L423.5,108.2 L423.8,108.1 L424.0,108.1 L424.3,108.0 L424.6,108.0 L424.8,108.1 L425.1,108.1 L425.3,108.1 L425.6,108.2 L425.9,108.1 L426.1,108.1 L426.4,108.1 L426.6,108.1 L426.9,108.1 L427.1,108.2 L427.4,108.3 L427.6,108.2 L427.8,108.2 L428.0,108.1' fill='none' stroke='#f0a83c' stroke-width='2.2' stroke-linejoin='round' class='dr' pathLength='100' style='--d:.4s;--dur:4.5s'/><circle cx='150.5' cy='75.0' r='5' fill='#f0a83c'/><line x1='150.5' y1='194' x2='150.5' y2='200' stroke='var(--muted)' stroke-width='2'/><text x='150.5' y='218' text-anchor='middle' fill='var(--muted)' font-size='16'>10</text><circle cx='243.0' cy='102.2' r='5' fill='#f0a83c'/><line x1='243.0' y1='194' x2='243.0' y2='200' stroke='var(--muted)' stroke-width='2'/><text x='243.0' y='218' text-anchor='middle' fill='var(--muted)' font-size='16'>100</text><circle cx='335.5' cy='110.4' r='5' fill='#f0a83c'/><line x1='335.5' y1='194' x2='335.5' y2='200' stroke='var(--muted)' stroke-width='2'/><text x='335.5' y='218' text-anchor='middle' fill='var(--muted)' font-size='16'>1000</text><circle cx='428.0' cy='108.1' r='5' fill='#f0a83c'/><line x1='428.0' y1='194' x2='428.0' y2='200' stroke='var(--muted)' stroke-width='2'/><text x='412' y='218' text-anchor='middle' fill='var(--muted)' font-size='16'>10 000</text><text x='246' y='242' text-anchor='middle' fill='var(--muted)' font-size='15'>число бросков (каждое деление — в 10 раз больше)</text><text x='66' y='18' text-anchor='start' fill='#f0a83c' font-size='16'>частота орлов</text></svg><figcaption>Та же запись бросков, что в таблице. Сначала частота скачет, потом прижимается к половине.</figcaption></figure>
-<p class="st"><b>Честное признание.</b> Записей сделали 12, а в таблицу взяли одну, самую наглядную для этой мысли. От столбца к столбцу разница росла в 5 записях из 12, а в остальных то росла, то уменьшалась. Зато доля орлов после 10 000 бросков оказалась близка к половине во всех двенадцати: от 0,4978 до 0,5071.</p>
+<p class="st"><b>Как выбрали эту серию?</b> Программа провела 12 серий. Для таблицы мы выбрали одну, в которой особенно хорошо видно, как растёт разница. От столбца к столбцу разница росла в 5 записях из 12, а в остальных то росла, то уменьшалась. Зато доля орлов после 10 000 бросков оказалась близка к половине во всех двенадцати: от 0,4978 до 0,5071.</p>
+<p class="st"><b>Проверь на новых сериях.</b> Сравни два графика одних и тех же бросков. На верхнем отмечена доля орлов, на нижнем — на сколько число орлов отличается от числа решек, без учёта знака. Добавь ещё несколько серий. Обязательно ли после каждого броска доля орлов приближается к половине?</p>
+<figure class="prb" data-lab="frequency" aria-label="Как меняются частота и разница?" hidden><style>/* Только опыты учебника вероятности. Цвета и шрифты из шаблона книги. */
+.prb {font:16px/1.48 var(--sans);font-variant-numeric:tabular-nums;padding:22px 26px;
+  border:1px solid #2a394e;background:linear-gradient(115deg,#131e2c,#111822 66%)}
+.prb .lab-head {display:flex;gap:14px;align-items:baseline;flex-wrap:wrap;margin-bottom:16px}
+.prb .lab-head strong {font-size:19px;font-weight:600;letter-spacing:-.01em}
+.prb .lab-head span {font-size:12px;color:var(--gold);letter-spacing:.12em;text-transform:uppercase}
+.prb .lab-cols {display:grid;grid-template-columns:minmax(0,1.45fr) minmax(270px,1fr);gap:28px;align-items:center}
+.prb .row {display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:12px 0}
+.prb button {font:500 15px/1.35 var(--sans);background:#182433;border:1px solid #384c63;
+  padding:8px 14px;border-radius:8px;color:var(--ink);cursor:pointer;transition:.18s}
+.prb button:hover:enabled {border-color:var(--blue);background:#1f3249}
+.prb button[aria-pressed=true],.prb button.primary {background:#193b5b;border-color:var(--blue);color:#d6edff}
+.prb button:active:enabled {transform:translateY(1px)}
+.prb button:disabled {opacity:.5;cursor:default}
+.prb :focus-visible {outline:2px solid var(--gold);outline-offset:3px}
+.prb .faces {display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin:6px 0}
+.prb .faces button {padding:6px;width:100%;aspect-ratio:1/1;border-radius:15%}
+.prb .faces button[aria-pressed=true] {background:#173b33;border-color:var(--green);color:var(--green)}
+.prb .faces button.drawn {outline:3px double var(--gold);outline-offset:3px}
+.prb .pick {display:flex;justify-content:center;align-items:center;gap:9px;width:fit-content;
+  border-radius:40px;border:1.5px solid var(--green);padding:9px 16px;margin:17px auto;min-height:62px;min-width:88px}
+.prb .pick span {display:grid;place-items:center;color:var(--green);font-weight:600;
+  width:40px;height:40px;background:#173b33;border-radius:50%}
+.prb .pick span.drawn {box-shadow:0 0 0 2px var(--gold);color:var(--gold)}
+.prb .read {border-top:1px solid #2a3c4d;padding-top:12px;margin-top:14px;line-height:1.65}
+.prb .read b {color:var(--green)}
+.prb .hint,.prb figcaption {color:#b2c2d4;font-size:14px}
+.prb .gold {color:var(--gold)}
+.prb .blue {color:var(--blue)}
+.prb .range {display:grid;grid-template-columns:1fr auto;gap:4px 16px;align-items:center;margin:12px 0}
+.prb input[type=range] {grid-column:1/-1;width:100%;margin:3px 0;height:20px;accent-color:var(--blue);cursor:pointer}
+.prb output {color:var(--gold);font-weight:600}
+.prb svg {max-width:100%;display:block;width:100%;overflow:visible}
+.prb .plot {max-width:820px;margin:0 auto}
+.prb .boxes {display:flex;justify-content:center;gap:16px;padding:8px 0}
+.prb .boxes button {opacity:1;width:30%;padding:6px 5px;font-size:14px}
+.prb .boxes button[aria-pressed=true] {border-color:var(--gold);color:var(--gold);background:#322817}
+.prb .boxes svg {width:100%;max-width:134px}
+.prb .legend {display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+.prb .scale {display:flex;gap:2px;background:#27364a;height:18px;border-radius:5px;overflow:hidden;margin:7px 0 14px}
+.prb .scale i {display:block;transition:width .35s ease}
+.prb .chains {display:grid;grid-template-columns:repeat(8,1fr);gap:6px;margin:16px 0}
+.prb .chains span {font:16px/1.75 var(--mono);letter-spacing:.05em;text-align:center;
+  background:#1b334c;color:#c8e4ff;border-radius:5px;transition:opacity .35s,background .35s}
+.prb .chains span.out {opacity:.18}
+.prb .chains span.kept {background:#193d33;color:var(--green)}
+@media(max-width:1000px){.prb .lab-cols{gap:15px}.prb .chains span{font-size:13px}}
+@media(max-width:800px){.prb .lab-cols{grid-template-columns:1fr}.prb .chains{grid-template-columns:repeat(4,1fr)}}
+@media print{.prb {display:none}}
+</style><div class="lab-head"><span>Опыт</span><strong>Как меняются частота и разница?</strong></div><div class="lab-body"></div><figcaption>По горизонтали — число бросков. От деления к делению число бросков увеличивается в десять раз. Ползунок меняет длину уже полученных серий.</figcaption><script>(()=>{
+"use strict";
+
+const root = document.currentScript.closest('.prb');
+const $ = sel => root.querySelector(sel);
+const all = sel => Array.from(root.querySelectorAll(sel));
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const series = (n, fn) => Array.from({length:n}, (_,i) => fn(i)).join('');
+const num = (n, digits=2) => n.toLocaleString('ru-RU',{maximumFractionDigits:digits});
+const pct = (n,d=1) => num(n*100,d)+' %';
+const gcd = (a,b) => b ? gcd(b, a%b) : a;
+function fraction(n,d) {
+  if (!n || n===d) return String(n/d);
+  const k=gcd(n,d);
+  return n+'/'+d+(k>1 ? ' = '+n/k+'/'+d/k : '');
+}
+function svg(w,h,content,label) {
+  return `<svg role="img" aria-label="${label}" viewBox="0 0 ${w} ${h}">${content}</svg>`;
+}
+function text(x,y,str,color='var(--ink)',size=16,align='middle') {
+  return `<text x="${x}" y="${y}" text-anchor="${align}" font-size="${size}" fill="${color}">${str}</text>`;
+}
+function line(x,y,u,v,color='#415469',width=1,dash='') {
+  return `<line x1="${x}" y1="${y}" x2="${u}" y2="${v}" stroke="${color}" stroke-width="${width}" stroke-dasharray="${dash||'none'}"/>`;
+}
+const button = (id,title,primary=false) => `<button type="button" data-do="${id}" class="${primary?'primary':''}">${title}</button>`;
+const choice = labels => `<div class="row">${labels.map((x,i)=>button(i,x)).join('')}</div>`;
+function select(i) {
+  all('button[data-do]').filter(b=>/^\d+$/.test(b.dataset.do)).forEach(b=>b.setAttribute('aria-pressed',Number(b.dataset.do)===i));
+}
+function slider(id,title,min,max,value,step=1) {
+  return `<label class="range">${title}<output></output><input aria-label="${title}" type="range" data-key="${id}" min="${min}" max="${max}" step="${step}" value="${value}"></label>`;
+}
+function value(id,format=num) {
+  const s=$(`[data-key="${id}"]`);
+  s.previousElementSibling.value=format(+s.value);
+  return +s.value;
+}
+const read = '<div class="read" aria-live="polite"></div>';
+function init(html,click,update) {
+  $('.lab-body').innerHTML=html;
+  root.addEventListener('click',e=>{
+    const b=e.target.closest('[data-do]');
+    if(b && !b.disabled) click(b.dataset.do,b);
+  });
+  if(update) root.addEventListener('input',update);
+}
+function whenVisible(fn) {
+  if(reduced || !('IntersectionObserver' in window)) return;
+  const io=new IntersectionObserver(entries=>{
+    if(entries.some(e=>e.intersectionRatio>=.5)) {io.disconnect();fn();}
+  },{threshold:.5});
+  io.observe(root);
+}
+const gold='var(--gold)', green='var(--green)', blue='var(--blue)', muted='#afc1d4';
+
+
+// В обоих опытах у всех линий одной диаграммы одинаковые оси.
+function graph(curves,title,xTicks,X,low,high,ticks,base,colors) {
+  const y=v=>156-119*(v-low)/(high-low);
+  let g=text(64,19,title,'var(--ink)',16,'start');
+  ticks.forEach(t=>{
+    g+=line(64,y(t),778,y(t),t===base?muted:'#314358',1.2,t===base?'5 4':'')+text(54,y(t)+5,num(t,3),muted,14,'end');
+  });
+  for(const t of xTicks) g+=line(X(t),156,X(t),162)+text(X(t),180,num(t),muted,13);
+  curves.forEach((curve,k)=>{
+    let points='';
+    for(let i=0;i<curve.length;i++) if(curve[i]!=null)
+      points+=X(i).toFixed(1)+','+y(curve[i]).toFixed(2)+' ';
+    const active=k===curves.length-1 || root.dataset.lab==="risk";
+    const color=colors[k%colors.length];
+    g+=`<polyline fill="none" stroke="${color}" stroke-width="${active?2.2:1.5}" opacity="${active?1:.53}" points="${points}"/>`;
+    g+=`<circle cx="${X(curve.length-1)}" cy="${y(curve[curve.length-1])}" r="${active?4:3}" fill="${color}"/>`;
+  });
+  return svg(816,190,g,title);
+}
+function trace(){
+  if(reduced) return;
+  all('.plot svg').forEach(s=>s.animate([{clipPath:'inset(0 100% 0 0)'},{clipPath:'inset(0 0 0 0)'}],{duration:750,easing:'ease-out'}));
+}
+
+
+init(`<div class="row">${button('one','Новая серия',true)}${button('add','Добавить серию')}${button('ten','Сразу 10 серий')}</div>
+ <div class="plot"></div>${slider('count','Бросков в каждой серии',1,4,3)}${read}`,run,draw);
+const runs=[];
+function run(id){
+  if(id!=='add') runs.length=0;
+  do {
+    const tosses=[0];
+    for(let i=1;i<=10000;i++) tosses.push(tosses[i-1]+Number(Math.random()<.5));
+    runs.push(tosses);
+  } while(id==='ten' && runs.length<10);
+  draw(); trace();
+}
+function draw(){
+  const power=value('count',v=>num(10**v)), n=10**power;
+  $('[data-do="add"]').disabled=runs.length>=10;
+  const xs=Array.from({length:power+1},(_,i)=>10**i), X=i=>64+714*Math.log10(i)/power;
+  const freq=[], gaps=[];
+  let max=0;
+  runs.forEach(row=>{
+    const f=[null],g=[null];
+    for(let i=1;i<=n;i++){
+      f.push(row[i]/i);
+      const d=Math.abs(2*row[i]-i);
+      g.push(d);max=Math.max(max,d);
+    }
+    freq.push(f);gaps.push(g);
+  });
+  const limit=2*Math.ceil(max/2);
+  const colors=runs.map((_,i)=>i===runs.length-1?gold:blue);
+  $('.plot').innerHTML=graph(freq,'Доля орлов',xs,X,0,1,[0,.5,1],.5,colors)+
+    graph(gaps,'Разница между числом орлов и решек',xs,X,0,limit,[0,limit/2,limit],0,colors);
+  const h=runs.at(-1)[n];
+  $('.read').innerHTML=`Серий — ${runs.length}. <span class="gold">В последней</span> орлов ${num(h)}, решек ${num(n-h)}.
+   Доля орлов <b>${num(h/n,4)}</b>, разница <b>${num(Math.abs(2*h-n))}</b>.`;
+}
+run('one');
+
+root.hidden=false;
+})();</script></figure>
+<p class="st"><b>★ Как по разнице между числом орлов и решек найти расстояние от частоты орлов до половины?</b></p>
+<details class="card spoiler st"><summary>Проверить догадку</summary><p class="st">Если орлов на 102 больше, чем решек, то сверх половины всех бросков у орлов 51. Поэтому расстояние от частоты до половины равно <code><span class="fr"><span class="fn">51</span><span class="fd">10000</span></span> = 0,0051</code>. Если впереди решки, расстояние то же.</p><p class="st">Обозначь разницу без знака через <code>d</code>, а число бросков через <code>n</code>. Тогда расстояние равно <code>d / (2 · n)</code>. Оно может уменьшаться, даже когда сама разница растёт.</p></details>
 <h3 class="st">Куда деваются лишние орлы</h3>
 <p class="st">Пусть первые 10 бросков дали 10 орлов. Частота равна 1. Бросим ещё 1000 раз. Монета прошлого не помнит, поэтому от новой тысячи ждём того же, что от любой другой: около 500 орлов. Возьмём для примера ровно 500. Частота после всех 1010 бросков:</p>
 <div id="a2" data-art="2"><div class="frm st">(10 + 500) : 1010 ≈ 0,505</div></div>
@@ -365,32 +674,33 @@
 <tr><td>орлов ровно половина</td><td>2</td><td>6</td><td>20</td></tr>
 <tr><td>вероятность</td><td>1/2</td><td>3/8</td><td>5/16</td></tr>
 </table></div></div>
-<p class="st">С каждым столбцом <b>ровно</b> половина выходит всё реже. Так будет и дальше: для 10 бросков вероятность примерно 0,246, а для 100 — примерно 0,08.</p>
+<p class="st">Если каждый раз добавлять по два броска, начиная с двух, вероятность получить ровно половину орлов будет уменьшаться. Для 10 бросков она примерно равна 0,246, а для 100 — примерно 0,08. При нечётном числе бросков ровно половина вообще невозможна.</p>
 <p class="st">А вот вероятность, что частота окажется <b>близко</b> к половине (от 0,4 до 0,6 включительно), в этой таблице растёт:</p>
 <div class="st"><div class="tw"><table>
 <tr><th>бросков</th><th>10</th><th>100</th><th>1000</th></tr>
 <tr><td>вероятность (примерно)</td><td>0,656</td><td>0,965</td><td>больше 0,999999</td></tr>
 </table></div></div>
-<p class="st">Большие числа цепочек пересчитал компьютер.</p>
+<p class="st">Для больших серий число подходящих цепочек вычислил компьютер.</p>
 <figure class="fx"><svg viewBox='0 0 446 284' width='446' height='284' font-family='inherit' font-size='15' style='max-width:446px'><line x1='14' y1='78' x2='326' y2='78' stroke='var(--muted)' stroke-width='1.5'/><g class='fi' style='--d:0.3s'><rect x='38.0' y='75.8' width='24.0' height='2.2' rx='0' fill='#5d6b7c' stroke='none' stroke-width='0'/><rect x='68.0' y='68.0' width='24.0' height='10.0' rx='0' fill='#5d6b7c' stroke='none' stroke-width='0'/><rect x='98.0' y='51.3' width='24.0' height='26.7' rx='0' fill='#5d6b7c' stroke='none' stroke-width='0'/><rect x='128.0' y='31.3' width='24.0' height='46.7' rx='0' fill='#5fd38d' stroke='none' stroke-width='0'/><rect x='158.0' y='22.0' width='24.0' height='56.0' rx='0' fill='#5fd38d' stroke='none' stroke-width='0'/><rect x='188.0' y='31.3' width='24.0' height='46.7' rx='0' fill='#5fd38d' stroke='none' stroke-width='0'/><rect x='218.0' y='51.3' width='24.0' height='26.7' rx='0' fill='#5d6b7c' stroke='none' stroke-width='0'/><rect x='248.0' y='68.0' width='24.0' height='10.0' rx='0' fill='#5d6b7c' stroke='none' stroke-width='0'/><rect x='278.0' y='75.8' width='24.0' height='2.2' rx='0' fill='#5d6b7c' stroke='none' stroke-width='0'/><text x='338' y='52' text-anchor='start' fill='var(--muted)' font-size='15'>10 бросков</text><text x='338' y='74' text-anchor='start' fill='#5fd38d' font-size='17' font-weight='700'>0,656</text></g><line x1='14' y1='156' x2='326' y2='156' stroke='var(--muted)' stroke-width='1.5'/><g class='fi' style='--d:1.6s'><rect x='120.8' y='155.7' width='2.4' height='0.3' rx='0' fill='#5d6b7c' stroke='none' stroke-width='0'/><rect x='123.8' y='155.4' width='2.4' height='0.6' rx='0' fill='#5d6b7c' stroke='none' stroke-width='0'/><rect x='126.8' y='154.9' width='2.4' height='1.1' rx='0' fill='#5d6b7c' stroke='none' stroke-width='0'/><rect x='129.8' y='154.1' width='2.4' height='1.9' rx='0' fill='#5d6b7c' stroke='none' stroke-width='0'/><rect x='132.8' y='152.9' width='2.4' height='3.1' rx='0' fill='#5d6b7c' stroke='none' stroke-width='0'/><rect x='135.8' y='151.0' width='2.4' height='5.0' rx='0' fill='#5d6b7c' stroke='none' stroke-width='0'/><rect x='138.8' y='148.4' width='2.4' height='7.6' rx='0' fill='#5fd38d' stroke='none' stroke-width='0'/><rect x='141.8' y='144.8' width='2.4' height='11.2' rx='0' fill='#5fd38d' stroke='none' stroke-width='0'/><rect x='144.8' y='140.3' width='2.4' height='15.7' rx='0' fill='#5fd38d' stroke='none' stroke-width='0'/><rect x='147.8' y='134.8' width='2.4' height='21.2' rx='0' fill='#5fd38d' stroke='none' stroke-width='0'/><rect x='150.8' y='128.6' width='2.4' height='27.4' rx='0' fill='#5fd38d' stroke='none' stroke-width='0'/><rect x='153.8' y='121.9' width='2.4' height='34.1' rx='0' fill='#5fd38d' stroke='none' stroke-width='0'/><rect x='156.8' y='115.2' width='2.4' height='40.8' rx='0' fill='#5fd38d' stroke='none' stroke-width='0'/><rect x='159.8' y='109.1' width='2.4' height='46.9' rx='0' fill='#5fd38d' stroke='none' stroke-width='0'/><rect x='162.8' y='104.3' width='2.4' height='51.7' rx='0' fill='#5fd38d' stroke='none' stroke-width='0'/><rect x='165.8' y='101.1' width='2.4' height='54.9' rx='0' fill='#5fd38d' stroke='none' stroke-width='0'/><rect x='168.8' y='100.0' width='2.4' height='56.0' rx='0' fill='#5fd38d' stroke='none' stroke-width='0'/><rect x='171.8' y='101.1' width='2.4' height='54.9' rx='0' fill='#5fd38d' stroke='none' stroke-width='0'/><rect x='174.8' y='104.3' width='2.4' height='51.7' rx='0' fill='#5fd38d' stroke='none' stroke-width='0'/><rect x='177.8' y='109.1' width='2.4' height='46.9' rx='0' fill='#5fd38d' stroke='none' stroke-width='0'/><rect x='180.8' y='115.2' width='2.4' height='40.8' rx='0' fill='#5fd38d' stroke='none' stroke-width='0'/><rect x='183.8' y='121.9' width='2.4' height='34.1' rx='0' fill='#5fd38d' stroke='none' stroke-width='0'/><rect x='186.8' y='128.6' width='2.4' height='27.4' rx='0' fill='#5fd38d' stroke='none' stroke-width='0'/><rect x='189.8' y='134.8' width='2.4' height='21.2' rx='0' fill='#5fd38d' stroke='none' stroke-width='0'/><rect x='192.8' y='140.3' width='2.4' height='15.7' rx='0' fill='#5fd38d' stroke='none' stroke-width='0'/><rect x='195.8' y='144.8' width='2.4' height='11.2' rx='0' fill='#5fd38d' stroke='none' stroke-width='0'/><rect x='198.8' y='148.4' width='2.4' height='7.6' rx='0' fill='#5fd38d' stroke='none' stroke-width='0'/><rect x='201.8' y='151.0' width='2.4' height='5.0' rx='0' fill='#5d6b7c' stroke='none' stroke-width='0'/><rect x='204.8' y='152.9' width='2.4' height='3.1' rx='0' fill='#5d6b7c' stroke='none' stroke-width='0'/><rect x='207.8' y='154.1' width='2.4' height='1.9' rx='0' fill='#5d6b7c' stroke='none' stroke-width='0'/><rect x='210.8' y='154.9' width='2.4' height='1.1' rx='0' fill='#5d6b7c' stroke='none' stroke-width='0'/><rect x='213.8' y='155.4' width='2.4' height='0.6' rx='0' fill='#5d6b7c' stroke='none' stroke-width='0'/><rect x='216.8' y='155.7' width='2.4' height='0.3' rx='0' fill='#5d6b7c' stroke='none' stroke-width='0'/><text x='338' y='130' text-anchor='start' fill='var(--muted)' font-size='15'>100 бросков</text><text x='338' y='152' text-anchor='start' fill='#5fd38d' font-size='17' font-weight='700'>0,965</text></g><line x1='14' y1='234' x2='326' y2='234' stroke='var(--muted)' stroke-width='1.5'/><g class='fi' style='--d:2.9s'><path d='M155.0,234.0 L155.0,233.6 L155.9,233.3 L156.8,232.8 L157.7,232.1 L158.6,230.9 L159.5,229.2 L160.4,226.8 L161.3,223.6 L162.2,219.5 L163.1,214.5 L164.0,208.8 L164.9,202.6 L165.8,196.1 L166.7,190.0 L167.6,184.7 L168.5,180.7 L169.4,178.4 L170.3,178.1 L171.2,179.8 L172.1,183.2 L173.0,188.1 L173.9,194.0 L174.8,200.4 L175.7,206.8 L176.6,212.7 L177.5,217.9 L178.4,222.3 L179.3,225.8 L180.2,228.4 L181.1,230.4 L182.0,231.7 L182.9,232.6 L183.8,233.2 L184.7,233.5 L185.6,233.8 L185.6,234.0 Z' fill='#5fd38d' stroke='#5fd38d' stroke-width='1' stroke-linejoin='round'/><text x='338' y='208' text-anchor='start' fill='var(--muted)' font-size='15'>1000 бросков</text><text x='338' y='230' text-anchor='start' fill='#5fd38d' font-size='17' font-weight='700'>почти 1</text></g><line x1='20' y1='20' x2='20' y2='238' stroke='#5d6b7c' stroke-width='1' stroke-dasharray='3 5'/><text x='20' y='256' text-anchor='middle' fill='var(--muted)' font-size='15'>0</text><line x1='140.0' y1='20' x2='140.0' y2='238' stroke='#5d6b7c' stroke-width='1' stroke-dasharray='3 5'/><text x='140.0' y='256' text-anchor='middle' fill='var(--muted)' font-size='15'>0,4</text><line x1='200.0' y1='20' x2='200.0' y2='238' stroke='#5d6b7c' stroke-width='1' stroke-dasharray='3 5'/><text x='200.0' y='256' text-anchor='middle' fill='var(--muted)' font-size='15'>0,6</text><line x1='320' y1='20' x2='320' y2='238' stroke='#5d6b7c' stroke-width='1' stroke-dasharray='3 5'/><text x='320' y='256' text-anchor='middle' fill='var(--muted)' font-size='15'>1</text><text x='170.0' y='276' text-anchor='middle' fill='var(--muted)' font-size='15'>частота орлов</text></svg><figcaption>Зелёное — частота от 0,4 до 0,6. Чем больше бросков, тем теснее вероятность собирается у половины. Высоты у трёх картинок в разном масштабе.</figcaption></figure>
 <h3 class="st">Правило: закон больших чисел</h3>
-<div class="note st"><p class="st">Если одинаковых независимых опытов достаточно много, то частота события <b>почти наверняка</b> окажется рядом с его вероятностью.</p></div>
-<p class="st">Таблица показывает это на монете, но таблица — не доказательство. Доказательство для любых таких опытов есть, оно сложнее, поэтому здесь примем закон как факт. И заметь слово «почти»: странная серия возможна всегда, просто при большом числе опытов она очень редкая.</p>
-<p class="st">Поэтому и средний выигрыш из главы 4 говорит именно о многих партиях: при большом их числе доля каждого приза близка к его вероятности.</p>
+<div class="note st"><p class="st">Заранее выбери, какое отклонение частоты от вероятности считать допустимым. Оно может быть сколь угодно малым, но должно быть больше нуля.</p>
+<p class="st">Повторяй один и тот же опыт независимо. Когда число повторений растёт, вероятность того, что отклонение превысит выбранную границу, стремится к нулю.</p></div>
+<p class="st">Например, граница ошибки 0,1 для честной монеты даёт интервал от 0,4 до 0,6. Таблица показывает, насколько вероятно в него попасть при трёх разных длинах серии. Это иллюстрация, а общий закон здесь примем без доказательства. Закон не требует, чтобы после каждого броска частота становилась ближе к половине.</p>
+<p class="st">Теперь понятен расчёт из главы 4. Например, при двух независимых бросках монеты пара ОО выпадает с вероятностью <code><span class="fr"><span class="fn">1</span><span class="fd">4</span></span></code>. В длинной серии таких игр приз за двух орлов обычно достаётся нам примерно в четверти партий. То же рассуждение применимо к остальным призам. Поэтому средний приз по результатам многих партий обычно близок к математическому ожиданию.</p>
 <h3 class="st">Опыт дома: крышка от бутылки</h3>
-<p class="st">У крышки нет равных граней. Она падает дном вверх, дном вниз, изредка встаёт на ребро. Считать эти исходы равновозможными нет никакой причины, и доли заранее не сосчитать. Зато вероятность можно измерить опытом.</p>
+<p class="st">Бросим крышку от бутылки на стол. Крышка может упасть дном вверх, дном вниз или встать на ребро. Считать эти исходы равновозможными оснований нет. Как оценить вероятность того, что она упадёт дном вверх?</p>
 <ol class="st num"><li><span class="lin">1.</span> Запиши догадку: какая доля бросков окончится «дном вверх»?</li><li><span class="lin">2.</span> Бросай крышку на стол с одной и той же высоты. После 10, 20, 50 и 100 бросков записывай частоту.</li></ol>
 <div class="st"><div class="tw"><table>
 <tr><th>бросков</th><th>10</th><th>20</th><th>50</th><th>100</th></tr>
 <tr><td>дном вверх</td><td>…</td><td>…</td><td>…</td><td>…</td></tr>
 <tr><td>частота</td><td>…</td><td>…</td><td>…</td><td>…</td></tr>
 </table></div></div>
-<ol class="st num"><li><span class="lin">3.</span> Проведи вторую такую же серию или попроси об этом кого-нибудь. Сравни две строки частот: где они ближе друг к другу — после 10 бросков или после 100? Чаще всего ближе после 100, но не обязательно.</li></ol>
-<p class="st">Частота последней строки — твоя оценка вероятности. Точной её назвать нельзя, а «примерно» — честно. Так узнают вероятности там, где равных исходов нет.</p>
+<ol class="st num"><li><span class="lin">3.</span> Проведи вторую такую же серию или попроси об этом кого-нибудь. Сравни частоты в двух сериях после 10 и после 100 бросков. В каком случае они ближе друг к другу? Если после ста бросков они разошлись сильнее, противоречит ли это закону больших чисел?</li></ol>
+<p class="st">Частота после 100 бросков — твоя оценка вероятности для выбранного способа бросать крышку. Если провести ещё сто бросков тем же способом, можно объединить результаты обеих серий. Раздели общее число выпадений дном вверх на 200.</p>
 <p class="st"><b>Ещё один опыт.</b> Сыграй с кем-нибудь 30 раз в три коробки из главы 6: возьми три чашки и ластик. Ведущий прячет ластик по броску кубика, тайком от тебя: 1 или 2 — первая чашка, 3 или 4 — вторая, 5 или 6 — третья. Ты показываешь на чашку, а он поднимает пустую из двух других. Всегда меняй выбор и считай выигрыши. По главе 6 ждём примерно 20, но не обязательно ровно 20.</p>
-<div id="a3" data-art="3"><div class="card wrong st"><span class="tag">Типичная ошибка №1</span><p>«пять орлов подряд, значит, теперь скорее решка». Из 64 цепочек с пятью орлами в начале остались две, и у них равные шансы.</p></div></div>
-<div id="a4" data-art="4"><div class="card wrong st"><span class="tag">Типичная ошибка №2</span><p>«за 1000 бросков орлов будет ровно 500». В записи их было 492, и это обычный результат. Обещать можно «около 500».</p></div></div>
-<div id="a5" data-art="5"><div class="card wrong st"><span class="tag">Типичная ошибка №3</span><p>верить частоте из короткой серии. Семь орлов из десяти — ещё не кривая монета: у честной монеты семь или больше орлов из десяти выпадает примерно в 17 сериях из 100.</p></div></div>
+<div id="a3" data-art="3"><div class="card wrong st"><span class="tag">Типичная ошибка №1</span><p>«пять орлов подряд, значит, теперь скорее решка». Из всех 64 цепочек только две начинаются с пяти орлов. Одна кончается орлом, другая — решкой. Они равновозможны.</p></div></div>
+<div id="a4" data-art="4"><div class="card wrong st"><span class="tag">Типичная ошибка №2</span><p>«за 1000 бросков орлов будет ровно 500». В записи их было 492. Даже близость к 500 нельзя обещать для каждой серии. Можно оценить, насколько вероятно отклонение заданной величины.</p></div></div>
+<div id="a5" data-art="5"><div class="card wrong st"><span class="tag">Типичная ошибка №3</span><p>делать уверенный вывод по короткой серии. Если орёл выпал семь раз из десяти, достаточно ли этого, чтобы объявить монету нечестной? У честной монеты семь или больше орлов из десяти выпадает примерно в 17 сериях из 100.</p></div></div>
 <div class="pager"><a href="09-glava-7-ulika-sdvigaet-veroyatnost.html">← Глава 7. Улика сдвигает вероятность</a></div>
 </main>
 </div>

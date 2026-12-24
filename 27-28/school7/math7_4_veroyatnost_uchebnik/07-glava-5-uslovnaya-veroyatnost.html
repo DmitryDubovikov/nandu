@@ -328,12 +328,171 @@
   <p class="chapnav"><a href="index.html">все главы</a> · 7 из 10</p>
   <h1>Глава 5. Условная вероятность</h1>
   <p class="sub">Вероятность — Учебник</p>
-<p class="st"><b>Идея главы.</b> Узнал новое — часть исходов отпала, а оставшиеся стали новым целым. Доли считают уже от него.</p>
-<p class="st"><b>Вопрос.</b> Друг бросил кубик и накрыл его ладонью. Вероятность шестёрки <code><span class="fr"><span class="fn">1</span><span class="fd">6</span></span></code>. Ты спрашиваешь: «Там чётное число?» Друг честно отвечает: «Да». Чему теперь равна вероятность шестёрки?</p>
+<p class="st"><b>Идея главы.</b> У честного кубика шесть равновозможных исходов. Если мы узнали, что выпало чётное число, три исхода можно исключить. Как теперь вычислить вероятность шестёрки? И как поступить, если у оставшихся исходов разные шансы?</p>
+<p class="st"><b>Кубик под ладонью.</b> Друг бросил кубик и накрыл его ладонью. До подсказки вероятность шестёрки равна <code><span class="fr"><span class="fn">1</span><span class="fd">6</span></span></code>. Ты спрашиваешь, чётное ли число выпало. Друг честно отвечает «Да». Какие числа ещё возможны?</p>
 <p class="st">Исходы 1, 3 и 5 отпали. Остались 2, 4 и 6, и у них по-прежнему равные шансы:</p>
 <div id="a0" data-art="0"><div class="frm st">P(шестёрка, если выпало чётное) = 1/3</div></div>
 <p class="st">Кубик под ладонью не изменился. Изменилось то, что ты о нём знаешь.</p>
-<p class="st">Такая вероятность называется <b>условной</b>: она посчитана при условии, что нам что-то известно. Условие пишут после слова «если». В книгах вместо «если» ставят вертикальную черту, а читают так же.</p>
+<p class="st">Вероятность события при известном условии называют <b>условной вероятностью</b>. Запись <code>P(A | B)</code> читают «вероятность A при условии B». За чертой стоит то, что мы узнали.</p>
+<p class="st">Вернёмся к событиям из главы 2. Событие <code>A</code> означает «число чётное», <code>B</code> — «число больше трёх». Сравни два вопроса.</p>
+<ul class="st"><li>Какова вероятность, что число <b>чётное и больше трёх</b>? Из всех шести чисел подходят 4 и 6. Получаем <code><span class="fr"><span class="fn">2</span><span class="fd">6</span></span></code>.</li><li>Какова вероятность, что число <b>чётное, если известно, что оно больше трёх</b>? Теперь выбираем среди 4, 5 и 6. Подходят те же 4 и 6, получаем <code><span class="fr"><span class="fn">2</span><span class="fd">3</span></span></code>.</li></ul>
+<p class="st">Поменяй на рисунке условие и вопрос местами. В этом примере в каждом круге по три числа. Всегда ли после такой перестановки получится тот же ответ?</p>
+<figure class="prb" data-lab="conditional" aria-label="Что теперь считаем целым?" hidden><style>/* Только опыты учебника вероятности. Цвета и шрифты из шаблона книги. */
+.prb {font:16px/1.48 var(--sans);font-variant-numeric:tabular-nums;padding:22px 26px;
+  border:1px solid #2a394e;background:linear-gradient(115deg,#131e2c,#111822 66%)}
+.prb .lab-head {display:flex;gap:14px;align-items:baseline;flex-wrap:wrap;margin-bottom:16px}
+.prb .lab-head strong {font-size:19px;font-weight:600;letter-spacing:-.01em}
+.prb .lab-head span {font-size:12px;color:var(--gold);letter-spacing:.12em;text-transform:uppercase}
+.prb .lab-cols {display:grid;grid-template-columns:minmax(0,1.45fr) minmax(270px,1fr);gap:28px;align-items:center}
+.prb .row {display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:12px 0}
+.prb button {font:500 15px/1.35 var(--sans);background:#182433;border:1px solid #384c63;
+  padding:8px 14px;border-radius:8px;color:var(--ink);cursor:pointer;transition:.18s}
+.prb button:hover:enabled {border-color:var(--blue);background:#1f3249}
+.prb button[aria-pressed=true],.prb button.primary {background:#193b5b;border-color:var(--blue);color:#d6edff}
+.prb button:active:enabled {transform:translateY(1px)}
+.prb button:disabled {opacity:.5;cursor:default}
+.prb :focus-visible {outline:2px solid var(--gold);outline-offset:3px}
+.prb .faces {display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin:6px 0}
+.prb .faces button {padding:6px;width:100%;aspect-ratio:1/1;border-radius:15%}
+.prb .faces button[aria-pressed=true] {background:#173b33;border-color:var(--green);color:var(--green)}
+.prb .faces button.drawn {outline:3px double var(--gold);outline-offset:3px}
+.prb .pick {display:flex;justify-content:center;align-items:center;gap:9px;width:fit-content;
+  border-radius:40px;border:1.5px solid var(--green);padding:9px 16px;margin:17px auto;min-height:62px;min-width:88px}
+.prb .pick span {display:grid;place-items:center;color:var(--green);font-weight:600;
+  width:40px;height:40px;background:#173b33;border-radius:50%}
+.prb .pick span.drawn {box-shadow:0 0 0 2px var(--gold);color:var(--gold)}
+.prb .read {border-top:1px solid #2a3c4d;padding-top:12px;margin-top:14px;line-height:1.65}
+.prb .read b {color:var(--green)}
+.prb .hint,.prb figcaption {color:#b2c2d4;font-size:14px}
+.prb .gold {color:var(--gold)}
+.prb .blue {color:var(--blue)}
+.prb .range {display:grid;grid-template-columns:1fr auto;gap:4px 16px;align-items:center;margin:12px 0}
+.prb input[type=range] {grid-column:1/-1;width:100%;margin:3px 0;height:20px;accent-color:var(--blue);cursor:pointer}
+.prb output {color:var(--gold);font-weight:600}
+.prb svg {max-width:100%;display:block;width:100%;overflow:visible}
+.prb .plot {max-width:820px;margin:0 auto}
+.prb .boxes {display:flex;justify-content:center;gap:16px;padding:8px 0}
+.prb .boxes button {opacity:1;width:30%;padding:6px 5px;font-size:14px}
+.prb .boxes button[aria-pressed=true] {border-color:var(--gold);color:var(--gold);background:#322817}
+.prb .boxes svg {width:100%;max-width:134px}
+.prb .legend {display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+.prb .scale {display:flex;gap:2px;background:#27364a;height:18px;border-radius:5px;overflow:hidden;margin:7px 0 14px}
+.prb .scale i {display:block;transition:width .35s ease}
+.prb .chains {display:grid;grid-template-columns:repeat(8,1fr);gap:6px;margin:16px 0}
+.prb .chains span {font:16px/1.75 var(--mono);letter-spacing:.05em;text-align:center;
+  background:#1b334c;color:#c8e4ff;border-radius:5px;transition:opacity .35s,background .35s}
+.prb .chains span.out {opacity:.18}
+.prb .chains span.kept {background:#193d33;color:var(--green)}
+@media(max-width:1000px){.prb .lab-cols{gap:15px}.prb .chains span{font-size:13px}}
+@media(max-width:800px){.prb .lab-cols{grid-template-columns:1fr}.prb .chains{grid-template-columns:repeat(4,1fr)}}
+@media print{.prb {display:none}}
+</style><div class="lab-head"><span>Опыт</span><strong>Что теперь считаем целым?</strong></div><div class="lab-body"></div><figcaption>При выборе условия остаётся только соответствующий круг. Считай числа внутри него.</figcaption><script>(()=>{
+"use strict";
+
+const root = document.currentScript.closest('.prb');
+const $ = sel => root.querySelector(sel);
+const all = sel => Array.from(root.querySelectorAll(sel));
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const series = (n, fn) => Array.from({length:n}, (_,i) => fn(i)).join('');
+const num = (n, digits=2) => n.toLocaleString('ru-RU',{maximumFractionDigits:digits});
+const pct = (n,d=1) => num(n*100,d)+' %';
+const gcd = (a,b) => b ? gcd(b, a%b) : a;
+function fraction(n,d) {
+  if (!n || n===d) return String(n/d);
+  const k=gcd(n,d);
+  return n+'/'+d+(k>1 ? ' = '+n/k+'/'+d/k : '');
+}
+function svg(w,h,content,label) {
+  return `<svg role="img" aria-label="${label}" viewBox="0 0 ${w} ${h}">${content}</svg>`;
+}
+function text(x,y,str,color='var(--ink)',size=16,align='middle') {
+  return `<text x="${x}" y="${y}" text-anchor="${align}" font-size="${size}" fill="${color}">${str}</text>`;
+}
+function line(x,y,u,v,color='#415469',width=1,dash='') {
+  return `<line x1="${x}" y1="${y}" x2="${u}" y2="${v}" stroke="${color}" stroke-width="${width}" stroke-dasharray="${dash||'none'}"/>`;
+}
+const button = (id,title,primary=false) => `<button type="button" data-do="${id}" class="${primary?'primary':''}">${title}</button>`;
+const choice = labels => `<div class="row">${labels.map((x,i)=>button(i,x)).join('')}</div>`;
+function select(i) {
+  all('button[data-do]').filter(b=>/^\d+$/.test(b.dataset.do)).forEach(b=>b.setAttribute('aria-pressed',Number(b.dataset.do)===i));
+}
+function slider(id,title,min,max,value,step=1) {
+  return `<label class="range">${title}<output></output><input aria-label="${title}" type="range" data-key="${id}" min="${min}" max="${max}" step="${step}" value="${value}"></label>`;
+}
+function value(id,format=num) {
+  const s=$(`[data-key="${id}"]`);
+  s.previousElementSibling.value=format(+s.value);
+  return +s.value;
+}
+const read = '<div class="read" aria-live="polite"></div>';
+function init(html,click,update) {
+  $('.lab-body').innerHTML=html;
+  root.addEventListener('click',e=>{
+    const b=e.target.closest('[data-do]');
+    if(b && !b.disabled) click(b.dataset.do,b);
+  });
+  if(update) root.addEventListener('input',update);
+}
+function whenVisible(fn) {
+  if(reduced || !('IntersectionObserver' in window)) return;
+  const io=new IntersectionObserver(entries=>{
+    if(entries.some(e=>e.intersectionRatio>=.5)) {io.disconnect();fn();}
+  },{threshold:.5});
+  io.observe(root);
+}
+const gold='var(--gold)', green='var(--green)', blue='var(--blue)', muted='#afc1d4';
+
+
+const A=[2,4,6], B=[4,5,6], both=A.filter(x=>B.includes(x));
+const whole=[1,2,3,4,5,6], conditional=root.dataset.lab==='conditional';
+const sets=conditional ? [both,both,both] : [A,B,[2,4,5,6],both,[1,3,5],[2]];
+const labels=conditional ? ['A и B','A, если B','B, если A'] : ['A','B','A или B','A и B','Не A','A, но не B'];
+const names=conditional ? ['A ∩ B','A | B','B | A'] : ['A','B','A ∪ B','A ∩ B','не A','A без B'];
+const coords=[[48,54],[146,137],[432,217],[240,100],[334,137],[240,170]];
+const lens='M240,55.44 A100,100 0 0 1 240,214.56 A100,100 0 0 1 240,55.44Z';
+const circles=[179,301].map((cx,i)=>`<circle cx="${cx}" cy="135" r="100" stroke="${i?gold:blue}" stroke-width="2.5" fill="none"/>`);
+let group=`<rect x="4" y="4" width="472" height="262" rx="15" fill="#0d151f" stroke="#43536a"/>
+  <g class="paint"></g>${circles.join('')}${text(125,77,'A',blue,21)}${text(355,77,'B',gold,21)}`;
+group+=coords.map(([x,y],i)=>`<g class="place" transform="translate(${x} ${y})"><circle r="19"/>${text(0,7,i+1,'currentColor',20)}</g>`).join('');
+const graphic=svg(480,270,`<defs><clipPath id="keep-${root.dataset.lab}"><circle cy="135" r="100"/></clipPath></defs><g class="zoom">${group}</g>`,'Шесть исходов. В пересечении находятся 4 и 6.');
+init(`<div class="lab-cols"><div>${graphic}</div><div><div class="blue">A — чётное</div><div class="gold">B — больше трёх</div>
+ ${choice(labels)}${read}</div></div>`,id=>show(+id));
+function show(i) {
+  select(i);
+  if (!reduced) $('.paint').animate([{opacity:0},{opacity:.21}],{duration:320});
+  const keep=conditional && i ? (i===1?B:A) : whole;
+  const zoom=$('.zoom'), clip=$('clipPath circle');
+  const cx=i===1?301:179;
+  clip.setAttribute('cx',cx);
+  zoom.style.transition='transform .65s ease';
+  zoom.style.transform=keep===whole?'none':`translate(${240-cx*1.27}px,-36.45px) scale(1.27)`;
+  zoom.setAttribute('clip-path',keep===whole?'none':`url(#keep-${root.dataset.lab})`);
+  const c1='M240,55.44 A100,100 0 1 0 240,214.56 A100,100 0 0 1 240,55.44Z';
+  const shade=conditional || i===3 ? `<path d="${lens}"/>` :
+    [circles[0],circles[1],circles.join(''),'',`<path fill-rule="evenodd" d="M4 4H476V266H4Z M79 135a100 100 0 1 0 200 0a100 100 0 1 0 -200 0"/>`,`<path d="${c1}"/>`][i];
+  $('.paint').innerHTML=shade.replaceAll('fill="none"','');
+  $('.paint').setAttribute('fill',green);$('.paint').setAttribute('opacity','.21');
+  all('.place').forEach((g,j)=>{
+    const hit=sets[i].includes(j+1);
+    g.querySelector('circle').setAttribute('fill',hit?green:'#263446');
+    g.style.color=hit?'#0b1915':'#b6c4d4';
+  });
+  $('.read').innerHTML=`${conditional?'Остались':'Все исходы'} &nbsp;{${keep.join(', ')}}<br>Подходят &nbsp;{${sets[i].join(', ')}}<br><b>P(${names[i]}) = ${fraction(sets[i].length,keep.length)}</b>`;
+}
+show(conditional?0:2);
+// Из обычного ряда исходов получаем два множества. Общие исходы остаются в одном экземпляре.
+if (!conditional) whenVisible(()=>{
+  all('.place').forEach((el,i)=>{
+    const [x,y]=coords[i];
+    el.animate([{transform:`translate(${40+80*i}px,135px)`},
+                {transform:`translate(${x}px,${y}px)`}],
+               {duration:850,delay:90*i,fill:'backwards',easing:'ease-in-out'});
+  });
+});
+
+
+root.hidden=false;
+})();</script></figure>
 <h3 class="st">Разбор. Школа драконов</h3>
 <div class="card task st"><span class="tag">Задача</span><p>В школе 20 драконов:</p></div>
 <div class="st"><div class="tw"><table>
@@ -349,7 +508,7 @@
 <p class="st"><b>б)</b> Теперь остались только летающие, первый столбец. Их 10, из них огнедышащих 6:</p>
 <div id="a2" data-art="2"><div class="frm st">P(огнедышащий, если летает) = 6/10 = 3/5</div></div>
 <p class="st"><b>Ответ на задачу:</b> а) <code><span class="fr"><span class="fn">3</span><span class="fd">4</span></span></code>; б) <code><span class="fr"><span class="fn">3</span><span class="fd">5</span></span></code>.</p>
-<div id="a3" data-art="3"><div class="card key st"><span class="tag">Заметь главное</span><p>Драконы сверху дроби одни и те же: те 6, которые и летают, и дышат огнём. А целое разное. После слова «если» стоит то, что стало целым, поэтому переставить части местами нельзя: получится другой вопрос.</p></div></div>
+<div id="a3" data-art="3"><div class="card key st"><span class="tag">Заметь главное</span><p>В числителе оба раза стоит число 6. Именно столько драконов и летают, и дышат огнём. Знаменатель зависит от условия. В первом случае мы выбираем среди 8 огнедышащих, во втором — среди 10 летающих. Вот почему ответы разные.</p></div></div>
 <figure class="fx"><svg viewBox='0 0 446 246' width='446' height='246' font-family='inherit' font-size='15' style='max-width:446px'><text x='112' y='18' text-anchor='middle' fill='#f0a83c' font-size='17' font-weight='700'>если огнедышащий</text><text x='60' y='50' text-anchor='middle' fill='var(--muted)' font-size='15'>летают</text><text x='164' y='50' text-anchor='middle' fill='var(--muted)' font-size='15'>не летают</text><rect x='8' y='62' width='104' height='62' rx='0' fill='none' stroke='#5d6b7c' stroke-width='1'/><g class='fi' style='--d:0.8s'><rect x='8' y='62' width='104' height='62' rx='0' fill='#f0a83c' stroke='#f0a83c' stroke-width='2' fill-opacity='0.16'/></g><circle cx='25.0' cy='82.0' r='7.5' fill='#5fd38d'/><circle cx='48.0' cy='82.0' r='7.5' fill='#5fd38d'/><circle cx='71.0' cy='82.0' r='7.5' fill='#5fd38d'/><circle cx='94.0' cy='82.0' r='7.5' fill='#5fd38d'/><circle cx='25.0' cy='105.0' r='7.5' fill='#5fd38d'/><circle cx='48.0' cy='105.0' r='7.5' fill='#5fd38d'/><rect x='112' y='62' width='104' height='62' rx='0' fill='none' stroke='#5d6b7c' stroke-width='1'/><g class='fi' style='--d:0.8s'><rect x='112' y='62' width='104' height='62' rx='0' fill='#f0a83c' stroke='#f0a83c' stroke-width='2' fill-opacity='0.16'/></g><circle cx='129.0' cy='93.0' r='7.5' fill='var(--muted)'/><circle cx='152.0' cy='93.0' r='7.5' fill='var(--muted)'/><rect x='8' y='124' width='104' height='62' rx='0' fill='none' stroke='#5d6b7c' stroke-width='1'/><g class='fo' style='--d:0.8s;--o:.15'><circle cx='25.0' cy='155.0' r='7.5' fill='var(--muted)'/><circle cx='48.0' cy='155.0' r='7.5' fill='var(--muted)'/><circle cx='71.0' cy='155.0' r='7.5' fill='var(--muted)'/><circle cx='94.0' cy='155.0' r='7.5' fill='var(--muted)'/></g><rect x='112' y='124' width='104' height='62' rx='0' fill='none' stroke='#5d6b7c' stroke-width='1'/><g class='fo' style='--d:0.8s;--o:.15'><circle cx='129.0' cy='144.0' r='7.5' fill='var(--muted)'/><circle cx='152.0' cy='144.0' r='7.5' fill='var(--muted)'/><circle cx='175.0' cy='144.0' r='7.5' fill='var(--muted)'/><circle cx='198.0' cy='144.0' r='7.5' fill='var(--muted)'/><circle cx='129.0' cy='167.0' r='7.5' fill='var(--muted)'/><circle cx='152.0' cy='167.0' r='7.5' fill='var(--muted)'/><circle cx='175.0' cy='167.0' r='7.5' fill='var(--muted)'/><circle cx='198.0' cy='167.0' r='7.5' fill='var(--muted)'/></g><g class='fi' style='--d:1.6s'><text x='78' y='220' text-anchor='middle' fill='var(--ink)' font-size='17' font-weight='700'>6 из 8</text><text x='144' y='210' text-anchor='middle' fill='#5fd38d' font-size='18' font-weight='600'>3</text><line x1='134.42' y1='216' x2='153.58' y2='216' stroke='#5fd38d' stroke-width='2'/><text x='144' y='236' text-anchor='middle' fill='#5fd38d' font-size='18' font-weight='600'>4</text></g><text x='334' y='18' text-anchor='middle' fill='#5ba8f5' font-size='17' font-weight='700'>если летает</text><text x='282' y='50' text-anchor='middle' fill='var(--muted)' font-size='15'>летают</text><text x='386' y='50' text-anchor='middle' fill='var(--muted)' font-size='15'>не летают</text><rect x='230' y='62' width='104' height='62' rx='0' fill='none' stroke='#5d6b7c' stroke-width='1'/><g class='fi' style='--d:2.8s'><rect x='230' y='62' width='104' height='62' rx='0' fill='#5ba8f5' stroke='#5ba8f5' stroke-width='2' fill-opacity='0.16'/></g><circle cx='247.0' cy='82.0' r='7.5' fill='#5fd38d'/><circle cx='270.0' cy='82.0' r='7.5' fill='#5fd38d'/><circle cx='293.0' cy='82.0' r='7.5' fill='#5fd38d'/><circle cx='316.0' cy='82.0' r='7.5' fill='#5fd38d'/><circle cx='247.0' cy='105.0' r='7.5' fill='#5fd38d'/><circle cx='270.0' cy='105.0' r='7.5' fill='#5fd38d'/><rect x='334' y='62' width='104' height='62' rx='0' fill='none' stroke='#5d6b7c' stroke-width='1'/><g class='fo' style='--d:2.8s;--o:.15'><circle cx='351.0' cy='93.0' r='7.5' fill='var(--muted)'/><circle cx='374.0' cy='93.0' r='7.5' fill='var(--muted)'/></g><rect x='230' y='124' width='104' height='62' rx='0' fill='none' stroke='#5d6b7c' stroke-width='1'/><g class='fi' style='--d:2.8s'><rect x='230' y='124' width='104' height='62' rx='0' fill='#5ba8f5' stroke='#5ba8f5' stroke-width='2' fill-opacity='0.16'/></g><circle cx='247.0' cy='155.0' r='7.5' fill='var(--muted)'/><circle cx='270.0' cy='155.0' r='7.5' fill='var(--muted)'/><circle cx='293.0' cy='155.0' r='7.5' fill='var(--muted)'/><circle cx='316.0' cy='155.0' r='7.5' fill='var(--muted)'/><rect x='334' y='124' width='104' height='62' rx='0' fill='none' stroke='#5d6b7c' stroke-width='1'/><g class='fo' style='--d:2.8s;--o:.15'><circle cx='351.0' cy='144.0' r='7.5' fill='var(--muted)'/><circle cx='374.0' cy='144.0' r='7.5' fill='var(--muted)'/><circle cx='397.0' cy='144.0' r='7.5' fill='var(--muted)'/><circle cx='420.0' cy='144.0' r='7.5' fill='var(--muted)'/><circle cx='351.0' cy='167.0' r='7.5' fill='var(--muted)'/><circle cx='374.0' cy='167.0' r='7.5' fill='var(--muted)'/><circle cx='397.0' cy='167.0' r='7.5' fill='var(--muted)'/><circle cx='420.0' cy='167.0' r='7.5' fill='var(--muted)'/></g><g class='fi' style='--d:3.5999999999999996s'><text x='300' y='220' text-anchor='middle' fill='var(--ink)' font-size='17' font-weight='700'>6 из 10</text><text x='366' y='210' text-anchor='middle' fill='#5fd38d' font-size='18' font-weight='600'>3</text><line x1='356.42' y1='216' x2='375.58' y2='216' stroke='#5fd38d' stroke-width='2'/><text x='366' y='236' text-anchor='middle' fill='#5fd38d' font-size='18' font-weight='600'>5</text></g></svg><figcaption>Верхний ряд — огнедышащие, нижний — остальные. Шесть зелёных драконов одни и те же, а целое вокруг них разное.</figcaption></figure>
 <h3 class="st">Когда шансы не равны: вероятность как масса</h3>
 <div class="card task st"><span class="tag">Задача</span><p>В столовой еду выбирает волшебное колесо. Шансы у блюд разные:</p></div>
@@ -358,11 +517,12 @@
 <tr><td>4/10</td><td>3/10</td><td>2/10</td><td>1/10</td></tr>
 </table></div></div>
 <p class="st">Дежурный смотрит на колесо и каждый раз сообщает только одно: каша выпала или не каша. Сегодня он крикнул: «Не каша!» С какой вероятностью будет торт?</p>
-<p class="st">Осталось три блюда, но сказать «одна треть» нельзя: шансы у них не равны. Пересчитать исходы штуками не выйдет. Что же делать?</p>
-<p class="st">Представь, что вероятность — это масса: один килограмм песка. Его рассыпали по исходам кучками: на кашу <code><span class="fr"><span class="fn">4</span><span class="fd">10</span></span></code> килограмма, на торт <code><span class="fr"><span class="fn">1</span><span class="fd">10</span></span></code>. То, как песок разложен, называется <b>распределением</b> вероятности. Что бы мы ни узнали, выполняются два правила:</p>
-<ul class="st"><li>там, где исход невозможен, песка нет;</li><li>всего песка ровно килограмм, потому что какой-то исход случится наверняка.</li></ul>
-<p class="st">Мы узнали, что каши не будет. На её месте песку лежать нельзя, а в остальных кучках только <code><span class="fr"><span class="fn">6</span><span class="fd">10</span></span></code> килограмма. Значит, песок каши надо пересыпать к ним. Как его разделить?</p>
-<p class="st">Новость «не каша» одинаково верна и для супа, и для пельменей, и для торта. Ни одному из них она не даёт преимущества перед другими. Суп был втрое вероятнее торта, таким и останется. Поэтому все кучки растут <b>в одно и то же число раз</b>. Чтобы из <code><span class="fr"><span class="fn">6</span><span class="fd">10</span></span></code> вышла 1, каждую делим на <code><span class="fr"><span class="fn">6</span><span class="fd">10</span></span></code>:</p>
+<p class="st">Осталось три блюда. Кажется, что вероятность торта равна <code><span class="fr"><span class="fn">1</span><span class="fd">3</span></span></code>. Но до подсказки суп выпадал втрое чаще торта. Есть ли причина, по которой шансы этих блюд теперь сравнялись бы?</p>
+<p class="st">Раздели колесо на десять равных секторов. Каше достаются четыре, супу три, пельменям два, торту один. После подсказки остаются шесть секторов, один из них с тортом. Получается <code><span class="fr"><span class="fn">1</span><span class="fd">6</span></span></code>. Как прийти к тому же ответу, если известны только вероятности блюд?</p>
+<p class="st">Представь себе килограмм песка. Он изображает всю вероятность, то есть 1. Разложим песок по блюдам в соответствии с их шансами. Каше достанется <code><span class="fr"><span class="fn">4</span><span class="fd">10</span></span></code> килограмма, супу <code><span class="fr"><span class="fn">3</span><span class="fd">10</span></span></code>, пельменям <code><span class="fr"><span class="fn">2</span><span class="fd">10</span></span></code>, торту <code><span class="fr"><span class="fn">1</span><span class="fd">10</span></span></code>. Такую разбивку вероятности по исходам называют <b>распределением</b>. После подсказки нам нужно выполнить два условия.</p>
+<ul class="st"><li>У исключённых исходов не должно остаться песка.</li><li>Масса всех кучек вместе должна снова равняться одному килограмму.</li></ul>
+<p class="st">Мы узнали, что каши не будет. Уберём её кучку. В остальных осталось <code><span class="fr"><span class="fn">6</span><span class="fd">10</span></span></code> килограмма. Как увеличить эти кучки, чтобы получился целый килограмм?</p>
+<p class="st">Дежурный говорит «Не каша!» при любом из трёх оставшихся блюд. Поэтому соотношение шансов супа и торта сохраняется. На один сектор торта по-прежнему приходится три сектора супа. Значит, все кучки надо увеличить <b>в одно и то же число раз</b>. Чтобы из <code><span class="fr"><span class="fn">6</span><span class="fd">10</span></span></code> получить 1, разделим каждую массу на <code><span class="fr"><span class="fn">6</span><span class="fd">10</span></span></code>.</p>
 <figure class="fx"><svg viewBox='0 0 444 210' width='444' height='210' font-family='inherit' font-size='15' style='max-width:444px'><g class='fo' style='--d:0.9s;--o:.15'><rect x='12.0' y='34' width='168.0' height='44' rx='0' fill='#f2686c' stroke='#0d1117' stroke-width='1' fill-opacity='.75'/><text x='96.0' y='24' text-anchor='middle' fill='#f2686c' font-size='15' font-weight='700'>каша</text><text x='96.0' y='62' text-anchor='middle' fill='var(--ink)' font-size='16' font-weight='700'>4/10</text></g><rect x='180.0' y='34' width='126.0' height='44' rx='0' fill='#5ba8f5' stroke='#0d1117' stroke-width='1' fill-opacity='.75'/><text x='243.0' y='24' text-anchor='middle' fill='#5ba8f5' font-size='15' font-weight='700'>суп</text><text x='243.0' y='62' text-anchor='middle' fill='var(--ink)' font-size='16' font-weight='700'>3/10</text><rect x='306.0' y='34' width='84.0' height='44' rx='0' fill='#b48cf2' stroke='#0d1117' stroke-width='1' fill-opacity='.75'/><text x='348.0' y='24' text-anchor='middle' fill='#b48cf2' font-size='15' font-weight='700'>пельмени</text><text x='348.0' y='62' text-anchor='middle' fill='var(--ink)' font-size='16' font-weight='700'>2/10</text><rect x='390.0' y='34' width='42.0' height='44' rx='0' fill='#f0a83c' stroke='#0d1117' stroke-width='1' fill-opacity='.75'/><text x='411.0' y='24' text-anchor='middle' fill='#f0a83c' font-size='15' font-weight='700'>торт</text><text x='411.0' y='62' text-anchor='middle' fill='var(--ink)' font-size='16' font-weight='700'>1/10</text><g class='fi' style='--d:1.9s'><g transform='translate(12,34)'><g class='sl' style='--d:2.1s;--to:matrix(1.66667,0,0,1,-280.00,106)'><g transform='translate(168.0,0)'><rect x='0.0' y='0' width='126.0' height='44' rx='0' fill='#5ba8f5' stroke='#0d1117' stroke-width='1' fill-opacity='.9'/><rect x='126.0' y='0' width='84.0' height='44' rx='0' fill='#b48cf2' stroke='#0d1117' stroke-width='1' fill-opacity='.9'/><rect x='210.0' y='0' width='42.0' height='44' rx='0' fill='#f0a83c' stroke='#0d1117' stroke-width='1' fill-opacity='.9'/></g></g></g></g><g class='fi' style='--d:1.6s'><text x='306.0' y='100' text-anchor='middle' fill='var(--muted)' font-size='16'>осталось 6/10</text></g><g class='fi' style='--d:3.4s'><text x='117.0' y='202' text-anchor='middle' fill='#5ba8f5' font-size='15' font-weight='700'>суп</text><text x='117.0' y='155' text-anchor='middle' fill='var(--ink)' font-size='16' font-weight='600'>1</text><line x1='108.03999999999999' y1='161' x2='125.96000000000001' y2='161' stroke='var(--ink)' stroke-width='2'/><text x='117.0' y='179' text-anchor='middle' fill='var(--ink)' font-size='16' font-weight='600'>2</text><text x='292.0' y='202' text-anchor='middle' fill='#b48cf2' font-size='15' font-weight='700'>пельмени</text><text x='292.0' y='155' text-anchor='middle' fill='var(--ink)' font-size='16' font-weight='600'>1</text><line x1='283.04' y1='161' x2='300.96' y2='161' stroke='var(--ink)' stroke-width='2'/><text x='292.0' y='179' text-anchor='middle' fill='var(--ink)' font-size='16' font-weight='600'>3</text><text x='397.0' y='202' text-anchor='middle' fill='#f0a83c' font-size='15' font-weight='700'>торт</text><text x='397.0' y='155' text-anchor='middle' fill='var(--ink)' font-size='16' font-weight='600'>1</text><line x1='388.04' y1='161' x2='405.96' y2='161' stroke='var(--ink)' stroke-width='2'/><text x='397.0' y='179' text-anchor='middle' fill='var(--ink)' font-size='16' font-weight='600'>6</text></g></svg><figcaption>Каши не будет, и остаток растянули до целого. Все куски растянулись одинаково: суп как был втрое больше торта, так и остался.</figcaption></figure>
 <div class="st"><div class="tw"><table>
 <tr><th></th><th>каша</th><th>суп</th><th>пельмени</th><th>торт</th><th>всего</th></tr>
@@ -373,48 +533,63 @@
 <div id="a4" data-art="4"><div class="frm st">P(торт, если не каша) = 1/10 : 6/10 = 1/6</div></div>
 <p class="st"><b>Ответ на задачу:</b> <code><span class="fr"><span class="fn">1</span><span class="fd">6</span></span></code>.</p>
 <h3 class="st">Правило: убери и растяни</h3>
-<div class="note st"><ol class="st num"><li><span class="lin">1.</span> Убери всё, что противоречит условию.</li><li><span class="lin">2.</span> Оставшееся раздели на его общую вероятность, чтобы снова вышла 1.</li></ol>
-<div class="frm st">P(A, если B) = P(A и B) : P(B)</div></div>
-<p class="st">Здесь <code>A</code> — о чём спрашиваем, <code>B</code> — что узнали, а <code>P(A и B)</code> — вероятность, что случилось и то и другое. Сама <code>P(B)</code> не должна равняться 0: на ноль делить нельзя.</p>
+<div class="note st"><ol class="st num"><li><span class="lin">1.</span> Оставь только исходы, при которых выполняется условие <code>B</code>. Их общая вероятность равна <code>P(B)</code>.</li><li><span class="lin">2.</span> Из них выбери те, где произошло также <code>A</code>. Их общая вероятность равна <code>P(A ∩ B)</code>.</li><li><span class="lin">3.</span> Найди, какую долю первой величины составляет вторая.</li></ol>
+<div class="frm st">P(A | B) = P(A ∩ B) / P(B)</div></div>
+<p class="st">Пересечение <code>A ∩ B</code> означает «A и B». Условие должно иметь положительную вероятность, иначе в знаменателе получится ноль.</p>
 <p class="st">Проверим на драконах:</p>
 <div id="a5" data-art="5"><div class="frm st">P(летает, если огнедышащий) = 6/20 : 8/20 = 6/8</div></div>
-<p class="st">Общее число 20 сократилось, поэтому там хватило простого счёта.</p>
+<p class="st">Обе дроби имеют знаменатель 20. При делении он сокращается. Поэтому достаточно было сосчитать драконов в двух группах.</p>
 <h3 class="st">Условная вероятность — это вероятность?</h3>
-<p class="st">Да, самая настоящая. Это тот же килограмм песка, только разложенный по-другому. Кучки не меньше 0, а все вместе дают 1. Поэтому работают и все прежние правила, например дополнение:</p>
+<p class="st">Да, самая настоящая. Это тот же килограмм песка, только разложенный по-другому. Масса каждой кучки неотрицательна, а вместе они весят один килограмм. Поэтому работают и все прежние правила, например дополнение:</p>
 <div id="a6" data-art="6"><div class="frm st">P(не торт, если не каша) = 1 − 1/6 = 5/6</div></div>
-<p class="st">Нужно только следить, чтобы условие всюду было одно и то же. У <code>P(…, если огнедышащий)</code> и <code>P(…, если летает)</code> распределения разные, и складывать их числа нельзя.</p>
+<p class="st">Следи, чтобы условие всюду оставалось одним и тем же. Например, дополнение к «летает» среди огнедышащих — «не летает» среди тех же огнедышащих.</p>
 <h3 class="st">Песок ровным слоем</h3>
-<div class="card task st"><span class="tag">Задача</span><p>Кот спит где-то во дворе размером 1 на 1, все места для него одинаково хороши:</p><ul class="st"><li>в углу двора сад, его площадь <code><span class="fr"><span class="fn">1</span><span class="fd">4</span></span></code>;</li><li>в саду есть куст, он занимает <code><span class="fr"><span class="fn">1</span><span class="fd">8</span></span></code> двора;</li><li>бабушка спросила соседа: «Кот в саду?» — «Да», — честно ответил тот.</li></ul><p>С какой вероятностью кот под кустом?</p></div>
+<div class="card task st"><span class="tag">Задача</span><p>Кот спит во дворе. На плане двор изображён квадратом со стороной 1, а кот — точкой. Считаем, что вероятность найти кота на участке двора пропорциональна площади участка.</p></div>
+<ul class="st"><li>в углу двора сад, его площадь <code><span class="fr"><span class="fn">1</span><span class="fd">4</span></span></code>;</li><li>в саду есть куст, он занимает <code><span class="fr"><span class="fn">1</span><span class="fd">8</span></span></code> двора;</li><li>бабушка спросила соседа: «Кот в саду?» — «Да», — честно ответил тот.</li></ul>
+<p class="st">С какой вероятностью кот под кустом?</p>
 <p class="st">Песок не обязательно лежит кучками. Здесь он рассыпан по двору ровным слоем. Песка килограмм, площадь двора 1, толщину слоя тоже примем за 1. Вероятность — это количество песка: площадь, умноженная на толщину. Пока толщина 1, это просто площадь, и под кустом лежит <code><span class="fr"><span class="fn">1</span><span class="fd">8</span></span></code> килограмма.</p>
 <p class="st">После слов соседа весь песок пересыпали в сад, снова ровным слоем. Площадь сада — четверть двора, поэтому слой стал в 4 раза толще. Площадь куста прежняя, а песка под ним теперь больше:</p>
 <div id="a7" data-art="7"><div class="frm st">P(под кустом, если в саду) = 1/8 · 4 = 1/2</div></div>
 <p class="st">По правилу выходит то же самое:</p>
 <div id="a8" data-art="8"><div class="frm st">P(под кустом, если в саду) = 1/8 : 1/4 = 1/2</div></div>
 <p class="st"><b>Ответ на задачу:</b> <code><span class="fr"><span class="fn">1</span><span class="fd">2</span></span></code>.</p>
-<p class="st">Толщина такого слоя называется <b>плотностью</b> вероятности. Условие делает плотность нулевой везде, кроме сада, а в саду увеличивает её всюду в одно и то же число раз.</p>
+<p class="st">Толщину слоя называют <b>плотностью</b> вероятности. В саду плотность стала равна 4. Может ли это число быть больше единицы? Да. Единицей ограничена вероятность, а её мы находим, умножая площадь на плотность, если слой везде на этом участке одинаков. Для всего сада получится <code><span class="fr"><span class="fn">1</span><span class="fd">4</span></span> · 4 = 1</code>.</p>
 <figure class="fx"><svg viewBox='0 0 436 246' width='436' height='246' font-family='inherit' font-size='15' style='max-width:436px'><g class='fo' style='--d:0.8s;--o:0'><path d='M116.0,34 H216 V234 H16 V134.0 H116.0 Z' fill='#f0a83c' fill-opacity='.22'/></g><rect x='16' y='34' width='100.0' height='100.0' rx='0' fill='#f0a83c' stroke='none' stroke-width='0' fill-opacity='0.22'/><g class='fi' style='--d:1.8s'><rect x='16' y='34' width='100.0' height='100.0' rx='0' fill='#f0a83c' stroke='none' stroke-width='0' fill-opacity='0.72'/></g><rect x='16' y='34' width='200' height='200' rx='0' fill='none' stroke='#5d6b7c' stroke-width='1.5'/><rect x='16' y='34' width='100.0' height='100.0' rx='0' fill='none' stroke='#5fd38d' stroke-width='2.5'/><rect x='16' y='34' width='100.0' height='50.0' rx='0' fill='none' stroke='#5fd38d' stroke-width='2' stroke-dasharray='6 4'/><text x='66.0' y='65' text-anchor='middle' fill='var(--ink)' font-size='16' font-weight='700'>куст</text><text x='66.0' y='115' text-anchor='middle' fill='var(--ink)' font-size='16' font-weight='700'>сад</text><text x='166.0' y='189' text-anchor='middle' fill='var(--muted)' font-size='16'>двор</text><text x='334' y='58' text-anchor='middle' fill='var(--muted)' font-size='16'>до новости куст —</text><text x='334' y='82' text-anchor='middle' fill='#f0a83c' font-size='19' font-weight='600'>1</text><line x1='324.11' y1='88' x2='343.89' y2='88' stroke='#f0a83c' stroke-width='2'/><text x='334' y='109' text-anchor='middle' fill='#f0a83c' font-size='19' font-weight='600'>8</text><g class='fi' style='--d:2.4s'><text x='334' y='156' text-anchor='middle' fill='var(--muted)' font-size='16'>кот в саду, и куст —</text><text x='334' y='180' text-anchor='middle' fill='#5fd38d' font-size='19' font-weight='600'>1</text><line x1='324.11' y1='186' x2='343.89' y2='186' stroke='#5fd38d' stroke-width='2'/><text x='334' y='207' text-anchor='middle' fill='#5fd38d' font-size='19' font-weight='600'>2</text></g></svg><figcaption>Весь песок пересыпали в сад, и слой стал вчетверо толще. Всего песка по-прежнему 1.</figcaption></figure>
+<p class="st">У этой модели есть любопытная особенность. У отдельной точки площадь нулевая, поэтому вероятность попасть в заранее указанную точку равна нулю. При этом кот где-то спит. В задачах с непрерывным выбором у возможного события тоже бывает нулевая вероятность.</p>
 <h3 class="st">Дерево — это тоже «если»</h3>
-<p class="st">Умножим обе части правила на <code>P(B)</code>:</p>
-<div id="a9" data-art="9"><div class="frm st">P(A и B) = P(B) · P(A, если B)</div></div>
+<p class="st">Вспомним формулу условной вероятности и умножим обе части равенства на <code>P(B)</code>.</p>
+<div id="a9" data-art="9"><div class="frm st">P(A ∩ B) = P(B) · P(A | B)</div></div>
 <p class="st">Это знакомое умножение вдоль ветки. На второй ветке дерева пишут вероятность шага с учётом того, что уже случилось, то есть условную. С мешком, где 3 вишнёвые и 2 мятные конфеты, было так:</p>
 <div id="a10" data-art="10"><div class="frm st">P(обе вишнёвые) = 3/5 · 2/4</div></div>
 <p class="st">Здесь <code><span class="fr"><span class="fn">2</span><span class="fd">4</span></span></code> — это <code>P(вторая вишнёвая, если первая вишнёвая)</code>.</p>
 <h3 class="st">Новость, которая ничего не меняет</h3>
-<p class="st">Друг бросил кубик заново и снова накрыл ладонью. Пока мы ничего не знаем, вероятность чётного числа <code><span class="fr"><span class="fn">1</span><span class="fd">2</span></span></code>. Какой она станет, если друг сообщит что-то одно? Проверим новости по порядку:</p>
+<p class="st">Друг снова бросил кубик и накрыл ладонью. До подсказки вероятность чётного числа равна <code><span class="fr"><span class="fn">1</span><span class="fd">2</span></span></code>. Рассмотрим три отдельных опыта. В каждом ты задаёшь один из вопросов «Больше одного?», «Больше двух?», «Больше трёх?» и получаешь честный ответ «Да».</p>
 <div class="st"><div class="tw"><table>
 <tr><th>узнали</th><th>остались</th><th>вероятность чётного</th></tr>
 <tr><td>больше 1</td><td>2, 3, 4, 5, 6</td><td>3/5</td></tr>
 <tr><td>больше 2</td><td>3, 4, 5, 6</td><td>2/4</td></tr>
 <tr><td>больше 3</td><td>4, 5, 6</td><td>2/3</td></tr>
 </table></div></div>
-<p class="st">После первой и третьей новости вероятность изменилась. А вторая убрала одно нечётное число, 1, и одно чётное, 2. Чётных была половина, и среди убранных их тоже половина, поэтому <code><span class="fr"><span class="fn">1</span><span class="fd">2</span></span></code> осталась на месте.</p>
+<p class="st">Первая и третья подсказки увеличили вероятность чётного числа. А вторая исключила одно нечётное число и одно чётное. В исходном списке чётных было три из шести, в оставшемся — два из четырёх. В обоих случаях ровно половина.</p>
 <figure class="fx"><svg viewBox='0 0 446 222' width='446' height='222' font-family='inherit' font-size='15' style='max-width:446px'><text x='100' y='37' text-anchor='end' fill='var(--muted)' font-size='16'>до новости</text><rect x='112' y='12' width='37' height='36' rx='6' fill='#5ba8f5' stroke='#5ba8f5' stroke-width='1.5' fill-opacity='0.45'/><text x='130' y='37' text-anchor='middle' fill='var(--ink)' font-size='18' font-weight='700'>1</text><rect x='152' y='12' width='37' height='36' rx='6' fill='#5fd38d' stroke='#5fd38d' stroke-width='1.5' fill-opacity='0.45'/><text x='170' y='37' text-anchor='middle' fill='var(--ink)' font-size='18' font-weight='700'>2</text><rect x='192' y='12' width='37' height='36' rx='6' fill='#5ba8f5' stroke='#5ba8f5' stroke-width='1.5' fill-opacity='0.45'/><text x='210' y='37' text-anchor='middle' fill='var(--ink)' font-size='18' font-weight='700'>3</text><rect x='232' y='12' width='37' height='36' rx='6' fill='#5fd38d' stroke='#5fd38d' stroke-width='1.5' fill-opacity='0.45'/><text x='250' y='37' text-anchor='middle' fill='var(--ink)' font-size='18' font-weight='700'>4</text><rect x='272' y='12' width='37' height='36' rx='6' fill='#5ba8f5' stroke='#5ba8f5' stroke-width='1.5' fill-opacity='0.45'/><text x='290' y='37' text-anchor='middle' fill='var(--ink)' font-size='18' font-weight='700'>5</text><rect x='312' y='12' width='37' height='36' rx='6' fill='#5fd38d' stroke='#5fd38d' stroke-width='1.5' fill-opacity='0.45'/><text x='330' y='37' text-anchor='middle' fill='var(--ink)' font-size='18' font-weight='700'>6</text><text x='380' y='25' text-anchor='middle' fill='#f0a83c' font-size='17' font-weight='600'>1</text><line x1='370.73' y1='31' x2='389.27' y2='31' stroke='#f0a83c' stroke-width='2'/><text x='380' y='50' text-anchor='middle' fill='#f0a83c' font-size='17' font-weight='600'>2</text><text x='100' y='89' text-anchor='end' fill='var(--muted)' font-size='16'>больше 1</text><g class='fo' style='--d:0.7s;--o:.14'><rect x='112' y='64' width='37' height='36' rx='6' fill='#5ba8f5' stroke='#5ba8f5' stroke-width='1.5' fill-opacity='0.45'/><text x='130' y='89' text-anchor='middle' fill='var(--ink)' font-size='18' font-weight='700'>1</text></g><rect x='152' y='64' width='37' height='36' rx='6' fill='#5fd38d' stroke='#5fd38d' stroke-width='1.5' fill-opacity='0.45'/><text x='170' y='89' text-anchor='middle' fill='var(--ink)' font-size='18' font-weight='700'>2</text><rect x='192' y='64' width='37' height='36' rx='6' fill='#5ba8f5' stroke='#5ba8f5' stroke-width='1.5' fill-opacity='0.45'/><text x='210' y='89' text-anchor='middle' fill='var(--ink)' font-size='18' font-weight='700'>3</text><rect x='232' y='64' width='37' height='36' rx='6' fill='#5fd38d' stroke='#5fd38d' stroke-width='1.5' fill-opacity='0.45'/><text x='250' y='89' text-anchor='middle' fill='var(--ink)' font-size='18' font-weight='700'>4</text><rect x='272' y='64' width='37' height='36' rx='6' fill='#5ba8f5' stroke='#5ba8f5' stroke-width='1.5' fill-opacity='0.45'/><text x='290' y='89' text-anchor='middle' fill='var(--ink)' font-size='18' font-weight='700'>5</text><rect x='312' y='64' width='37' height='36' rx='6' fill='#5fd38d' stroke='#5fd38d' stroke-width='1.5' fill-opacity='0.45'/><text x='330' y='89' text-anchor='middle' fill='var(--ink)' font-size='18' font-weight='700'>6</text><g class='fi' style='--d:1.2999999999999998s'><text x='380' y='77' text-anchor='middle' fill='var(--muted)' font-size='17' font-weight='600'>3</text><line x1='370.73' y1='83' x2='389.27' y2='83' stroke='var(--muted)' stroke-width='2'/><text x='380' y='102' text-anchor='middle' fill='var(--muted)' font-size='17' font-weight='600'>5</text></g><text x='100' y='141' text-anchor='end' fill='var(--muted)' font-size='16'>больше 2</text><g class='fo' style='--d:1.9s;--o:.14'><rect x='112' y='116' width='37' height='36' rx='6' fill='#5ba8f5' stroke='#5ba8f5' stroke-width='1.5' fill-opacity='0.45'/><text x='130' y='141' text-anchor='middle' fill='var(--ink)' font-size='18' font-weight='700'>1</text></g><g class='fo' style='--d:1.9s;--o:.14'><rect x='152' y='116' width='37' height='36' rx='6' fill='#5fd38d' stroke='#5fd38d' stroke-width='1.5' fill-opacity='0.45'/><text x='170' y='141' text-anchor='middle' fill='var(--ink)' font-size='18' font-weight='700'>2</text></g><rect x='192' y='116' width='37' height='36' rx='6' fill='#5ba8f5' stroke='#5ba8f5' stroke-width='1.5' fill-opacity='0.45'/><text x='210' y='141' text-anchor='middle' fill='var(--ink)' font-size='18' font-weight='700'>3</text><rect x='232' y='116' width='37' height='36' rx='6' fill='#5fd38d' stroke='#5fd38d' stroke-width='1.5' fill-opacity='0.45'/><text x='250' y='141' text-anchor='middle' fill='var(--ink)' font-size='18' font-weight='700'>4</text><rect x='272' y='116' width='37' height='36' rx='6' fill='#5ba8f5' stroke='#5ba8f5' stroke-width='1.5' fill-opacity='0.45'/><text x='290' y='141' text-anchor='middle' fill='var(--ink)' font-size='18' font-weight='700'>5</text><rect x='312' y='116' width='37' height='36' rx='6' fill='#5fd38d' stroke='#5fd38d' stroke-width='1.5' fill-opacity='0.45'/><text x='330' y='141' text-anchor='middle' fill='var(--ink)' font-size='18' font-weight='700'>6</text><g class='fi' style='--d:2.5s'><text x='380' y='129' text-anchor='middle' fill='#f0a83c' font-size='17' font-weight='600'>1</text><line x1='370.73' y1='135' x2='389.27' y2='135' stroke='#f0a83c' stroke-width='2'/><text x='380' y='154' text-anchor='middle' fill='#f0a83c' font-size='17' font-weight='600'>2</text><text x='400' y='141' text-anchor='start' fill='#f0a83c' font-size='15'>та же</text></g><text x='100' y='193' text-anchor='end' fill='var(--muted)' font-size='16'>больше 3</text><g class='fo' style='--d:3.0999999999999996s;--o:.14'><rect x='112' y='168' width='37' height='36' rx='6' fill='#5ba8f5' stroke='#5ba8f5' stroke-width='1.5' fill-opacity='0.45'/><text x='130' y='193' text-anchor='middle' fill='var(--ink)' font-size='18' font-weight='700'>1</text></g><g class='fo' style='--d:3.0999999999999996s;--o:.14'><rect x='152' y='168' width='37' height='36' rx='6' fill='#5fd38d' stroke='#5fd38d' stroke-width='1.5' fill-opacity='0.45'/><text x='170' y='193' text-anchor='middle' fill='var(--ink)' font-size='18' font-weight='700'>2</text></g><g class='fo' style='--d:3.0999999999999996s;--o:.14'><rect x='192' y='168' width='37' height='36' rx='6' fill='#5ba8f5' stroke='#5ba8f5' stroke-width='1.5' fill-opacity='0.45'/><text x='210' y='193' text-anchor='middle' fill='var(--ink)' font-size='18' font-weight='700'>3</text></g><rect x='232' y='168' width='37' height='36' rx='6' fill='#5fd38d' stroke='#5fd38d' stroke-width='1.5' fill-opacity='0.45'/><text x='250' y='193' text-anchor='middle' fill='var(--ink)' font-size='18' font-weight='700'>4</text><rect x='272' y='168' width='37' height='36' rx='6' fill='#5ba8f5' stroke='#5ba8f5' stroke-width='1.5' fill-opacity='0.45'/><text x='290' y='193' text-anchor='middle' fill='var(--ink)' font-size='18' font-weight='700'>5</text><rect x='312' y='168' width='37' height='36' rx='6' fill='#5fd38d' stroke='#5fd38d' stroke-width='1.5' fill-opacity='0.45'/><text x='330' y='193' text-anchor='middle' fill='var(--ink)' font-size='18' font-weight='700'>6</text><g class='fi' style='--d:3.6999999999999997s'><text x='380' y='181' text-anchor='middle' fill='var(--muted)' font-size='17' font-weight='600'>2</text><line x1='370.73' y1='187' x2='389.27' y2='187' stroke='var(--muted)' stroke-width='2'/><text x='380' y='206' text-anchor='middle' fill='var(--muted)' font-size='17' font-weight='600'>3</text></g></svg><figcaption>Зелёные — чётные. Новость «больше 2» убрала одно чётное и одно нечётное, и доля не изменилась.</figcaption></figure>
-<div class="note st"><p class="st">Если новость о <code>B</code> не меняет вероятность <code>A</code>, события <code>A</code> и <code>B</code> называют <b>независимыми</b>:</p>
-<div class="frm st">P(A, если B) = P(A)</div></div>
-<p class="st">Так же было с независимыми шагами: результат первого не менял шансов второго. А здесь независимы два события с одним и тем же кубиком, и на глаз этого не увидишь — только посчитав.</p>
-<div id="a11" data-art="11"><div class="card wrong st"><span class="tag">Типичная ошибка №1</span><p>перепутать, что стоит после «если». Среди огнедышащих летают <code><span class="fr"><span class="fn">3</span><span class="fd">4</span></span></code>, а среди летающих огнедышащих <code><span class="fr"><span class="fn">3</span><span class="fd">5</span></span></code>.</p></div></div>
-<div id="a12" data-art="12"><div class="card wrong st"><span class="tag">Типичная ошибка №2</span><p>вычеркнуть исходы и продолжать делить на старое число. В задаче про кубик под ладонью осталось три исхода, поэтому ответ <code><span class="fr"><span class="fn">1</span><span class="fd">3</span></span></code>, а не <code><span class="fr"><span class="fn">1</span><span class="fd">6</span></span></code>.</p></div></div>
-<div id="a13" data-art="13"><div class="card wrong st"><span class="tag">Типичная ошибка №3</span><p>считать, что если огнедышащие летают с вероятностью <code><span class="fr"><span class="fn">3</span><span class="fd">4</span></span></code>, то остальные — с вероятностью <code><span class="fr"><span class="fn">1</span><span class="fd">4</span></span></code>. Но <code><span class="fr"><span class="fn">1</span><span class="fd">4</span></span></code> — это доля <b>нелетающих</b> среди тех же огнедышащих. У остальных своя строка, и там летают <code><span class="fr"><span class="fn">4</span><span class="fd">12</span></span> = <span class="fr"><span class="fn">1</span><span class="fd">3</span></span></code>.</p></div></div>
+<div class="note st"><p class="st">Если <code>P(B) &gt; 0</code> и знание о событии <code>B</code> не меняет вероятность <code>A</code>, события <code>A</code> и <code>B</code> называют <b>независимыми</b>.</p>
+<div class="frm st">P(A | B) = P(A)</div></div>
+<p class="st">Подставим это равенство в правило умножения. Получится симметричная запись независимости, в которой события можно поменять местами.</p>
+<div id="a11" data-art="11"><div class="frm st">P(A ∩ B) = P(A) · P(B)</div></div>
+<h3 class="st">Независимые или несовместные?</h3>
+<p class="st">Несовместность отвечает на вопрос «Могут ли оба события произойти вместе?». Независимость — на вопрос «Изменится ли шанс одного события, если я узнаю о другом?». Пусть <code>A</code> снова означает «выпало чётное».</p>
+<div class="st"><div class="tw"><table>
+<tr><th>Что узнали</th><th>Шанс A после подсказки</th><th>Что видно</th></tr>
+<tr><td>выпало нечётное</td><td>0</td><td>события несовместны и зависимы</td></tr>
+<tr><td>выпало больше двух</td><td>2/4 = 1/2</td><td>совместны и независимы</td></tr>
+<tr><td>выпало больше трёх</td><td>2/3</td><td>совместны и зависимы</td></tr>
+</table></div></div>
+<p class="st">Во втором случае подсказка полезна. Она исключает 1 и 2. Но о чётности числа она ничего не сообщает.</p>
+<p class="st"><b>★ Могут ли два события с положительными вероятностями быть одновременно несовместными и независимыми?</b></p>
+<details class="card spoiler st"><summary>Проверить доказательство</summary><p class="st">У несовместных событий <code>P(A ∩ B) = 0</code>. У независимых событий вероятность пересечения равна <code>P(A) · P(B)</code>. Произведение двух положительных чисел больше нуля. Оба равенства сразу выполняться не могут.</p></details>
+<div id="a12" data-art="12"><div class="card wrong st"><span class="tag">Типичная ошибка №1</span><p>перепутать, что стоит после «если». Среди огнедышащих летают <code><span class="fr"><span class="fn">3</span><span class="fd">4</span></span></code>, а среди летающих огнедышащих <code><span class="fr"><span class="fn">3</span><span class="fd">5</span></span></code>.</p></div></div>
+<div id="a13" data-art="13"><div class="card wrong st"><span class="tag">Типичная ошибка №2</span><p>вычеркнуть исходы и продолжать делить на старое число. В задаче про кубик под ладонью осталось три исхода, поэтому ответ <code><span class="fr"><span class="fn">1</span><span class="fd">3</span></span></code>, а не <code><span class="fr"><span class="fn">1</span><span class="fd">6</span></span></code>.</p></div></div>
+<div id="a14" data-art="14"><div class="card wrong st"><span class="tag">Типичная ошибка №3</span><p>считать, что если огнедышащие летают с вероятностью <code><span class="fr"><span class="fn">3</span><span class="fd">4</span></span></code>, то остальные — с вероятностью <code><span class="fr"><span class="fn">1</span><span class="fd">4</span></span></code>. Но <code><span class="fr"><span class="fn">1</span><span class="fd">4</span></span></code> — это доля <b>нелетающих</b> среди тех же огнедышащих. У остальных своя строка, и там летают <code><span class="fr"><span class="fn">4</span><span class="fd">12</span></span> = <span class="fr"><span class="fn">1</span><span class="fd">3</span></span></code>.</p></div></div>
 <hr>
 <div class="pager"><a href="06-glava-4-chestnaya-li-igra.html">← Глава 4. Честная ли игра</a><a href="08-glava-6-kak-ob-etom-uznali.html">Глава 6. Как об этом узнали? →</a></div>
 </main>

@@ -328,28 +328,193 @@
   <p class="chapnav"><a href="index.html">все главы</a> · 4 из 10</p>
   <h1>Глава 2. Сложение и дополнение</h1>
   <p class="sub">Вероятность — Учебник</p>
-<p class="st"><b>Идея главы.</b> Складывать вероятности можно, только если события не случаются вместе. А «хотя бы один» проще считать с другого конца.</p>
-<p class="st"><b>Вопрос.</b> Кубик бросают один раз — шестёрка выпадает с вероятностью <code><span class="fr"><span class="fn">1</span><span class="fd">6</span></span></code>. А если бросить два раза, какова вероятность, что шестёрка выпадет хотя бы раз? Хочется сложить:</p>
+<p class="st"><b>Идея главы.</b> Один и тот же исход может входить сразу в два события. Как найти вероятность того, что произойдёт хотя бы одно из этих событий, и не посчитать общие исходы дважды?</p>
+<h3 class="st">Что означают «или», «и» и «не»</h3>
+<p class="st">Бросим кубик один раз. Пусть <code>A</code> означает «выпало чётное», а <code>B</code> — «выпало больше трёх». Тогда <code>A = {2, 4, 6}</code> и <code>B = {4, 5, 6}</code>. Представь, что выпала четвёрка. Исход один, а произошли сразу два события. Четвёрка и чётная, и больше трёх.</p>
+<ul class="st"><li><b>Объединение</b> <code>A ∪ B</code> читают «A или B». Достаточно хотя бы одного из двух событий, допускаются и оба сразу. Подходят 2, 4, 5, 6.</li><li><b>Пересечение</b> <code>A ∩ B</code> читают «A и B». Подходят только общие исходы 4 и 6.</li><li><b>Дополнение</b> к <code>A</code> читают «не A». Это все исходы за пределами <code>A</code>. Здесь это 1, 3 и 5.</li></ul>
+<p class="st">Проверь на рисунке, какие числа подходят каждому условию. Попробуй сначала предсказать, что останется при выборе «A, но не B».</p>
+<figure class="prb" data-lab="sets" aria-label="Какие исходы подходят?" hidden><style>/* Только опыты учебника вероятности. Цвета и шрифты из шаблона книги. */
+.prb {font:16px/1.48 var(--sans);font-variant-numeric:tabular-nums;padding:22px 26px;
+  border:1px solid #2a394e;background:linear-gradient(115deg,#131e2c,#111822 66%)}
+.prb .lab-head {display:flex;gap:14px;align-items:baseline;flex-wrap:wrap;margin-bottom:16px}
+.prb .lab-head strong {font-size:19px;font-weight:600;letter-spacing:-.01em}
+.prb .lab-head span {font-size:12px;color:var(--gold);letter-spacing:.12em;text-transform:uppercase}
+.prb .lab-cols {display:grid;grid-template-columns:minmax(0,1.45fr) minmax(270px,1fr);gap:28px;align-items:center}
+.prb .row {display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:12px 0}
+.prb button {font:500 15px/1.35 var(--sans);background:#182433;border:1px solid #384c63;
+  padding:8px 14px;border-radius:8px;color:var(--ink);cursor:pointer;transition:.18s}
+.prb button:hover:enabled {border-color:var(--blue);background:#1f3249}
+.prb button[aria-pressed=true],.prb button.primary {background:#193b5b;border-color:var(--blue);color:#d6edff}
+.prb button:active:enabled {transform:translateY(1px)}
+.prb button:disabled {opacity:.5;cursor:default}
+.prb :focus-visible {outline:2px solid var(--gold);outline-offset:3px}
+.prb .faces {display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin:6px 0}
+.prb .faces button {padding:6px;width:100%;aspect-ratio:1/1;border-radius:15%}
+.prb .faces button[aria-pressed=true] {background:#173b33;border-color:var(--green);color:var(--green)}
+.prb .faces button.drawn {outline:3px double var(--gold);outline-offset:3px}
+.prb .pick {display:flex;justify-content:center;align-items:center;gap:9px;width:fit-content;
+  border-radius:40px;border:1.5px solid var(--green);padding:9px 16px;margin:17px auto;min-height:62px;min-width:88px}
+.prb .pick span {display:grid;place-items:center;color:var(--green);font-weight:600;
+  width:40px;height:40px;background:#173b33;border-radius:50%}
+.prb .pick span.drawn {box-shadow:0 0 0 2px var(--gold);color:var(--gold)}
+.prb .read {border-top:1px solid #2a3c4d;padding-top:12px;margin-top:14px;line-height:1.65}
+.prb .read b {color:var(--green)}
+.prb .hint,.prb figcaption {color:#b2c2d4;font-size:14px}
+.prb .gold {color:var(--gold)}
+.prb .blue {color:var(--blue)}
+.prb .range {display:grid;grid-template-columns:1fr auto;gap:4px 16px;align-items:center;margin:12px 0}
+.prb input[type=range] {grid-column:1/-1;width:100%;margin:3px 0;height:20px;accent-color:var(--blue);cursor:pointer}
+.prb output {color:var(--gold);font-weight:600}
+.prb svg {max-width:100%;display:block;width:100%;overflow:visible}
+.prb .plot {max-width:820px;margin:0 auto}
+.prb .boxes {display:flex;justify-content:center;gap:16px;padding:8px 0}
+.prb .boxes button {opacity:1;width:30%;padding:6px 5px;font-size:14px}
+.prb .boxes button[aria-pressed=true] {border-color:var(--gold);color:var(--gold);background:#322817}
+.prb .boxes svg {width:100%;max-width:134px}
+.prb .legend {display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+.prb .scale {display:flex;gap:2px;background:#27364a;height:18px;border-radius:5px;overflow:hidden;margin:7px 0 14px}
+.prb .scale i {display:block;transition:width .35s ease}
+.prb .chains {display:grid;grid-template-columns:repeat(8,1fr);gap:6px;margin:16px 0}
+.prb .chains span {font:16px/1.75 var(--mono);letter-spacing:.05em;text-align:center;
+  background:#1b334c;color:#c8e4ff;border-radius:5px;transition:opacity .35s,background .35s}
+.prb .chains span.out {opacity:.18}
+.prb .chains span.kept {background:#193d33;color:var(--green)}
+@media(max-width:1000px){.prb .lab-cols{gap:15px}.prb .chains span{font-size:13px}}
+@media(max-width:800px){.prb .lab-cols{grid-template-columns:1fr}.prb .chains{grid-template-columns:repeat(4,1fr)}}
+@media print{.prb {display:none}}
+</style><div class="lab-head"><span>Опыт</span><strong>Какие исходы подходят?</strong></div><div class="lab-body"></div><figcaption>Один исход изображён одним числом. Здесь мы считаем числа, площадь кругов роли не играет.</figcaption><script>(()=>{
+"use strict";
+
+const root = document.currentScript.closest('.prb');
+const $ = sel => root.querySelector(sel);
+const all = sel => Array.from(root.querySelectorAll(sel));
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const series = (n, fn) => Array.from({length:n}, (_,i) => fn(i)).join('');
+const num = (n, digits=2) => n.toLocaleString('ru-RU',{maximumFractionDigits:digits});
+const pct = (n,d=1) => num(n*100,d)+' %';
+const gcd = (a,b) => b ? gcd(b, a%b) : a;
+function fraction(n,d) {
+  if (!n || n===d) return String(n/d);
+  const k=gcd(n,d);
+  return n+'/'+d+(k>1 ? ' = '+n/k+'/'+d/k : '');
+}
+function svg(w,h,content,label) {
+  return `<svg role="img" aria-label="${label}" viewBox="0 0 ${w} ${h}">${content}</svg>`;
+}
+function text(x,y,str,color='var(--ink)',size=16,align='middle') {
+  return `<text x="${x}" y="${y}" text-anchor="${align}" font-size="${size}" fill="${color}">${str}</text>`;
+}
+function line(x,y,u,v,color='#415469',width=1,dash='') {
+  return `<line x1="${x}" y1="${y}" x2="${u}" y2="${v}" stroke="${color}" stroke-width="${width}" stroke-dasharray="${dash||'none'}"/>`;
+}
+const button = (id,title,primary=false) => `<button type="button" data-do="${id}" class="${primary?'primary':''}">${title}</button>`;
+const choice = labels => `<div class="row">${labels.map((x,i)=>button(i,x)).join('')}</div>`;
+function select(i) {
+  all('button[data-do]').filter(b=>/^\d+$/.test(b.dataset.do)).forEach(b=>b.setAttribute('aria-pressed',Number(b.dataset.do)===i));
+}
+function slider(id,title,min,max,value,step=1) {
+  return `<label class="range">${title}<output></output><input aria-label="${title}" type="range" data-key="${id}" min="${min}" max="${max}" step="${step}" value="${value}"></label>`;
+}
+function value(id,format=num) {
+  const s=$(`[data-key="${id}"]`);
+  s.previousElementSibling.value=format(+s.value);
+  return +s.value;
+}
+const read = '<div class="read" aria-live="polite"></div>';
+function init(html,click,update) {
+  $('.lab-body').innerHTML=html;
+  root.addEventListener('click',e=>{
+    const b=e.target.closest('[data-do]');
+    if(b && !b.disabled) click(b.dataset.do,b);
+  });
+  if(update) root.addEventListener('input',update);
+}
+function whenVisible(fn) {
+  if(reduced || !('IntersectionObserver' in window)) return;
+  const io=new IntersectionObserver(entries=>{
+    if(entries.some(e=>e.intersectionRatio>=.5)) {io.disconnect();fn();}
+  },{threshold:.5});
+  io.observe(root);
+}
+const gold='var(--gold)', green='var(--green)', blue='var(--blue)', muted='#afc1d4';
+
+
+const A=[2,4,6], B=[4,5,6], both=A.filter(x=>B.includes(x));
+const whole=[1,2,3,4,5,6], conditional=root.dataset.lab==='conditional';
+const sets=conditional ? [both,both,both] : [A,B,[2,4,5,6],both,[1,3,5],[2]];
+const labels=conditional ? ['A и B','A, если B','B, если A'] : ['A','B','A или B','A и B','Не A','A, но не B'];
+const names=conditional ? ['A ∩ B','A | B','B | A'] : ['A','B','A ∪ B','A ∩ B','не A','A без B'];
+const coords=[[48,54],[146,137],[432,217],[240,100],[334,137],[240,170]];
+const lens='M240,55.44 A100,100 0 0 1 240,214.56 A100,100 0 0 1 240,55.44Z';
+const circles=[179,301].map((cx,i)=>`<circle cx="${cx}" cy="135" r="100" stroke="${i?gold:blue}" stroke-width="2.5" fill="none"/>`);
+let group=`<rect x="4" y="4" width="472" height="262" rx="15" fill="#0d151f" stroke="#43536a"/>
+  <g class="paint"></g>${circles.join('')}${text(125,77,'A',blue,21)}${text(355,77,'B',gold,21)}`;
+group+=coords.map(([x,y],i)=>`<g class="place" transform="translate(${x} ${y})"><circle r="19"/>${text(0,7,i+1,'currentColor',20)}</g>`).join('');
+const graphic=svg(480,270,`<defs><clipPath id="keep-${root.dataset.lab}"><circle cy="135" r="100"/></clipPath></defs><g class="zoom">${group}</g>`,'Шесть исходов. В пересечении находятся 4 и 6.');
+init(`<div class="lab-cols"><div>${graphic}</div><div><div class="blue">A — чётное</div><div class="gold">B — больше трёх</div>
+ ${choice(labels)}${read}</div></div>`,id=>show(+id));
+function show(i) {
+  select(i);
+  if (!reduced) $('.paint').animate([{opacity:0},{opacity:.21}],{duration:320});
+  const keep=conditional && i ? (i===1?B:A) : whole;
+  const zoom=$('.zoom'), clip=$('clipPath circle');
+  const cx=i===1?301:179;
+  clip.setAttribute('cx',cx);
+  zoom.style.transition='transform .65s ease';
+  zoom.style.transform=keep===whole?'none':`translate(${240-cx*1.27}px,-36.45px) scale(1.27)`;
+  zoom.setAttribute('clip-path',keep===whole?'none':`url(#keep-${root.dataset.lab})`);
+  const c1='M240,55.44 A100,100 0 1 0 240,214.56 A100,100 0 0 1 240,55.44Z';
+  const shade=conditional || i===3 ? `<path d="${lens}"/>` :
+    [circles[0],circles[1],circles.join(''),'',`<path fill-rule="evenodd" d="M4 4H476V266H4Z M79 135a100 100 0 1 0 200 0a100 100 0 1 0 -200 0"/>`,`<path d="${c1}"/>`][i];
+  $('.paint').innerHTML=shade.replaceAll('fill="none"','');
+  $('.paint').setAttribute('fill',green);$('.paint').setAttribute('opacity','.21');
+  all('.place').forEach((g,j)=>{
+    const hit=sets[i].includes(j+1);
+    g.querySelector('circle').setAttribute('fill',hit?green:'#263446');
+    g.style.color=hit?'#0b1915':'#b6c4d4';
+  });
+  $('.read').innerHTML=`${conditional?'Остались':'Все исходы'} &nbsp;{${keep.join(', ')}}<br>Подходят &nbsp;{${sets[i].join(', ')}}<br><b>P(${names[i]}) = ${fraction(sets[i].length,keep.length)}</b>`;
+}
+show(conditional?0:2);
+// Из обычного ряда исходов получаем два множества. Общие исходы остаются в одном экземпляре.
+if (!conditional) whenVisible(()=>{
+  all('.place').forEach((el,i)=>{
+    const [x,y]=coords[i];
+    el.animate([{transform:`translate(${40+80*i}px,135px)`},
+                {transform:`translate(${x}px,${y}px)`}],
+               {duration:850,delay:90*i,fill:'backwards',easing:'ease-in-out'});
+  });
+});
+
+
+root.hidden=false;
+})();</script></figure>
+<p class="st">Сколько чисел входит в объединение? Если сложить число исходов в <code>A</code> и число исходов в <code>B</code>, получится <code>3 + 3 = 6</code>. Четвёрка и шестёрка попали в сумму по два раза. Уберём по одной лишней копии каждого числа. Останется <code>3 + 3 − 2 = 4</code> исхода. Разделив на 6, получим <code><span class="fr"><span class="fn">3</span><span class="fd">6</span></span> + <span class="fr"><span class="fn">3</span><span class="fd">6</span></span> − <span class="fr"><span class="fn">2</span><span class="fd">6</span></span> = <span class="fr"><span class="fn">4</span><span class="fd">6</span></span></code>.</p>
+<h3 class="st">Две попытки получить шестёрку</h3>
+<p class="st"><b>Вопрос.</b> Кубик бросают два раза. Какова вероятность, что шестёрка выпадет хотя бы раз? Вероятность шестёрки в каждом броске равна <code><span class="fr"><span class="fn">1</span><span class="fd">6</span></span></code>. Проверим догадку, что эти вероятности можно просто сложить.</p>
 <div id="a0" data-art="0"><div class="frm st">1/6 + 1/6 = 2/6</div></div>
 <p class="st">Проверим по таблице 36 исходов: по строкам первый бросок, по столбцам второй. «Первый бросок — шестёрка» — это нижняя строка, 6 клеток. «Второй бросок — шестёрка» — это правый столбец, тоже 6 клеток. Но клетка «6 и 6» лежит и в строке, и в столбце. Складывая, мы посчитали её дважды. На самом деле клеток 11:</p>
 <figure class="fx"><svg viewBox='0 0 410 254' width='410' height='254' font-family='inherit' font-size='15' style='max-width:410px'><text x='30' y='63.0' text-anchor='middle' fill='#f2686c' font-size='17' font-weight='700'>1</text><text x='63.0' y='28' text-anchor='middle' fill='#5ba8f5' font-size='17' font-weight='700'>1</text><rect x='46' y='40' width='34' height='34' rx='0' fill='#5d6b7c' stroke='#5d6b7c' stroke-width='1' fill-opacity='0'/><rect x='80' y='40' width='34' height='34' rx='0' fill='#5d6b7c' stroke='#5d6b7c' stroke-width='1' fill-opacity='0'/><rect x='114' y='40' width='34' height='34' rx='0' fill='#5d6b7c' stroke='#5d6b7c' stroke-width='1' fill-opacity='0'/><rect x='148' y='40' width='34' height='34' rx='0' fill='#5d6b7c' stroke='#5d6b7c' stroke-width='1' fill-opacity='0'/><rect x='182' y='40' width='34' height='34' rx='0' fill='#5d6b7c' stroke='#5d6b7c' stroke-width='1' fill-opacity='0'/><rect x='216' y='40' width='34' height='34' rx='0' fill='#5d6b7c' stroke='#5d6b7c' stroke-width='1' fill-opacity='0'/><text x='30' y='97.0' text-anchor='middle' fill='#f2686c' font-size='17' font-weight='700'>2</text><text x='97.0' y='28' text-anchor='middle' fill='#5ba8f5' font-size='17' font-weight='700'>2</text><rect x='46' y='74' width='34' height='34' rx='0' fill='#5d6b7c' stroke='#5d6b7c' stroke-width='1' fill-opacity='0'/><rect x='80' y='74' width='34' height='34' rx='0' fill='#5d6b7c' stroke='#5d6b7c' stroke-width='1' fill-opacity='0'/><rect x='114' y='74' width='34' height='34' rx='0' fill='#5d6b7c' stroke='#5d6b7c' stroke-width='1' fill-opacity='0'/><rect x='148' y='74' width='34' height='34' rx='0' fill='#5d6b7c' stroke='#5d6b7c' stroke-width='1' fill-opacity='0'/><rect x='182' y='74' width='34' height='34' rx='0' fill='#5d6b7c' stroke='#5d6b7c' stroke-width='1' fill-opacity='0'/><rect x='216' y='74' width='34' height='34' rx='0' fill='#5d6b7c' stroke='#5d6b7c' stroke-width='1' fill-opacity='0'/><text x='30' y='131.0' text-anchor='middle' fill='#f2686c' font-size='17' font-weight='700'>3</text><text x='131.0' y='28' text-anchor='middle' fill='#5ba8f5' font-size='17' font-weight='700'>3</text><rect x='46' y='108' width='34' height='34' rx='0' fill='#5d6b7c' stroke='#5d6b7c' stroke-width='1' fill-opacity='0'/><rect x='80' y='108' width='34' height='34' rx='0' fill='#5d6b7c' stroke='#5d6b7c' stroke-width='1' fill-opacity='0'/><rect x='114' y='108' width='34' height='34' rx='0' fill='#5d6b7c' stroke='#5d6b7c' stroke-width='1' fill-opacity='0'/><rect x='148' y='108' width='34' height='34' rx='0' fill='#5d6b7c' stroke='#5d6b7c' stroke-width='1' fill-opacity='0'/><rect x='182' y='108' width='34' height='34' rx='0' fill='#5d6b7c' stroke='#5d6b7c' stroke-width='1' fill-opacity='0'/><rect x='216' y='108' width='34' height='34' rx='0' fill='#5d6b7c' stroke='#5d6b7c' stroke-width='1' fill-opacity='0'/><text x='30' y='165.0' text-anchor='middle' fill='#f2686c' font-size='17' font-weight='700'>4</text><text x='165.0' y='28' text-anchor='middle' fill='#5ba8f5' font-size='17' font-weight='700'>4</text><rect x='46' y='142' width='34' height='34' rx='0' fill='#5d6b7c' stroke='#5d6b7c' stroke-width='1' fill-opacity='0'/><rect x='80' y='142' width='34' height='34' rx='0' fill='#5d6b7c' stroke='#5d6b7c' stroke-width='1' fill-opacity='0'/><rect x='114' y='142' width='34' height='34' rx='0' fill='#5d6b7c' stroke='#5d6b7c' stroke-width='1' fill-opacity='0'/><rect x='148' y='142' width='34' height='34' rx='0' fill='#5d6b7c' stroke='#5d6b7c' stroke-width='1' fill-opacity='0'/><rect x='182' y='142' width='34' height='34' rx='0' fill='#5d6b7c' stroke='#5d6b7c' stroke-width='1' fill-opacity='0'/><rect x='216' y='142' width='34' height='34' rx='0' fill='#5d6b7c' stroke='#5d6b7c' stroke-width='1' fill-opacity='0'/><text x='30' y='199.0' text-anchor='middle' fill='#f2686c' font-size='17' font-weight='700'>5</text><text x='199.0' y='28' text-anchor='middle' fill='#5ba8f5' font-size='17' font-weight='700'>5</text><rect x='46' y='176' width='34' height='34' rx='0' fill='#5d6b7c' stroke='#5d6b7c' stroke-width='1' fill-opacity='0'/><rect x='80' y='176' width='34' height='34' rx='0' fill='#5d6b7c' stroke='#5d6b7c' stroke-width='1' fill-opacity='0'/><rect x='114' y='176' width='34' height='34' rx='0' fill='#5d6b7c' stroke='#5d6b7c' stroke-width='1' fill-opacity='0'/><rect x='148' y='176' width='34' height='34' rx='0' fill='#5d6b7c' stroke='#5d6b7c' stroke-width='1' fill-opacity='0'/><rect x='182' y='176' width='34' height='34' rx='0' fill='#5d6b7c' stroke='#5d6b7c' stroke-width='1' fill-opacity='0'/><rect x='216' y='176' width='34' height='34' rx='0' fill='#5d6b7c' stroke='#5d6b7c' stroke-width='1' fill-opacity='0'/><text x='30' y='233.0' text-anchor='middle' fill='#f2686c' font-size='17' font-weight='700'>6</text><text x='233.0' y='28' text-anchor='middle' fill='#5ba8f5' font-size='17' font-weight='700'>6</text><rect x='46' y='210' width='34' height='34' rx='0' fill='#5d6b7c' stroke='#5d6b7c' stroke-width='1' fill-opacity='0'/><rect x='80' y='210' width='34' height='34' rx='0' fill='#5d6b7c' stroke='#5d6b7c' stroke-width='1' fill-opacity='0'/><rect x='114' y='210' width='34' height='34' rx='0' fill='#5d6b7c' stroke='#5d6b7c' stroke-width='1' fill-opacity='0'/><rect x='148' y='210' width='34' height='34' rx='0' fill='#5d6b7c' stroke='#5d6b7c' stroke-width='1' fill-opacity='0'/><rect x='182' y='210' width='34' height='34' rx='0' fill='#5d6b7c' stroke='#5d6b7c' stroke-width='1' fill-opacity='0'/><rect x='216' y='210' width='34' height='34' rx='0' fill='#5d6b7c' stroke='#5d6b7c' stroke-width='1' fill-opacity='0'/><g class='fi' style='--d:0.7s'><rect x='46' y='210' width='34' height='34' rx='0' fill='#f2686c' stroke='#f2686c' stroke-width='1' fill-opacity='0.45'/><rect x='80' y='210' width='34' height='34' rx='0' fill='#f2686c' stroke='#f2686c' stroke-width='1' fill-opacity='0.45'/><rect x='114' y='210' width='34' height='34' rx='0' fill='#f2686c' stroke='#f2686c' stroke-width='1' fill-opacity='0.45'/><rect x='148' y='210' width='34' height='34' rx='0' fill='#f2686c' stroke='#f2686c' stroke-width='1' fill-opacity='0.45'/><rect x='182' y='210' width='34' height='34' rx='0' fill='#f2686c' stroke='#f2686c' stroke-width='1' fill-opacity='0.45'/><rect x='216' y='210' width='34' height='34' rx='0' fill='#f2686c' stroke='#f2686c' stroke-width='1' fill-opacity='0.45'/><text x='270' y='188' text-anchor='start' fill='#f2686c' font-size='16'>первый бросок —</text><text x='270' y='208' text-anchor='start' fill='#f2686c' font-size='16'>шестёрка: 6</text></g><g class='fi' style='--d:1.8s'><rect x='216' y='40' width='34' height='34' rx='0' fill='#5ba8f5' stroke='#5ba8f5' stroke-width='1' fill-opacity='0.45'/><rect x='216' y='74' width='34' height='34' rx='0' fill='#5ba8f5' stroke='#5ba8f5' stroke-width='1' fill-opacity='0.45'/><rect x='216' y='108' width='34' height='34' rx='0' fill='#5ba8f5' stroke='#5ba8f5' stroke-width='1' fill-opacity='0.45'/><rect x='216' y='142' width='34' height='34' rx='0' fill='#5ba8f5' stroke='#5ba8f5' stroke-width='1' fill-opacity='0.45'/><rect x='216' y='176' width='34' height='34' rx='0' fill='#5ba8f5' stroke='#5ba8f5' stroke-width='1' fill-opacity='0.45'/><rect x='216' y='210' width='34' height='34' rx='0' fill='#5ba8f5' stroke='#5ba8f5' stroke-width='1' fill-opacity='0.45'/><text x='270' y='72' text-anchor='start' fill='#5ba8f5' font-size='16'>второй бросок —</text><text x='270' y='92' text-anchor='start' fill='#5ba8f5' font-size='16'>шестёрка: 6</text></g><g class='fi' style='--d:3s'><rect x='216' y='210' width='34' height='34' rx='0' fill='#f0a83c' stroke='#f0a83c' stroke-width='2' fill-opacity='0.9'/><text x='233.0' y='233.0' text-anchor='middle' fill='#0d1117' font-size='16' font-weight='700'>×2</text></g><g class='fi' style='--d:3.6s'><text x='270' y='140' text-anchor='start' fill='#f0a83c' font-size='18' font-weight='700'>6 + 6 − 1 = 11</text></g></svg><figcaption>Золотая клетка — общая: сложив строку и столбец, её берут дважды.</figcaption></figure>
 <div id="a1" data-art="1"><div class="frm st">P(хотя бы одна шестёрка) = 11/36</div></div>
-<p class="st">А теперь два события, у которых общих клеток нет: сумма двух кубиков не бывает сразу и 7, и 11. Семёрка занимает 6 клеток, 11 — две другие. Дважды ничего не посчитано:</p>
+<p class="st">Сравним с другим вопросом. Какова вероятность, что сумма двух бросков равна 7 или 11? К сумме 7 подходят 6 клеток, к сумме 11 — ещё две. Общих клеток нет, ведь сумма двух чисел не может одновременно равняться 7 и 11.</p>
 <div id="a2" data-art="2"><div class="frm st">P(сумма 7 или 11) = 6/36 + 2/36 = 8/36 = 2/9</div></div>
 <p class="st">События, которые не могут случиться вместе, называются <b>несовместными</b>.</p>
 <h3 class="st">Правило: когда можно складывать</h3>
-<div class="note st"><p class="st">Если события A и B несовместны, то</p>
+<div class="note st"><p class="st">Чтобы найти вероятность объединения, сложи вероятности событий и вычти вероятность их пересечения.</p>
+<div class="frm st">P(A ∪ B) = P(A) + P(B) − P(A ∩ B)</div>
+<p class="st">У несовместных событий пересечение пусто. В этом случае</p>
 <div class="frm st">P(A или B) = P(A) + P(B)</div></div>
-<p class="st"><b>Почему верно.</b> Общих исходов нет, поэтому подходящие исходы просто добавляются друг к другу. Если общие исходы есть, их надо один раз вычесть, как клетку «6 и 6»:</p>
+<p class="st"><b>Почему верно.</b> При сложении каждый общий исход вносит свою вероятность дважды. Вычитая вероятность пересечения, мы оставляем его вклад ровно один раз. В задаче про два броска общим был один исход (6, 6).</p>
 <div id="a3" data-art="3"><div class="frm st">6/36 + 6/36 − 1/36 = 11/36</div></div>
 <h3 class="st">Посчитать с другого конца</h3>
-<p class="st">Теперь бросим кубик три раза и снова спросим про хотя бы одну шестёрку. Она может быть первой, второй, третьей, их может быть две или все три. Случаев много, и они пересекаются.</p>
+<p class="st">Теперь бросим кубик три раза. Шестёрка может выпасть на первом, втором или третьем броске. Как учесть, например, исход (6, 2, 6)? Он попал сразу в два списка. А (6, 6, 6) — во все три.</p>
 <p class="st">А что значит, что событие <b>не</b> случилось? Только одно: шестёрки нет ни в одном броске. Это считается сразу. Всего исходов:</p>
 <div id="a4" data-art="4"><div class="frm st">6 · 6 · 6 = 216</div></div>
 <p class="st">Без шестёрок — на каждый бросок остаётся 5 чисел:</p>
 <div id="a5" data-art="5"><div class="frm st">5 · 5 · 5 = 125</div></div>
 <p class="st">Во всех остальных исходах шестёрка есть:</p>
 <div id="a6" data-art="6"><div class="frm st">P(хотя бы одна шестёрка) = 1 − 125/216 = 91/216</div></div>
+<p class="st"><b>Другой подсчёт.</b> Разобьём исходы по тому, когда шестёрка выпала <b>впервые</b>. Если на первом броске, два остальных любые, получаем <code>1 · 6 · 6 = 36</code>. Если на втором, получаем <code>5 · 1 · 6 = 30</code>. Если на третьем, получаем <code>5 · 5 · 1 = 25</code>. Теперь списки не пересекаются, и <code>36 + 30 + 25 = 91</code>.</p>
 <figure class="fx"><svg viewBox='0 0 436 126' width='436' height='126' font-family='inherit' font-size='15' style='max-width:436px'><rect x='14' y='40' width='408' height='46' rx='0' fill='#5d6b7c' stroke='#5d6b7c' stroke-width='2' fill-opacity='0.3'/><g class='fi' style='--d:0.7s'><rect x='354.0' y='40' width='68.0' height='46' rx='0' fill='#5fd38d' stroke='#5fd38d' stroke-width='2' fill-opacity='0.55'/><text x='388.0' y='69' text-anchor='middle' fill='var(--ink)' font-size='17' font-weight='700'>36</text><text x='388.0' y='30' text-anchor='middle' fill='#5fd38d' font-size='15'>1-й</text></g><g class='fi' style='--d:1.8s'><rect x='297.3' y='40' width='56.7' height='46' rx='0' fill='#5fd38d' stroke='#5fd38d' stroke-width='2' fill-opacity='0.55'/><text x='325.7' y='69' text-anchor='middle' fill='var(--ink)' font-size='17' font-weight='700'>30</text><text x='325.7' y='30' text-anchor='middle' fill='#5fd38d' font-size='15'>2-й</text></g><g class='fi' style='--d:2.9000000000000004s'><rect x='250.1' y='40' width='47.2' height='46' rx='0' fill='#5fd38d' stroke='#5fd38d' stroke-width='2' fill-opacity='0.55'/><text x='273.7' y='69' text-anchor='middle' fill='var(--ink)' font-size='17' font-weight='700'>25</text><text x='273.7' y='30' text-anchor='middle' fill='#5fd38d' font-size='15'>3-й</text></g><g class='fi' style='--d:4s'><text x='132.1' y='69' text-anchor='middle' fill='var(--ink)' font-size='16'>125 — ни одной шестёрки</text><text x='336.1' y='112' text-anchor='middle' fill='#5fd38d' font-size='17' font-weight='700'>36 + 30 + 25 = 91</text></g><text x='132.1' y='112' text-anchor='middle' fill='var(--muted)' font-size='16'>всего 216 исходов</text></svg><figcaption>Каждый бросок отдаёт зелёному шестую часть серого остатка: первая шестёрка выпала в этом броске. Проще сосчитать остаток.</figcaption></figure>
 <p class="st">Событие «A не случилось» называется <b>противоположным</b> событию A.</p>
 <h3 class="st">Правило: противоположное событие</h3>
@@ -369,7 +534,139 @@
 <div id="a10" data-art="10"><div class="frm st">P(есть совпадение) = 1 − 360/2401 = 2041/2401</div></div>
 <p class="st">Это примерно 0,85: совпадение найдётся примерно в 85 компаниях из 100.</p>
 <p class="st"><b>Ответ на задачу:</b> <code><span class="fr"><span class="fn">2041</span><span class="fd">2401</span></span></code>. Друзей всего пятеро, а дней семь, и всё же совпадение намного вероятнее, чем его отсутствие.</p>
-<p class="st">Так же считают и дни рождения в году. Если все 365 дней равновозможны, то уже среди 23 человек совпадение вероятнее, чем его отсутствие: вероятность чуть больше половины.</p>
+<p class="st"><b>А если сравнивать даты рождения?</b> Считаем, что в году 365 дней, все даты равновозможны и дни рождения разных людей независимы. Сколько человек нужно собрать, чтобы вероятность хотя бы одного совпадения впервые превысила половину? Запиши догадку, потом двигай ползунок.</p>
+<figure class="prb" data-lab="birthday" aria-label="Когда шанс совпадения превысит половину?" hidden><style>/* Только опыты учебника вероятности. Цвета и шрифты из шаблона книги. */
+.prb {font:16px/1.48 var(--sans);font-variant-numeric:tabular-nums;padding:22px 26px;
+  border:1px solid #2a394e;background:linear-gradient(115deg,#131e2c,#111822 66%)}
+.prb .lab-head {display:flex;gap:14px;align-items:baseline;flex-wrap:wrap;margin-bottom:16px}
+.prb .lab-head strong {font-size:19px;font-weight:600;letter-spacing:-.01em}
+.prb .lab-head span {font-size:12px;color:var(--gold);letter-spacing:.12em;text-transform:uppercase}
+.prb .lab-cols {display:grid;grid-template-columns:minmax(0,1.45fr) minmax(270px,1fr);gap:28px;align-items:center}
+.prb .row {display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:12px 0}
+.prb button {font:500 15px/1.35 var(--sans);background:#182433;border:1px solid #384c63;
+  padding:8px 14px;border-radius:8px;color:var(--ink);cursor:pointer;transition:.18s}
+.prb button:hover:enabled {border-color:var(--blue);background:#1f3249}
+.prb button[aria-pressed=true],.prb button.primary {background:#193b5b;border-color:var(--blue);color:#d6edff}
+.prb button:active:enabled {transform:translateY(1px)}
+.prb button:disabled {opacity:.5;cursor:default}
+.prb :focus-visible {outline:2px solid var(--gold);outline-offset:3px}
+.prb .faces {display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin:6px 0}
+.prb .faces button {padding:6px;width:100%;aspect-ratio:1/1;border-radius:15%}
+.prb .faces button[aria-pressed=true] {background:#173b33;border-color:var(--green);color:var(--green)}
+.prb .faces button.drawn {outline:3px double var(--gold);outline-offset:3px}
+.prb .pick {display:flex;justify-content:center;align-items:center;gap:9px;width:fit-content;
+  border-radius:40px;border:1.5px solid var(--green);padding:9px 16px;margin:17px auto;min-height:62px;min-width:88px}
+.prb .pick span {display:grid;place-items:center;color:var(--green);font-weight:600;
+  width:40px;height:40px;background:#173b33;border-radius:50%}
+.prb .pick span.drawn {box-shadow:0 0 0 2px var(--gold);color:var(--gold)}
+.prb .read {border-top:1px solid #2a3c4d;padding-top:12px;margin-top:14px;line-height:1.65}
+.prb .read b {color:var(--green)}
+.prb .hint,.prb figcaption {color:#b2c2d4;font-size:14px}
+.prb .gold {color:var(--gold)}
+.prb .blue {color:var(--blue)}
+.prb .range {display:grid;grid-template-columns:1fr auto;gap:4px 16px;align-items:center;margin:12px 0}
+.prb input[type=range] {grid-column:1/-1;width:100%;margin:3px 0;height:20px;accent-color:var(--blue);cursor:pointer}
+.prb output {color:var(--gold);font-weight:600}
+.prb svg {max-width:100%;display:block;width:100%;overflow:visible}
+.prb .plot {max-width:820px;margin:0 auto}
+.prb .boxes {display:flex;justify-content:center;gap:16px;padding:8px 0}
+.prb .boxes button {opacity:1;width:30%;padding:6px 5px;font-size:14px}
+.prb .boxes button[aria-pressed=true] {border-color:var(--gold);color:var(--gold);background:#322817}
+.prb .boxes svg {width:100%;max-width:134px}
+.prb .legend {display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+.prb .scale {display:flex;gap:2px;background:#27364a;height:18px;border-radius:5px;overflow:hidden;margin:7px 0 14px}
+.prb .scale i {display:block;transition:width .35s ease}
+.prb .chains {display:grid;grid-template-columns:repeat(8,1fr);gap:6px;margin:16px 0}
+.prb .chains span {font:16px/1.75 var(--mono);letter-spacing:.05em;text-align:center;
+  background:#1b334c;color:#c8e4ff;border-radius:5px;transition:opacity .35s,background .35s}
+.prb .chains span.out {opacity:.18}
+.prb .chains span.kept {background:#193d33;color:var(--green)}
+@media(max-width:1000px){.prb .lab-cols{gap:15px}.prb .chains span{font-size:13px}}
+@media(max-width:800px){.prb .lab-cols{grid-template-columns:1fr}.prb .chains{grid-template-columns:repeat(4,1fr)}}
+@media print{.prb {display:none}}
+</style><div class="lab-head"><span>Опыт</span><strong>Когда шанс совпадения превысит половину?</strong></div><div class="lab-body"></div><figcaption>По горизонтали отложено число людей. Учитываем совпадение хотя бы у одной пары.</figcaption><script>(()=>{
+"use strict";
+
+const root = document.currentScript.closest('.prb');
+const $ = sel => root.querySelector(sel);
+const all = sel => Array.from(root.querySelectorAll(sel));
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const series = (n, fn) => Array.from({length:n}, (_,i) => fn(i)).join('');
+const num = (n, digits=2) => n.toLocaleString('ru-RU',{maximumFractionDigits:digits});
+const pct = (n,d=1) => num(n*100,d)+' %';
+const gcd = (a,b) => b ? gcd(b, a%b) : a;
+function fraction(n,d) {
+  if (!n || n===d) return String(n/d);
+  const k=gcd(n,d);
+  return n+'/'+d+(k>1 ? ' = '+n/k+'/'+d/k : '');
+}
+function svg(w,h,content,label) {
+  return `<svg role="img" aria-label="${label}" viewBox="0 0 ${w} ${h}">${content}</svg>`;
+}
+function text(x,y,str,color='var(--ink)',size=16,align='middle') {
+  return `<text x="${x}" y="${y}" text-anchor="${align}" font-size="${size}" fill="${color}">${str}</text>`;
+}
+function line(x,y,u,v,color='#415469',width=1,dash='') {
+  return `<line x1="${x}" y1="${y}" x2="${u}" y2="${v}" stroke="${color}" stroke-width="${width}" stroke-dasharray="${dash||'none'}"/>`;
+}
+const button = (id,title,primary=false) => `<button type="button" data-do="${id}" class="${primary?'primary':''}">${title}</button>`;
+const choice = labels => `<div class="row">${labels.map((x,i)=>button(i,x)).join('')}</div>`;
+function select(i) {
+  all('button[data-do]').filter(b=>/^\d+$/.test(b.dataset.do)).forEach(b=>b.setAttribute('aria-pressed',Number(b.dataset.do)===i));
+}
+function slider(id,title,min,max,value,step=1) {
+  return `<label class="range">${title}<output></output><input aria-label="${title}" type="range" data-key="${id}" min="${min}" max="${max}" step="${step}" value="${value}"></label>`;
+}
+function value(id,format=num) {
+  const s=$(`[data-key="${id}"]`);
+  s.previousElementSibling.value=format(+s.value);
+  return +s.value;
+}
+const read = '<div class="read" aria-live="polite"></div>';
+function init(html,click,update) {
+  $('.lab-body').innerHTML=html;
+  root.addEventListener('click',e=>{
+    const b=e.target.closest('[data-do]');
+    if(b && !b.disabled) click(b.dataset.do,b);
+  });
+  if(update) root.addEventListener('input',update);
+}
+function whenVisible(fn) {
+  if(reduced || !('IntersectionObserver' in window)) return;
+  const io=new IntersectionObserver(entries=>{
+    if(entries.some(e=>e.intersectionRatio>=.5)) {io.disconnect();fn();}
+  },{threshold:.5});
+  io.observe(root);
+}
+const gold='var(--gold)', green='var(--green)', blue='var(--blue)', muted='#afc1d4';
+
+
+const matches=[0];
+let distinct=1;
+for(let n=1;n<=60;n++) {distinct*=(366-n)/365;matches.push(1-distinct);}
+const bx=n=>54+(n-1)*588/59, by=p=>236-p*210;
+let grid='';
+for(const p of [0,.25,.5,.75,1]) grid+=line(54,by(p),642,by(p),p===.5?gold:'#35465a',1.2,'4 4')+text(46,by(p)+5,pct(p),muted,14,'end');
+for(const n of [1,10,20,30,40,50,60]) grid+=text(bx(n),257,n,muted,14);
+const points=matches.slice(1).map((p,i)=>bx(i+1)+','+by(p)).join(' ');
+grid+=`<polyline points="${points}" stroke="${blue}" fill="none" stroke-width="3"/><g class="pointer"></g>`;
+init(`<div class="lab-cols"><div>${svg(665,268,grid,'Вероятность совпадения дат в зависимости от числа людей')}</div><div>${slider('people','Человек в группе',1,60,12)}
+ <div class="row">${button('-','−1 человек')}${button('+','+1 человек')}</div>${read}</div></div>`,id=>{
+   const s=$('input');s.value=+s.value+(id==='+'?1:-1);update();
+ },update);
+function update(){
+  const n=value('people'), p=matches[n];
+  $('.pointer').innerHTML=line(bx(n),by(p),bx(n),236,gold,1.5)+`<circle cx="${bx(n)}" cy="${by(p)}" r="7" fill="${gold}"/>`;
+  all('button').forEach((b,k)=>b.disabled=n===(k?60:1));
+  $('.read').innerHTML=`Разных пар — ${n*(n-1)/2}<br>Все даты разные — ${pct(1-p,2)}<br><b>Есть совпадение — ${pct(p,2)}</b>`;
+}
+update();
+
+
+root.hidden=false;
+})();</script></figure>
+<p class="st"><b>★ Почему совпадение так вероятно уже в небольшой группе?</b></p>
+<details class="card spoiler st"><summary>Посмотреть расчёт</summary><p class="st">При 22 людях вероятность совпадения примерно 47,6 %, при 23 — уже 50,7 %. Дело в числе сравнений. Мы ищем совпадение у любой пары, а в группе из 23 человек <code>23 · 22 : 2 = 253</code> пары.</p><p class="st">Точный расчёт устроен так же, как с днями недели. Для 23 разных дат есть <code>365 · 364 · … · 343</code> вариантов, для любых дат — <code>365²³</code>. Вычти отношение этих чисел из единицы. Складывать вероятности совпадений по парам нельзя, ведь совпадений может быть несколько.</p></details>
 <div id="a11" data-art="11"><div class="card wrong st"><span class="tag">Типичная ошибка №1</span><p>складывать, не проверив, могут ли события случиться вместе. Если складывать <code><span class="fr"><span class="fn">1</span><span class="fd">6</span></span></code> за каждый бросок, то для шести бросков выйдет 1: шестёрка будто бы обязана выпасть. Но шесть бросков без единой шестёрки — обычное дело, это легко проверить самому.</p></div></div>
 <div id="a12" data-art="12"><div class="card wrong st"><span class="tag">Типичная ошибка №2</span><p>неверно назвать противоположное событие. Для «хотя бы одна шестёрка» это «ни одной шестёрки», а не «все шестёрки» и не «ровно одна». Проверка: каждый исход должен попасть ровно в одно из двух событий.</p></div></div>
 <hr>

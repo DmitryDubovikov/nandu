@@ -328,12 +328,177 @@
   <p class="chapnav"><a href="index.html">все главы</a> · 1 из 10</p>
   <h1>Что такое вероятность — читать первым</h1>
   <p class="sub">Вероятность — Учебник</p>
-<p class="st">Брошенный кубик покажет число от 1 до 6. Какое — заранее не скажет никто. Но кое-что известно точно: все шесть граней одинаковы, и ни у одной нет преимущества перед другими. Поэтому «выпадет шестёрка» — это одна возможность из шести равных. Пишут так:</p>
+<p class="st">Бросим кубик один раз. Угадать, какое число выпадет, удаётся не всегда. А можем ли мы заранее вычислить вероятность того, что выпадет шестёрка?</p>
+<p class="st">Будем считать кубик <b>честным</b>. У него каждое из шести чисел выпадает с одинаковой вероятностью. Шестёрка — одна из шести равных возможностей.</p>
 <div id="a0" data-art="0"><div class="frm st">P(шестёрка) = 1/6</div></div>
-<p class="st">Буква <code>P</code> читается «вероятность», в скобках стоит то, чего мы ждём.</p>
-<p class="st">Три слова понадобятся всё время:</p>
-<ul class="st"><li><b>Опыт</b> — то, что делаем: бросили кубик.</li><li><b>Исход</b> — чем опыт может кончиться. У кубика исходов шесть: 1, 2, 3, 4, 5, 6.</li><li><b>Событие</b> — то, про что спрашиваем. Событию подходит один или несколько исходов. Событию «выпало чётное число» подходят три исхода: 2, 4 и 6.</li></ul>
-<p class="st">Вероятность показывает, какую долю всех возможностей занимает событие. Посмотри на четыре события с одним кубиком:</p>
+<p class="st">Буква <code>P</code> обозначает вероятность. В скобках записывают событие, вероятность которого мы ищем. Здесь это событие «выпала шестёрка».</p>
+<p class="st">Спросим теперь, выпадет ли чётное число. Мы по-прежнему бросаем кубик один раз, но теперь нас устроят сразу три результата.</p>
+<ul class="st"><li><b>Опыт</b> — действие, результат которого мы наблюдаем. Здесь мы один раз бросаем кубик.</li><li><b>Исход</b> — один из возможных результатов опыта. У нас шесть исходов — 1, 2, 3, 4, 5, 6. При одном броске выпадет ровно одно число.</li><li><b>Событие</b> — множество исходов. Событие «выпало чётное число» состоит из трёх исходов. Обозначим его буквой <code>A</code> и запишем <code>A = {2, 4, 6}</code>.</li></ul>
+<p class="st"><b>Как проверить, произошло ли событие?</b> Посмотри, входит ли выпавший исход в выбранное множество. Выпала четвёрка — событие <code>A</code> произошло. Выпала тройка — не произошло. За один бросок выпадает ровно одно число. Чтобы событие произошло, достаточно любого из трёх подходящих чисел.</p>
+<p class="st">Собери своё событие из граней кубика. Попробуй выбрать ровно одну грань, затем все шесть. Что получится, если убрать все?</p>
+<figure class="prb" data-lab="event" aria-label="Один бросок и одно событие" hidden><style>/* Только опыты учебника вероятности. Цвета и шрифты из шаблона книги. */
+.prb {font:16px/1.48 var(--sans);font-variant-numeric:tabular-nums;padding:22px 26px;
+  border:1px solid #2a394e;background:linear-gradient(115deg,#131e2c,#111822 66%)}
+.prb .lab-head {display:flex;gap:14px;align-items:baseline;flex-wrap:wrap;margin-bottom:16px}
+.prb .lab-head strong {font-size:19px;font-weight:600;letter-spacing:-.01em}
+.prb .lab-head span {font-size:12px;color:var(--gold);letter-spacing:.12em;text-transform:uppercase}
+.prb .lab-cols {display:grid;grid-template-columns:minmax(0,1.45fr) minmax(270px,1fr);gap:28px;align-items:center}
+.prb .row {display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:12px 0}
+.prb button {font:500 15px/1.35 var(--sans);background:#182433;border:1px solid #384c63;
+  padding:8px 14px;border-radius:8px;color:var(--ink);cursor:pointer;transition:.18s}
+.prb button:hover:enabled {border-color:var(--blue);background:#1f3249}
+.prb button[aria-pressed=true],.prb button.primary {background:#193b5b;border-color:var(--blue);color:#d6edff}
+.prb button:active:enabled {transform:translateY(1px)}
+.prb button:disabled {opacity:.5;cursor:default}
+.prb :focus-visible {outline:2px solid var(--gold);outline-offset:3px}
+.prb .faces {display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin:6px 0}
+.prb .faces button {padding:6px;width:100%;aspect-ratio:1/1;border-radius:15%}
+.prb .faces button[aria-pressed=true] {background:#173b33;border-color:var(--green);color:var(--green)}
+.prb .faces button.drawn {outline:3px double var(--gold);outline-offset:3px}
+.prb .pick {display:flex;justify-content:center;align-items:center;gap:9px;width:fit-content;
+  border-radius:40px;border:1.5px solid var(--green);padding:9px 16px;margin:17px auto;min-height:62px;min-width:88px}
+.prb .pick span {display:grid;place-items:center;color:var(--green);font-weight:600;
+  width:40px;height:40px;background:#173b33;border-radius:50%}
+.prb .pick span.drawn {box-shadow:0 0 0 2px var(--gold);color:var(--gold)}
+.prb .read {border-top:1px solid #2a3c4d;padding-top:12px;margin-top:14px;line-height:1.65}
+.prb .read b {color:var(--green)}
+.prb .hint,.prb figcaption {color:#b2c2d4;font-size:14px}
+.prb .gold {color:var(--gold)}
+.prb .blue {color:var(--blue)}
+.prb .range {display:grid;grid-template-columns:1fr auto;gap:4px 16px;align-items:center;margin:12px 0}
+.prb input[type=range] {grid-column:1/-1;width:100%;margin:3px 0;height:20px;accent-color:var(--blue);cursor:pointer}
+.prb output {color:var(--gold);font-weight:600}
+.prb svg {max-width:100%;display:block;width:100%;overflow:visible}
+.prb .plot {max-width:820px;margin:0 auto}
+.prb .boxes {display:flex;justify-content:center;gap:16px;padding:8px 0}
+.prb .boxes button {opacity:1;width:30%;padding:6px 5px;font-size:14px}
+.prb .boxes button[aria-pressed=true] {border-color:var(--gold);color:var(--gold);background:#322817}
+.prb .boxes svg {width:100%;max-width:134px}
+.prb .legend {display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+.prb .scale {display:flex;gap:2px;background:#27364a;height:18px;border-radius:5px;overflow:hidden;margin:7px 0 14px}
+.prb .scale i {display:block;transition:width .35s ease}
+.prb .chains {display:grid;grid-template-columns:repeat(8,1fr);gap:6px;margin:16px 0}
+.prb .chains span {font:16px/1.75 var(--mono);letter-spacing:.05em;text-align:center;
+  background:#1b334c;color:#c8e4ff;border-radius:5px;transition:opacity .35s,background .35s}
+.prb .chains span.out {opacity:.18}
+.prb .chains span.kept {background:#193d33;color:var(--green)}
+@media(max-width:1000px){.prb .lab-cols{gap:15px}.prb .chains span{font-size:13px}}
+@media(max-width:800px){.prb .lab-cols{grid-template-columns:1fr}.prb .chains{grid-template-columns:repeat(4,1fr)}}
+@media print{.prb {display:none}}
+</style><div class="lab-head"><span>Опыт</span><strong>Один бросок и одно событие</strong></div><div class="lab-body"></div><figcaption>Зелёным отмечены все подходящие грани. Золотая рамка показывает единственный выпавший исход.</figcaption><script>(()=>{
+"use strict";
+
+const root = document.currentScript.closest('.prb');
+const $ = sel => root.querySelector(sel);
+const all = sel => Array.from(root.querySelectorAll(sel));
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const series = (n, fn) => Array.from({length:n}, (_,i) => fn(i)).join('');
+const num = (n, digits=2) => n.toLocaleString('ru-RU',{maximumFractionDigits:digits});
+const pct = (n,d=1) => num(n*100,d)+' %';
+const gcd = (a,b) => b ? gcd(b, a%b) : a;
+function fraction(n,d) {
+  if (!n || n===d) return String(n/d);
+  const k=gcd(n,d);
+  return n+'/'+d+(k>1 ? ' = '+n/k+'/'+d/k : '');
+}
+function svg(w,h,content,label) {
+  return `<svg role="img" aria-label="${label}" viewBox="0 0 ${w} ${h}">${content}</svg>`;
+}
+function text(x,y,str,color='var(--ink)',size=16,align='middle') {
+  return `<text x="${x}" y="${y}" text-anchor="${align}" font-size="${size}" fill="${color}">${str}</text>`;
+}
+function line(x,y,u,v,color='#415469',width=1,dash='') {
+  return `<line x1="${x}" y1="${y}" x2="${u}" y2="${v}" stroke="${color}" stroke-width="${width}" stroke-dasharray="${dash||'none'}"/>`;
+}
+const button = (id,title,primary=false) => `<button type="button" data-do="${id}" class="${primary?'primary':''}">${title}</button>`;
+const choice = labels => `<div class="row">${labels.map((x,i)=>button(i,x)).join('')}</div>`;
+function select(i) {
+  all('button[data-do]').filter(b=>/^\d+$/.test(b.dataset.do)).forEach(b=>b.setAttribute('aria-pressed',Number(b.dataset.do)===i));
+}
+function slider(id,title,min,max,value,step=1) {
+  return `<label class="range">${title}<output></output><input aria-label="${title}" type="range" data-key="${id}" min="${min}" max="${max}" step="${step}" value="${value}"></label>`;
+}
+function value(id,format=num) {
+  const s=$(`[data-key="${id}"]`);
+  s.previousElementSibling.value=format(+s.value);
+  return +s.value;
+}
+const read = '<div class="read" aria-live="polite"></div>';
+function init(html,click,update) {
+  $('.lab-body').innerHTML=html;
+  root.addEventListener('click',e=>{
+    const b=e.target.closest('[data-do]');
+    if(b && !b.disabled) click(b.dataset.do,b);
+  });
+  if(update) root.addEventListener('input',update);
+}
+function whenVisible(fn) {
+  if(reduced || !('IntersectionObserver' in window)) return;
+  const io=new IntersectionObserver(entries=>{
+    if(entries.some(e=>e.intersectionRatio>=.5)) {io.disconnect();fn();}
+  },{threshold:.5});
+  io.observe(root);
+}
+const gold='var(--gold)', green='var(--green)', blue='var(--blue)', muted='#afc1d4';
+
+
+const faces=[1,2,3,4,5,6];
+const presets=[[2,4,6],[6],[],faces];
+function die(n) {
+  const pips=['','4','08','048','0268','02468','023568'][n];
+  return svg(56,56,[...pips].map(i=>`<circle cx="${10+i%3*18}" cy="${10+Math.floor(i/3)*18}" r="4.6" fill="currentColor"/>`).join(''),'Грань '+n);
+}
+init(`<div class="lab-cols"><div><div class="faces">${faces.map(n=>button('f'+n,die(n))).join('')}</div>
+  <div class="hint" style="text-align:center;margin-top:18px">↓ Исходы, входящие в событие A</div>
+  <div class="pick" aria-hidden="true"></div></div><div>
+  <div class="hint">Выбери событие или нажимай на грани</div>
+  ${choice(['Чётное','Шестёрка','Выпало 7','Меньше 10'])}
+  <div class="row">${button('roll','Бросить кубик',true)}${button('demo','Пример с 4 и 3')}</div>${read}</div></div>`,act);
+let chosen=presets[0], result=0, touched=false, timers=[];
+const dice=all('.faces button');
+function render(gather=false) {
+  select(presets.findIndex(a=>String(a)===String(chosen)));
+  dice.forEach((b,i)=>{
+    b.setAttribute('aria-pressed',chosen.includes(i+1));
+    b.classList.toggle('drawn',result===i+1);
+  });
+  $('.pick').innerHTML=chosen.map(n=>`<span class="${n===result?'drawn':''}">${n}</span>`).join('') || '∅';
+  const k=chosen.length;
+  const hit=chosen.includes(result);
+  const status=result ? `Выпало ${result}. ${hit?'Событие произошло.':'Событие не произошло.'}` : 'Бросок ещё не сделан.';
+  $('.read').innerHTML=`A = ${k?'{'+chosen.join(', ')+'}':'∅'} · <b>P(A) = ${fraction(k,6)}</b><br>${status}`;
+  if (gather && !reduced) all('.pick span').forEach((node,i)=>{
+    const a=dice[chosen[i]-1].getBoundingClientRect(), b=node.getBoundingClientRect();
+    const x=a.left+a.width/2-b.left-b.width/2, y=a.top+a.height/2-b.top-b.height/2;
+    node.animate([{transform:`translate(${x}px,${y}px)`,opacity:0},{opacity:1,offset:.3},{transform:'none',opacity:1}],
+      {duration:800,delay:i*115,fill:'backwards',easing:'ease-in-out'});
+  });
+}
+function demonstrate() {
+  chosen=presets[0]; result=0; render(true);
+  timers=[4,3].map((n,i)=>setTimeout(()=>{result=n;render();},1450+1950*i));
+}
+function act(id) {
+  touched=true; timers.forEach(clearTimeout);
+  if(id==='demo') return demonstrate();
+  if(id==='roll') result=1+Math.floor(Math.random()*6);
+  else {
+    result=0;
+    if(id.startsWith('f')) {
+      const n=Number(id[1]);
+      chosen=faces.filter(v=>v===n ? !chosen.includes(v) : chosen.includes(v));
+    } else chosen=presets[+id];
+  }
+  render(id!=='roll');
+}
+render();
+whenVisible(()=>{if(!touched) demonstrate();});
+
+
+root.hidden=false;
+})();</script></figure>
+<p class="st">Событию «выпало 7» не подходит ни один исход. Пустое множество обозначают <code>∅</code>, а такое событие называют <b>невозможным</b>. Событию «выпало меньше 10» подходят все исходы. Такое событие называют <b>достоверным</b>.</p>
+<p class="st">У честного кубика на каждую грань приходится <code><span class="fr"><span class="fn">1</span><span class="fd">6</span></span></code>. Чётных чисел три, поэтому вероятность получить чётное число равна <code><span class="fr"><span class="fn">3</span><span class="fd">6</span></span> = <span class="fr"><span class="fn">1</span><span class="fd">2</span></span></code>. Сравним четыре события.</p>
 <div class="st"><div class="tw"><table>
 <tr><th>событие</th><th>подходящих исходов</th><th>вероятность</th></tr>
 <tr><td>выпало 7</td><td>0</td><td>0</td></tr>
@@ -341,8 +506,10 @@
 <tr><td>выпало чётное</td><td>3</td><td>1/2</td></tr>
 <tr><td>выпало меньше 10</td><td>6</td><td>1</td></tr>
 </table></div></div>
-<p class="st">Доля не бывает меньше 0 и больше 1. Вероятность 0 — у события, которого быть не может. Вероятность 1 — у события, которое случится наверняка.</p>
-<figure><svg viewBox='0 0 440 142' width='440' height='142' font-family='inherit' font-size='15' style='max-width:440px'><line x1='28' y1='74' x2='412' y2='74' stroke='var(--muted)' stroke-width='1.8'/><line x1='40.0' y1='68' x2='40.0' y2='80' stroke='var(--muted)' stroke-width='1.4'/><line x1='100.0' y1='68' x2='100.0' y2='80' stroke='var(--muted)' stroke-width='1.4'/><line x1='160.0' y1='68' x2='160.0' y2='80' stroke='var(--muted)' stroke-width='1.4'/><line x1='220.0' y1='68' x2='220.0' y2='80' stroke='var(--muted)' stroke-width='1.4'/><line x1='280.0' y1='68' x2='280.0' y2='80' stroke='var(--muted)' stroke-width='1.4'/><line x1='340.0' y1='68' x2='340.0' y2='80' stroke='var(--muted)' stroke-width='1.4'/><line x1='400.0' y1='68' x2='400.0' y2='80' stroke='var(--muted)' stroke-width='1.4'/><circle cx='40.0' cy='74.0' r='7' fill='#f2686c'/><text x='46' y='22' text-anchor='middle' fill='#f2686c' font-size='16' font-weight='700'>выпало 7</text><text x='40.0' y='112' text-anchor='middle' fill='#f2686c' font-size='19' font-weight='700'>0</text><circle cx='100.0' cy='74.0' r='7' fill='#f0a83c'/><text x='100.0' y='48' text-anchor='middle' fill='#f0a83c' font-size='16' font-weight='700'>шестёрка</text><text x='100.0' y='104' text-anchor='middle' fill='#f0a83c' font-size='17' font-weight='600'>1</text><line x1='90.73' y1='110' x2='109.27' y2='110' stroke='#f0a83c' stroke-width='2'/><text x='100.0' y='129' text-anchor='middle' fill='#f0a83c' font-size='17' font-weight='600'>6</text><circle cx='220.0' cy='74.0' r='7' fill='#5ba8f5'/><text x='220.0' y='48' text-anchor='middle' fill='#5ba8f5' font-size='16' font-weight='700'>чётное</text><text x='220.0' y='104' text-anchor='middle' fill='#5ba8f5' font-size='17' font-weight='600'>1</text><line x1='210.73' y1='110' x2='229.27' y2='110' stroke='#5ba8f5' stroke-width='2'/><text x='220.0' y='129' text-anchor='middle' fill='#5ba8f5' font-size='17' font-weight='600'>2</text><circle cx='400.0' cy='74.0' r='7' fill='#5fd38d'/><text x='392' y='48' text-anchor='middle' fill='#5fd38d' font-size='16' font-weight='700'>меньше 10</text><text x='400.0' y='112' text-anchor='middle' fill='#5fd38d' font-size='19' font-weight='700'>1</text></svg><figcaption>Чем правее событие, тем чаще его стоит ждать.</figcaption></figure>
+<p class="st">Вероятность любого события лежит между 0 и 1 включительно. У невозможного события она равна 0, у достоверного равна 1.</p>
+<figure><svg viewBox='0 0 440 142' width='440' height='142' font-family='inherit' font-size='15' style='max-width:440px'><line x1='28' y1='74' x2='412' y2='74' stroke='var(--muted)' stroke-width='1.8'/><line x1='40.0' y1='68' x2='40.0' y2='80' stroke='var(--muted)' stroke-width='1.4'/><line x1='100.0' y1='68' x2='100.0' y2='80' stroke='var(--muted)' stroke-width='1.4'/><line x1='160.0' y1='68' x2='160.0' y2='80' stroke='var(--muted)' stroke-width='1.4'/><line x1='220.0' y1='68' x2='220.0' y2='80' stroke='var(--muted)' stroke-width='1.4'/><line x1='280.0' y1='68' x2='280.0' y2='80' stroke='var(--muted)' stroke-width='1.4'/><line x1='340.0' y1='68' x2='340.0' y2='80' stroke='var(--muted)' stroke-width='1.4'/><line x1='400.0' y1='68' x2='400.0' y2='80' stroke='var(--muted)' stroke-width='1.4'/><circle cx='40.0' cy='74.0' r='7' fill='#f2686c'/><text x='46' y='22' text-anchor='middle' fill='#f2686c' font-size='16' font-weight='700'>выпало 7</text><text x='40.0' y='112' text-anchor='middle' fill='#f2686c' font-size='19' font-weight='700'>0</text><circle cx='100.0' cy='74.0' r='7' fill='#f0a83c'/><text x='100.0' y='48' text-anchor='middle' fill='#f0a83c' font-size='16' font-weight='700'>шестёрка</text><text x='100.0' y='104' text-anchor='middle' fill='#f0a83c' font-size='17' font-weight='600'>1</text><line x1='90.73' y1='110' x2='109.27' y2='110' stroke='#f0a83c' stroke-width='2'/><text x='100.0' y='129' text-anchor='middle' fill='#f0a83c' font-size='17' font-weight='600'>6</text><circle cx='220.0' cy='74.0' r='7' fill='#5ba8f5'/><text x='220.0' y='48' text-anchor='middle' fill='#5ba8f5' font-size='16' font-weight='700'>чётное</text><text x='220.0' y='104' text-anchor='middle' fill='#5ba8f5' font-size='17' font-weight='600'>1</text><line x1='210.73' y1='110' x2='229.27' y2='110' stroke='#5ba8f5' stroke-width='2'/><text x='220.0' y='129' text-anchor='middle' fill='#5ba8f5' font-size='17' font-weight='600'>2</text><circle cx='400.0' cy='74.0' r='7' fill='#5fd38d'/><text x='392' y='48' text-anchor='middle' fill='#5fd38d' font-size='16' font-weight='700'>меньше 10</text><text x='400.0' y='112' text-anchor='middle' fill='#5fd38d' font-size='19' font-weight='700'>1</text></svg><figcaption>Чем дальше вправо отмечена точка, тем больше вероятность события.</figcaption></figure>
+<p class="st"><b>★ У кубика шесть исходов. Сколько разных событий можно составить из них?</b></p>
+<details class="card spoiler st"><summary>Проверить догадку</summary><p class="st">Для каждой грани реши, включать её в множество или нет. У каждой из шести граней два варианта, поэтому всего <code>2 · 2 · 2 · 2 · 2 · 2 = 64</code> события. Сюда входят и пустое множество, и множество всех шести исходов.</p><p class="st">А разных значений вероятности всего семь. Можно выбрать от нуля до шести граней. Например, «выпало чётное» и «выпало нечётное» — разные события с одной и той же вероятностью <code><span class="fr"><span class="fn">1</span><span class="fd">2</span></span></code>.</p></details>
 <hr>
 <div class="pager"><a href="02-pravila-igry-ritualy-chitat-pervym-soblyudat-vse.html">Правила игры (ритуалы) — читать первым, соблюдать всегда →</a></div>
 </main>

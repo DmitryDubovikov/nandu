@@ -1,0 +1,49 @@
+/* Только опыты учебника вероятности. Цвета и шрифты из шаблона книги. */
+.prb {font:16px/1.48 var(--sans);font-variant-numeric:tabular-nums;padding:22px 26px;
+  border:1px solid #2a394e;background:linear-gradient(115deg,#131e2c,#111822 66%)}
+.prb .lab-head {display:flex;gap:14px;align-items:baseline;flex-wrap:wrap;margin-bottom:16px}
+.prb .lab-head strong {font-size:19px;font-weight:600;letter-spacing:-.01em}
+.prb .lab-head span {font-size:12px;color:var(--gold);letter-spacing:.12em;text-transform:uppercase}
+.prb .lab-cols {display:grid;grid-template-columns:minmax(0,1.45fr) minmax(270px,1fr);gap:28px;align-items:center}
+.prb .row {display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:12px 0}
+.prb button {font:500 15px/1.35 var(--sans);background:#182433;border:1px solid #384c63;
+  padding:8px 14px;border-radius:8px;color:var(--ink);cursor:pointer;transition:.18s}
+.prb button:hover:enabled {border-color:var(--blue);background:#1f3249}
+.prb button[aria-pressed=true],.prb button.primary {background:#193b5b;border-color:var(--blue);color:#d6edff}
+.prb button:active:enabled {transform:translateY(1px)}
+.prb button:disabled {opacity:.5;cursor:default}
+.prb :focus-visible {outline:2px solid var(--gold);outline-offset:3px}
+.prb .faces {display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin:6px 0}
+.prb .faces button {padding:6px;width:100%;aspect-ratio:1/1;border-radius:15%}
+.prb .faces button[aria-pressed=true] {background:#173b33;border-color:var(--green);color:var(--green)}
+.prb .faces button.drawn {outline:3px double var(--gold);outline-offset:3px}
+.prb .pick {display:flex;justify-content:center;align-items:center;gap:9px;width:fit-content;
+  border-radius:40px;border:1.5px solid var(--green);padding:9px 16px;margin:17px auto;min-height:62px;min-width:88px}
+.prb .pick span {display:grid;place-items:center;color:var(--green);font-weight:600;
+  width:40px;height:40px;background:#173b33;border-radius:50%}
+.prb .pick span.drawn {box-shadow:0 0 0 2px var(--gold);color:var(--gold)}
+.prb .read {border-top:1px solid #2a3c4d;padding-top:12px;margin-top:14px;line-height:1.65}
+.prb .read b {color:var(--green)}
+.prb .hint,.prb figcaption {color:#b2c2d4;font-size:14px}
+.prb .gold {color:var(--gold)}
+.prb .blue {color:var(--blue)}
+.prb .range {display:grid;grid-template-columns:1fr auto;gap:4px 16px;align-items:center;margin:12px 0}
+.prb input[type=range] {grid-column:1/-1;width:100%;margin:3px 0;height:20px;accent-color:var(--blue);cursor:pointer}
+.prb output {color:var(--gold);font-weight:600}
+.prb svg {max-width:100%;display:block;width:100%;overflow:visible}
+.prb .plot {max-width:820px;margin:0 auto}
+.prb .boxes {display:flex;justify-content:center;gap:16px;padding:8px 0}
+.prb .boxes button {opacity:1;width:30%;padding:6px 5px;font-size:14px}
+.prb .boxes button[aria-pressed=true] {border-color:var(--gold);color:var(--gold);background:#322817}
+.prb .boxes svg {width:100%;max-width:134px}
+.prb .legend {display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+.prb .scale {display:flex;gap:2px;background:#27364a;height:18px;border-radius:5px;overflow:hidden;margin:7px 0 14px}
+.prb .scale i {display:block;transition:width .35s ease}
+.prb .chains {display:grid;grid-template-columns:repeat(8,1fr);gap:6px;margin:16px 0}
+.prb .chains span {font:16px/1.75 var(--mono);letter-spacing:.05em;text-align:center;
+  background:#1b334c;color:#c8e4ff;border-radius:5px;transition:opacity .35s,background .35s}
+.prb .chains span.out {opacity:.18}
+.prb .chains span.kept {background:#193d33;color:var(--green)}
+@media(max-width:1000px){.prb .lab-cols{gap:15px}.prb .chains span{font-size:13px}}
+@media(max-width:800px){.prb .lab-cols{grid-template-columns:1fr}.prb .chains{grid-template-columns:repeat(4,1fr)}}
+@media print{.prb {display:none}}

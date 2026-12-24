@@ -222,6 +222,31 @@ half = [between(k, F(1, 2), F(1, 2)) for k in range(2, 101, 2)]
 ok(round(float(half[4]), 3) == 0.246 and round(float(half[-1]), 2) == 0.08 and all(a > b for a, b in zip(half, half[1:])), '7 ровно половина дальше')
 ok(round(float(between(10, F(7, 10), 1)), 2) == 0.17, '7 семь или больше из десяти')
 
+# Интерактивные опыты и вопросы со звёздочкой. Проверяем на точных долях.
+events = [set(s) for size in range(7) for s in combinations(D, size)]
+ok(len(events) == 64 and len({F(len(s), 6) for s in events}) == 7, 'введение: события и вероятности')
+A, B = {2, 4, 6}, {4, 5, 6}
+ok((A | B, A & B, set(D) - A, A - B) == ({2, 4, 5, 6}, {4, 6}, {1, 3, 5}, {2}), 'круги')
+ok(P(D, A.__contains__, B.__contains__) == P(D, B.__contains__, A.__contains__) == F(2, 3), 'пересечение и условие')
+loaded = [1, 2, 3, 4, 5] + [6] * 5
+ok(P(loaded, A.__contains__) == F(7, 10) and P(loaded, lambda x: x == 6) == F(1, 2), 'нечестный кубик')
+ok([sum(w.index(6) == i for w in D3 if 6 in w) for i in range(3)] == [36, 30, 25], 'первая шестёрка')
+ok(round(100 * float(1 - dist[23]), 1) == 50.7, '23 человека')
+distinct22 = F(1)
+for i in range(22):
+    distinct22 *= F(365 - i, 365)
+ok(round(100 * float(1 - distinct22), 1) == 47.6 and distinct22 > F(1, 2) > dist[23], 'порог совпадения')
+ok(len(list(combinations(range(23), 2))) == 253, 'пары дат')
+ok(P(product('вввмм', repeat=2), lambda w: w[0] != w[1]) == F(12, 25), 'разные конфеты с возвращением')
+ok(P(['ОО', 'РР'], lambda x: x == 'ОО') == F(1, 2), 'повтор одной записи')
+ok([p for p in range(25) if E([p, 2, 2, 0], lambda x: x - 4) == 0] == [12], 'честный приз')
+ok([E(coin(1), lambda w: bet if w[0] == 'О' else -bet) for bet in [1, 100]] == [0, 0], 'две ставки')
+ok(P([1, 2, 3], lambda p: p != 1, lambda p: p in (1, 2)) == F(1, 2), 'открывает 3 при возможности')
+ok(village(10, 90, 0, 1) == 0 and village(10, 90, 1, 0) == 1, 'прибор с перевёрнутыми показаниями')
+ok([sum(all(t == 'О' for t in w[:k]) for w in coin(6)) for k in range(6)] == [64, 32, 16, 8, 4, 2], 'пять подсказок')
+ok(all(abs(F(v, m) - F(1, 2)) == F(abs(2 * v - m), 2 * m) for m, v in rec.items()), 'отклонение доли')
+txt(UCH, '2 · 2 · 2 · 2 · 2 · 2 = 64', '47,6 %', '50,7 %', '23 · 22 : 2 = 253', '16 − 2 − 2 = 12', '51/10000 = 0,0051')
+
 # ================= РЕШЕБНИК =================
 t4 = list(product(range(1, 5), repeat=2))
 s4 = {s: P(t4, lambda w: sum(w) == s) for s in range(2, 9)}
