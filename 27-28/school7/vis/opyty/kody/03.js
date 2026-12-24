@@ -1,5 +1,6 @@
 // Печатаем одну и ту же программу в двух кодах, по одной команде за раз.
 const codes = [['В', '00', '0'], ['Л', '01', '10'], ['П', '10', '110'], ['С', '11', '111']];
+const limit = 13;
 let program;
 function render() {
   const n = program.length;
@@ -18,9 +19,9 @@ function render() {
     '</div><b style="width:30px">' + count + '</b></div>'
   ).join('');
   get('.back').disabled = !n;
-  all('.commands button').forEach(b => b.disabled = stopped || n === 12);
+  all('.commands button').forEach(b => b.disabled = stopped || n === limit);
   const suffix = stopped ? ' После «Стоп» можно отменить последнюю команду.' :
-    n === 12 ? ' Все 12 мест заняты.' : '';
+    n === limit ? ' Все ' + limit + ' мест заняты.' : '';
   let result = 'Оба кода заняли поровну знаков.';
   if (!n) result = 'Нажимай на команды. В каждом столбце появятся оба слова одной команды.';
   if (diff) result = 'На сколько знаков ' + (diff > 0 ? 'выиграл' : 'проиграл') + ' новый код? ' +
@@ -30,7 +31,7 @@ function render() {
 setup(`
   <div class="row commands">${['Вперёд','Налево','Направо','Стоп'].map((name,i) =>
     '<button type="button">' + name + ' · ' + codes[i][0] + '</button>').join('')}</div>
-  <div class="notelet">Справа от каждой строки — её длина. В программе до 12 команд.</div>
+  <div class="notelet">Справа указаны число команд и длина каждой записи в битах. Можно ввести до ${limit} команд.</div>
   <div class="tapes" style="margin:16px auto"></div>
   <div class="row"><button class="back" type="button">Отменить команду</button></div>`,
   () => { program = []; render(); });

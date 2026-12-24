@@ -22,7 +22,7 @@ V['высота JH состоит из отрезков JU = 3x и UH = EQ.'] = 
 
 s = f.poly('JSWU', BLUE, .35) + f.poly('UEQH', GREEN, .35)
 s += f.met('J', 'S', '6x', 'n', BLUE) + f.met('S', 'W', '3x', 'p', BLUE) + f.met('H', 'Q', '3x', 'v', GREEN) + f.met('E', 'Q', '?', 'p', RED)
-V['у UEQH стороны UE = 3x и EQ, у JSWU стороны JS = 6x и SW = 3x.'] = f.risunok(
+V['У нас же основание UE = 3x вдвое короче JS = 6x.'] = f.risunok(
     s + xm, f"площадь {cv(GREEN, 'UEQH')} равна 2/3 площади {cv(BLUE, 'JSWU')}")
 
 s = f.poly('JSWEQH', GOLD, 0) + f.met('J', 'S', '6x', 'n') + f.met('S', 'W', '3x', 'p') + f.met('E', 'Q', '4x', 'p')

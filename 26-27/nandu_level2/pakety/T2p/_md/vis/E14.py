@@ -8,7 +8,7 @@ V['б) Чему равна площадь ADF?'] = f.uslovie(mw=380)
 xm = f.line('A', (1, 0), GOLD, 1.6) + f.txt((0.5, 0), 'x', 0, 4.4)
 s = xm + f.met('A', 'E', '5x', 'n', t=.6) + f.met('E', 'B', '10x', 'n') + f.razmer('A', 'B', '15x', 9)
 s += f.met('A', 'D', '9x', 'l') + f.met('B', 'C', '9x', 'p') + f.met('C', 'G', '3x', 'p') + f.txt('F', '?', 3.2, -2.2, RED, 3.8)
-V['AB = 15x, AD = 9x, CG = 3x, а место вершины F пока не измерено.'] = f.risunok(s, f"{cv(GOLD, 'x')} = AB : 15; место {cv(RED, 'F')} ищем.", niz=6)
+V['AB = 15x, AD = 9x, CG = 3x, а расстояние от F до прямой AD пока неизвестно.'] = f.risunok(s, f"{cv(GOLD, 'x')} = AB : 15. На каком расстоянии от прямой AD стоит {cv(RED, 'F')}?", niz=6)
 # приём: AE и FG — равные параллельные стороны; расстояние от F до прямой AD
 s = f.poly('AEGF', GREEN, .18, .6) + f.line((0, 9), (0, 12), MUT, .5, True) + f.line((0, 12), 'F', BLUE, 1, True) + f.pryamoy((0, 12), 'A', 'F', BLUE)
 s += f.line('A', 'E', GREEN, 1.6) + f.line('F', 'G', GREEN, 1.6) + f.met('A', 'E', '5x', 'n', GREEN, t=.6) + f.met('F', 'G', '5x', 'v', GREEN)

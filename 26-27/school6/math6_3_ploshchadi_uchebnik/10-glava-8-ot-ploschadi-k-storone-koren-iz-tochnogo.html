@@ -330,8 +330,9 @@
   <p class="sub">Площади — Учебник</p>
 <p class="st">Квадрат занимает <code>49</code> см². Сколько сантиметров в его стороне? Нужно найти число, которое при умножении на себя даёт <code>49</code>. Подходит <code>7</code>, ведь <code>7 · 7 = 49</code>.</p>
 <p class="st">Число <code>x²</code> называют <b>квадратом</b> числа <code>x</code>. Найти по площади квадрата длину его стороны — значит <b>извлечь квадратный корень</b>. Пишут <code>√49 = 7</code>, читают «квадратный корень из сорока девяти равен семи». Для длины нам нужно положительное число.</p>
-<p class="st">Квадрат целого числа называют <b>точным квадратом</b>. Например, <code>49</code> — точный квадрат, а <code>50</code> уже нет. Действительно, <code>7² = 49</code>, <code>8² = 64</code>, а между <code>7</code> и <code>8</code> нет целого числа. Квадрат площадью <code>50</code> см², конечно, существует. Просто его сторона не выражается целым числом сантиметров.</p>
-<p class="st">Чем длиннее сторона квадрата, тем больше площадь. Совмести у двух квадратов по углу и направь стороны одинаково. Меньший целиком поместится в большем и ещё останется место. Этим и воспользуемся при поиске корня.</p>
+<p class="st">Чем длиннее сторона квадрата, тем больше площадь. Совмести у двух квадратов по углу и направь стороны одинаково. Меньший целиком поместится в большем и ещё останется место.</p>
+<p class="st">А если квадрат занимает <code>50</code> см²? Его сторона длиннее <code>7</code> см, но короче <code>8</code> см, ведь <code>7² = 49 &lt; 50 &lt; 64 = 8²</code>. Между <code>7</code> и <code>8</code> нет целого числа. Значит, на этот раз выразить сторону целым числом сантиметров не получится.</p>
+<p class="st">Квадрат целого числа называют <b>точным квадратом</b>. Например, <code>49</code> — точный квадрат, а <code>50</code> уже нет.</p>
 <p class="st">Квадраты, которые полезно помнить:</p>
 <div class="st"><div class="tw"><table>
 <tr><th><code>x</code></th><th><code>11</code></th><th><code>12</code></th><th><code>13</code></th><th><code>14</code></th><th><code>15</code></th><th><code>16</code></th><th><code>17</code></th><th><code>18</code></th><th><code>19</code></th><th><code>20</code></th><th><code>25</code></th></tr>
@@ -486,20 +487,22 @@ setup('<div class="choices"></div><svg viewBox="0 0 510 258" role="img" aria-lab
 
 })();
 </script></figure></details>
-<div id="a0" data-art="0"><div class="card key st"><span class="tag">Заметь главное</span><p>Когда площадь фигуры можно сосчитать в одинаковых квадратиках <code>x × x</code> и она дана числом, удобен такой ход — <b>площадь в квадратиках → <code>x²</code> → <code>x</code></b>.</p></div></div>
+<p class="st">В главе 7 мы знали сторону клетки и по числу клеток находили площадь фигуры. Теперь пойдём обратно. Если известны вся площадь и число клеток, делением найдём площадь одной клетки, а из неё извлечём корень.</p>
+<div id="a0" data-art="0"><div class="card key st"><span class="tag">Заметь главное</span><p>Так мы узнаем длину стороны клетки — <b>площадь в квадратиках → <code>x²</code> → <code>x</code></b>.</p></div></div>
 <p class="st"><b>Разбор.</b> Фигура — прямоугольник <code>4x × 3x</code>, от которого у правого нижнего угла отрезан прямоугольный треугольник: катет <code>2x</code> идёт по нижней стороне, катет <code>3x</code> — по всей правой стороне. Площадь фигуры <code>324</code> см². Найди <code>x</code> и стороны прямоугольника.</p>
 <figure class="zamena"><svg viewBox='0 0 300 240' width='300' height='240' font-family='inherit' font-size='15'><line x1='50' y1='40' x2='50' y2='172' stroke='#4a5a70' stroke-width='1'/><line x1='94' y1='40' x2='94' y2='172' stroke='#4a5a70' stroke-width='1'/><line x1='138' y1='40' x2='138' y2='172' stroke='#4a5a70' stroke-width='1'/><line x1='182' y1='40' x2='182' y2='172' stroke='#4a5a70' stroke-width='1'/><line x1='226' y1='40' x2='226' y2='172' stroke='#4a5a70' stroke-width='1'/><line x1='50' y1='40' x2='226' y2='40' stroke='#4a5a70' stroke-width='1'/><line x1='50' y1='84' x2='226' y2='84' stroke='#4a5a70' stroke-width='1'/><line x1='50' y1='128' x2='226' y2='128' stroke='#4a5a70' stroke-width='1'/><line x1='50' y1='172' x2='226' y2='172' stroke='#4a5a70' stroke-width='1'/><path d='M50.0,40.0 L226.0,40.0 L138.0,172.0 L50.0,172.0 Z' fill='#f0a83c' stroke='var(--ink)' stroke-width='2.4' stroke-linejoin='round' fill-opacity='0.3'/><path d='M226.0,40.0 L226.0,172.0 L138.0,172.0 Z' fill='#5d6b7c' stroke='#5d6b7c' stroke-width='1.8' stroke-linejoin='round' stroke-dasharray='5 4' fill-opacity='0.2'/><text x='38.8' y='37.2' text-anchor='middle' fill='var(--ink)' font-size='16' font-weight='600'>A</text><text x='237.2' y='37.2' text-anchor='middle' fill='var(--ink)' font-size='16' font-weight='600'>B</text><text x='237.2' y='186.0' text-anchor='middle' fill='var(--ink)' font-size='16' font-weight='600'>C</text><text x='38.8' y='186.0' text-anchor='middle' fill='var(--ink)' font-size='16' font-weight='600'>D</text><text x='138' y='195.6' text-anchor='middle' fill='var(--ink)' font-size='16' font-weight='600'>E</text><text x='138' y='15.2' text-anchor='middle' fill='var(--ink)' font-size='15' font-weight='600'>4x</text><text x='18' y='111.2' text-anchor='middle' fill='var(--ink)' font-size='15' font-weight='600'>3x</text><text x='182' y='197.2' text-anchor='middle' fill='#5d6b7c' font-size='15' font-weight='600'>2x</text><text x='254' y='111.2' text-anchor='middle' fill='#5d6b7c' font-size='15' font-weight='600'>3x</text></svg></figure>
 <pre class="ascii st zam" hidden> A  ·  ·  ·  B
  ·  ·  ·  ·  ·
  ·  ·  ·  ·  ·
  D  ·  E  ·  C</pre>
-<p class="st">На рисунке <code>x</code> — одна клетка, прямоугольник — <code>ABCD</code>. Отрезан треугольник <code>BCE</code> с катетами <code>EC = 2x</code> и <code>BC = 3x</code>, осталась фигура <code>ABED</code>.</p>
+<p class="st">На рисунке <code>x</code> — сторона клетки, прямоугольник — <code>ABCD</code>. Отрезан треугольник <code>BCE</code> с катетами <code>EC = 2x</code> и <code>BC = 3x</code>, осталась фигура <code>ABED</code>.</p>
 <p class="st">Чему тут соответствует <code>324</code> см² — одному квадратику или всей оставшейся фигуре?</p>
 <p class="step st"><b>Шаг 1 — план.</b> Длины даны только в кусках <code>x</code>, а площадь — числом. Площадь фигуры считаю в квадратиках и приравниваю к <code>324</code>: из этого найдётся <code>x²</code>, потом <code>x</code>.</p>
 <div id="a1" data-art="1"><div class="plan st"><p class="st"><b>План готов:</b> <code>4x · 3x − 2x · 3x : 2 = 324</code> → <code>x²</code> → <code>x</code> → стороны <code>4x</code> и <code>3x</code>.</p></div></div>
 <p class="step st"><b>Шаг 2 — найдём площадь в квадратиках.</b> Прямоугольник — <code>4x · 3x = 12x²</code>. Отрезанный треугольник — <code>2x · 3x : 2 = 6x² : 2 = 3x²</code>.</p>
 <div class="frm st">S = 12x² − 3x² = 9x²</div>
 <p class="st">→ <b><code>9x²</code></b></p>
+<p class="st">Вдоль <code>BE</code> видны обрезки. Вместе с ними фигура занимает столько же места, сколько девять целых клеток.</p>
 <p class="step st"><b>Шаг 3 — найдём <code>x²</code>.</b> <code>9</code> квадратиков вместе дают <code>324</code> см²:</p>
 <div class="frm st">9x² = 324</div>
 <div class="frm st">x² = 324 : 9 = 36</div>

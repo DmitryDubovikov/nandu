@@ -328,7 +328,7 @@
   <p class="chapnav"><a href="index.html">все главы</a> · 3 из 7</p>
   <h1>Глава 2. Функция растёт на одно и то же число</h1>
   <p class="sub">Зависимости и функции — Учебник</p>
-<p class="st"><b>Идея главы.</b> Сравним две задачи. В обеих каждый шаг прибавляет по 2. Почему же в одной формуле понадобится <code>+ 1</code>, а в другой <code>− 1</code>?</p>
+<p class="st"><b>Идея главы.</b> За каждый лишний час проката мы добавляли 3 монеты. В следующих двух задачах прибавка за шаг равна 2. Даже списки начинаются одинаково — <code>1</code>, <code>3</code>, <code>5</code>, <code>7</code>. Почему же в одной формуле понадобится <code>+ 1</code>, а в другой <code>− 1</code>?</p>
 <h3 class="st">Разбор А. Верёвка, сложенная вдвое</h3>
 <div class="card task st"><span class="tag">Задача</span><p>Верёвку сложили вдвое. Режут поперёк обоих слоёв, каждый раз в новом месте между концами и сгибом. Куски не сдвигают. Пусть <code>f(x)</code> — число кусков после <code>x</code> разрезов. Ответь на два вопроса:</p><ul class="st"><li>а) Какой формулой задаётся <code>f(x)</code>?</li><li>б) Получилось 37 кусков. Сколько было разрезов?</li></ul></div>
 <p class="st"><b>а) Выпишем по порядку.</b> Без разрезов верёвка — один кусок. После одного разреза отпадают два конца, а сгиб остаётся целым. Итого 3 куска.</p>
@@ -338,7 +338,7 @@
 </table></div></div>
 <p class="st"><b>Как устроен список.</b> Каждый новый разрез добавляет 2 куска. Как записать это формулой?</p>
 <details class="card spoiler st"><summary>Подсказка</summary><p class="st">Что получается, если прибавить по 2 ровно <code>x</code> раз? К какому числу их прибавляли?</p></details>
-<p class="st"><b>Сравним с <code>2x</code>.</b> Это сколько кусков прибавилось.</p>
+<p class="st"><b>Сравним с <code>2x</code>.</b> Если прибавлять по 2 ровно <code>x</code> раз, кусков станет на <code>2x</code> больше, чем было вначале.</p>
 <div class="st"><div class="tw"><table>
 <tr><th><code>x</code></th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th></tr>
 <tr><td><code>2x</code></td><td>0</td><td>2</td><td>4</td><td>6</td><td>8</td></tr>
@@ -492,18 +492,18 @@ setup(`<div class="folds"></div><svg viewBox="0 0 500 170" role="img"></svg>
 })();
 </script></figure></details>
 <h3 class="st">Правило: рост и поправка</h3>
-<p class="st">Если при увеличении <code>x</code> на 1 каждый раз прибавляется одно и то же число, назовём его <b>ростом за шаг</b>. Сравни значение функции в любом столбце с произведением <code>рост за шаг · x</code>. Сколько нужно прибавить или вычесть? Это и есть <b>поправка</b>.</p>
+<p class="st">Если при увеличении <code>x</code> на 1 значение функции каждый раз растёт на одно и то же число, назовём его <b>ростом за шаг</b>. Сравни значение функции в любом столбце с произведением <code>рост за шаг · x</code>. Сколько нужно прибавить или вычесть? Это и есть <b>поправка</b>.</p>
 <div class="note st"><p class="st">У произведения и у функции одинаковый рост за шаг. Поэтому во всех столбцах годится одна и та же поправка.</p></div>
 <p class="st">Если разрешено <code>x = 0</code>, поправку видно сразу. В этом столбце произведение равно нулю, а у функции уже есть начальное значение. У верёвки это 1. А что делать, если нулевого столбца нет?</p>
 <h3 class="st">Разбор Б. Уголок</h3>
-<div class="card task st"><span class="tag">Задача</span><p>Из клеток складывают уголок, у которого обе стороны по <code>x</code> клеток. Угловая клетка — общая для двух сторон:</p><ul class="st"><li><code>f(x)</code> — сколько клеток в уголке.</li></ul><p>Какой формулой задаётся <code>f(x)</code>?</p></div>
+<div class="card task st"><span class="tag">Задача</span><p>Из клеток складывают уголок. В каждой стороне по <code>x</code> клеток, угловая клетка у них общая. Найди формулу для числа клеток <code>f(x)</code> в уголке.</p></div>
 <p class="st"><b>Выпишем по порядку.</b> Самый маленький уголок — одна клетка.</p>
 <div class="st"><div class="tw"><table>
 <tr><th><code>x</code></th><th>1</th><th>2</th><th>3</th><th>4</th></tr>
 <tr><td><code>f(x)</code></td><td>1</td><td>3</td><td>5</td><td>7</td></tr>
 <tr><td><code>2x</code></td><td>2</td><td>4</td><td>6</td><td>8</td></tr>
 </table></div></div>
-<p class="st"><b>Как устроен список.</b> Число клеток снова растёт на 2, но теперь <code>f(x)</code> в каждом столбце на 1 меньше, чем <code>2x</code>:</p>
+<p class="st"><b>Как устроен список.</b> Обе стороны удлинились на клетку — снова прибавилось 2. Только у верёвки первый столбец был при <code>x = 0</code>, а здесь при <code>x = 1</code>. В нём <code>2x = 2</code>, а клетка одна. Значит, из <code>2x</code> вычитаем 1.</p>
 <div id="a5" data-art="5"><div class="frm st">f(x) = 2x − 1</div></div>
 <p class="st"><b>Что означают числа в формуле.</b> В двух сторонах по <code>x</code> клеток, вместе это <code>2x</code>. Угловую клетку при этом посчитали дважды, поэтому одну клетку вычитаем.</p>
 <figure><svg viewBox='0 0 354 148' width='354' height='148' font-family='inherit' font-size='15' style='max-width:430px'><rect x='12' y='90' width='24' height='24' rx='0' fill='#f0a83c' stroke='#f0a83c' stroke-width='1.5' fill-opacity='0.85'/><text x='24.0' y='138' text-anchor='middle' fill='#5fd38d' font-size='18' font-weight='700'>1</text><rect x='88' y='90' width='24' height='24' rx='0' fill='#5ba8f5' stroke='#5ba8f5' stroke-width='1.5' fill-opacity='0.45'/><rect x='64' y='66' width='24' height='24' rx='0' fill='#b48cf2' stroke='#b48cf2' stroke-width='1.5' fill-opacity='0.45'/><rect x='64' y='90' width='24' height='24' rx='0' fill='#f0a83c' stroke='#f0a83c' stroke-width='1.5' fill-opacity='0.85'/><text x='88.0' y='138' text-anchor='middle' fill='#5fd38d' font-size='18' font-weight='700'>3</text><rect x='164' y='90' width='24' height='24' rx='0' fill='#5ba8f5' stroke='#5ba8f5' stroke-width='1.5' fill-opacity='0.45'/><rect x='140' y='66' width='24' height='24' rx='0' fill='#b48cf2' stroke='#b48cf2' stroke-width='1.5' fill-opacity='0.45'/><rect x='188' y='90' width='24' height='24' rx='0' fill='#5ba8f5' stroke='#5ba8f5' stroke-width='1.5' fill-opacity='0.45'/><rect x='140' y='42' width='24' height='24' rx='0' fill='#b48cf2' stroke='#b48cf2' stroke-width='1.5' fill-opacity='0.45'/><rect x='140' y='90' width='24' height='24' rx='0' fill='#f0a83c' stroke='#f0a83c' stroke-width='1.5' fill-opacity='0.85'/><text x='176.0' y='138' text-anchor='middle' fill='#5fd38d' font-size='18' font-weight='700'>5</text><rect x='264' y='90' width='24' height='24' rx='0' fill='#5ba8f5' stroke='#5ba8f5' stroke-width='1.5' fill-opacity='0.45'/><rect x='240' y='66' width='24' height='24' rx='0' fill='#b48cf2' stroke='#b48cf2' stroke-width='1.5' fill-opacity='0.45'/><rect x='288' y='90' width='24' height='24' rx='0' fill='#5ba8f5' stroke='#5ba8f5' stroke-width='1.5' fill-opacity='0.45'/><rect x='240' y='42' width='24' height='24' rx='0' fill='#b48cf2' stroke='#b48cf2' stroke-width='1.5' fill-opacity='0.45'/><rect x='312' y='90' width='24' height='24' rx='0' fill='#5ba8f5' stroke='#5ba8f5' stroke-width='1.5' fill-opacity='0.45'/><rect x='240' y='18' width='24' height='24' rx='0' fill='#b48cf2' stroke='#b48cf2' stroke-width='1.5' fill-opacity='0.45'/><rect x='240' y='90' width='24' height='24' rx='0' fill='#f0a83c' stroke='#f0a83c' stroke-width='1.5' fill-opacity='0.85'/><text x='288.0' y='138' text-anchor='middle' fill='#5fd38d' font-size='18' font-weight='700'>7</text></svg><figcaption>Золотая клетка входит в обе стороны, поэтому в сумме сторон её посчитали дважды.</figcaption></figure>
@@ -526,7 +526,9 @@ setup(`<div class="folds"></div><svg viewBox="0 0 500 170" role="img"></svg>
 <ul class="st"><li>на прямой столбы стоят на обоих концах, и столбов на 1 больше, чем промежутков;</li><li>по кругу после каждого столба идёт промежуток, и столбов столько же, сколько промежутков.</li></ul>
 <p class="st">Такая единица прячется и в лестнице. С первого этажа на пятый нужно подняться на 4 этажа. На первом ты уже стоишь. До этажа <code>x</code> осталось подняться на <code>x − 1</code> этажей.</p>
 <h3 class="st">Разбор В. Известны только два значения</h3>
-<div class="card task st"><span class="tag">Задача</span><p>Мастер берёт одну и ту же плату за вызов и ещё одинаковую плату за каждый час работы:</p><ul class="st"><li>За 2 часа работы заплатили 1100 рублей.</li><li>За 5 часов работы заплатили 2000 рублей.</li></ul><p>Сколько будут стоить <code>x</code> часов работы?</p></div>
+<div class="card task st"><span class="tag">Задача</span><p>Мастер берёт одну и ту же плату за вызов и ещё одинаковую плату за каждый час работы. При прокате лодки мы знали обе цены, а здесь есть только два счёта.</p></div>
+<ul class="st"><li>За 2 часа работы заплатили 1100 рублей.</li><li>За 5 часов работы заплатили 2000 рублей.</li></ul>
+<p class="st">Сколько будут стоить <code>x</code> часов работы?</p>
 <p class="st"><b>Найдём плату за один час.</b> В обоих счетах есть одна и та же плата за вызов. Вычтем меньший счёт из большего. Останутся <code>2000 − 1100 = 900</code> рублей за <code>5 − 2 = 3</code> лишних часа. Один час стоит</p>
 <div id="a6" data-art="6"><div class="frm st">900 : 3 = 300</div></div>
 <p class="st"><b>Найдём поправку.</b> Сами 2 часа работы стоили <code>300 · 2 = 600</code> рублей. Остальное взяли за вызов.</p>

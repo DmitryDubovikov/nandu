@@ -30,8 +30,11 @@ s = xm + g.razmer('A', 'B', '4x', 8) + g.met('A', 'D', '3x', 'l') + g.met('B', '
 s += g.met('C', 'E', 'w', 'n', VIO, t=.4) + g.met('C', 'G', 'w', 'l', VIO, t=.35) + g.met('E', 'F', 'w', 'p', VIO) + g.met('G', 'F', 'w', 'v', VIO)
 V['AB = CD = 4x, BC = AD = 3x, CE = CG = w.'] = g.risunok(s, f"{cv(GOLD, 'x')} = BC : 3, {cv(VIO, 'w')} — сторона квадрата CEFG", niz=6)
 tri = g.poly('CEG', BLUE, .4) + g.poly('ACE', GREEN, .4) + g.poly('ACG', RED, .35)
-s = xm + g.poly('AEG', VIO, .2) + ''.join(g.line('C', q, INK, 1.3, True) for q in 'AEG')
-V['C лежит внутри AEG.'] = g.risunok(s, f"из C проведены отрезки к вершинам {cv(VIO, 'AEG')}")
+# На продолжении AC координаты пропорциональны 16 и 12. На EG их сумма равна 38.
+P = (16 * 38 / 28, 12 * 38 / 28)
+s = xm + g.poly('AEG', VIO, .2) + ''.join(g.line('C', q, INK, 1.1) for q in 'AEG')
+s += g.line('C', P, GOLD, .9, True) + g.txt(P, 'P', 2.6, -1.6, GOLD, 3.4)
+V['C лежит внутри AEG.'] = g.risunok(s, f"Продолжим AC до встречи с EG в точке {cv(GOLD, 'P')}.")
 s = tri + ''.join(g.line('C', q, INK, 1.1) for q in 'AEG')
 s += g.line('A', 'D', GREEN, 1, True) + g.line('D', 'C', GREEN, .7, True) + g.met('A', 'D', '3x', 'l', GREEN) + g.pryamoy('D', 'A', 'C', GREEN)
 s += g.line('A', 'B', RED, 1, True) + g.line('B', 'C', RED, .7, True) + g.razmer('A', 'B', '4x', 8, RED) + g.pryamoy('B', 'A', 'C', RED)

@@ -328,15 +328,15 @@
   <p class="chapnav"><a href="index.html">все главы</a> · 2 из 4</p>
   <h1>Глава 1. Совместные действия с обыкновенными и десятичными дробями</h1>
   <p class="sub">Дроби вместе, движение по реке, среднее арифметическое — Учебник</p>
-<p class="st"><b>Идея главы.</b> Новых действий нет ни одного. Есть выбор, который мы делаем до счёта. Как записать числа, чтобы считать было удобно и по дороге не потерялась точность?</p>
+<p class="st"><b>Идея главы.</b> Для <code><span class="fr"><span class="fn">1</span><span class="fd">3</span></span> + 0,25 × <span class="fr"><span class="fn">2</span><span class="fd">5</span></span></code> у нас уже есть прикидка — около <code>0,4</code>. Теперь нужен точный ответ. Как записать дроби, чтобы и считать было удобно, и точность не потерять?</p>
 <p class="st"><b>Две дороги.</b></p>
 <div class="st"><div class="tw"><table>
 <tr><th>Дорога</th><th>Когда удобно</th><th>Что делают</th></tr>
 <tr><td>всё в обыкновенные</td><td>при умножении можно сократить множители или встретилась дробь вроде <code><span class="fr"><span class="fn">1</span><span class="fd">3</span></span></code>, <code><span class="fr"><span class="fn">1</span><span class="fd">6</span></span></code>, <code><span class="fr"><span class="fn">2</span><span class="fd">7</span></span></code>, <code><span class="fr"><span class="fn">5</span><span class="fd">9</span></span></code></td><td>каждую конечную десятичную дробь записывают обыкновенной</td></tr>
 <tr><td>всё в десятичные</td><td>надо в основном складывать и вычитать, а у всех дробей после сокращения знаменатели из двоек и пятёрок (<code>2</code>, <code>4</code>, <code>5</code>, <code>8</code>, <code>20</code>, <code>25</code>)</td><td>каждую обыкновенную дробь записывают конечной десятичной</td></tr>
 </table></div></div>
-<p class="st">Если обе дороги открыты, выбирай короткую. Можно и сменить запись по ходу дела. Скажем, <code><span class="fr"><span class="fn">1</span><span class="fd">3</span></span> × 3</code> сразу даёт <code>1</code>. Теперь к этой единице легко прибавить <code>0,25</code>.</p>
-<details class="card spoiler st"><summary>Опыт · Что решает числитель?</summary><p class="st">Оставь знаменатель 24 и меняй только числитель. Найди три дроби подряд, у которых десятичная запись то бесконечная, то конечная, то опять бесконечная. Предскажи результат для каждой дроби и проверь себя.</p><figure class="experiment" data-lab="drobi_dvizhenie_srednee-01"><style>
+<p class="st">Если обе дороги открыты, выбирай короткую. Можно и сменить запись по ходу дела. Скажем, <code><span class="fr"><span class="fn">1</span><span class="fd">3</span></span> × 3</code> сразу даёт <code>1</code>. Теперь к этой единице легко прибавить <code>0,25</code>. Получится <code>1,25</code>.</p>
+<details class="card spoiler st"><summary>Опыт · Что решает числитель?</summary><p class="st">У всех дробей в опыте знаменатель 24. Меняй числитель по единице. Найди три дроби подряд, у которых десятичная запись то бесконечная, то конечная, то опять бесконечная. Для каждой дроби сначала предскажи результат, потом проверь себя.</p><figure class="experiment" data-lab="drobi_dvizhenie_srednee-01"><style>
   /* Необязательный опыт */
   details.spoiler.opyt{border-left-color:var(--blue)}
   details.opyt>summary{color:#8fc5ff}
@@ -501,13 +501,13 @@ setup(`<div class="math record"></div><svg viewBox="0 0 528 94" role="img"></svg
 <p class="exam st"><b>Пример А.</b> Вычисли: <code><span class="fr"><span class="fn">1</span><span class="fd">3</span></span> + 0,25 × <span class="fr"><span class="fn">2</span><span class="fd">5</span></span></code></p>
 <p class="st">С какого действия начнёшь? Какую дробь выгоднее перевести?</p>
 <details class="card spoiler st"><summary>Подсказка</summary><p class="st">Какую часть единицы составляет <code>0,25</code>? Пригодится ли она для умножения на <code><span class="fr"><span class="fn">2</span><span class="fd">5</span></span></code>?</p></details>
-<div id="a0" data-art="0"><div class="card key st"><span class="tag">Заметь главное</span><p>В сумме стоит <code><span class="fr"><span class="fn">1</span><span class="fd">3</span></span></code>. У неё бесконечная десятичная запись. Чтобы получить точный ответ, удобно считать в обыкновенных дробях.</p></div></div>
-<p class="step st"><b>Шаг 1 — план.</b> Нужно понять, что с чем считается. По порядку действий сначала произведение <code>0,25 × <span class="fr"><span class="fn">2</span><span class="fd">5</span></span></code>, потом сумма.</p>
-<div id="a1" data-art="1"><div class="plan st"><p class="st"><b>План готов:</b> Ответ = <code><span class="fr"><span class="fn">1</span><span class="fd">3</span></span></code> + произведение, где произведение = <code>0,25 × <span class="fr"><span class="fn">2</span><span class="fd">5</span></span></code> в обыкновенных дробях.</p></div></div>
+<div id="a0" data-art="0"><div class="card key st"><span class="tag">Заметь главное</span><p>Когда мы прикидывали ответ, то уже нашли произведение <code>0,25 × <span class="fr"><span class="fn">2</span><span class="fd">5</span></span> = 0,1</code>. Осталось прибавить треть, а у неё бесконечная десятичная запись. Давай посчитаем весь пример в обыкновенных дробях. Заодно проверим произведение.</p></div></div>
+<p class="step st"><b>Шаг 1 — план.</b> Сначала умножу четверть на две пятых, потом прибавлю к произведению треть.</p>
+<div id="a1" data-art="1"><div class="plan st"><p class="st"><b>План готов:</b> Ответ = <code><span class="fr"><span class="fn">1</span><span class="fd">3</span></span></code> + произведение, где произведение = <code>0,25 × <span class="fr"><span class="fn">2</span><span class="fd">5</span></span></code>.</p></div></div>
 <p class="step st"><b>Шаг 2 — привести оба множителя к одной записи.</b> Для этого перевожу десятичную в обыкновенную: <code>0,25 = <span class="fr"><span class="fn">25</span><span class="fd">100</span></span> = <span class="fr"><span class="fn">1</span><span class="fd">4</span></span></code>. → <b>произведение = <code><span class="fr"><span class="fn">1</span><span class="fd">4</span></span> × <span class="fr"><span class="fn">2</span><span class="fd">5</span></span></code></b></p>
-<p class="step st"><b>Шаг 3 — посчитать произведение.</b> В числителе произведения будет <code>1 × 2</code>, в знаменателе — <code>4 × 5</code>. Значит, можно сразу разделить множители <code>2</code> в числителе и <code>4</code> в знаменателе на <code>2</code>. Получатся <code>1</code> и <code>2</code>.</p>
+<p class="step st"><b>Шаг 3 — посчитать произведение.</b> В числителе будет <code>1 × 2</code>, в знаменателе — <code>4 × 5</code>. Сразу сокращаю на <code>2</code>. Вместо <code>2</code> в числителе останется <code>1</code>, вместо <code>4</code> в знаменателе — <code>2</code>.</p>
 <div class="frm st">1/4 × 2/5 = 1/2 × 1/5 = 1/10</div>
-<p class="st">→ <b>произведение = <code><span class="fr"><span class="fn">1</span><span class="fd">10</span></span></code></b></p>
+<p class="st">→ <b>произведение = <code><span class="fr"><span class="fn">1</span><span class="fd">10</span></span> = 0,1</code></b>, как и в ритуалах.</p>
 <p class="step st"><b>Шаг 4 — сборка.</b> Подставляю в план произведение. У знаменателей <code>3</code> и <code>10</code> нет общего делителя больше единицы. Беру общий знаменатель <code>3 × 10 = 30</code>. В одной трети десять тридцатых, а в одной десятой — три.</p>
 <div class="frm st">1/3 + 1/10 = 10/30 + 3/30 = 13/30</div>
 <p class="st">→ <b>Ответ: <code><span class="fr"><span class="fn">13</span><span class="fd">30</span></span></code></b> ✅</p>
@@ -520,7 +520,7 @@ setup(`<div class="math record"></div><svg viewBox="0 0 528 94" role="img"></svg
 <p class="step st"><b>Шаг 1 — план.</b> Сначала вычисляю разность в скобках, потом делю её на <code>0,5</code> и прибавляю <code>0,3</code>.</p>
 <div id="a2" data-art="2"><div class="plan st"><p class="st"><b>План готов:</b> Ответ = (скобка : <code>0,5</code>) + <code>0,3</code>.</p></div></div>
 <p class="step st"><b>Шаг 2 — выбрать дорогу.</b> В смешанном числе <code><span class="fw">1</span><span class="fr"><span class="fn">1</span><span class="fd">4</span></span></code> спряталась единственная обыкновенная дробь примера. В знаменателе <code>4 = 2 × 2</code>, значит, открыты обе дороги.</p>
-<p class="st">Четверть легко узнать по таблице. Перепишу её как <code>0,25</code>, а целую часть оставлю на месте. Тогда и вычитать, и прибавлять можно будет в десятичных дробях.</p>
+<p class="st">Если выберу обыкновенные дроби, придётся перевести три числа. Для перехода к десятичным хватит одного. По таблице <code><span class="fr"><span class="fn">1</span><span class="fd">4</span></span> = 0,25</code>, а целую часть оставляю на месте.</p>
 <p class="st">→ <b>считаем в десятичных, <code><span class="fw">1</span><span class="fr"><span class="fn">1</span><span class="fd">4</span></span> = 1,25</code></b></p>
 <p class="step st"><b>Шаг 3 — посчитать скобку.</b> Допишу ноль, чтобы сразу видеть сотые. Получаю <code>2,50 − 1,25 = 1,25</code>.</p>
 <p class="st">→ <b>скобка = <code>1,25</code></b></p>

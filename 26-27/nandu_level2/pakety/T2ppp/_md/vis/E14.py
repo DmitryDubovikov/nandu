@@ -27,7 +27,7 @@ V['EK = 3 · 100 = 300 см'] = f.risunok(
 V['x — ширина светлой доски.'] = f.risunok(xm, f"Неизвестная длина одна: {cv(GOLD, 'x')}.", fon=fon)
 V['светлая часть — это весь пол EKRW без трёх тёмных досок.'] = f.risunok(
     ''.join(f.poly(pol(*k), GREEN, .35, .9) for k in sv) + xm, f"а) площадь {cv(GREEN, 'светлой части')}", fon=fon)
-V['ширина светлой доски — это x.'] = f.risunok(
+V['останутся четыре ширины светлой доски.'] = f.risunok(
     f.poly(pol(*sv[0]), VIO, .3, .9) + xm, f"б) ширина {cv(VIO, 'светлой доски')}", fon=fon)
 V['сторона EK складывается из ширин четырёх светлых досок и трёх тёмных.'] = f.risunok(
     ''.join(sh(k, 'x', GOLD) for k in sv) + ''.join(sh(k, '20', RED) for k in tm) + zs + storona,

@@ -4,7 +4,7 @@ from geometriya_lib import *
 
 # ═══ Глава 1 ═══
 
-@at('Осталась одна геометрическая фигура')
+@at('В магазине осталось 80 м сетки')
 def c1_plot():
     need('`24` м на `15` м')
     W, H = 440, 200
@@ -35,7 +35,7 @@ def c1_plot():
     b += tx(x1 + w / 2, y0 - 12, '24 м', GOLD, NS)
     b += tx(x1 + w + 8, y0 + h / 2 + 5, '15 м', GOLD, NS, 'start')
     b += tx(x1 + w / 2, y0 + h + 34, 'прямоугольник', MUTED, NS)
-    return S(W, H, b), 'Дом, деревья и столбики для вопроса про сетку не нужны: всё решают форма и два размера.'
+    return S(W, H, b), 'Слева — участок, справа — тот же участок на плане.'
 
 
 @at('В разборе такая ошибка дала бы')
@@ -161,7 +161,7 @@ def c2_sides_sets():
     b += o + ticks(A, C, 1, BLUE) + ticks(B, C, 1, BLUE)
     o, (A, B, C) = tri((307, 200), 3, 3, 3, GREEN, ('3', '3', '3'))
     b += o + ticks(A, C, 1, GREEN) + ticks(B, C, 1, GREEN) + ticks(A, B, 1, GREEN)
-    return S(W, H, b), 'Равносторонний лежит внутри равнобедренных: у него равны две стороны и ещё третья.'
+    return S(W, H, b), 'Одинаковыми штрихами отмечены равные стороны. Вся зелёная группа равносторонних треугольников поместилась внутри синей.'
 
 
 @at('→ ромб (все стороны равны)', zamena=True)
@@ -260,7 +260,7 @@ def c3_measure():
     return S(W, H, b), ''
 
 
-@at('1,25 м и 125 см — один и тот же отрезок')
+@at('1,25 м и 125 см — одна и та же длина')
 def c3_two_scales():
     need('`1,25` м и `125` см')
     W, H = 440, 170
@@ -430,14 +430,15 @@ def c4_adjacent():
     return S(W, H, b), ''
 
 
-@at('Оба дополняют один и тот же', )
+@at('Справа окажется ∠2 = 40°')
 def c4_vertical():
-    need('`∠1 + ∠2 = 180°`', '`∠3 + ∠2 = 180°`')
-    W, H = 440, 240
+    need('`∠2 = 40°`', '`∠1 + ∠2 = 180°`', '`∠3 + ∠2 = 180°`')
+    W, H = 440, 176
     b = ''
-    L1, L2 = 35, 115
+    L1, L2 = 40, 180
+    assert L1 + 180 - L2 == 40
     for cx, pair, line_a in ((110, (1, 2), L2), (330, (3, 2), L1)):
-        c = (cx, 110)
+        c = (cx, 88)
         b += seg(pol(c, 100, L1), pol(c, 100, L1 + 180)) + seg(pol(c, 100, L2), pol(c, 100, L2 + 180))
         b += seg(pol(c, 100, line_a), pol(c, 100, line_a + 180), GREEN, 3.2)
         sectors = {1: (L1, L2), 2: (L2 + 180, L1 + 360), 3: (L1 + 180, L2 + 180), 4: (L2, L1 + 180)}
@@ -448,8 +449,7 @@ def c4_vertical():
             am = (a1 + a2) / 2
             p = pol(c, 54, am)
             b += tx(p[0], p[1] + 5, f'∠{k}', col or MUTED, NS, weight=600 if col else None)
-        b += tx(cx, 230, f'∠{pair[0]} + ∠2 = 180°', INK, NS)
-    return S(W, H, b), 'Каждый из двух вертикальных вместе с ∠2 даёт развёрнутый угол.'
+    return S(W, H, b), 'Две копии одного чертежа. Сначала зелёным выделили горизонтальную прямую, потом наклонную.'
 
 
 @at('без щелей и без нахлёста', fx=True)
@@ -554,13 +554,19 @@ def c5_equi():
         mx = x0 + 80
         b += seg((mx, 30), (mx, 210), GOLD if ok else GREY, 2, DASH)
         b += seg(A, B, INK, 2.4) + dot(*A, 4) + dot(*B, 4) + pname(A, 'A', -12, 12) + pname(B, 'B', 12, 12)
-        Pp = (mx, 60) if ok else (mx + 45, 70)
+        Pp = (mx, 60) if ok else (mx - 45, 55)
         col = GREEN if ok else RED
         b += seg(Pp, A, col, 2.2) + seg(Pp, B, col, 2.2) + dot(*Pp, 5, col)
         if ok:
             b += ticks(Pp, A, 2, GREEN) + ticks(Pp, B, 2, GREEN)
+        else:
+            T = lerp(Pp, B, (mx - Pp[0]) / (B[0] - Pp[0]))
+            assert abs(dist(T, A) - dist(T, B)) < 1e-6 and dist(Pp, A) < dist(Pp, B)
+            b += seg(Pp, B, BLUE, 2.5) + seg(T, A, BLUE, 2.5, DASH)
+            b += dot(*Pp, 5, INK) + dot(*T, 5, BLUE)
+            b += pname(Pp, 'P', -12, -10) + pname(T, 'T', 15, -8, BLUE)
         b += tx(mx, 225, 'на прямой: равны' if ok else 'вне прямой: не равны', col, NS)
-    return S(W, H, b), ''
+    return S(W, H, b), 'Справа синим показана нитка. Пунктиром отмечено, куда ляжет её часть TB при перегибе.'
 
 
 @at('между ними останется зазор')
@@ -617,7 +623,7 @@ def c5_c3():
     C = C[0] if dist(C[0], O) > dist(C[1], O) else C[1]
     assert abs(ang_of(O, C) - 35) < 0.01
     b = seg(O, pol(O, 360, 0)) + seg(O, pol(O, 230, 70))
-    b += arc(O, rr, -6, 76, BLUE, 2)
+    b += arc(O, rr, -6, 76, BLUE, 2) + seg(K, L, MUTED, 1.6, DASH)
     for Cc in (K, L):
         a = ang_of(Cc, C)
         b += arc(Cc, kl, a - 12, a + 12, GOLD, 2)
@@ -647,10 +653,12 @@ def c5_c4():
     for k, s in enumerate(tri):
         b += s + g('sl', 0.4 + 0.8 * k, s, f';--to:translate({sh[0]}px,{sh[1]}px)')
     b += g('fi', 1.0, arc(B, rr, -8, 60, GREY, 1.6))
-    b += g('fi', 3.3, dot(*P1, 4) + dot(*Q1, 4) + pname(P1, 'P₁', 4, 18) + pname(Q1, 'Q₁', -16, -6))
+    aq = ang_of(P1, Q1)
+    b += g('fi', 2.9, arc(P1, dist(P, Q), aq - 13, aq + 13, GOLD, 2))
+    b += g('fi', 3.3, dot(*P1, 4) + dot(*Q1, 4) + pname(P1, 'P₁', 4, 18) + pname(Q1, 'Q₁', -24, -8))
     b += seg(Q1, pol(B, 135, 50), INK, 2.2, cls='dr', d=3.7)
     b += g('fi', 4.6, angmark(B, 0, 50, 30, GREEN) + angmark(A, 0, 50, 30, GREEN))
-    return S(W, H, b), 'Переехали три отрезка — значит и треугольник APQ, и угол при вершине.'
+    return S(W, H, b), 'Раствор циркуля для последней засечки равен длине жёлтого отрезка PQ.'
 
 
 @at('Прямая через них пересечёт AB не в середине')

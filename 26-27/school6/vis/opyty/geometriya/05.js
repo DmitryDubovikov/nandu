@@ -40,8 +40,10 @@ function draw(h) {
   if(!vertex) s+=`<text x="185" y="${A[1]-6}" fill="${gold}">A</text>`;
   get('svg').innerHTML=s;
   all('.modes button').forEach((b,i)=>mark(b,i===mode));
+  const seeHeights = mode ? 'Проследи за продолжениями высот до точки H.' :
+    'Выбери «Показать высоты» и проследи за их продолжениями.';
   const msg = vertex ? 'Угол A прямой. O попал в середину длинной стороны, H совпал с A.' :
-    h<6 ? 'Угол A тупой. O и H снаружи. Посмотри, где встретились продолжения высот.' :
+    h<6 ? 'Угол A тупой. O и H снаружи. '+seeHeights :
     'Угол A острый. Обе точки внутри треугольника. Попробуй уменьшить высоту.';
   get('svg').setAttribute('aria-label','Высота делит основание на отрезки 4 и 9. '+msg);
   say(msg,vertex);

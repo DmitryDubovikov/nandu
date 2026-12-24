@@ -17,7 +17,7 @@ s = f.poly('DEF', RED, .35) + f.line('E', 'F', VIO, 1.4) + f.met('E', 'F', 'h', 
 s += f.line((20, 23), 'E', VIO, .6, True) + f.line((20, 23), 'D', BLUE, 1.1, True) + f.met((20, 23), 'D', '3x', 'v', BLUE)
 s += f.pryamoy((20, 23), 'D', 'E', BLUE, 2) + f.line('F', 'C', BLUE) + f.met('F', 'C', '3x', 'n', BLUE) + f.pryamoy('F', 'C', 'E', BLUE, 2)
 s += f.line('C', 'D', LAB, .9) + xm
-V['высота из D равна FC = 3x и падает на продолжение EF за точку E.'] = f.risunok(
+V['высота из D и сторона FC = 3x.'] = f.risunok(
     s, f"а) площадь {cv(RED, 'DEF')}: основание {cv(VIO, 'EF')}, {cv(BLUE, 'высота из D')}.")
 
 s = f.poly('BCE', GREEN, .3) + f.line('E', 'F', VIO, 1.4) + f.met('E', 'F', 'h', 'l', VIO, t=.45)

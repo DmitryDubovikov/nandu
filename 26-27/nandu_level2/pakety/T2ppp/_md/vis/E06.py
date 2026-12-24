@@ -18,7 +18,7 @@ s += f.met('N', 'H', '4x', 'n', BLUE, t=.4) + f.met('H', 'F', '4x', 'v', GREEN, 
 V['HFT прямоугольный: катеты HF = 4x и HT = 4x.'] = f.risunok(s, f"а) площадь пятиугольника NUETF: {cv(BLUE, 'NHEU')} и {cv(GREEN, 'HFT')}")
 
 s = f.poly('PFT', VIO, .22) + f.line('H', 'F', INK, 1.4) + f.line('H', 'T', INK, 1.4) + f.line('H', 'P', INK, 1.4, True) + xm
-V['отрезки HP, HF и HT режут PFT на три треугольника: HFT, PHF и PHT.'] = f.risunok(s, f"из H идут отрезки к вершинам {cv(VIO, 'PFT')}")
+V['Отрезки HP, HF и HT режут PFT на три треугольника: HFT, PHF и PHT.'] = f.risunok(s, f"из H идут отрезки к вершинам {cv(VIO, 'PFT')}")
 
 s = f.poly('HFT', GREEN, .4) + f.poly('PHF', BLUE, .4) + f.poly('PHT', RED, .35)
 s += f.line('P', 'M', BLUE, 1, True) + f.line('M', 'H', BLUE, .7, True) + f.pryamoy('M', 'P', 'H', BLUE) + f.met('P', 'M', '4x', 'l', BLUE)

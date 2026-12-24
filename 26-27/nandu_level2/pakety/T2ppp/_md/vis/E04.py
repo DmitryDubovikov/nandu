@@ -70,7 +70,7 @@ s = xk + f.met('M', 'N', '6x', 'n', INK) + f.met('N', 'U', '5x', 'p', INK) + f.m
 s += f.met('V', 'Q', '4x', 'v', INK, t=.72) + f.met('M', 'R', '2x', 'l', INK)
 V['MN = 6x, NU = 5x, MR = 2x, RQ = x.'] = f.risunok(s, f"{cv(GOLD, 'x')} = RQ, сторона квадрата.", fon=G)
 s = f.poly('RWN', BLUE, .45) + xk
-V['над отрезком VQ ⇒ большой фигуры вокруг RWN на чертеже нет.'] = f.risunok(s, f"площадь {cv(BLUE, 'RWN')}", fon=G)
+V['Он выходит за край фигуры MNUWVQ и идёт над VQ.'] = f.risunok(s, f"площадь {cv(BLUE, 'RWN')}", fon=G)
 dost = lambda c: g.line('Q', 'Z', c, .9, True) + g.line('W', 'Z', c, .9, True)
 s = g.poly('RWN', BLUE, .45) + dost(INK) + xk
 s += g.razmer('M', 'N', '6x', 8, INK) + g.met('N', 'U', '5x', 'p', INK)

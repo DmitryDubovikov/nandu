@@ -37,8 +37,8 @@ def bolshaya(op=.35):
     s = f.poly('DBFH', VIO, .4) + ''.join(f.poly(t, GREEN, op, .6) for t in (['A', 'B', 'D'], ['B', P, 'F'], ['F', 'G', 'H'], ['H', Q, 'D']))
     s += ''.join(f.line(a, b, GREEN, 0.9, True) for a, b in (('B', P), (P, 'F'), ('D', Q), (Q, 'H')))
     return s + f.txt(P, 'P', 3, 4, GREEN, 3.4) + f.txt(Q, 'Q', -3, -1.6, GREEN, 3.4)
-V['лишних кусков четыре, прямоугольные треугольники ABD, BPF, FGH и HQD.'] = f.risunok(bolshaya(.22) + xm,
-    f"в) площадь {cv(VIO, 'DBFH')}: APGQ без {cv(GREEN, 'четырёх треугольников')}")
+V['Продолжим AB и GF до встречи в точке P, а AD и GH до встречи в точке Q.'] = f.risunok(bolshaya(.22) + xm,
+    f"в) {cv(VIO, 'DBFH')} внутри APGQ. Пунктиром достроены углы при {cv(GREEN, 'P и Q')}.")
 
 s = bolshaya(.12) + xm + f.met('A', 'B', '3x', 'n', GREEN) + f.met('B', P, '2x', 'n', GREEN) + f.met(P, 'F', 'h', 'p', GREEN)
 s += f.met('F', 'G', 'w', 'p', GREEN) + f.met(Q, 'H', '2x', 'v', GREEN) + f.met('D', Q, 'w − h', 'l', GREEN) + f.met('A', 'D', '2h', 'l', GREEN)

@@ -18,8 +18,8 @@ s += f.line('L', (4, -2.9), BLUE, .4, True)      # выноска от L вни�
 V['KLM — прямоугольный треугольник с катетами KL = 4x и LM = 6x.'] = f.risunok(s, f"а) площадь {cv(BLUE, 'KLM')}", niz=6)
 s = f.poly('KMTPQ', VIO) + f.poly('TLM', RED, .2, .6) + xn
 V['KMTPQ — это шестиугольник KMLTPQ без треугольника TLM.'] = f.risunok(s, f"б) площадь {cv(VIO, 'KMTPQ')}: шестиугольник без {cv(RED, 'TLM')}")
-s = f.poly('KLM', BLUE) + f.poly('KTPQ', GREEN, .45) + f.txt((1.5, -1), 'кусок', 0, 1.2, GREEN) + f.txt((2.1, 1.1), 'остаток', 0, 0, BLUE) + xn
-V['это шестиугольник без одного KTPQ, то есть 3 − 1 = 2 площади KTPQ.'] = f.risunok(s, f"{cv(BLUE, 'остаток KLM')} — две площади {cv(GREEN, 'куска KTPQ')}")
+s = f.poly('KLM', BLUE) + f.poly('KTPQ', GREEN, .45) + f.txt((1.5, -1), '1 часть', 0, 1.2, LAB) + f.txt((2.3, 1.35), '2 части', 0, 0, LAB) + xn
+V['На долю треугольника KLM остаётся 3 − 1 = 2 части.'] = f.risunok(s, f"На каждую часть приходится площадь одного {cv(GREEN, 'прямоугольника KTPQ')}.")
 s = f.poly('KTPQ', GREEN, .4) + KT(GREEN) + f.met('T', 'P', '2x', 'p', GREEN)
 V['две стороны KT = 3x и две стороны TP = 2x.'] = f.risunok(s + xm, f"периметр {cv(GREEN, 'KTPQ')}")
 s = f.poly('TLM', RED, .4) + f.met('L', 'M', '6x', 'p', RED) + xn + f.pryamoy('L', 'K', 'M', LAB)

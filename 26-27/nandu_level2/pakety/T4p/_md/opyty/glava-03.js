@@ -1,4 +1,4 @@
-const targets = [120,115,155];
+const targets = [120,115,155,500,1230];
 const values = [5,0,10,30,15,25,20,0];
 let target, chosen, shifts, move;
 function draw() {
@@ -48,5 +48,5 @@ values.forEach((v,i)=>{
   b.onclick=()=>{chosen=v;draw();};
   get('.doors').append(b);
 });
-move=slider('Сдвигов по два столбца',0,5,n=>{shifts=n;draw();});
+move=slider('Сдвигов по два столбца',0,41,n=>{shifts=n;draw();});
 reset();

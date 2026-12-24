@@ -328,31 +328,35 @@
   <p class="chapnav"><a href="index.html">все главы</a> · 6 из 10</p>
   <h1>Глава 4. Код для букв</h1>
   <p class="sub">Двоичные числа и коды — Учебник</p>
-<p class="st"><b>Идея главы.</b> Каждой букве дадим своё слово из нулей и единиц. Можно выбрать слова разной длины и сэкономить. Но как разрезать послание на слова, если между ними нет пробелов?</p>
-<p class="st"><b>Сначала — слова одинаковой длины.</b> Сколько знаков нужно на букву, если букв в алфавите 33? Слов из 5 знаков всего <code>2⁵ = 32</code>, одной букве слова не достанется. Слов из 6 знаков <code>2⁶ = 64</code>, хватит на всех. Читать такое послание просто: режь его на куски по 6 знаков.</p>
-<p class="st"><b>А нельзя ли короче?</b> Возьмём робот-пылесос. У него четыре команды: В (вперёд), Л (налево), П (направо), С (стоп). Слов из двух знаков как раз четыре:</p>
+<p class="st"><b>Идея главы.</b> Будем передавать по одному биту в секунду. Чем меньше битов в послании, тем скорее его передадим. Как сократить запись и при этом не запутаться, где кончается одна буква и начинается следующая?</p>
+<p class="st"><b>Сначала — слова одинаковой длины.</b> Фокусник различал числа по строчкам из «да» и «нет». Точно так же можно различать буквы по строчкам из нулей и единиц. Дадим каждой из 33 букв русского алфавита своё двоичное слово. Сколько знаков отвести на букву?</p>
+<p class="st">Слов из 5 знаков всего <code>2⁵ = 32</code>, одной букве слова не достанется. Слов из 6 знаков <code>2⁶ = 64</code>, хватит на всех. Можно передавать знаки подряд, без пауз между буквами. Получатель будет резать послание на куски по 6 знаков.</p>
+<p class="st"><b>А если частым буквам дать слова покороче?</b> Чтобы не выписывать все 33 буквы, испытаем эту идею на маленьком алфавите. Наш робот-пылесос знает всего четыре буквы. Каждая означает одну команду — В (вперёд на шаг), Л (налево), П (направо), С (стоп).</p>
+<p class="st">Сначала выделим поровну знаков на каждую команду. Назовём такой код <b>ровным</b>. Слов из двух знаков как раз четыре.</p>
 <div class="st"><div class="tw"><table>
 <tr><th>команда</th><th>В</th><th>Л</th><th>П</th><th>С</th></tr>
 <tr><td>ровный код</td><td>00</td><td>01</td><td>10</td><td>11</td></tr>
 </table></div></div>
-<p class="st">Но вперёд робот ездит гораздо чаще, чем поворачивает. Хочется дать команде В слово покороче. Попробуем:</p>
+<p class="st">Пусть пылесосу предстоит сделать четыре шага вперёд и повернуть налево. Получится ВВВВЛ — пять команд, десять знаков. Только на четыре буквы В уйдёт восемь знаков! Попробуем сократить слова для В и Л до одного знака.</p>
 <div class="st"><div class="tw"><table>
 <tr><th>команда</th><th>В</th><th>Л</th><th>П</th><th>С</th></tr>
 <tr><td>короткий код</td><td>0</td><td>1</td><td>01</td><td>10</td></tr>
 </table></div></div>
-<p class="st">Роботу пришло <code>01</code>. Попробуй прочитать эту строчку двумя способами.</p>
-<p class="st">Это команда П? Или сначала В, потом Л? Понять нельзя: знаки идут подряд, пробелов между ними нет.</p>
-<p class="st"><b>Наблюдение.</b> Слово <code>0</code> — это <b>начало</b> слова <code>01</code>, и остаток <code>1</code> тоже годится для отдельной команды. Прочитав <code>0</code>, робот не знает, закончилось слово или ещё нет. Выберем слова так, чтобы этого не было:</p>
+<p class="st">Отправили <code>00001</code>. Четыре нуля и единица — всё как задумано. Но посмотри на последние два знака <code>01</code>. Попробуй прочитать этот кусочек двумя способами.</p>
+<p class="st">Это команда П? Или сначала В, потом Л? Знаки идут подряд, пробелов между ними нет. Пылесос вполне может сделать три шага и повернуть направо.</p>
+<p class="st"><b>Как починить код.</b> Слово <code>0</code> — это <b>начало</b> слова <code>01</code>, и остаток <code>1</code> тоже годится для отдельной команды. Хотим, чтобы робот, увидев <code>0</code> в начале слова, мог сразу ехать вперёд. Если отдать <code>0</code> команде В, с какого знака должны начинаться остальные слова?</p>
+<p class="st">Только с единицы. Продолжим её нулём и отдадим <code>10</code> команде Л. Теперь для П и С осталось начало <code>11</code>. Различим эти две команды по третьему знаку.</p>
 <div class="st"><div class="tw"><table>
 <tr><th>команда</th><th>В</th><th>Л</th><th>П</th><th>С</th></tr>
 <tr><td>новый код</td><td>0</td><td>10</td><td>110</td><td>111</td></tr>
 </table></div></div>
-<p class="st">Уже после первого нуля можно сказать «вперёд». А если первой пришла единица? Придётся подождать. Получили <code>10</code> — «налево», получили <code>11</code> — нужна ещё одна цифра.</p>
+<p class="st">Передадим наш приказ ещё раз. Теперь это <code>000010</code>. Первые четыре нуля — четыре шага вперёд. После единицы робот подождёт следующего знака. Получил <code>10</code> — повернул налево. Вместо десяти знаков ровного кода ушло шесть, и прочитать приказ по-другому уже не получится.</p>
 <div class="note st"><p class="st"><b>Правило.</b> Если ни одно слово кода не служит началом другого, каждое послание, составленное из слов этого кода, читается только одним способом. Такой код называют <b>префиксным</b>. Префикс — это начало слова.</p></div>
 <p class="st"><b>Почему.</b> Читаем знаки слева направо и останавливаемся, как только сложилось слово из таблицы. Продолжать его нельзя: более длинного слова с таким началом в таблице нет. Остановиться раньше тоже было нельзя: слова ещё не было. Значит, первая команда определена точно. Отрежем её и повторим с остатком.</p>
-<figure><svg viewBox='0 0 400 262' width='400' height='262' font-family='inherit' font-size='15' style='max-width:400px'><circle cx='70.0' cy='26.0' r='6' fill='var(--ink)'/><line x1='70' y1='26' x2='36' y2='72' stroke='#b48cf2' stroke-width='2.5'/><text x='36' y='48' text-anchor='middle' fill='#b48cf2' font-size='17' font-weight='700'>0</text><line x1='70' y1='26' x2='158' y2='82' stroke='#5ba8f5' stroke-width='2.5'/><text x='124' y='46' text-anchor='middle' fill='#5ba8f5' font-size='17' font-weight='700'>1</text><circle cx='36.0' cy='86.0' r='17.0' fill='#5fd38d' stroke='#5fd38d' stroke-width='2' fill-opacity='0.2'/><text x='36' y='92' text-anchor='middle' fill='var(--ink)' font-size='18' font-weight='700'>В</text><text x='36' y='124' text-anchor='middle' fill='#5fd38d' font-size='17' font-weight='700'>0</text><circle cx='158.0' cy='82.0' r='6' fill='var(--ink)'/><line x1='158' y1='82' x2='124' y2='128' stroke='#b48cf2' stroke-width='2.5'/><text x='124' y='104' text-anchor='middle' fill='#b48cf2' font-size='17' font-weight='700'>0</text><line x1='158' y1='82' x2='246' y2='138' stroke='#5ba8f5' stroke-width='2.5'/><text x='212' y='102' text-anchor='middle' fill='#5ba8f5' font-size='17' font-weight='700'>1</text><circle cx='124.0' cy='142.0' r='17.0' fill='#5fd38d' stroke='#5fd38d' stroke-width='2' fill-opacity='0.2'/><text x='124' y='148' text-anchor='middle' fill='var(--ink)' font-size='18' font-weight='700'>Л</text><text x='124' y='180' text-anchor='middle' fill='#5fd38d' font-size='17' font-weight='700'>10</text><circle cx='246.0' cy='138.0' r='6' fill='var(--ink)'/><line x1='246' y1='138' x2='212' y2='184' stroke='#b48cf2' stroke-width='2.5'/><text x='212' y='160' text-anchor='middle' fill='#b48cf2' font-size='17' font-weight='700'>0</text><line x1='246' y1='138' x2='334' y2='194' stroke='#5ba8f5' stroke-width='2.5'/><text x='300' y='158' text-anchor='middle' fill='#5ba8f5' font-size='17' font-weight='700'>1</text><circle cx='212.0' cy='198.0' r='17.0' fill='#5fd38d' stroke='#5fd38d' stroke-width='2' fill-opacity='0.2'/><text x='212' y='204' text-anchor='middle' fill='var(--ink)' font-size='18' font-weight='700'>П</text><text x='212' y='236' text-anchor='middle' fill='#5fd38d' font-size='17' font-weight='700'>110</text><circle cx='342.0' cy='204.0' r='17.0' fill='#5fd38d' stroke='#5fd38d' stroke-width='2' fill-opacity='0.2'/><text x='342' y='210' text-anchor='middle' fill='var(--ink)' font-size='18' font-weight='700'>С</text><text x='342' y='242' text-anchor='middle' fill='#5fd38d' font-size='17' font-weight='700'>111</text></svg><figcaption>Читая послание, спускаешься по веткам. Команда — всегда конец ветки: дальше идти некуда, пора начинать сверху.</figcaption></figure>
+<figure><svg viewBox='0 0 400 262' width='400' height='262' font-family='inherit' font-size='15' style='max-width:400px'><circle cx='70.0' cy='26.0' r='6' fill='var(--ink)'/><line x1='70' y1='26' x2='36' y2='72' stroke='#b48cf2' stroke-width='2.5'/><text x='36' y='48' text-anchor='middle' fill='#b48cf2' font-size='17' font-weight='700'>0</text><line x1='70' y1='26' x2='158' y2='82' stroke='#5ba8f5' stroke-width='2.5'/><text x='124' y='46' text-anchor='middle' fill='#5ba8f5' font-size='17' font-weight='700'>1</text><circle cx='36.0' cy='86.0' r='17.0' fill='#5fd38d' stroke='#5fd38d' stroke-width='2' fill-opacity='0.2'/><text x='36' y='92' text-anchor='middle' fill='var(--ink)' font-size='18' font-weight='700'>В</text><text x='36' y='124' text-anchor='middle' fill='#5fd38d' font-size='17' font-weight='700'>0</text><circle cx='158.0' cy='82.0' r='6' fill='var(--ink)'/><line x1='158' y1='82' x2='124' y2='128' stroke='#b48cf2' stroke-width='2.5'/><text x='124' y='104' text-anchor='middle' fill='#b48cf2' font-size='17' font-weight='700'>0</text><line x1='158' y1='82' x2='246' y2='138' stroke='#5ba8f5' stroke-width='2.5'/><text x='212' y='102' text-anchor='middle' fill='#5ba8f5' font-size='17' font-weight='700'>1</text><circle cx='124.0' cy='142.0' r='17.0' fill='#5fd38d' stroke='#5fd38d' stroke-width='2' fill-opacity='0.2'/><text x='124' y='148' text-anchor='middle' fill='var(--ink)' font-size='18' font-weight='700'>Л</text><text x='124' y='180' text-anchor='middle' fill='#5fd38d' font-size='17' font-weight='700'>10</text><circle cx='246.0' cy='138.0' r='6' fill='var(--ink)'/><line x1='246' y1='138' x2='212' y2='184' stroke='#b48cf2' stroke-width='2.5'/><text x='212' y='160' text-anchor='middle' fill='#b48cf2' font-size='17' font-weight='700'>0</text><line x1='246' y1='138' x2='334' y2='194' stroke='#5ba8f5' stroke-width='2.5'/><text x='300' y='158' text-anchor='middle' fill='#5ba8f5' font-size='17' font-weight='700'>1</text><circle cx='212.0' cy='198.0' r='17.0' fill='#5fd38d' stroke='#5fd38d' stroke-width='2' fill-opacity='0.2'/><text x='212' y='204' text-anchor='middle' fill='var(--ink)' font-size='18' font-weight='700'>П</text><text x='212' y='236' text-anchor='middle' fill='#5fd38d' font-size='17' font-weight='700'>110</text><circle cx='342.0' cy='204.0' r='17.0' fill='#5fd38d' stroke='#5fd38d' stroke-width='2' fill-opacity='0.2'/><text x='342' y='210' text-anchor='middle' fill='var(--ink)' font-size='18' font-weight='700'>С</text><text x='342' y='242' text-anchor='middle' fill='#5fd38d' font-size='17' font-weight='700'>111</text></svg><figcaption>Попробуй прочитать 110. Две единицы ведут вправо, ноль — влево, к команде П. У каждой команды ветка кончается. Следующий знак читай опять с верхней точки.</figcaption></figure>
 <h3 class="st">Разбор. Программа для пылесоса</h3>
-<div class="card task st"><span class="tag">Задача</span><p>Робот пользуется новым кодом: В — <code>0</code>, Л — <code>10</code>, П — <code>110</code>, С — <code>111</code>:</p><ul class="st"><li>а) Прочитай программу <code>00100110111</code>.</li><li>б) Программа ВВВВЛВВВПВВВС: сколько знаков займёт она в новом коде и сколько в ровном, по два знака на команду?</li></ul></div>
+<div class="card task st"><span class="tag">Задача</span><p>Пылесос научился читать новый код (В — <code>0</code>, Л — <code>10</code>, П — <code>110</code>, С — <code>111</code>).</p></div>
+<ul class="st"><li>а) Прочитай программу <code>00100110111</code>.</li><li>б) Сколько знаков займёт программа ВВВВЛВВВПВВВС в новом коде? Сколько в ровном, по два знака на команду?</li></ul>
 <details class="card spoiler st"><summary>Подсказка</summary><p class="st">Начни с первых трёх знаков. Можно ли закончить третью команду сразу после первой единицы?</p></details>
 <p class="st"><b>а) Режем слева направо,</b> останавливаясь на каждом готовом слове:</p>
 <p class="st"><code>0 | 0 | 10 | 0 | 110 | 111</code></p>
@@ -361,9 +365,10 @@
 <div id="a0" data-art="0"><div class="frm st">13 · 2 = 26</div></div>
 <p class="st">В новом коде у В один знак, у Л два, у П и С по три:</p>
 <div id="a1" data-art="1"><div class="frm st">10 · 1 + 2 + 3 + 3 = 18</div></div>
-<p class="st"><b>Ответ на задачу:</b> а) ВВЛВПС; б) 18 знаков в новом коде, 26 в ровном.</p>
+<p class="st"><b>Ответ на задачу:</b> а) ВВЛВПС; б) 18 знаков в новом коде, 26 в ровном. Сэкономили <code>26 − 18 = 8</code> знаков, а значит, и 8 секунд на передаче программы.</p>
 <p class="st"><b>Выигрыш бывает не всегда.</b> Программа ЛПЛПС в ровном коде занимает 10 знаков, а в новом <code>2 + 3 + 2 + 3 + 3 = 13</code>. Каждая В экономит один знак, каждая П и каждая С стоят на один знак дороже, а Л ничего не меняет. Для выигрыша букв В должно быть больше, чем П и С вместе.</p>
-<details class="card spoiler st"><summary>Опыт · Пульт пылесоса</summary><p class="st">Составь программу с поворотом направо, в которой оба кода займут поровну знаков. Какой командой можно нарушить равенство в пользу нового кода? А в пользу ровного?</p><figure class="experiment" data-lab="kody-03"><style>
+<p class="st">Вот зачем для большого алфавита знать, какие буквы встречаются чаще. Самые короткие слова стоит отдать им. А чтобы проверить, есть ли выигрыш, сравни длину <b>одного и того же</b> письма в двух кодах.</p>
+<details class="card spoiler st"><summary>Опыт · Пульт пылесоса</summary><p class="st">Проверь на пульте, сколько знаков сэкономили в пункте б). Нажми «Сначала» и составь программу с поворотом направо, в которой оба кода займут поровну знаков. Какой командой можно нарушить равенство в пользу нового кода? А в пользу ровного?</p><figure class="experiment" data-lab="kody-03"><style>
   /* Необязательный опыт */
   details.spoiler.opyt{border-left-color:var(--blue)}
   details.opyt>summary{color:#8fc5ff}
@@ -456,6 +461,7 @@ function mark(b, active) {
 
 // Печатаем одну и ту же программу в двух кодах, по одной команде за раз.
 const codes = [['В', '00', '0'], ['Л', '01', '10'], ['П', '10', '110'], ['С', '11', '111']];
+const limit = 13;
 let program;
 function render() {
   const n = program.length;
@@ -474,9 +480,9 @@ function render() {
     '</div><b style="width:30px">' + count + '</b></div>'
   ).join('');
   get('.back').disabled = !n;
-  all('.commands button').forEach(b => b.disabled = stopped || n === 12);
+  all('.commands button').forEach(b => b.disabled = stopped || n === limit);
   const suffix = stopped ? ' После «Стоп» можно отменить последнюю команду.' :
-    n === 12 ? ' Все 12 мест заняты.' : '';
+    n === limit ? ' Все ' + limit + ' мест заняты.' : '';
   let result = 'Оба кода заняли поровну знаков.';
   if (!n) result = 'Нажимай на команды. В каждом столбце появятся оба слова одной команды.';
   if (diff) result = 'На сколько знаков ' + (diff > 0 ? 'выиграл' : 'проиграл') + ' новый код? ' +
@@ -486,7 +492,7 @@ function render() {
 setup(`
   <div class="row commands">${['Вперёд','Налево','Направо','Стоп'].map((name,i) =>
     '<button type="button">' + name + ' · ' + codes[i][0] + '</button>').join('')}</div>
-  <div class="notelet">Справа от каждой строки — её длина. В программе до 12 команд.</div>
+  <div class="notelet">Справа указаны число команд и длина каждой записи в битах. Можно ввести до ${limit} команд.</div>
   <div class="tapes" style="margin:16px auto"></div>
   <div class="row"><button class="back" type="button">Отменить команду</button></div>`,
   () => { program = []; render(); });
