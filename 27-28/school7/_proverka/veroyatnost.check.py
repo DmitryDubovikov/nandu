@@ -102,13 +102,28 @@ pr = {2: 10, 1: 2, 0: 0}
 ok(E(coin(2), lambda w: pr[w.count('О')]) == F(7, 2), '4 две монеты')
 ok(E(D2, lambda w: 5 if sum(w) == 7 else -1) == 0, '4 спор о семёрке')
 ok(E(range(1000), lambda i: 500 if i == 0 else 0) == F(1, 2), '4 лотерея')
-# глава 5
+# глава 5: условная вероятность. Неравные шансы — колесо из 120 (или 12) равных мелких секторов
 ok(P(D, lambda x: x == 6, lambda x: x % 2 == 0) == F(1, 3), '5 чётное')
+crowd = lambda a, b, c_, d: [(1, 1)] * a + [(1, 0)] * b + [(0, 1)] * c_ + [(0, 0)] * d       # (признак строки, признак столбца)
+dr = crowd(6, 2, 4, 8)
+ok(len(dr) == 20 and P(dr, lambda w: w[1], lambda w: w[0]) == F(3, 4) and P(dr, lambda w: w[0], lambda w: w[1]) == F(3, 5), '5 драконы')
+ok(P(dr, lambda w: w[1], lambda w: not w[0]) == F(1, 3) and P(dr, lambda w: not w[1], lambda w: w[0]) == F(1, 4), '5 ошибка 3')
+eda = 'к' * 48 + 'с' * 36 + 'п' * 24 + 'т' * 12
+ok([P(eda, lambda w: w == x, lambda w: w != 'к') for x in 'спт'] == [F(1, 2), F(1, 3), F(1, 6)], '5 столовая')
+ok(P(eda, lambda w: w != 'т', lambda w: w != 'к') == F(5, 6), '5 не торт')
+yard = list(product(range(8), repeat=2))            # двор 8 × 8; сад — угол 4 × 4; куст — половина сада
+ok(P(yard, lambda w: w[0] < 4 and w[1] < 2) == F(1, 8) and P(yard, lambda w: w[0] < 4 and w[1] < 4) == F(1, 4)
+   and P(yard, lambda w: w[0] < 4 and w[1] < 2, lambda w: w[0] < 4 and w[1] < 4) == F(1, 2), '5 кот')
+sweets = list(permutations('ввввмм'[1:], 2))
+ok(P(sweets, lambda w: w == ('в', 'в')) == F(3, 10) and P(sweets, lambda w: w[1] == 'в', lambda w: w[0] == 'в') == F(2, 4), '5 конфеты')
+ok([P(D, lambda x: x % 2 == 0, lambda x: x > k) for k in (1, 2, 3)] == [F(3, 5), F(1, 2), F(2, 3)], '5 новости')
+txt(UCH, '| разделили на 6/10 | 0 | 1/2 | 1/3 | 1/6 | 1 |', '| больше 1 | 2, 3, 4, 5, 6 | 3/5 |', '| больше 3 | 4, 5, 6 | 2/3 |')
+# глава 6
 fam = list(product('МД', repeat=2))
-ok(P(fam, lambda w: w == ('М', 'М'), lambda w: w[0] == 'М') == F(1, 2), '5 старший')
-ok(P(fam, lambda w: w == ('М', 'М'), lambda w: 'М' in w) == F(1, 3), '5 хотя бы один')
+ok(P(fam, lambda w: w == ('М', 'М'), lambda w: w[0] == 'М') == F(1, 2), '6 старший')
+ok(P(fam, lambda w: w == ('М', 'М'), lambda w: 'М' in w) == F(1, 3), '6 хотя бы один')
 fc = list(product(fam, (0, 1)))
-ok(len(fc) == 8 and P(fc, lambda w: w[0] == ('М', 'М'), lambda w: w[0][w[1]] == 'М') == F(1, 2), '5 выбран ребёнок')
+ok(len(fc) == 8 and P(fc, lambda w: w[0] == ('М', 'М'), lambda w: w[0][w[1]] == 'М') == F(1, 2), '6 выбран ребёнок')
 
 
 def monty(N, change, knows=True):
@@ -128,31 +143,48 @@ def monty(N, change, knows=True):
     return F(win, tot)
 
 
-ok(monty(3, True) == F(2, 3) and monty(3, False) == F(1, 3), '5 Монти Холл')
-ok(monty(100, True) == F(99, 100), '5 сто коробок')
-ok(monty(3, True, False) == F(1, 2), '5 забывчивый ведущий')
+ok(monty(3, True) == F(2, 3) and monty(3, False) == F(1, 3), '6 Монти Холл')
+ok(monty(100, True) == F(99, 100), '6 сто коробок')
+ok(monty(3, True, False) == F(1, 2), '6 забывчивый ведущий')
 # при знающем ведущем ответ тот же и тогда, когда известно, какую именно он открыл
 W = [(p, o) for p in (1, 2, 3) for o in ((2, 3) if p == 1 else (3, 3) if p == 2 else (2, 2))]
 for o in (2, 3):
-    ok(P(W, lambda w: w[0] != 1, lambda w: w[1] == o) == F(2, 3), f'5 открыта именно {o}')
+    ok(P(W, lambda w: w[0] != 1, lambda w: w[1] == o) == F(2, 3), f'6 открыта именно {o}')
 # та же игра с монетой ведущего: исход = место приза × монета, как в таблице учебника
 opened = lambda w: next(b for b in ((2, 3) if w[1] == 'О' else (3, 2)) if b != w[0])
 G = list(product((1, 2, 3), 'ОР'))
-ok([opened(w) for w in G] == [2, 3, 3, 3, 2, 2], '5 таблица с монетой')
+ok([opened(w) for w in G] == [2, 3, 3, 3, 2, 2], '6 таблица с монетой')
 txt(UCH, '| ведущий открыл | 2 | 3 | 3 | 3 | 2 | 2 |')
 for o in (2, 3):
-    ok(P(G, lambda w: w[0] != 1, lambda w: opened(w) == o) == F(2, 3), f'5 по правилу, открыта {o}')
-# глава 6
-ok(P(coin(6), lambda w: set(w) == {'О'}) == F(1, 64), '6 шесть орлов')
-ok(P(coin(6), lambda w: w[5] == 'О', lambda w: set(w[:5]) == {'О'}) == F(1, 2), '6 шестой бросок')
+    ok(P(G, lambda w: w[0] != 1, lambda w: opened(w) == o) == F(2, 3), f'6 по правилу, открыта {o}')
+# глава 7: улика. Деревня гномов — перебор поимённо
+def village(sick, well, ring_s, ring_w):
+    """(больных, здоровых) → доля больных среди тех, у кого звенело; каждый гном — отдельный исход."""
+    people = [(1, i < sick * ring_s) for i in range(sick)] + [(0, i < well * ring_w) for i in range(well)]
+    return P(people, lambda w: w[0] == 1, lambda w: w[1])
+
+
+T9, T1 = F(9, 10), F(1, 10)
+ok(village(10, 90, T9, T1) == F(1, 2), '7 чихомер')
+ok(village(10, 990, T9, T1) == F(1, 12), '7 редкая')
+ok(village(100, 900, F(3, 10), F(3, 10)) == F(1, 10), '7 бесполезный')
+two = [(z, x, y) for z in (1,) * 1 + (0,) * 9 for x in range(10) for y in range(10)]     # больной/здоровый × прибор 1 × прибор 2
+rings = lambda z, x: x < (9 if z else 1)
+ok(len(two) == 1000 and [sum(1 for w in two if w[0] == z and rings(z, w[1]) and rings(z, w[2])) for z in (1, 0)] == [81, 9], '7 оба')
+ok([sum(1 for w in two if w[0] == z and rings(z, w[1])) for z in (1, 0)] == [90, 90], '7 первый')
+ok(P(two, lambda w: w[0] == 1, lambda w: rings(w[0], w[1]) and rings(w[0], w[2])) == T9, '7 два звонка')
+txt(UCH, '| звенит первый прибор | 90 | 90 | 1/2 |', '| звенят оба | 81 | 9 | 9/10 |', '9/108 = 1/12')
+# глава 8
+ok(P(coin(6), lambda w: set(w) == {'О'}) == F(1, 64), '7 шесть орлов')
+ok(P(coin(6), lambda w: w[5] == 'О', lambda w: set(w[:5]) == {'О'}) == F(1, 2), '7 шестой бросок')
 r = random.Random(4)
 h, rec = 0, {}
 for i in range(1, 10001):
     h += r.random() < 0.5
     if i in (10, 100, 1000, 10000):
         rec[i] = h
-ok(list(rec.values()) == [7, 54, 492, 5051], '6 запись программы')
-ok([abs(2 * v - k) for k, v in rec.items()] == [4, 8, 16, 102], '6 разница')
+ok(list(rec.values()) == [7, 54, 492, 5051], '7 запись программы')
+ok([abs(2 * v - k) for k, v in rec.items()] == [4, 8, 16, 102], '7 разница')
 runs = []
 for seed in range(1, 13):
     q, c, line = random.Random(seed), 0, []
@@ -161,13 +193,13 @@ for seed in range(1, 13):
         if i in (10, 100, 1000, 10000):
             line.append((c, abs(2 * c - i)))
     runs.append(line)
-ok(sum(all(a[1] < b[1] for a, b in zip(w, w[1:])) for w in runs) == 5, '6 разница росла в 5 записях из 12')
-ok((min(w[3][0] for w in runs), max(w[3][0] for w in runs)) == (4978, 5071), '6 доля в 12 записях')
+ok(sum(all(a[1] < b[1] for a, b in zip(w, w[1:])) for w in runs) == 5, '7 разница росла в 5 записях из 12')
+ok((min(w[3][0] for w in runs), max(w[3][0] for w in runs)) == (4978, 5071), '7 доля в 12 записях')
 txt(UCH, 'в 5 записях из 12', 'от 0,4978 до 0,5071')
 txt(UCH, '| орлов | 7 | 54 | 492 | 5051 |', '| 4 | 8 | 16 | 102 |', '| 0,7 | 0,54 | 0,492 | 0,5051 |')
-ok(round(510 / 1010, 3) == 0.505, '6 растворились')
+ok(round(510 / 1010, 3) == 0.505, '7 растворились')
 for k, c, p in ((2, 2, F(1, 2)), (4, 6, F(3, 8)), (6, 20, F(5, 16))):
-    ok(sum(w.count('О') * 2 == k for w in coin(k)) == c and F(c, 2 ** k) == p, f'6 ровно половина, {k}')
+    ok(sum(w.count('О') * 2 == k for w in coin(k)) == c and F(c, 2 ** k) == p, f'7 ровно половина, {k}')
 
 
 def heads(k):
@@ -182,13 +214,13 @@ def between(k, lo, hi):
     return F(sum(v for j, v in enumerate(heads(k)) if lo * k <= j <= hi * k), 2 ** k)
 
 
-ok(heads(6) == [sum(w.count('О') == j for w in coin(6)) for j in range(7)], '6 счёт цепочек против перебора')
+ok(heads(6) == [sum(w.count('О') == j for w in coin(6)) for j in range(7)], '7 счёт цепочек против перебора')
 lo, hi = F(2, 5), F(3, 5)
-ok(round(float(between(10, lo, hi)), 3) == 0.656 and round(float(between(100, lo, hi)), 3) == 0.965, '6 близко: 10, 100')
-ok(between(1000, lo, hi) > F(999999, 1000000), '6 близко: 1000')
+ok(round(float(between(10, lo, hi)), 3) == 0.656 and round(float(between(100, lo, hi)), 3) == 0.965, '7 близко: 10, 100')
+ok(between(1000, lo, hi) > F(999999, 1000000), '7 близко: 1000')
 half = [between(k, F(1, 2), F(1, 2)) for k in range(2, 101, 2)]
-ok(round(float(half[4]), 3) == 0.246 and round(float(half[-1]), 2) == 0.08 and all(a > b for a, b in zip(half, half[1:])), '6 ровно половина дальше')
-ok(round(float(between(10, F(7, 10), 1)), 2) == 0.17, '6 семь или больше из десяти')
+ok(round(float(half[4]), 3) == 0.246 and round(float(half[-1]), 2) == 0.08 and all(a > b for a, b in zip(half, half[1:])), '7 ровно половина дальше')
+ok(round(float(between(10, F(7, 10), 1)), 2) == 0.17, '7 семь или больше из десяти')
 
 # ================= РЕШЕБНИК =================
 t4 = list(product(range(1, 5), repeat=2))
@@ -224,23 +256,45 @@ ok(hare(4) == F(1, 4) and [p for p in range(1, 20) if hare(p) == 0] == [3], '4.2
 strat = {S: E(D2, lambda w: w[1] if w[0] in S else w[0]) for k in range(7) for S in combinations(D, k)}
 top = max(strat.values())
 ok(top == F(17, 4) and [S for S, v in strat.items() if v == top] == [(1, 2, 3)], '4.3')
-ok(P(D2, lambda w: w[0] == w[1], lambda w: sum(w) > 9) == F(1, 3) and P(D2, lambda w: 6 in w, lambda w: sum(w) > 9) == F(5, 6), '5.1')
+pir = crowd(8, 2, 4, 16)
+ok(len(pir) == 30 and P(pir, lambda w: w[1], lambda w: w[0]) == F(4, 5) and P(pir, lambda w: w[0], lambda w: w[1]) == F(2, 3), '5.1')
+zv = 'жжжжжккккссм'
+ok(F(zv.count('к'), 12) == F(1, 3) and F(zv.count('с'), 12) == F(1, 6) and P(zv, lambda w: w == 'м', lambda w: w != 'ж') == F(1, 7), '5.2')
+ok(P(zv, lambda w: w == 'м', lambda w: w in 'см') == F(1, 3), '5.2 крылья')
+red = lambda k, S_: P(D2, lambda w: w[0] == k, lambda w: sum(w) == S_)
+ok(red(3, 7) == F(1, 6) and red(3, 6) == F(1, 5), '5.3 (1)')
+ok(all(red(k, 7) == F(1, 6) for k in D) and [red(k, 6) for k in D] == [F(1, 5)] * 5 + [0], '5.3 (2)')
+txt(OTV, '8/10 = 4/5', '8/12 = 2/3', '1/12 : 7/12 = 1/7', '1/12 : 3/12 = 1/3')
+ok(P(D2, lambda w: w[0] == w[1], lambda w: sum(w) > 9) == F(1, 3) and P(D2, lambda w: 6 in w, lambda w: sum(w) > 9) == F(5, 6), '6.1')
 pan = [(b, s) for b in ('пп', 'пх', 'хх') for s in (0, 1)]
-ok(P(pan, lambda w: w[0][1 - w[1]] == 'п', lambda w: w[0][w[1]] == 'п') == F(2, 3), '5.2')
-ok(monty(5, False) == F(1, 5) and monty(5, True) == F(4, 5) and monty(5, True, False) == F(1, 2), '5.3')
+ok(P(pan, lambda w: w[0][1 - w[1]] == 'п', lambda w: w[0][w[1]] == 'п') == F(2, 3), '6.2')
+ok(monty(5, False) == F(1, 5) and monty(5, True) == F(4, 5) and monty(5, True, False) == F(1, 2), '6.3')
 vas = list(product(range(5), range(1, 5)))          # место кролика × неподнятая чужая шляпа
 seen = [w for w in vas if w[0] in (0, w[1])]
-ok(len(vas) == 20 and len(seen) == 8 and sum(w[0] == 0 for w in seen) == 4, '5.3 счёт исходов')
-ok(F(248, 400) == F(62, 100) and F(62, 100) * 1000 == 620, '6.1')
-ok(F(20 + 200, 420) == F(11, 21) and round(11 / 21, 2) == 0.52, '6.2')
-ok(round(float(between(10, hi, 1)), 2) == 0.38 and between(1000, hi, 1) < F(1, 10 ** 6), '6.3 (1)')
-ok(round(float(between(10, lo, 1)), 2) == 0.83 and between(1000, lo, 1) > 1 - F(1, 10 ** 6), '6.3 (2)')
-ok(P(product(D, repeat=4), lambda w: 6 in w) == F(671, 1296) > F(1, 2), '7.1')
+ok(len(vas) == 20 and len(seen) == 8 and sum(w[0] == 0 for w in seen) == 4, '6.3 счёт исходов')
+ok(village(40, 160, F(3, 4), F(1, 8)) == F(3, 5) and village(40, 160, F(1, 4), F(7, 8)) == F(1, 15), '7.1')
+ok(village(5, 995, 1, F(1, 5)) == F(5, 204) < F(1, 40), '7.2')
+
+
+def coins(k):
+    """4 монеты × все цепочки сторон: двухорловая первая."""
+    W = [(m, w) for m in range(4) for w in product((0, 1), repeat=k)]
+    return P(W, lambda w: w[0] == 0, lambda w: w[0] == 0 or all(w[1]))
+
+
+ok([coins(k) for k in range(6)] == [F(1, 4), F(2, 5), F(4, 7), F(8, 11), F(16, 19), F(32, 35)], '7.3 ряд')
+ok(coins(4) < F(9, 10) < coins(5), '7.3 пять орлов')
+txt(OTV, '30/50 = 3/5', '10/150 = 1/15', '`5/204`', '4/(4 + 3) = 4/7', '| 1/4 | 2/5 | 4/7 | 8/11 | 16/19 | 32/35 |')
+ok(F(248, 400) == F(62, 100) and F(62, 100) * 1000 == 620, '8.1')
+ok(F(20 + 200, 420) == F(11, 21) and round(11 / 21, 2) == 0.52, '8.2')
+ok(round(float(between(10, hi, 1)), 2) == 0.38 and between(1000, hi, 1) < F(1, 10 ** 6), '8.3 (1)')
+ok(round(float(between(10, lo, 1)), 2) == 0.83 and between(1000, lo, 1) > 1 - F(1, 10 ** 6), '8.3 (2)')
+ok(P(product(D, repeat=4), lambda w: 6 in w) == F(671, 1296) > F(1, 2), '9.1')
 Z, K, S = (2, 4, 9), (1, 6, 8), (3, 5, 7)
 beat = lambda a, b: P(product(a, b), lambda w: w[0] > w[1])
-ok(beat(Z, K) == beat(K, S) == beat(S, Z) == F(5, 9), '7.2')
+ok(beat(Z, K) == beat(K, S) == beat(S, Z) == F(5, 9), '9.2')
 cap = list(product('ввн', repeat=2))
-ok(P(cap, lambda w: w == ('в', 'н')) == P(cap, lambda w: w == ('н', 'в')) == F(2, 9), '7.3')
+ok(P(cap, lambda w: w == ('в', 'н')) == P(cap, lambda w: w == ('н', 'в')) == F(2, 9), '9.3')
 
 
 def cheese(order):
@@ -250,10 +304,10 @@ def cheese(order):
     return P(product(range(3), repeat=3), lambda w: (lambda a: a[1] and (a[0] or a[2]))(win(w)))
 
 
-ok(cheese('КМК') == F(8, 27) and cheese('МКМ') == F(10, 27), '7.4')
+ok(cheese('КМК') == F(8, 27) and cheese('МКМ') == F(10, 27), '9.4')
 
 # ответы, напечатанные в решебнике, — те же, что посчитаны выше
 txt(OTV, '4/16 = 1/4', '`1/16`', '`3/8`', '4/10 = 2/5', '`15/16`', '`7` сов', '`7/15`', '`13/18`', '1/216', '= 1/3`',
     '= 8/15`', '`4/9`', '= 3/8`', '= 3/5`', '`1` ракушку', '`1/4` морковки', '`3` морковки', '`4,25` пряника', '2/6 = 1/3',
-    '`5/6`', '**5.2** `2/3`', '`1/5`', '`4/5`', '2) `1/2`', '`620`', '11/21', '671/1296', '`5/9`', '= 2/9`', '= 10/27`', '= 8/27`')
+    '`5/6`', '**6.2** `2/3`', '`1/5`', '`4/5`', '2) `1/2`', '`620`', '11/21', '671/1296', '`5/9`', '= 2/9`', '= 10/27`', '= 8/27`')
 print('сошлось проверок:', n)
