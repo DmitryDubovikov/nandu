@@ -26,10 +26,10 @@ def first(cond):
 
 
 divs = lambda k: sum(k % d == 0 for d in range(1, k + 1))
-rects = lambda s: [(w, s // w) for w in range(1, s + 1) if s % w == 0 and w <= s // w]
 
 # ---------- УЧЕБНИК ----------
-ok([w * (6 - w) for w in (1, 2, 3)] == [5, 8, 9], 'гл.1 периметр 12')
+ok([[d for d in range(1, k + 1) if k % d == 0] for k in range(1, 7)]
+   == [[1], [1, 2], [1, 3], [1, 2, 4], [1, 5], [1, 2, 3, 6]], 'гл.1 таблица делителей')
 ok([divs(k) for k in range(1, 10)] == [1, 2, 2, 3, 2, 4, 2, 4, 3], 'гл.1 и 6 делители')
 ok(3 * 5 + 4 == 19 and 3 * 7 + 4 == 25 and 3 * 1 + 4 == 7, 'гл.1 лодка')
 
@@ -104,7 +104,7 @@ ok(12 * 9 // 2 == 54, 'гл.6 двенадцатиугольник')
 
 # ---------- РЕШЕБНИК ----------
 ok(6 * 6 + 5 == 41 and 6 * 10 + 5 == 65, '1.1')
-ok(first(lambda s: s > 0 and len({a + b for a, b in rects(s)}) > 1) == 4, '1.2')
+ok(first(lambda s: s > 0 and sum(abs(v - s) == 1 for v in range(1, s + 2)) > 1) == 2, '1.2')
 words = 'один два три четыре пять шесть семь восемь девять десять одиннадцать'.split()
 L = [len(w) for w in words]
 ok(L == [4, 3, 3, 6, 4, 5, 4, 6, 6, 6, 11] and [k + 1 for k, v in enumerate(L) if v == k + 1] == [3, 11], '1.3')

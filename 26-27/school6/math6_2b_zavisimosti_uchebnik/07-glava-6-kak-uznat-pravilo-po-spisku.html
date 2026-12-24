@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Глава 4. Повторяется</title>
+<title>Глава 6. Как узнать правило по списку</title>
 <style>
   :root{
     --bg:#0d1117; --bg2:#131923; --ink:#e8eef6; --muted:#93a1b1; --dim:#5d6b7c;
@@ -320,61 +320,80 @@
 <body>
 <div class="wrap single">
 <aside>
-  <p class="chapnav"><a href="index.html">все главы</a> · 5 из 7</p>
+  <p class="chapnav"><a href="index.html">все главы</a> · 7 из 7</p>
   
   
 </aside>
 <main>
-  <p class="chapnav"><a href="index.html">все главы</a> · 5 из 7</p>
-  <h1>Глава 4. Повторяется</h1>
+  <p class="chapnav"><a href="index.html">все главы</a> · 7 из 7</p>
+  <h1>Глава 6. Как узнать правило по списку</h1>
   <p class="sub">Зависимости и функции — Учебник</p>
-<p class="st"><b>Идея главы.</b> Если значения идут по кругу, большой <code>x</code> не нужен целиком: достаточно остатка от деления на длину круга.</p>
-<h3 class="st">Разбор А. День недели через 100 дней</h3>
-<div class="card task st"><span class="tag">Задача</span><p>Сегодня среда. Какой день недели будет через 100 дней?</p></div>
-<p class="st"><b>Выпишем по порядку.</b> Сегодня — это «через 0 дней».</p>
+<p class="st"><b>Идея главы.</b> До сих пор название главы подсказывало, что искать. Теперь подсказки не будет: выпиши первые случаи и узнай правило сам.</p>
+<p class="st"><b>Задай списку вопросы по порядку:</b></p>
 <div class="st"><div class="tw"><table>
-<tr><th>через <code>x</code> дней</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th></tr>
-<tr><td>день</td><td>ср</td><td>чт</td><td>пт</td><td>сб</td><td>вс</td><td>пн</td><td>вт</td><td>ср</td><td>чт</td></tr>
+<tr><th>Вопрос к списку</th><th>Если да, то</th></tr>
+<tr><td>1. Прибавки одинаковые?</td><td>рост · <code>x</code> + поправка</td></tr>
+<tr><td>2. Прибавки растут на одно и то же число?</td><td>растут на 2 — сравни с <code>x · x</code>; растут на 1 — сравни с <code>x · (x + 1) : 2</code></td></tr>
+<tr><td>3. Каждое число в одно и то же число раз больше предыдущего?</td><td>умножение на это число; для <code>2, 4, 8</code> и <code>3, 9, 27</code> — степень</td></tr>
+<tr><td>4. Числа идут по кругу?</td><td>период, остаток</td></tr>
+<tr><td>5. Одно и то же число повторяется несколько раз подряд, а потом увеличивается?</td><td>частное, округлённое вверх или вниз</td></tr>
+<tr><td>6. Прибавки повторяются по кругу?</td><td>раздели на группы, посчитай полные группы и остаток</td></tr>
 </table></div></div>
-<p class="st"><b>Как устроен список.</b> Через 7 дней снова среда, и дальше всё повторяется. Число 7 называют <b>периодом</b>.</p>
-<p class="st"><b>Вопрос: сколько дней останется, если выбросить полные недели?</b> Полная неделя возвращает нас в тот же день, поэтому важен только остаток:</p>
-<div id="a0" data-art="0"><div class="frm st">100 = 7 · 14 + 2</div></div>
-<p class="st">За 14 полных недель снова придёт среда, и останется ещё 2 дня. В списке под числом 2 стоит пятница.</p>
-<figure><svg viewBox='0 0 468 284' width='468' height='284' font-family='inherit' font-size='15' style='max-width:468px'><defs><marker id='zf4n0' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto'><path d='M0,0 L10,5 L0,10 z' fill='var(--muted)'/></marker></defs><line x1='174.3' y1='51.7' x2='204.5' y2='66.3' stroke='var(--muted)' stroke-width='1.8' marker-end='url(#zf4n0)'/><line x1='235.8' y1='104.7' x2='243.2' y2='137.4' stroke='var(--muted)' stroke-width='1.8' marker-end='url(#zf4n0)'/><line x1='232.6' y1='185.8' x2='211.7' y2='212.0' stroke='var(--muted)' stroke-width='1.8' marker-end='url(#zf4n0)'/><line x1='167.3' y1='233.9' x2='133.7' y2='233.9' stroke='var(--muted)' stroke-width='1.8' marker-end='url(#zf4n0)'/><line x1='88.9' y1='212.8' x2='68.0' y2='186.6' stroke='var(--muted)' stroke-width='1.8' marker-end='url(#zf4n0)'/><line x1='56.6' y1='138.4' x2='64.0' y2='105.7' stroke='var(--muted)' stroke-width='1.8' marker-end='url(#zf4n0)'/><line x1='94.6' y1='66.7' x2='124.8' y2='52.1' stroke='var(--muted)' stroke-width='1.8' marker-end='url(#zf4n0)'/><circle cx='150.0' cy='40.0' r='24.0' fill='#5ba8f5' stroke='#5ba8f5' stroke-width='2.5' fill-opacity='0.25'/><text x='150.0' y='46.0' text-anchor='middle' fill='var(--ink)' font-size='17' font-weight='700'>ср</text><circle cx='229.7' cy='78.4' r='24.0' fill='#0d1117' stroke='var(--muted)' stroke-width='1.5'/><text x='229.7' y='84.4' text-anchor='middle' fill='var(--ink)' font-size='17'>чт</text><circle cx='249.4' cy='164.7' r='24.0' fill='#5fd38d' stroke='#5fd38d' stroke-width='2.5' fill-opacity='0.25'/><text x='249.4' y='170.7' text-anchor='middle' fill='var(--ink)' font-size='17' font-weight='700'>пт</text><circle cx='194.3' cy='233.9' r='24.0' fill='#0d1117' stroke='var(--muted)' stroke-width='1.5'/><text x='194.3' y='239.9' text-anchor='middle' fill='var(--ink)' font-size='17'>сб</text><circle cx='105.7' cy='233.9' r='24.0' fill='#0d1117' stroke='var(--muted)' stroke-width='1.5'/><text x='105.7' y='239.9' text-anchor='middle' fill='var(--ink)' font-size='17'>вс</text><circle cx='50.6' cy='164.7' r='24.0' fill='#0d1117' stroke='var(--muted)' stroke-width='1.5'/><text x='50.6' y='170.7' text-anchor='middle' fill='var(--ink)' font-size='17'>пн</text><circle cx='70.3' cy='78.4' r='24.0' fill='#0d1117' stroke='var(--muted)' stroke-width='1.5'/><text x='70.3' y='84.4' text-anchor='middle' fill='var(--ink)' font-size='17'>вт</text><text x='150' y='136' text-anchor='middle' fill='#f0a83c' font-size='17' font-weight='700'>14 полных</text><text x='150' y='158' text-anchor='middle' fill='#f0a83c' font-size='17' font-weight='700'>кругов</text><text x='290' y='60' text-anchor='start' fill='#5ba8f5' font-size='16'>сегодня — среда</text><text x='290' y='118' text-anchor='start' fill='#f0a83c' font-size='16'>14 кругов: снова среда</text><text x='290' y='176' text-anchor='start' fill='#5fd38d' font-size='16'>ещё 2 шага: пятница</text></svg><figcaption>Полный круг ничего не меняет, поэтому от 100 дней остаются 2.</figcaption></figure>
-<p class="st"><b>Ответ на задачу:</b> через 100 дней будет пятница.</p>
-<div class="note st"><p class="st"><b>Правило.</b> Если значения повторяются с периодом <code>p</code> и список начат с <code>x = 0</code>, то раздели <code>x</code> на <code>p</code> с остатком. Значение будет таким же, как в столбце с этим остатком.</p></div>
-<p class="st">Числа <code>100</code> и <code>2</code> при делении на 7 дают один и тот же остаток. Про такие числа говорят: они <b>сравнимы по модулю 7</b>. Поэтому через 2 дня и через 100 дней наступает один и тот же день недели.</p>
-<p class="st"><b>Обратный вопрос: через сколько дней будет воскресенье?</b> Ответов много: через <code>4</code>, <code>11</code>, <code>18</code>, <code>25</code> дней. Эти числа растут на 7, и их все даёт одна формула, где <code>x</code> — сколько полных недель пропустили:</p>
-<div id="a1" data-art="1"><div class="frm st">g(x) = 7x + 4</div></div>
-<h3 class="st">Разбор Б. Последняя цифра</h3>
-<div class="card task st"><span class="tag">Задача</span><p>Какой цифрой оканчивается число <code>2⁵⁰</code>? А число <code>2¹⁰⁰</code>?</p></div>
-<p class="st">Перемножать пятьдесят двоек не нужно.</p>
-<p class="st"><b>Выпишем по порядку</b> первые степени и их последние цифры:</p>
+<p class="st"><b>Посмотрим на шесть списков.</b> Все они начинаются с <code>x = 1</code> и продолжаются так же, как начались.</p>
 <div class="st"><div class="tw"><table>
-<tr><th><code>x</code></th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th></tr>
-<tr><td><code>2<span style="font-size:1.5em;line-height:0">ˣ</span></code></td><td>2</td><td>4</td><td>8</td><td>16</td><td>32</td><td>64</td><td>128</td><td>256</td></tr>
-<tr><td>последняя цифра</td><td>2</td><td>4</td><td>8</td><td>6</td><td>2</td><td>4</td><td>8</td><td>6</td></tr>
+<tr><th><code>x</code></th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>Что видно</th><th>Правило</th></tr>
+<tr><td>А</td><td>5</td><td>9</td><td>13</td><td>17</td><td>21</td><td>прибавки по 4</td><td><code>4x + 1</code></td></tr>
+<tr><td>Б</td><td>3</td><td>6</td><td>11</td><td>18</td><td>27</td><td>прибавки 3, 5, 7, 9</td><td><code>x · x + 2</code></td></tr>
+<tr><td>В</td><td>3</td><td>9</td><td>27</td><td>81</td><td>243</td><td>каждый раз × 3</td><td><code>3<span style="font-size:1.5em;line-height:0">ˣ</span></code></td></tr>
+<tr><td>Г</td><td>5</td><td>7</td><td>5</td><td>7</td><td>5</td><td>по кругу, период 2</td><td><code>x</code> нечётный → 5, чётный → 7</td></tr>
+<tr><td>Д</td><td>1</td><td>1</td><td>1</td><td>2</td><td>2</td><td>каждое число по 3 раза</td><td><code>x : 3</code> с округлением вверх</td></tr>
+<tr><td>Е</td><td>2</td><td>3</td><td>5</td><td>6</td><td>8</td><td>прибавки 1, 2, 1, 2</td><td>за каждые 2 шага + 3</td></tr>
 </table></div></div>
-<p class="st"><b>Как устроен список.</b> Последние цифры идут по кругу: <code>2</code>, <code>4</code>, <code>8</code>, <code>6</code>. Период 4.</p>
-<p class="st"><b>Вопрос: почему круг не собьётся дальше?</b> Последняя цифра произведения зависит только от последней цифры числа, которое умножают на 2. Например, <code>16 · 2</code> — это <code>10 · 2 = 20</code> и <code>6 · 2 = 12</code>. Десятки дают число с нулём на конце, поэтому последнюю цифру <code>2</code> даёт только шестёрка.</p>
-<p class="st">Так же и с любым числом: после <code>6</code> всегда идёт <code>2</code>, и круг начинается заново.</p>
-<figure><svg viewBox='0 0 430 208' width='430' height='208' font-family='inherit' font-size='15' style='max-width:440px'><defs><marker id='zf4c0' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto'><path d='M0,0 L10,5 L0,10 z' fill='var(--muted)'/></marker></defs><line x1='129.1' y1='51.1' x2='162.2' y2='84.2' stroke='var(--muted)' stroke-width='1.8' marker-end='url(#zf4c0)'/><line x1='162.9' y1='123.1' x2='129.8' y2='156.2' stroke='var(--muted)' stroke-width='1.8' marker-end='url(#zf4c0)'/><line x1='90.9' y1='156.9' x2='57.8' y2='123.8' stroke='var(--muted)' stroke-width='1.8' marker-end='url(#zf4c0)'/><line x1='57.1' y1='84.9' x2='90.2' y2='51.8' stroke='var(--muted)' stroke-width='1.8' marker-end='url(#zf4c0)'/><circle cx='110.0' cy='32.0' r='24.0' fill='#0d1117' stroke='var(--muted)' stroke-width='1.5'/><text x='110.0' y='38.0' text-anchor='middle' fill='var(--ink)' font-size='22'>2</text><circle cx='182.0' cy='104.0' r='24.0' fill='#5fd38d' stroke='#5fd38d' stroke-width='2.5' fill-opacity='0.25'/><text x='182.0' y='110.0' text-anchor='middle' fill='var(--ink)' font-size='22' font-weight='700'>4</text><circle cx='110.0' cy='176.0' r='24.0' fill='#0d1117' stroke='var(--muted)' stroke-width='1.5'/><text x='110.0' y='182.0' text-anchor='middle' fill='var(--ink)' font-size='22'>8</text><circle cx='38.0' cy='104.0' r='24.0' fill='#f0a83c' stroke='#f0a83c' stroke-width='2.5' fill-opacity='0.25'/><text x='38.0' y='110.0' text-anchor='middle' fill='var(--ink)' font-size='22' font-weight='700'>6</text><text x='236' y='44' text-anchor='start' fill='var(--muted)' font-size='17'>остаток 1: цифра 2</text><text x='236' y='84' text-anchor='start' fill='#5fd38d' font-size='17' font-weight='700'>остаток 2: цифра 4</text><text x='236' y='124' text-anchor='start' fill='var(--muted)' font-size='17'>остаток 3: цифра 8</text><text x='236' y='164' text-anchor='start' fill='#f0a83c' font-size='17' font-weight='700'>остаток 0: цифра 6</text></svg><figcaption>Остаток 0 — последнее место круга, а не место перед первым.</figcaption></figure>
-<p class="st"><b>Список начат с <code>x = 1</code>, поэтому остатку 0 соответствует последнее место круга:</b></p>
+<h3 class="st">Разбор А. Квадраты из спичек</h3>
+<div class="card task st"><span class="tag">Задача</span><p>Из спичек выкладывают квадраты в ряд. У соседних квадратов одна общая спичка. Сколько квадратов выйдет из 61 спички?</p></div>
+<p class="st"><b>Выпишем по порядку:</b></p>
 <div class="st"><div class="tw"><table>
-<tr><th>остаток от деления <code>x</code> на 4</th><th>1</th><th>2</th><th>3</th><th>0</th></tr>
-<tr><td>последняя цифра <code>2<span style="font-size:1.5em;line-height:0">ˣ</span></code></td><td>2</td><td>4</td><td>8</td><td>6</td></tr>
+<tr><th>квадратов <code>x</code></th><th>1</th><th>2</th><th>3</th><th>4</th></tr>
+<tr><td>спичек <code>f(x)</code></td><td>4</td><td>7</td><td>10</td><td>13</td></tr>
 </table></div></div>
-<p class="st">Делим показатели на 4:</p>
-<div id="a2" data-art="2"><div class="frm st">50 = 4 · 12 + 2</div></div>
-<div id="a3" data-art="3"><div class="frm st">100 = 4 · 25 + 0</div></div>
-<p class="st">У <code>50</code> остаток 2, последняя цифра <code>4</code>. У <code>100</code> остаток 0, последняя цифра <code>6</code>.</p>
-<p class="st"><b>Ответ на задачу:</b> <code>2⁵⁰</code> оканчивается на 4, а <code>2¹⁰⁰</code> — на 6.</p>
-<div id="a4" data-art="4"><div class="card wrong st"><span class="tag">Типичная ошибка №1</span><p>взять частное вместо остатка. В записи <code>100 = 7 · 14 + 2</code> число 14 — это полные недели, они ничего не меняют. День определяет остаток 2.</p></div></div>
-<div id="a5" data-art="5"><div class="card wrong st"><span class="tag">Типичная ошибка №2</span><p>не проверить, с какого числа начат список. «Через 100 дней» и «сотый день, если сегодня первый» — разные дни. В первом случае сегодня <code>x = 0</code>, и ответ — пятница. Во втором до сотого дня остаётся 99 дней:</p></div></div>
-<div id="a6" data-art="6"><div class="frm st">99 = 7 · 14 + 1</div></div>
-<p class="st">Остаток 1 — это четверг.</p>
-<hr>
-<div class="pager"><a href="04-glava-3-rost-menyaetsya.html">← Глава 3. Рост меняется</a><a href="06-glava-5-stoit-prygaet-sdvigaetsya.html">Глава 5. Стоит, прыгает, сдвигается →</a></div>
+<p class="st"><b>Как устроен список.</b> Прибавки одинаковые, по 3. Сравним с <code>3x</code>: в первом столбце <code>3</code>, а нужно <code>4</code>. Поправка 1:</p>
+<div id="a0" data-art="0"><div class="frm st">f(x) = 3x + 1</div></div>
+<p class="st"><b>Что означают числа в формуле.</b> Каждому квадрату хватает трёх новых спичек, потому что четвёртая у него общая с соседом. Единица — это самая первая спичка слева: перед ней соседнего квадрата нет.</p>
+<figure><svg viewBox='0 0 360 140' width='360' height='140' font-family='inherit' font-size='15' style='max-width:400px'><line x1='30' y1='33' x2='30' y2='89' stroke='#f0a83c' stroke-width='6' stroke-linecap='round'/><line x1='39' y1='24' x2='95' y2='24' stroke='#5ba8f5' stroke-width='6' stroke-linecap='round'/><line x1='39' y1='98' x2='95' y2='98' stroke='#5ba8f5' stroke-width='6' stroke-linecap='round'/><line x1='104' y1='33' x2='104' y2='89' stroke='#5ba8f5' stroke-width='6' stroke-linecap='round'/><text x='67.0' y='67.0' text-anchor='middle' fill='#5ba8f5' font-size='18' font-weight='700'>+ 3</text><line x1='113' y1='24' x2='169' y2='24' stroke='#b48cf2' stroke-width='6' stroke-linecap='round'/><line x1='113' y1='98' x2='169' y2='98' stroke='#b48cf2' stroke-width='6' stroke-linecap='round'/><line x1='178' y1='33' x2='178' y2='89' stroke='#b48cf2' stroke-width='6' stroke-linecap='round'/><text x='141.0' y='67.0' text-anchor='middle' fill='#b48cf2' font-size='18' font-weight='700'>+ 3</text><line x1='187' y1='24' x2='243' y2='24' stroke='#4fd1d9' stroke-width='6' stroke-linecap='round'/><line x1='187' y1='98' x2='243' y2='98' stroke='#4fd1d9' stroke-width='6' stroke-linecap='round'/><line x1='252' y1='33' x2='252' y2='89' stroke='#4fd1d9' stroke-width='6' stroke-linecap='round'/><text x='215.0' y='67.0' text-anchor='middle' fill='#4fd1d9' font-size='18' font-weight='700'>+ 3</text><line x1='261' y1='24' x2='317' y2='24' stroke='#5fd38d' stroke-width='6' stroke-linecap='round'/><line x1='261' y1='98' x2='317' y2='98' stroke='#5fd38d' stroke-width='6' stroke-linecap='round'/><line x1='326' y1='33' x2='326' y2='89' stroke='#5fd38d' stroke-width='6' stroke-linecap='round'/><text x='289.0' y='67.0' text-anchor='middle' fill='#5fd38d' font-size='18' font-weight='700'>+ 3</text><text x='30' y='130' text-anchor='middle' fill='#f0a83c' font-size='18' font-weight='700'>1</text></svg><figcaption>Золотая спичка — единица в формуле, цветные тройки — квадраты.</figcaption></figure>
+<p class="st"><b>Проверка на новом случае.</b> Пятый квадрат добавит 3 спички: <code>13 + 3 = 16</code>. По формуле <code>3 · 5 + 1 = 16</code> ✓</p>
+<div id="a1" data-art="1"><div class="frm st">3x + 1 = 61</div></div>
+<div id="a2" data-art="2"><div class="frm st">3x = 60</div></div>
+<div id="a3" data-art="3"><div class="frm st">x = 20</div></div>
+<p class="st"><b>Ответ на задачу:</b> 20 квадратов.</p>
+<h3 class="st">Разбор Б. Диагонали</h3>
+<div class="card task st"><span class="tag">Задача</span><p>Диагональ многоугольника соединяет две его вершины, которые не лежат рядом:</p><ul class="st"><li><code>f(x)</code> — сколько диагоналей у многоугольника с <code>x</code> вершинами.</li></ul><p>Сколько диагоналей у двенадцатиугольника?</p></div>
+<p class="st"><b>Выпишем по порядку.</b> Самый маленький многоугольник — треугольник, у него диагоналей нет.</p>
+<div class="st"><div class="tw"><table>
+<tr><th>вершин <code>x</code></th><th>3</th><th>4</th><th>5</th><th>6</th></tr>
+<tr><td>диагоналей <code>f(x)</code></td><td>0</td><td>2</td><td>5</td><td>9</td></tr>
+</table></div></div>
+<p class="st"><b>Как устроен список.</b> Прибавки <code>2</code>, <code>3</code>, <code>4</code> растут на 1. Так же было у кеглей, а формулу для них дала половина произведения.</p>
+<p class="st"><b>Вопрос: какое произведение взять здесь?</b> Посмотрим на одну вершину. Из неё нельзя провести диагональ в саму себя и в двух соседок, остаётся <code>x − 3</code> диагонали.</p>
+<figure><svg viewBox='0 0 440 218' width='440' height='218' font-family='inherit' font-size='15' style='max-width:440px'><path d='M120.0,24.0 L196.2,68.0 L196.2,156.0 L120.0,200.0 L43.8,156.0 L43.8,68.0 Z' fill='none' stroke='var(--muted)' stroke-width='2' stroke-linejoin='round'/><line x1='120.0' y1='24.0' x2='196.2' y2='156.0' stroke='#5fd38d' stroke-width='2.5'/><line x1='120.0' y1='24.0' x2='120.0' y2='200.0' stroke='#5fd38d' stroke-width='2.5'/><line x1='120.0' y1='24.0' x2='43.8' y2='156.0' stroke='#5fd38d' stroke-width='2.5'/><circle cx='120.0' cy='24.0' r='8' fill='#f0a83c'/><circle cx='196.2' cy='68.0' r='8' fill='#f2686c'/><circle cx='196.2' cy='156.0' r='8' fill='#5fd38d'/><circle cx='120.0' cy='200.0' r='8' fill='#5fd38d'/><circle cx='43.8' cy='156.0' r='8' fill='#5fd38d'/><circle cx='43.8' cy='68.0' r='8' fill='#f2686c'/><circle cx='246.0' cy='72.0' r='7' fill='#f0a83c'/><text x='262' y='78' text-anchor='start' fill='#f0a83c' font-size='17'>сама вершина</text><circle cx='246.0' cy='112.0' r='7' fill='#f2686c'/><text x='262' y='118' text-anchor='start' fill='#f2686c' font-size='17'>две соседки</text><circle cx='246.0' cy='152.0' r='7' fill='#5fd38d'/><text x='262' y='158' text-anchor='start' fill='#5fd38d' font-size='17'>6 − 3 = 3 диагонали</text></svg><figcaption>Шестиугольник: из шести вершин три не годятся.</figcaption></figure>
+<p class="st">Вершин <code>x</code>, и из каждой выходит <code>x − 3</code> диагонали. Каждую диагональ так посчитали дважды, с двух её концов:</p>
+<div id="a4" data-art="4"><div class="frm st">f(x) = x · (x − 3) : 2</div></div>
+<p class="st"><b>Проверка на числах списка:</b> <code>6 · 3 : 2 = 9</code> ✓, <code>5 · 2 : 2 = 5</code> ✓</p>
+<div id="a5" data-art="5"><div class="frm st">f(12) = 12 · 9 : 2 = 54</div></div>
+<p class="st"><b>Ответ на задачу:</b> 54 диагонали.</p>
+<h3 class="st">Если ни один вопрос не подошёл</h3>
+<p class="st">Выпиши ещё несколько случаев и проверь прибавки. Иногда правило состоит из двух: одно для чётных <code>x</code>, другое для нечётных.</p>
+<p class="st">Бывает и так, что простой формулы нет. Выпишем ещё раз, сколько делителей у числа:</p>
+<div class="st"><div class="tw"><table>
+<tr><th><code>x</code></th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th></tr>
+<tr><td>делителей</td><td>1</td><td>2</td><td>2</td><td>3</td><td>2</td><td>4</td><td>2</td><td>4</td><td>3</td></tr>
+</table></div></div>
+<p class="st">Ни один из шести вопросов здесь не помогает. Это всё равно функция: у каждого числа количество делителей одно. Её можно точно задать словами: «количество делителей числа <code>x</code>». Простая формула для этого не обязательна.</p>
+<h3 class="st">Игра «Чёрный ящик»</h3>
+<p class="st">Играют вдвоём. Один загадывает функцию, например <code>f(x) = 4x − 3</code>, и держит её в секрете. Второй называет <code>x</code>, а первый отвечает числом <code>f(x)</code>.</p>
+<p class="st">Цель второго — назвать формулу, задав как можно меньше вопросов. Прежде чем назвать формулу, он обязан проверить её на новом <code>x</code>, например на <code>10</code>.</p>
+<div id="a6" data-art="6"><div class="card wrong st"><span class="tag">Типичная ошибка №1</span><p>узнавать правило по сюжету, а не по списку. Вывод «если речь о разрезах, то нужно прибавить один» верен для бревна, но у бублика единицы нет, а у сложенной верёвки рост 2.</p></div></div>
+<div id="a7" data-art="7"><div class="card wrong st"><span class="tag">Типичная ошибка №2</span><p>остановиться на трёх числах. Список <code>1</code>, <code>2</code>, <code>4</code> подходит под вопрос 2 и под вопрос 3. Нужно четвёртое число или объяснение, как оно получается.</p></div></div>
+<div class="pager"><a href="06-glava-5-polnye-gruppy-i-ostatok.html">← Глава 5. Полные группы и остаток</a></div>
 </main>
 </div>
 <script>
