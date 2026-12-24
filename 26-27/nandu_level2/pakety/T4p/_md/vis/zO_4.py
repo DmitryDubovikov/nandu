@@ -8,13 +8,13 @@ s = ''
 for n in range(1, N + 1):
     x, y, h = (n - 1) * CW, top(n), H0 - (n - 1) * STEP
     s += rect(x + 0.7, y, CW - 1.4, h, BLUE, 0.16, DIM, 0.5, rx=1.5)
-    s += txt(x + CW / 2, -3, n, MUT, 5, '400')
+    s += txt(x + CW / 2, -3, n, MUT, 6.7, '500')
     v = GIVEN.get(n, '?' if n == ASK else '')
     if v != '':
-        s += txt(x + CW / 2, H0 / 2 + 2.6, v, LAB, 7.5, '700')
-s += brace((TRIO[0] - 1) * CW + 1, TRIO[1] * CW - 1, H0 + 1, f'сумма {TRIO_SUM}', LAB, up=False, size=6)
+        s += txt(x + CW / 2, H0 / 2 + 2.6, v, LAB, 8.3, '700')
+s += brace((TRIO[0] - 1) * CW + 1, TRIO[1] * CW - 1, H0 + 1, f'сумма {TRIO_SUM}', LAB, up=False, size=7)
 
 V = {'Какое число написано на пластинке 30?': fig(
-    svg(s, W, H0 + 9, 'Тридцать пластинок ксилофона, на пластинках 15, 20 и 28 числа даны', mw=860, x=-2, y=-9, pad=2),
+    svg(s, W, H0 + 12, 'Тридцать пластинок ксилофона, на пластинках 15, 20 и 28 числа даны', mw=860, x=-2, y=-11, pad=2),
     'Пластинки ксилофона по порядку.')}
 save(V, 'T4p-O-4', '_md/T4p-O.md')

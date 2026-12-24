@@ -310,6 +310,32 @@
     body{background:#fff;color:#000} .st{opacity:1;transform:none}
     p,li,td,th{color:#000} b{color:#000}
   }
+  /* Необязательный опыт перед решением */
+  details.spoiler.opyt{border-left-color:var(--blue)}
+  details.opyt>summary{color:#8fc5ff}
+  .lab{font:16px/1.5 var(--sans);color:var(--ink);margin:15px auto 0;max-width:830px}
+  .lab .row,.lab .foot{display:flex;align-items:center;justify-content:center;gap:9px;flex-wrap:wrap;margin-top:12px}
+  .lab button,.lab input{accent-color:var(--blue);font:inherit;cursor:pointer}
+  .lab button{border-radius:8px;background:#1a2738;color:var(--ink);border:1px solid #405672;min-width:42px;min-height:39px;padding:6px 12px}
+  .lab button:not(:disabled):hover{border-color:#9fcfff;background:#243a56}
+  .lab button[aria-pressed=true],.lab .blue{background:#183856;border-color:var(--blue);color:#a6d6ff}
+  .lab button:disabled{opacity:.5;cursor:default}
+  .lab :focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+  .lab .row>b{min-width:78px}
+  .lab input[type=range]{width:min(350px,50%)}
+  .lab .foot{border-top:1px solid #304053;padding-top:12px;margin-top:17px;justify-content:space-between}
+  .lab output{flex:1;color:#cddcec;font-size:16px}
+  .lab .ok,.lab .foot .ok{color:var(--green)}
+  .lab .gold,.lab button.gold[aria-pressed=true]{background:#372a15;border-color:var(--gold);color:#ffc367}
+  .lab .reset{color:#c0cfde;background:none;font-size:14px;min-height:34px}
+  .lab .notelet{font-size:14px;color:#b6c6d6;text-align:center;margin-top:8px}
+  .lab .math{text-align:center;margin-top:12px;font:19px/1.55 var(--mono);font-variant-numeric:tabular-nums}
+  .lab .tile{display:inline-grid;place-items:center;border:1px solid #59728a;border-radius:7px;min-width:46px;padding:7px 12px;font:20px var(--mono)}
+  .lab svg{display:block;margin:12px auto 0;width:100%;max-width:570px}
+  .lab svg text{font-family:var(--sans);fill:var(--ink)}
+  @media (prefers-reduced-motion:no-preference){
+    .lab button,.lab rect,.lab g{transition:background-color .16s,transform .32s,opacity .25s,height .32s,width .32s,y .32s,x .32s}
+  }
 </style>
 </head>
 <body>
@@ -324,18 +350,19 @@
   <h1>12. Спрошен набор, а не сами неизвестные ⇒ собери его из данных (новый)</h1>
   <p class="sub">Учебник Т1</p>
 <p class="st"><a href="index.html">← оглавление учебника</a></p>
-<p class="st">Если в задаче неизвестных больше, чем данных, а спрошена цена или вес одного набора, складывай и вычитай уравнения, записанные по данным, пока не получится этот набор или несколько таких наборов.</p>
+<p class="st">Запиши, что должно войти в заказ. Попробуй собрать из известных чеков один такой заказ или несколько одинаковых.</p>
 <p class="st"><small><b>Боевые задачи (1):</b> нац 2015 №1</small></p>
 <div class="card task st"><span class="tag">Условие</span><p>Кафе продаёт чай, лимонад, вафли и кексы по постоянным ценам. По трём чекам известно:</p><ul class="st"><li>3 чашки чая, 1 стакан лимонада, 2 вафли и 1 кекс стоят 335 песо;</li><li>1 чашка чая, 4 стакана лимонада, 1 вафля и 2 кекса стоят 325 песо;</li><li>1 стакан лимонада, 1 вафля и 1 кекс стоят 140 песо.</li></ul><p>Сколько песо стоит заказ из 2 чашек чая, 2 стаканов лимонада, 1 вафли и 1 кекса?</p></div>
-<details class="card spoiler st"><summary>Решение и ответ</summary><p class="st"><b>Часть 1. Запись системы.</b></p><p class="st">t, l, w, m — сколько песо стоит одна чашка чая, один стакан лимонада, одна вафля, один кекс.</p><p class="st"><em>«3 чашки чая, 1 стакан лимонада, 2 вафли и 1 кекс стоят 335 песо»</em> ⇒</p><div class="frm st">(1) 3t + l + 2w + m = 335</div><p class="st"><em>«1 чашка чая, 4 стакана лимонада, 1 вафля и 2 кекса стоят 325 песо»</em> ⇒</p><div class="frm st">(2) t + 4l + w + 2m = 325</div><p class="st"><em>«1 стакан лимонада, 1 вафля и 1 кекс стоят 140 песо»</em> ⇒</p><div class="frm st">(3) l + w + m = 140</div><p class="st"><em>«Сколько песо стоит заказ из 2 чашек чая, 2 стаканов лимонада, 1 вафли и 1 кекса?»</em> ⇒ спрошена сумма:</p><div class="frm st">2t + 2l + w + m</div><p class="st"><b>Часть 2. Сборка спрошенной суммы.</b></p><p class="st"><b>Система:</b></p><pre class="sys st">(1) <span class="pen2">3t</span> + l + 2w + m = 335
+<details class="card spoiler st"><summary>Опыт · Сложи чеки</summary><p class="st">Бери целые чеки со знаком плюс или минус. Добейся, чтобы по всем четырём позициям получился нужный заказ или несколько его копий. Штрихи на полосках делят их на порции для одного заказа.</p></details>
+<details class="card spoiler st"><summary>Решение и ответ</summary><p class="st"><b>Часть 1. Запись системы.</b></p><p class="st">t, l, w, m — цены чашки чая, стакана лимонада, вафли и кекса в песо. По каждому чеку запишем уравнение.</p><p class="st"><b>Система:</b></p><pre class="sys st">(1) <span class="pen2">3t</span> + l + 2w + m = 335
 (2) <span class="pen2">t</span> + 4l + w + 2m = 325
-(3) l + w + m = 140</pre><div class="card priem st"><span class="tag">Приём</span><p class="hook">Спрошен набор, а не сами неизвестные ⇒ собери его из данных</p><p class="st"><b>Заметим:</b> спрошены не сами t, l, w и m, а сумма 2t + 2l + w + m.</p><p class="st">Неизвестных четыре, а уравнений три ⇒ найти t, l, w и m по отдельности нельзя, поэтому собираем из уравнений сразу всю сумму.</p><p class="st"><b>Вопрос: из каких уравнений получить 2t?</b></p><p class="st">Буква t стоит только в (1) и (2): там 3t и t, вместе 4t.</p><p class="st">В спрошенной сумме стоит 2t ⇒ 4t хватает ровно на две спрошенные суммы.</p><p class="st"><b>Ходы:</b></p><pre class="sys st"><span class="pen2">(1) + (2)</span>   (4) 4t + 5l + 3w + 3m = 660</pre><p class="st"><b>Сравним</b> (4) с двумя спрошенными суммами:</p><div class="st"><div class="tw"><table>
+(3) l + w + m = 140</pre><p class="st">Ищем цену заказа <b>2t + 2l + w + m</b>.</p><p class="st"><b>Часть 2. Сборка спрошенной суммы.</b></p><div class="card priem st"><span class="tag">Приём</span><p class="hook">Спрошен набор, а не сами неизвестные ⇒ собери его из данных</p><p class="st">Четыре цены и всего три чека. Попробуем обойтись без цен отдельных блюд.</p><p class="st"><b>Какой товар выбрать первым?</b> Только чай встречается в двух чеках. Третьим чеком потом можно будет поправить состав заказа, не меняя числа чашек.</p><p class="st">Если из (1) вычесть (2), чая будет как раз две чашки, зато лимонада и кексов не хватит, а вафля уже на месте. Если прибавить третий чек, появится лишняя вафля.</p><p class="st">Попробуем сложить (1) и (2). Получится четыре чашки — как раз на два нужных заказа.</p><pre class="sys st"><span class="pen2">(1) + (2)</span>   (4) 4t + 5l + 3w + 3m = 660</pre><p class="st"><b>Сравним</b> (4) с двумя нужными заказами.</p><div class="st"><div class="tw"><table>
 <tr><th></th><th>t</th><th>l</th><th>w</th><th>m</th></tr>
 <tr><td>(4)</td><td>4</td><td>5</td><td>3</td><td>3</td></tr>
-<tr><td>две спрошенные суммы</td><td>4</td><td>4</td><td>2</td><td>2</td></tr>
+<tr><td>два заказа</td><td>4</td><td>4</td><td>2</td><td>2</td></tr>
 <tr><td>лишнее</td><td>0</td><td>1</td><td>1</td><td>1</td></tr>
-</table></div></div><p class="st"><b>Заметим:</b> лишнее равно l + w + m, а это левая часть (3) ⇒ вычитаем (3) из (4).</p><p class="st"><b>Ходы:</b></p><pre class="sys st"><span class="pen3">(4) − (3)</span>   4t + 4l + 2w + 2m = 660 − 140 = 520    | : 2
-            2t + 2l + w + m = 260</pre></div><p class="st"><b>Проверка</b> — подстановка двух разных наборов цен, которые подходят ко всем трём чекам: спрошенная сумма должна выйти одна и та же.</p><p class="st">Первый набор: t = 50, l = 20, w = 45, m = 75.</p><ul class="st"><li>(1): 150 + 20 + 90 + 75 = 335 ✓</li><li>(2): 50 + 80 + 45 + 150 = 325 ✓</li><li>(3): 20 + 45 + 75 = 140 ✓</li><li>спрошенная сумма: 100 + 40 + 45 + 75 = 260 ✓</li></ul><p class="st">Второй набор: t = 55, l = 10, w = 30, m = 100.</p><ul class="st"><li>(1): 165 + 10 + 60 + 100 = 335 ✓</li><li>(2): 55 + 40 + 30 + 200 = 325 ✓</li><li>(3): 10 + 30 + 100 = 140 ✓</li><li>спрошенная сумма: 110 + 20 + 30 + 100 = 260 ✓</li></ul><p class="st"><b>Ответ на задачу:</b> заказ из 2 чашек чая, 2 стаканов лимонада, 1 вафли и 1 кекса стоит 260 песо.</p></details>
+</table></div></div><p class="st">Лишними оказались стакан лимонада, вафля и кекс — в точности третий чек. Вычтем его и разделим остаток пополам.</p><p class="st"><b>Ходы:</b></p><pre class="sys st"><span class="pen3">(4) − (3)</span>   4t + 4l + 2w + 2m = 660 − 140 = 520    | : 2
+            2t + 2l + w + m = 260</pre></div><p class="st"><b>Проверка.</b> Для любых цен, подходящих ко всем трём чекам, заказ стоит 260 песо. А можно ли восстановить сами цены? Проверим два разных прейскуранта.</p><p class="st">Первый набор: t = 50, l = 20, w = 45, m = 75.</p><ul class="st"><li>(1): 150 + 20 + 90 + 75 = 335 ✓</li><li>(2): 50 + 80 + 45 + 150 = 325 ✓</li><li>(3): 20 + 45 + 75 = 140 ✓</li><li>спрошенная сумма: 100 + 40 + 45 + 75 = 260 ✓</li></ul><p class="st">Второй набор: t = 55, l = 10, w = 30, m = 100.</p><ul class="st"><li>(1): 165 + 10 + 60 + 100 = 335 ✓</li><li>(2): 55 + 40 + 30 + 200 = 325 ✓</li><li>(3): 10 + 30 + 100 = 140 ✓</li><li>спрошенная сумма: 110 + 20 + 30 + 100 = 260 ✓</li></ul><p class="st">Значит, цены отдельных блюд не определены однозначно, хотя цена всего заказа известна.</p><p class="st"><b>Ответ на задачу:</b> заказ из 2 чашек чая, 2 стаканов лимонада, 1 вафли и 1 кекса стоит 260 песо.</p></details>
 <p class="st"><a href="glava-11.html">← 11. Одни и те же предметы разложены двумя способами ⇒ приравняй их число (новый)</a></p>
 <div class="pager"></div>
 </main>
@@ -397,6 +424,135 @@
     root.classList.remove('anim');       // JS сломался — текст всё равно виден
     console.error(err);
   }
+})();
+</script>
+<script>
+(function () {
+'use strict';
+// Все опыты работают локально и не зависят от порядка других подсказок.
+const tab = Array.from(document.querySelectorAll('details > summary'))
+  .find(el => el.textContent.startsWith('Опыт · '));
+const panel = tab.parentElement;
+panel.classList.add('opyt');
+const lab = document.createElement('div');
+lab.className = 'lab';
+panel.append(lab);
+
+function setup(markup, reset) {
+  lab.innerHTML = markup + '<div class="foot"><output aria-live="polite" aria-atomic="true"></output>' +
+    '<button type="button" class="reset">Сначала</button></div>';
+  lab.querySelector('.reset').onclick = reset;
+  reset();
+}
+const get = selector => lab.querySelector(selector);
+const all = selector => Array.from(lab.querySelectorAll(selector));
+function say(message, correct = false) {
+  const out = get('output');
+  out.textContent = message;
+  out.classList.toggle('ok', correct);
+}
+function buttons(values, label, click) {
+  const row = document.createElement('div');
+  row.className = 'row';
+  row.setAttribute('role', 'group');
+  row.setAttribute('aria-label', label);
+  values.forEach((value, i) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.textContent = value;
+    b.onclick = () => click(i, b);
+    row.append(b);
+  });
+  return row;
+}
+function slider(label, min, max, update) {
+  const wrap = document.createElement('div');
+  wrap.className = 'row';
+  wrap.innerHTML = '<b></b><button type="button" aria-label="Уменьшить">−</button>' +
+    '<input type="range"><button type="button" aria-label="Увеличить">+</button>';
+  const bar = wrap.querySelector('input');
+  bar.setAttribute('aria-label', label);
+  bar.min = min;
+  bar.max = max;
+  function set(n) {
+    bar.value = n;
+    const value = bar.valueAsNumber;
+    wrap.querySelector('b').textContent = label + ' = ' + value;
+    wrap.querySelector('button').disabled = value === min;
+    wrap.lastChild.disabled = value === max;
+    update(value);
+  }
+  bar.oninput = () => set(bar.value);
+  wrap.querySelector('button').onclick = () => set(bar.valueAsNumber - 1);
+  wrap.lastChild.onclick = () => set(bar.valueAsNumber + 1);
+  lab.prepend(wrap);
+  return set;
+}
+function mark(b, active) {
+  b.setAttribute('aria-pressed', String(active));
+}
+
+// По горизонтали одно деление соответствует порции товара на один заказ.
+const tickets=[[3,1,2,1,335],[1,4,1,2,325],[0,1,1,1,140]];
+const target=[2,2,1,1], names=['Чай','Лимонад','Вафли','Кексы'];
+let copies;
+const buttonsByTicket=tickets.map((ticket,i)=>{
+  const group=buttons(['−','+'],'Чек '+(i+1),j=>{
+    copies[i]+=j?1:-1;
+    draw();
+  });
+  const label=document.createElement('b');
+  label.style.minWidth='105px';
+  group.prepend(label);
+  const text=document.createElement('span');
+  text.style.minWidth='235px';
+  text.textContent=ticket.slice(0,4).join(',  ')+'  ('+ticket[4]+' песо)';
+  group.append(text);
+  return group;
+});
+setup(`<div class="notelet">В каждом чеке по порядку идут чай, лимонад, вафли, кексы.</div>
+  <svg viewBox="0 0 560 222" role="img" aria-label="Сколько заказов можно собрать из каждого товара"></svg>
+  <div class="math"></div>`,()=>{
+  get('svg').before(...buttonsByTicket);
+  copies=[0,0,0];
+  draw();
+});
+function draw(){
+  const total=tickets[0].map((_,j)=>copies.reduce((sum,k,i)=>sum+k*tickets[i][j],0));
+  const portions=target.map((n,i)=>total[i]/n);
+  const low=Math.min(0,Math.floor(Math.min(...portions)));
+  const high=Math.max(3,Math.ceil(Math.max(...portions)));
+  const unit=348/(high-low), zero=121-low*unit;
+  const done=portions[0]>0 && portions.every(n=>n===portions[0]);
+  buttonsByTicket.forEach((g,i)=>{
+    g.firstChild.textContent=`Чек ${i+1} × ${copies[i]<0?'(−'+(-copies[i])+')':copies[i]}`;
+    const row=g.querySelectorAll('button');
+    row[0].disabled=copies[i]===-2;
+    row[1].disabled=copies[i]===2;
+  });
+  let svg=portions.map((q,i)=>{
+    const end=zero+q*unit, color=q<0?'#eea25a':done?'#54c696':'#68a7e7';
+    return `<g transform="translate(0 ${53+i*46})">
+      <text font-size="17" y="6">${names[i]}</text>
+      <rect x="${Math.min(zero,end)}" width="${Math.abs(q)*unit}" y="-13" height="26" rx="4" fill="${color}"/>
+      <text x="553" text-anchor="end" y="6" font-size="17">${String(total[i]).replace('-','−')} : ${target[i]}</text>
+      </g>`;
+  }).join('');
+  for(let i=low;i<=high;i++){
+    const x=zero+i*unit;
+    svg+=`<path d="M${x} 31V214" stroke="${i?'#436183':'#d9e9f9'}" stroke-dasharray="${i?'4 3':'none'}"/>
+      <text x="${x}" y="22" font-size="15" text-anchor="middle">${String(i).replace('-','−')}</text>`;
+  }
+  get('svg').innerHTML=svg;
+  const terms=copies.flatMap((k,i)=>k?[((k<0?'− ':'+ ')+(Math.abs(k)===2?'2 · ':'')+tickets[i][4])]:[]);
+  get('.math').textContent=(terms.length?terms.join(' ').replace(/^\+ /,'')+' = ':'Сумма по чекам — ')+String(total[4]).replace('-','−')+' песо';
+  if(done) say(`Все полоски дошли до отметки ${portions[0]}. Раздели ${total[4]} песо на ${portions[0]}, чтобы узнать цену одного заказа.`,true);
+  else if(copies.every(k=>k===0)) say('Прибавь чек кнопкой «+». Справа от каждой полоски делим число порций на нужное для одного заказа.');
+  else if(portions.some(q=>q<0)) say('Полоска левее нуля означает, что этого товара вычли больше, чем взяли.');
+  else if(portions.slice(1).every(q=>q>portions[0])) say('Сравни лишние товары с чеком без чая. Можно ли убрать лишнее, сохранив все чашки?');
+  else say('Постарайся выровнять все четыре полоски по одной отметке правее нуля.');
+}
+
 })();
 </script>
 </body>

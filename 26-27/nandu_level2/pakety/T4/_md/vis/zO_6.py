@@ -15,6 +15,26 @@ V['Какое число написано на каждом из шести ап
         'Горка на прилавке: вверху один апельсин, под ним два, внизу три; цены не вписаны', 300, vb=vb),
     'Горка апельсинов на прилавке.')
 
+# Два пути к одной цене. Раздвинем ряды, чтобы поместились множители на стрелках.
+grid = {key: (x * 1.7, y * 1.7) for key, (x, y) in PT.items()}
+routes = [('00', '10', 3, GOLD), ('10', '21', 2, GOLD), ('00', '11', 2, BLUE), ('11', '21', 3, BLUE)]
+def step(a, b, k, color):
+    x, y = grid[a]
+    X, Y = grid[b]
+    dist = math.dist(grid[a], grid[b])
+    dx, dy = (X - x) / dist, (Y - y) / dist
+    side = -1 if color == GOLD else 1
+    tip = X - dx * RR, Y - dy * RR
+    back = X - dx * (RR + 4), Y - dy * (RR + 4)
+    points = [tip] + [(back[0] + s * dy, back[1] - s * dx) for s in (-1.6, 1.6)]
+    return (poly(points, color, 0.3, 1) +
+            txt((x + X) / 2 + 8 * side, (y + Y) / 2 + 1.8, f'· {k}', color, 4.8))
+V['В середину нижнего ряда ведут два пути.'] = fig(
+    svg(schema(grid, ED=[(a, b) for a, b, _, _ in routes], hedges=[(a, b, c) for a, b, _, c in routes],
+               nums=dict(zip(grid, ('x', '3x', '2x', '9x', '6x', '4x'))), hi=('21',), R=RR,
+               over=''.join(step(*r) for r in routes)), grid, 'Путь через 3x и путь через 2x дают 6x', 325, R=RR),
+    'Один апельсин, два способа найти цену.')
+
 # проверки: места не налезают, всё внутри рамки, ключ стоит ровно в одном обычном абзаце
 P = list(PT.values())
 dmin = min(math.dist(p, q) for i, p in enumerate(P) for q in P[:i])

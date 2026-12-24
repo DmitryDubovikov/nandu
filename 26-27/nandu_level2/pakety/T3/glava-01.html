@@ -310,6 +310,32 @@
     body{background:#fff;color:#000} .st{opacity:1;transform:none}
     p,li,td,th{color:#000} b{color:#000}
   }
+  /* Необязательный опыт перед решением */
+  details.spoiler.opyt{border-left-color:var(--blue)}
+  details.opyt>summary{color:#8fc5ff}
+  .lab{font:16px/1.5 var(--sans);color:var(--ink);margin:15px auto 0;max-width:830px}
+  .lab .row,.lab .foot{display:flex;align-items:center;justify-content:center;gap:9px;flex-wrap:wrap;margin-top:12px}
+  .lab button,.lab input{accent-color:var(--blue);font:inherit;cursor:pointer}
+  .lab button{border-radius:8px;background:#1a2738;color:var(--ink);border:1px solid #405672;min-width:42px;min-height:39px;padding:6px 12px}
+  .lab button:not(:disabled):hover{border-color:#9fcfff;background:#243a56}
+  .lab button[aria-pressed=true],.lab .blue{background:#183856;border-color:var(--blue);color:#a6d6ff}
+  .lab button:disabled{opacity:.5;cursor:default}
+  .lab :focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+  .lab .row>b{min-width:78px}
+  .lab input[type=range]{width:min(350px,50%)}
+  .lab .foot{border-top:1px solid #304053;padding-top:12px;margin-top:17px;justify-content:space-between}
+  .lab output{flex:1;color:#cddcec;font-size:16px}
+  .lab .ok,.lab .foot .ok{color:var(--green)}
+  .lab .gold,.lab button.gold[aria-pressed=true]{background:#372a15;border-color:var(--gold);color:#ffc367}
+  .lab .reset{color:#c0cfde;background:none;font-size:14px;min-height:34px}
+  .lab .notelet{font-size:14px;color:#b6c6d6;text-align:center;margin-top:8px}
+  .lab .math{text-align:center;margin-top:12px;font:19px/1.55 var(--mono);font-variant-numeric:tabular-nums}
+  .lab .tile{display:inline-grid;place-items:center;border:1px solid #59728a;border-radius:7px;min-width:46px;padding:7px 12px;font:20px var(--mono)}
+  .lab svg{display:block;margin:12px auto 0;width:100%;max-width:570px}
+  .lab svg text{font-family:var(--sans);fill:var(--ink)}
+  @media (prefers-reduced-motion:no-preference){
+    .lab button,.lab rect,.lab g{transition:background-color .16s,transform .32s,opacity .25s,height .32s,width .32s,y .32s,x .32s}
+  }
 </style>
 </head>
 <body>
@@ -324,10 +350,12 @@
   <h1>1. Одинаковые предметы по разным коробкам, пустых нет ⇒ выбирай места перегородок (новый)</h1>
   <p class="sub">Учебник Т3</p>
 <p class="st"><a href="index.html">← оглавление учебника</a></p>
-<p class="st">Если в задаче все одинаковые предметы раскладывают по разным коробкам (мешочкам, пропускам в надписи, детям) и ни одна коробка не остаётся пустой, выложи предметы в ряд и выбери места перегородок между коробками: это промежутки между соседними предметами. Перегородок на одну меньше, чем коробок.</p>
+<p class="st">Договорись, в каком порядке идут коробки. Выложи их содержимое в ряд в том же порядке. Каждая перегородка отделяет одну коробку от следующей.</p>
+<p class="st">Перегородок на одну меньше, чем коробок. Например, на четыре коробки нужны три перегородки. Пустых коробок нет ⇒ перегородки стоят в разных промежутках между предметами.</p>
 <p class="st"><small><b>Боевые задачи (2):</b> инт 2020 №6 · рег 2014 №3</small></p>
 <div class="card task st"><span class="tag">Условие</span><p>У Лукаса четыре копилки разных цветов и восемь одинаковых монет:</p><ul class="st"><li>копилки красная, синяя, зелёная и жёлтая;</li><li>Лукас раскладывает по копилкам все восемь монет;</li><li>ни одна копилка не должна остаться пустой;</li><li>две раскладки разные, если хотя бы в одной копилке лежит разное число монет.</li></ul><p>Сколькими различными способами Лукас может разложить монеты? Объясни, как ты их считал.</p></div>
-<details class="card spoiler st"><summary>Решение и ответ</summary><p class="st"><b>Способ</b> — раскладка: сколько монет в красной, синей, зелёной и жёлтой копилке.</p><div class="card priem st"><span class="tag">Приём</span><p class="hook">Одинаковые предметы по разным коробкам, пустых нет ⇒ выбирай места перегородок</p><p class="st"><b>Дано:</b> <em>«восемь одинаковых монет»</em> ⇒ раскладку задают только числа монет в копилках.</p><p class="st"><b>Выпишем по порядку:</b> в красной и синей копилках по одной монете, в зелёной одна монета, потом две, три и так дальше, в жёлтой остальные монеты.</p><div class="st"><div class="tw"><table>
+<details class="card spoiler st"><summary>Опыт · Из копилок в ряд и обратно</summary><p class="st">Поставь перегородки так, чтобы в копилках было по порядку 2, 2, 3 и 1 монета. Нажми на номер промежутка, чтобы поставить или снять перегородку. Затем попробуй поставить те же перегородки в другом порядке.</p></details>
+<details class="card spoiler st"><summary>Решение и ответ</summary><p class="st"><b>Способ</b> — раскладка: сколько монет в красной, синей, зелёной и жёлтой копилке.</p><div class="card priem st"><span class="tag">Приём</span><p class="hook">Одинаковые предметы по разным коробкам, пустых нет ⇒ выбирай места перегородок</p><p class="st"><b>Дано:</b> <em>«восемь одинаковых монет»</em> ⇒ раскладку задают только числа монет в копилках.</p><p class="st"><b>Выпишем по порядку.</b> Оставим в красной и синей по монете. В зелёную положим одну, две, три и так дальше, а в жёлтую всё, что осталось.</p><div class="st"><div class="tw"><table>
 <tr><th>красная</th><th>синяя</th><th>зелёная</th><th>жёлтая</th><th>годится?</th></tr>
 <tr><td>1</td><td>1</td><td>1</td><td>5</td><td>да</td></tr>
 <tr><td>1</td><td>1</td><td>2</td><td>4</td><td>да</td></tr>
@@ -335,7 +363,9 @@
 <tr><td>1</td><td>1</td><td>4</td><td>2</td><td>да</td></tr>
 <tr><td>1</td><td>1</td><td>5</td><td>1</td><td>да</td></tr>
 <tr><td>1</td><td>1</td><td>6</td><td>0</td><td>нет: жёлтая пустая</td></tr>
-</table></div></div><p class="st"><small>дальше при одной монете в красной и двух в синей годных строк четыре, при трёх в синей три, при четырёх две, при пяти одна; потом так же при двух монетах в красной</small></p><p class="st">Нарисуем каждую раскладку монетами в ряд: сначала монеты красной копилки, потом синей, зелёной и жёлтой, а там, где кончается одна копилка и начинается следующая, поставим перегородку.</p><p class="st">Копилок четыре ⇒ перегородок в каждом ряду три.</p><figure class='st'><svg viewBox='0 0 105.5 72' role='img' aria-label='Раскладки монетами в ряд' style='max-width:380px'><circle cx='26' cy='6' r='2.3' fill='none' stroke='#cfdae6' stroke-width='0.6'/><circle cx='33' cy='6' r='2.3' fill='none' stroke='#cfdae6' stroke-width='0.6'/><circle cx='40' cy='6' r='2.3' fill='none' stroke='#cfdae6' stroke-width='0.6'/><circle cx='47' cy='6' r='2.3' fill='none' stroke='#cfdae6' stroke-width='0.6'/><circle cx='54' cy='6' r='2.3' fill='none' stroke='#cfdae6' stroke-width='0.6'/><circle cx='61' cy='6' r='2.3' fill='none' stroke='#cfdae6' stroke-width='0.6'/><circle cx='68' cy='6' r='2.3' fill='none' stroke='#cfdae6' stroke-width='0.6'/><circle cx='75' cy='6' r='2.3' fill='none' stroke='#cfdae6' stroke-width='0.6'/><line x1='29.5' y1='1.7999999999999998' x2='29.5' y2='10.2' stroke='#f0a83c' stroke-width='1.1' stroke-linecap='round'/><line x1='36.5' y1='1.7999999999999998' x2='36.5' y2='10.2' stroke='#f0a83c' stroke-width='1.1' stroke-linecap='round'/><line x1='43.5' y1='1.7999999999999998' x2='43.5' y2='10.2' stroke='#f0a83c' stroke-width='1.1' stroke-linecap='round'/><text x='20' y='7.3' fill='#93a1b1' font-size='3.6' text-anchor='end'>1, 1, 1, 5</text><circle cx='26' cy='17' r='2.3' fill='none' stroke='#cfdae6' stroke-width='0.6'/><circle cx='33' cy='17' r='2.3' fill='none' stroke='#cfdae6' stroke-width='0.6'/><circle cx='40' cy='17' r='2.3' fill='none' stroke='#cfdae6' stroke-width='0.6'/><circle cx='47' cy='17' r='2.3' fill='none' stroke='#cfdae6' stroke-width='0.6'/><circle cx='54' cy='17' r='2.3' fill='none' stroke='#cfdae6' stroke-width='0.6'/><circle cx='61' cy='17' r='2.3' fill='none' stroke='#cfdae6' stroke-width='0.6'/><circle cx='68' cy='17' r='2.3' fill='none' stroke='#cfdae6' stroke-width='0.6'/><circle cx='75' cy='17' r='2.3' fill='none' stroke='#cfdae6' stroke-width='0.6'/><line x1='29.5' y1='12.8' x2='29.5' y2='21.2' stroke='#f0a83c' stroke-width='1.1' stroke-linecap='round'/><line x1='36.5' y1='12.8' x2='36.5' y2='21.2' stroke='#f0a83c' stroke-width='1.1' stroke-linecap='round'/><line x1='50.5' y1='12.8' x2='50.5' y2='21.2' stroke='#f0a83c' stroke-width='1.1' stroke-linecap='round'/><text x='20' y='18.3' fill='#93a1b1' font-size='3.6' text-anchor='end'>1, 1, 2, 4</text><circle cx='26' cy='28' r='2.3' fill='none' stroke='#cfdae6' stroke-width='0.6'/><circle cx='33' cy='28' r='2.3' fill='none' stroke='#cfdae6' stroke-width='0.6'/><circle cx='40' cy='28' r='2.3' fill='none' stroke='#cfdae6' stroke-width='0.6'/><circle cx='47' cy='28' r='2.3' fill='none' stroke='#cfdae6' stroke-width='0.6'/><circle cx='54' cy='28' r='2.3' fill='none' stroke='#cfdae6' stroke-width='0.6'/><circle cx='61' cy='28' r='2.3' fill='none' stroke='#cfdae6' stroke-width='0.6'/><circle cx='68' cy='28' r='2.3' fill='none' stroke='#cfdae6' stroke-width='0.6'/><circle cx='75' cy='28' r='2.3' fill='none' stroke='#cfdae6' stroke-width='0.6'/><line x1='29.5' y1='23.8' x2='29.5' y2='32.2' stroke='#f0a83c' stroke-width='1.1' stroke-linecap='round'/><line x1='36.5' y1='23.8' x2='36.5' y2='32.2' stroke='#f0a83c' stroke-width='1.1' stroke-linecap='round'/><line x1='57.5' y1='23.8' x2='57.5' y2='32.2' stroke='#f0a83c' stroke-width='1.1' stroke-linecap='round'/><text x='20' y='29.3' fill='#93a1b1' font-size='3.6' text-anchor='end'>1, 1, 3, 3</text><circle cx='26' cy='39' r='2.3' fill='none' stroke='#cfdae6' stroke-width='0.6'/><circle cx='33' cy='39' r='2.3' fill='none' stroke='#cfdae6' stroke-width='0.6'/><circle cx='40' cy='39' r='2.3' fill='none' stroke='#cfdae6' stroke-width='0.6'/><circle cx='47' cy='39' r='2.3' fill='none' stroke='#cfdae6' stroke-width='0.6'/><circle cx='54' cy='39' r='2.3' fill='none' stroke='#cfdae6' stroke-width='0.6'/><circle cx='61' cy='39' r='2.3' fill='none' stroke='#cfdae6' stroke-width='0.6'/><circle cx='68' cy='39' r='2.3' fill='none' stroke='#cfdae6' stroke-width='0.6'/><circle cx='75' cy='39' r='2.3' fill='none' stroke='#cfdae6' stroke-width='0.6'/><line x1='29.5' y1='34.8' x2='29.5' y2='43.2' stroke='#f0a83c' stroke-width='1.1' stroke-linecap='round'/><line x1='36.5' y1='34.8' x2='36.5' y2='43.2' stroke='#f0a83c' stroke-width='1.1' stroke-linecap='round'/><line x1='64.5' y1='34.8' x2='64.5' y2='43.2' stroke='#f0a83c' stroke-width='1.1' stroke-linecap='round'/><text x='20' y='40.3' fill='#93a1b1' font-size='3.6' text-anchor='end'>1, 1, 4, 2</text><circle cx='26' cy='50' r='2.3' fill='none' stroke='#cfdae6' stroke-width='0.6'/><circle cx='33' cy='50' r='2.3' fill='none' stroke='#cfdae6' stroke-width='0.6'/><circle cx='40' cy='50' r='2.3' fill='none' stroke='#cfdae6' stroke-width='0.6'/><circle cx='47' cy='50' r='2.3' fill='none' stroke='#cfdae6' stroke-width='0.6'/><circle cx='54' cy='50' r='2.3' fill='none' stroke='#cfdae6' stroke-width='0.6'/><circle cx='61' cy='50' r='2.3' fill='none' stroke='#cfdae6' stroke-width='0.6'/><circle cx='68' cy='50' r='2.3' fill='none' stroke='#cfdae6' stroke-width='0.6'/><circle cx='75' cy='50' r='2.3' fill='none' stroke='#cfdae6' stroke-width='0.6'/><line x1='29.5' y1='45.8' x2='29.5' y2='54.2' stroke='#f0a83c' stroke-width='1.1' stroke-linecap='round'/><line x1='36.5' y1='45.8' x2='36.5' y2='54.2' stroke='#f0a83c' stroke-width='1.1' stroke-linecap='round'/><line x1='71.5' y1='45.8' x2='71.5' y2='54.2' stroke='#f0a83c' stroke-width='1.1' stroke-linecap='round'/><text x='20' y='51.3' fill='#93a1b1' font-size='3.6' text-anchor='end'>1, 1, 5, 1</text><circle cx='26' cy='61' r='2.3' fill='none' stroke='#cfdae6' stroke-width='0.6'/><circle cx='33' cy='61' r='2.3' fill='none' stroke='#cfdae6' stroke-width='0.6'/><circle cx='40' cy='61' r='2.3' fill='none' stroke='#cfdae6' stroke-width='0.6'/><circle cx='47' cy='61' r='2.3' fill='none' stroke='#cfdae6' stroke-width='0.6'/><circle cx='54' cy='61' r='2.3' fill='none' stroke='#cfdae6' stroke-width='0.6'/><circle cx='61' cy='61' r='2.3' fill='none' stroke='#cfdae6' stroke-width='0.6'/><circle cx='68' cy='61' r='2.3' fill='none' stroke='#cfdae6' stroke-width='0.6'/><circle cx='75' cy='61' r='2.3' fill='none' stroke='#cfdae6' stroke-width='0.6'/><line x1='29.5' y1='56.8' x2='29.5' y2='65.2' stroke='#f0a83c' stroke-width='1.1' stroke-linecap='round'/><line x1='36.5' y1='56.8' x2='36.5' y2='65.2' stroke='#f0a83c' stroke-width='1.1' stroke-linecap='round'/><line x1='78.5' y1='56.8' x2='78.5' y2='65.2' stroke='#ff7a7a' stroke-width='1.1' stroke-linecap='round'/><text x='20' y='62.3' fill='#ff7a7a' font-size='3.6' text-anchor='end'>1, 1, 6, 0</text><text x='81.5' y='62.3' fill='#ff7a7a' font-size='3.4'>жёлтая пустая</text></svg><figcaption>Первая группа монетами в ряд.</figcaption></figure><p class="st"><b>Вопрос: что меняется от раскладки к раскладке?</b></p><p class="st"><b>Как устроен список:</b> монет в ряду всегда восемь, перегородок всегда три, меняются только места перегородок.</p><p class="st"><b>Дано:</b> <em>«ни одна копилка не должна остаться пустой»</em> ⇒ перегородка стоит только между двумя монетами: не на краю ряда и не две перегородки в одном промежутке.</p><p class="st"><small>в последней строке таблицы третья перегородка стоит на правом краю ряда, и жёлтая копилка пустая</small></p><p class="st"><b>Заметим:</b> промежутков между восемью монетами семь.</p><p class="st"><b>Значит:</b> раскладка — это выбор трёх промежутков из семи под перегородки, и каждый выбор даёт ровно одну раскладку.</p><figure class='st'><svg viewBox='0 0 81 20' role='img' aria-label='Промежутки между монетами' style='max-width:300px'><circle cx='26' cy='7' r='2.3' fill='none' stroke='#cfdae6' stroke-width='0.6'/><circle cx='33' cy='7' r='2.3' fill='none' stroke='#cfdae6' stroke-width='0.6'/><circle cx='40' cy='7' r='2.3' fill='none' stroke='#cfdae6' stroke-width='0.6'/><circle cx='47' cy='7' r='2.3' fill='none' stroke='#cfdae6' stroke-width='0.6'/><circle cx='54' cy='7' r='2.3' fill='none' stroke='#cfdae6' stroke-width='0.6'/><circle cx='61' cy='7' r='2.3' fill='none' stroke='#cfdae6' stroke-width='0.6'/><circle cx='68' cy='7' r='2.3' fill='none' stroke='#cfdae6' stroke-width='0.6'/><circle cx='75' cy='7' r='2.3' fill='none' stroke='#cfdae6' stroke-width='0.6'/><line x1='29.5' y1='2.8' x2='29.5' y2='11.2' stroke='#f0a83c' stroke-width='1.1' stroke-linecap='round'/><text x='29.5' y='16.5' fill='#f0a83c' font-size='3.4' text-anchor='middle' font-weight='700'>1</text><line x1='36.5' y1='2.8' x2='36.5' y2='11.2' stroke='#f0a83c' stroke-width='1.1' stroke-linecap='round'/><text x='36.5' y='16.5' fill='#f0a83c' font-size='3.4' text-anchor='middle' font-weight='700'>2</text><text x='43.5' y='16.5' fill='#93a1b1' font-size='3.4' text-anchor='middle'>3</text><text x='50.5' y='16.5' fill='#93a1b1' font-size='3.4' text-anchor='middle'>4</text><line x1='57.5' y1='2.8' x2='57.5' y2='11.2' stroke='#f0a83c' stroke-width='1.1' stroke-linecap='round'/><text x='57.5' y='16.5' fill='#f0a83c' font-size='3.4' text-anchor='middle' font-weight='700'>5</text><text x='64.5' y='16.5' fill='#93a1b1' font-size='3.4' text-anchor='middle'>6</text><text x='71.5' y='16.5' fill='#93a1b1' font-size='3.4' text-anchor='middle'>7</text><text x='20' y='8.3' fill='#93a1b1' font-size='3.6' text-anchor='end'>1, 1, 3, 3</text></svg><figcaption>Раскладка (1, 1, 3, 3): перегородки в промежутках 1, 2, 5.</figcaption></figure><p class="st"><small>перегородки в промежутках 2, 4, 7 → раскладка (2, 2, 3, 1)</small></p><div class="frm st">N(раскладок) = N(выборов 3 промежутков из 7)</div></div><p class="sec st"><b>1. N(выборов 3 промежутков из 7).</b></p><p class="st">Если ставить перегородки по одной, то первая идёт в любой из семи промежутков, вторая в любой из шести оставшихся, третья в любой из пяти.</p><p class="st">Перегородки одинаковые ⇒ одни и те же три промежутка посчитаны по одному разу на каждый порядок, в котором их можно занять, а порядков столько:</p><div class="frm st">N(порядков 3 промежутков) = 3 · 2 · 1 = 6</div><p class="st">Число выборов трёх промежутков из семи без порядка — это число сочетаний C(7, 3), читается «выбор 3 из 7 без порядка»:</p><div class="frm st">N(выборов 3 промежутков из 7) = C(7, 3) = 7 · 6 · 5 : (3 · 2 · 1) = 35</div><p class="st"><b>Ответ на задачу:</b> Лукас может разложить монеты <b>35 способами</b>.</p><p class="st"><b>⚠ Ловушки.</b></p><ul class="st"><li>Ставить перегородки по одной и не разделить на число порядков: каждая раскладка посчитана шесть раз, выйдет 210.</li><li>Ставить перегородки и по краям ряда, и по две в одном промежутке: посчитаны раскладки с пустыми копилками, выйдет 165.</li><li>Положить в каждую копилку по монете, а каждую из четырёх оставшихся монет в любую из четырёх копилок: многие раскладки посчитаны по нескольку раз, выйдет 256.</li></ul></details>
+</table></div></div><p class="st">Уже при одной монете в красной надо перебрать ещё варианты с двумя монетами в синей, с тремя, с четырьмя, с пятью. Как увидеть сразу все группы?</p><p class="st">Выложим в ряд сначала монеты красной копилки, затем синей, зелёной и жёлтой. На границах между копилками поставим перегородки.</p><p class="st">Копилок четыре ⇒ перегородок в каждом ряду три.</p><figure class='st'><svg viewBox='0 0 110 70' role='img' aria-label='Раскладки монетами в ряд' style='max-width:460px'><circle cx='26' cy='6' r='2.3' fill='none' stroke='#cfdae6' stroke-width='0.6'/><circle cx='33' cy='6' r='2.3' fill='none' stroke='#cfdae6' stroke-width='0.6'/><circle cx='40' cy='6' r='2.3' fill='none' stroke='#cfdae6' stroke-width='0.6'/><circle cx='47' cy='6' r='2.3' fill='none' stroke='#cfdae6' stroke-width='0.6'/><circle cx='54' cy='6' r='2.3' fill='none' stroke='#cfdae6' stroke-width='0.6'/><circle cx='61' cy='6' r='2.3' fill='none' stroke='#cfdae6' stroke-width='0.6'/><circle cx='68' cy='6' r='2.3' fill='none' stroke='#cfdae6' stroke-width='0.6'/><circle cx='75' cy='6' r='2.3' fill='none' stroke='#cfdae6' stroke-width='0.6'/><line x1='29.5' y1='1.7999999999999998' x2='29.5' y2='10.2' stroke='#f0a83c' stroke-width='1.1' stroke-linecap='round'/><line x1='36.5' y1='1.7999999999999998' x2='36.5' y2='10.2' stroke='#f0a83c' stroke-width='1.1' stroke-linecap='round'/><line x1='43.5' y1='1.7999999999999998' x2='43.5' y2='10.2' stroke='#f0a83c' stroke-width='1.1' stroke-linecap='round'/><text x='20' y='7.3' fill='#93a1b1' font-size='3.6' text-anchor='end'>1, 1, 1, 5</text><circle cx='26' cy='17' r='2.3' fill='none' stroke='#cfdae6' stroke-width='0.6'/><circle cx='33' cy='17' r='2.3' fill='none' stroke='#cfdae6' stroke-width='0.6'/><circle cx='40' cy='17' r='2.3' fill='none' stroke='#cfdae6' stroke-width='0.6'/><circle cx='47' cy='17' r='2.3' fill='none' stroke='#cfdae6' stroke-width='0.6'/><circle cx='54' cy='17' r='2.3' fill='none' stroke='#cfdae6' stroke-width='0.6'/><circle cx='61' cy='17' r='2.3' fill='none' stroke='#cfdae6' stroke-width='0.6'/><circle cx='68' cy='17' r='2.3' fill='none' stroke='#cfdae6' stroke-width='0.6'/><circle cx='75' cy='17' r='2.3' fill='none' stroke='#cfdae6' stroke-width='0.6'/><line x1='29.5' y1='12.8' x2='29.5' y2='21.2' stroke='#f0a83c' stroke-width='1.1' stroke-linecap='round'/><line x1='36.5' y1='12.8' x2='36.5' y2='21.2' stroke='#f0a83c' stroke-width='1.1' stroke-linecap='round'/><line x1='50.5' y1='12.8' x2='50.5' y2='21.2' stroke='#f0a83c' stroke-width='1.1' stroke-linecap='round'/><text x='20' y='18.3' fill='#93a1b1' font-size='3.6' text-anchor='end'>1, 1, 2, 4</text><circle cx='26' cy='28' r='2.3' fill='none' stroke='#cfdae6' stroke-width='0.6'/><circle cx='33' cy='28' r='2.3' fill='none' stroke='#cfdae6' stroke-width='0.6'/><circle cx='40' cy='28' r='2.3' fill='none' stroke='#cfdae6' stroke-width='0.6'/><circle cx='47' cy='28' r='2.3' fill='none' stroke='#cfdae6' stroke-width='0.6'/><circle cx='54' cy='28' r='2.3' fill='none' stroke='#cfdae6' stroke-width='0.6'/><circle cx='61' cy='28' r='2.3' fill='none' stroke='#cfdae6' stroke-width='0.6'/><circle cx='68' cy='28' r='2.3' fill='none' stroke='#cfdae6' stroke-width='0.6'/><circle cx='75' cy='28' r='2.3' fill='none' stroke='#cfdae6' stroke-width='0.6'/><line x1='29.5' y1='23.8' x2='29.5' y2='32.2' stroke='#f0a83c' stroke-width='1.1' stroke-linecap='round'/><line x1='36.5' y1='23.8' x2='36.5' y2='32.2' stroke='#f0a83c' stroke-width='1.1' stroke-linecap='round'/><line x1='57.5' y1='23.8' x2='57.5' y2='32.2' stroke='#f0a83c' stroke-width='1.1' stroke-linecap='round'/><text x='20' y='29.3' fill='#93a1b1' font-size='3.6' text-anchor='end'>1, 1, 3, 3</text><circle cx='26' cy='39' r='2.3' fill='none' stroke='#cfdae6' stroke-width='0.6'/><circle cx='33' cy='39' r='2.3' fill='none' stroke='#cfdae6' stroke-width='0.6'/><circle cx='40' cy='39' r='2.3' fill='none' stroke='#cfdae6' stroke-width='0.6'/><circle cx='47' cy='39' r='2.3' fill='none' stroke='#cfdae6' stroke-width='0.6'/><circle cx='54' cy='39' r='2.3' fill='none' stroke='#cfdae6' stroke-width='0.6'/><circle cx='61' cy='39' r='2.3' fill='none' stroke='#cfdae6' stroke-width='0.6'/><circle cx='68' cy='39' r='2.3' fill='none' stroke='#cfdae6' stroke-width='0.6'/><circle cx='75' cy='39' r='2.3' fill='none' stroke='#cfdae6' stroke-width='0.6'/><line x1='29.5' y1='34.8' x2='29.5' y2='43.2' stroke='#f0a83c' stroke-width='1.1' stroke-linecap='round'/><line x1='36.5' y1='34.8' x2='36.5' y2='43.2' stroke='#f0a83c' stroke-width='1.1' stroke-linecap='round'/><line x1='64.5' y1='34.8' x2='64.5' y2='43.2' stroke='#f0a83c' stroke-width='1.1' stroke-linecap='round'/><text x='20' y='40.3' fill='#93a1b1' font-size='3.6' text-anchor='end'>1, 1, 4, 2</text><circle cx='26' cy='50' r='2.3' fill='none' stroke='#cfdae6' stroke-width='0.6'/><circle cx='33' cy='50' r='2.3' fill='none' stroke='#cfdae6' stroke-width='0.6'/><circle cx='40' cy='50' r='2.3' fill='none' stroke='#cfdae6' stroke-width='0.6'/><circle cx='47' cy='50' r='2.3' fill='none' stroke='#cfdae6' stroke-width='0.6'/><circle cx='54' cy='50' r='2.3' fill='none' stroke='#cfdae6' stroke-width='0.6'/><circle cx='61' cy='50' r='2.3' fill='none' stroke='#cfdae6' stroke-width='0.6'/><circle cx='68' cy='50' r='2.3' fill='none' stroke='#cfdae6' stroke-width='0.6'/><circle cx='75' cy='50' r='2.3' fill='none' stroke='#cfdae6' stroke-width='0.6'/><line x1='29.5' y1='45.8' x2='29.5' y2='54.2' stroke='#f0a83c' stroke-width='1.1' stroke-linecap='round'/><line x1='36.5' y1='45.8' x2='36.5' y2='54.2' stroke='#f0a83c' stroke-width='1.1' stroke-linecap='round'/><line x1='71.5' y1='45.8' x2='71.5' y2='54.2' stroke='#f0a83c' stroke-width='1.1' stroke-linecap='round'/><text x='20' y='51.3' fill='#93a1b1' font-size='3.6' text-anchor='end'>1, 1, 5, 1</text><circle cx='26' cy='61' r='2.3' fill='none' stroke='#cfdae6' stroke-width='0.6'/><circle cx='33' cy='61' r='2.3' fill='none' stroke='#cfdae6' stroke-width='0.6'/><circle cx='40' cy='61' r='2.3' fill='none' stroke='#cfdae6' stroke-width='0.6'/><circle cx='47' cy='61' r='2.3' fill='none' stroke='#cfdae6' stroke-width='0.6'/><circle cx='54' cy='61' r='2.3' fill='none' stroke='#cfdae6' stroke-width='0.6'/><circle cx='61' cy='61' r='2.3' fill='none' stroke='#cfdae6' stroke-width='0.6'/><circle cx='68' cy='61' r='2.3' fill='none' stroke='#cfdae6' stroke-width='0.6'/><circle cx='75' cy='61' r='2.3' fill='none' stroke='#cfdae6' stroke-width='0.6'/><line x1='29.5' y1='56.8' x2='29.5' y2='65.2' stroke='#f0a83c' stroke-width='1.1' stroke-linecap='round'/><line x1='36.5' y1='56.8' x2='36.5' y2='65.2' stroke='#f0a83c' stroke-width='1.1' stroke-linecap='round'/><line x1='78.5' y1='56.8' x2='78.5' y2='65.2' stroke='#ff7a7a' stroke-width='1.1' stroke-linecap='round'/><text x='20' y='62.3' fill='#ff7a7a' font-size='3.6' text-anchor='end'>1, 1, 6, 0</text><text x='81.5' y='62.3' fill='#ff7a7a' font-size='3.4'>жёлтая пустая</text></svg><figcaption>В первых двух копилках по монете. В последнем ряду жёлтой копилке ничего не досталось.</figcaption></figure><p class="st"><b>Вопрос: что меняется от раскладки к раскладке?</b></p><p class="st">Только места перегородок. В последней строке третья перегородка стоит с краю ⇒ жёлтая копилка пустая. Две перегородки в одном промежутке тоже оставили бы пустую копилку между ними.</p><p class="st">Между восемью монетами семь промежутков. По раскладке легко найти перегородки. Например, для (1, 1, 3, 3) отсчитаем одну монету, ещё одну и ещё три.</p><p class="st"><b>Обратно.</b> Любой выбор трёх промежутков из семи под перегородки даёт четыре непустые части. Пересчитаем монеты в каждой части слева направо и получим ровно одну раскладку.</p><figure class='st'><svg viewBox='0 0 81 20' role='img' aria-label='Промежутки между монетами' style='max-width:358px'><circle cx='26' cy='7' r='2.3' fill='none' stroke='#cfdae6' stroke-width='0.6'/><circle cx='33' cy='7' r='2.3' fill='none' stroke='#cfdae6' stroke-width='0.6'/><circle cx='40' cy='7' r='2.3' fill='none' stroke='#cfdae6' stroke-width='0.6'/><circle cx='47' cy='7' r='2.3' fill='none' stroke='#cfdae6' stroke-width='0.6'/><circle cx='54' cy='7' r='2.3' fill='none' stroke='#cfdae6' stroke-width='0.6'/><circle cx='61' cy='7' r='2.3' fill='none' stroke='#cfdae6' stroke-width='0.6'/><circle cx='68' cy='7' r='2.3' fill='none' stroke='#cfdae6' stroke-width='0.6'/><circle cx='75' cy='7' r='2.3' fill='none' stroke='#cfdae6' stroke-width='0.6'/><line x1='29.5' y1='2.8' x2='29.5' y2='11.2' stroke='#f0a83c' stroke-width='1.1' stroke-linecap='round'/><text x='29.5' y='16.5' fill='#f0a83c' font-size='3.4' text-anchor='middle' font-weight='700'>1</text><line x1='36.5' y1='2.8' x2='36.5' y2='11.2' stroke='#f0a83c' stroke-width='1.1' stroke-linecap='round'/><text x='36.5' y='16.5' fill='#f0a83c' font-size='3.4' text-anchor='middle' font-weight='700'>2</text><text x='43.5' y='16.5' fill='#93a1b1' font-size='3.4' text-anchor='middle'>3</text><text x='50.5' y='16.5' fill='#93a1b1' font-size='3.4' text-anchor='middle'>4</text><line x1='57.5' y1='2.8' x2='57.5' y2='11.2' stroke='#f0a83c' stroke-width='1.1' stroke-linecap='round'/><text x='57.5' y='16.5' fill='#f0a83c' font-size='3.4' text-anchor='middle' font-weight='700'>5</text><text x='64.5' y='16.5' fill='#93a1b1' font-size='3.4' text-anchor='middle'>6</text><text x='71.5' y='16.5' fill='#93a1b1' font-size='3.4' text-anchor='middle'>7</text><text x='20' y='8.3' fill='#93a1b1' font-size='3.6' text-anchor='end'>1, 1, 3, 3</text></svg><figcaption>Раскладка (1, 1, 3, 3): перегородки в промежутках 1, 2, 5.</figcaption></figure><div class="frm st">N(раскладок) = N(выборов 3 промежутков из 7)</div></div><p class="sec st"><b>1. N(выборов 3 промежутков из 7).</b></p><p class="st">Если ставить перегородки по одной, то первая идёт в любой из семи промежутков, вторая в любой из шести оставшихся, третья в любой из пяти.</p><p class="st">Так получится 7 · 6 · 5 = 210 записей. Но записи (1, 2, 5) и (5, 1, 2) дают всё ту же раскладку (1, 1, 3, 3).</p><p class="st">Сколько записей приходится на <b>каждый</b> набор трёх промежутков? Первым можно назвать любой из трёх, вторым любой из двух оставшихся, последний уже известен.</p><div class="frm st">N(порядков 3 промежутков) = 3 · 2 · 1 = 6</div><p class="st">Один набор посчитан ровно шесть раз ⇒ делим на 6. Получим число сочетаний C(7, 3), то есть число способов выбрать три промежутка из семи без порядка.</p><div class="frm st">N(выборов 3 промежутков из 7) = C(7, 3) = 7 · 6 · 5 : (3 · 2 · 1) = 35</div><p class="st"><b>Ответ на задачу:</b> Лукас может разложить монеты <b>35 способами</b>.</p><p class="st"><b>⚠ Ловушки.</b></p><ul class="st"><li>Ставить перегородки по одной и не разделить на число порядков: каждая раскладка посчитана шесть раз, выйдет 210.</li><li>Разрешить перегородкам стоять по краям ряда и совпадать, даже всем трём сразу. Добавятся раскладки с пустыми копилками, выйдет 165.</li><li>Дать каждой копилке по монете и распределить остальные по одной. Получится 4 · 4 · 4 · 4 = 256 записей. Все четыре монеты отправить в красную можно одним способом, а отправить одну в синюю и три в красную уже четырьмя. Делить на общее число повторов нельзя.</li></ul></details>
+<p class="st"><b>★</b> Лукас должен оставить ровно одну копилку пустой. Сколько теперь раскладок?</p>
+<details class="card spoiler st"><summary>Ответ к ★</summary><p class="st">Пустую копилку выбираем четырьмя способами. Для трёх остальных нужны две перегородки в семи промежутках. Получится 4 · C(7, 2) = 4 · 7 · 6 : 2 = 84.</p></details>
 <p class="st"><a href="glava-00.html">← 0. Ритуал: выпиши способы по порядку</a></p>
 <p class="st"><a href="glava-02.html">2. Разные предметы по стопкам ⇒ сначала высоты стопок, потом предметы (новый) →</a></p>
 <div class="pager"></div>
@@ -398,6 +428,117 @@
     root.classList.remove('anim');       // JS сломался — текст всё равно виден
     console.error(err);
   }
+})();
+</script>
+<script>
+(function () {
+'use strict';
+// Все опыты работают локально и не зависят от порядка других подсказок.
+const tab = Array.from(document.querySelectorAll('details > summary'))
+  .find(el => el.textContent.startsWith('Опыт · '));
+const panel = tab.parentElement;
+panel.classList.add('opyt');
+const lab = document.createElement('div');
+lab.className = 'lab';
+panel.append(lab);
+
+function setup(markup, reset) {
+  lab.innerHTML = markup + '<div class="foot"><output aria-live="polite" aria-atomic="true"></output>' +
+    '<button type="button" class="reset">Сначала</button></div>';
+  lab.querySelector('.reset').onclick = reset;
+  reset();
+}
+const get = selector => lab.querySelector(selector);
+const all = selector => Array.from(lab.querySelectorAll(selector));
+function say(message, correct = false) {
+  const out = get('output');
+  out.textContent = message;
+  out.classList.toggle('ok', correct);
+}
+function buttons(values, label, click) {
+  const row = document.createElement('div');
+  row.className = 'row';
+  row.setAttribute('role', 'group');
+  row.setAttribute('aria-label', label);
+  values.forEach((value, i) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.textContent = value;
+    b.onclick = () => click(i, b);
+    row.append(b);
+  });
+  return row;
+}
+function slider(label, min, max, update) {
+  const wrap = document.createElement('div');
+  wrap.className = 'row';
+  wrap.innerHTML = '<b></b><button type="button" aria-label="Уменьшить">−</button>' +
+    '<input type="range"><button type="button" aria-label="Увеличить">+</button>';
+  const bar = wrap.querySelector('input');
+  bar.setAttribute('aria-label', label);
+  bar.min = min;
+  bar.max = max;
+  function set(n) {
+    bar.value = n;
+    const value = bar.valueAsNumber;
+    wrap.querySelector('b').textContent = label + ' = ' + value;
+    wrap.querySelector('button').disabled = value === min;
+    wrap.lastChild.disabled = value === max;
+    update(value);
+  }
+  bar.oninput = () => set(bar.value);
+  wrap.querySelector('button').onclick = () => set(bar.valueAsNumber - 1);
+  wrap.lastChild.onclick = () => set(bar.valueAsNumber + 1);
+  lab.prepend(wrap);
+  return set;
+}
+function mark(b, active) {
+  b.setAttribute('aria-pressed', String(active));
+}
+
+let cuts, order;
+const colors = ['#ee8487', '#5ba8f5', '#5fd38d', '#f2d04b'];
+setup('<svg viewBox="0 0 480 83" role="img" aria-label="Восемь монет и места перегородок"></svg>' +
+  '<div class="gaps"></div><div class="math"></div><div class="notelet">Копилки слева направо — красная, синяя, зелёная, жёлтая.</div>', () => {
+  if (!get('.gaps button')) get('.gaps').append(buttons([1,2,3,4,5,6,7], 'Номера промежутков', i => select(i+1)));
+  Object.assign(get('.gaps .row').style, {display:'grid',gridTemplateColumns:'repeat(7, 1fr)',gap:0,maxWidth:'498.75px',margin:'4px auto',justifyItems:'center'});
+  cuts = [];
+  order = '';
+  draw();
+});
+function select(n) {
+  if (cuts.includes(n)) cuts = cuts.filter(x => x !== n);
+  else if (cuts.length === 3) return say('Все три перегородки уже стоят. Сними одну, чтобы переставить её.');
+  else cuts.push(n);
+  draw();
+}
+function draw() {
+  const sorted = [...cuts].sort((x,y) => x-y), ends = [0,...sorted,8];
+  const counts = ends.slice(1).map((v,i) => v - ends[i]);
+  let svg = '';
+  for (let i=0; i<8; i++) {
+    const c = colors[sorted.filter(n => n<=i).length];
+    svg += '<circle cx="'+(30+i*60)+'" cy="29" r="17" stroke-width="2" stroke="'+c+'" fill="'+c+'" fill-opacity=".24"/>';
+  }
+  all('.gaps button').forEach((b,i) => {
+    const n = i+1, active = cuts.includes(n);
+    mark(b, active);
+    svg += '<path d="M'+(60*n)+' 4v48" stroke="'+(active ? '#f0a83c' : '#415771')+'" stroke-width="'+(active ? 5 : 1)+'"/>' +
+      '<text x="'+(60*n)+'" y="74" text-anchor="middle" font-size="17">'+n+'</text>';
+  });
+  get('svg').innerHTML = svg;
+  get('svg').setAttribute('aria-label','Число монет по частям ряда ' + counts.join(', '));
+  get('.math').textContent = 'Монет в частях ряда  ' + counts.join(' + ');
+  if (cuts.length < 3) return say('Перегородок поставлено ' + cuts.length + ' из 3. ' +
+    (order ? 'Попробуй другой порядок, сохрани те же промежутки.' : 'Собери раскладку (2, 2, 3, 1).'));
+  const sequence = cuts.join(' → '), prefix = 'Порядок ходов ' + sequence + '. ';
+  const miss = counts.findIndex((n,i) => n !== [2,2,3,1][i]);
+  if (miss >= 0) return say(prefix + 'Получилась другая раскладка. Проверь число монет в части № ' + (miss+1) + '.');
+  if (order && order !== sequence) return say('И ' + order + ', и ' + sequence + ' дали ту же раскладку! Важен набор промежутков.', true);
+  order = sequence;
+  say(prefix + 'Получилось! Сними две перегородки и поставь их в обратном порядке.', true);
+}
+
 })();
 </script>
 </body>

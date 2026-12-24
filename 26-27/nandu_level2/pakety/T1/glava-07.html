@@ -310,6 +310,32 @@
     body{background:#fff;color:#000} .st{opacity:1;transform:none}
     p,li,td,th{color:#000} b{color:#000}
   }
+  /* Необязательный опыт перед решением */
+  details.spoiler.opyt{border-left-color:var(--blue)}
+  details.opyt>summary{color:#8fc5ff}
+  .lab{font:16px/1.5 var(--sans);color:var(--ink);margin:15px auto 0;max-width:830px}
+  .lab .row,.lab .foot{display:flex;align-items:center;justify-content:center;gap:9px;flex-wrap:wrap;margin-top:12px}
+  .lab button,.lab input{accent-color:var(--blue);font:inherit;cursor:pointer}
+  .lab button{border-radius:8px;background:#1a2738;color:var(--ink);border:1px solid #405672;min-width:42px;min-height:39px;padding:6px 12px}
+  .lab button:not(:disabled):hover{border-color:#9fcfff;background:#243a56}
+  .lab button[aria-pressed=true],.lab .blue{background:#183856;border-color:var(--blue);color:#a6d6ff}
+  .lab button:disabled{opacity:.5;cursor:default}
+  .lab :focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+  .lab .row>b{min-width:78px}
+  .lab input[type=range]{width:min(350px,50%)}
+  .lab .foot{border-top:1px solid #304053;padding-top:12px;margin-top:17px;justify-content:space-between}
+  .lab output{flex:1;color:#cddcec;font-size:16px}
+  .lab .ok,.lab .foot .ok{color:var(--green)}
+  .lab .gold,.lab button.gold[aria-pressed=true]{background:#372a15;border-color:var(--gold);color:#ffc367}
+  .lab .reset{color:#c0cfde;background:none;font-size:14px;min-height:34px}
+  .lab .notelet{font-size:14px;color:#b6c6d6;text-align:center;margin-top:8px}
+  .lab .math{text-align:center;margin-top:12px;font:19px/1.55 var(--mono);font-variant-numeric:tabular-nums}
+  .lab .tile{display:inline-grid;place-items:center;border:1px solid #59728a;border-radius:7px;min-width:46px;padding:7px 12px;font:20px var(--mono)}
+  .lab svg{display:block;margin:12px auto 0;width:100%;max-width:570px}
+  .lab svg text{font-family:var(--sans);fill:var(--ink)}
+  @media (prefers-reduced-motion:no-preference){
+    .lab button,.lab rect,.lab g{transition:background-color .16s,transform .32s,opacity .25s,height .32s,width .32s,y .32s,x .32s}
+  }
 </style>
 </head>
 <body>
@@ -324,20 +350,21 @@
   <h1>7. Скидка на каждую вторую вещь ⇒ раздели покупку на пары (новый)</h1>
   <p class="sub">Учебник Т1</p>
 <p class="st"><a href="index.html">← оглавление учебника</a></p>
-<p class="st">Если в задаче на каждую вторую вещь есть скидка или две вещи продают по цене одной, раздели эти вещи на пары и запиши цену одной пары. Вещь, которой не хватило пары, стоит полную цену.</p>
+<p class="st">Составляй пары из вещей, на которые распространяется одна и та же акция. Проверь, сколько заплатишь за последнюю вещь при нечётном количестве.</p>
 <p class="st"><small><b>Боевые задачи (2):</b> нац 2019 I №1 · нац 2020 II №4</small></p>
 <div class="card task st"><span class="tag">Условие</span><p>Тимур хочет купить 4 одинаковые куклы и 7 одинаковых мячей. Известно:</p><ul class="st"><li>в магазинах «Радуга» и «Глобус» цены без скидок одинаковые;</li><li>в «Радуге» действует только скидка 40 % на каждую вторую куклу;</li><li>в «Глобусе» действует только акция: каждые два мяча продают по цене одного, а мяч без пары стоит полную цену;</li><li>вся покупка в «Радуге» стоит $252;</li><li>вся покупка в «Глобусе» стоит $220.</li></ul><p>Сколько стоит без скидки одна кукла и сколько один мяч?</p></div>
-<details class="card spoiler st"><summary>Решение и ответ</summary><p class="st"><b>Часть 1. Запись системы.</b></p><p class="st">d, b — сколько стоит без скидки одна кукла, один мяч.</p><div class="card priem st"><span class="tag">Приём</span><p class="hook">Скидка на каждую вторую вещь ⇒ раздели покупку на пары</p><p class="st"><b>Магазин «Радуга».</b></p><p class="st"><em>«Скидка 40 % на каждую вторую куклу»</em> ⇒ делим 4 куклы на пары:</p><div class="frm st">4 = 2 + 2</div><p class="st">В каждой паре первая кукла стоит d, а за вторую платят 100 % − 40 % = 60 % цены.</p><p class="st">Цена пары кукол: d + d · 60/100</p><p class="st"><em>«Действует только скидка 40 % на каждую вторую куклу»</em> ⇒ на мячи скидки нет, 7 мячей стоят 7b.</p><p class="st"><em>«Вся покупка в «Радуге» стоит $252»</em> ⇒ две пары кукол и 7 мячей:</p><div class="frm st">(1) 2(d + d · 60/100) + 7b = 252</div><p class="st"><b>Магазин «Глобус».</b></p><p class="st"><em>«Каждые два мяча продают по цене одного»</em> ⇒ делим 7 мячей на пары:</p><div class="frm st">7 = 2 + 2 + 2 + 1</div><p class="st">Цена пары мячей: b</p><p class="st"><em>«Мяч без пары стоит полную цену»</em> ⇒ седьмой мяч тоже стоит b.</p><p class="st"><em>«Действует только акция»</em> ⇒ на куклы скидки нет, 4 куклы стоят 4d.</p><p class="st"><em>«Вся покупка в «Глобусе» стоит $220»</em> ⇒ 4 куклы, три пары мячей и один мяч без пары:</p><div class="frm st">(2) 4d + 3b + b = 220</div></div><p class="st">⚠ Скидка 40 % значит, что за вторую куклу платят 60 % её цены, а не 40 %.</p><p class="st">⚠ В «Радуге» со скидкой продают две куклы из четырёх, а не одну: вторая кукла есть в каждой паре.</p><p class="st">⚠ В «Глобусе» за 7 мячей платят 4b, а не 3b: мяч без пары не бесплатный.</p><p class="st"><b>Часть 2. Решение системы.</b></p><p class="st"><b>Система:</b></p><pre class="sys st">(1) 2(d + d · 60/100) + 7b = 252
-(2) 4d + 3b + b = 220</pre><p class="st"><b>Причёсывание:</b></p><pre class="sys st">(1)   2d + 2d · 3/5 + 7b = 252    | · 5
+<details class="card spoiler st"><summary>Опыт · Проверь два чека</summary><p class="st">Тимур пронумеровал игрушки каждого вида. Обозначим полную цену куклы буквой d, мяча — буквой b. В «Радуге» отметь кукол, за которых заплатит меньше, в «Глобусе» — мячи, которые получит бесплатно. Нажми ещё раз, чтобы снять отметку.</p></details>
+<details class="card spoiler st"><summary>Решение и ответ</summary><p class="st"><b>Часть 1. Запись системы.</b></p><p class="st">d, b — сколько стоит без скидки одна кукла, один мяч.</p><div class="card priem st"><span class="tag">Приём</span><p class="hook">Скидка на каждую вторую вещь ⇒ раздели покупку на пары</p><p class="st"><b>Магазин «Радуга».</b></p><p class="st">Четыре куклы составляют две пары. В каждой паре первая кукла стоит d, а за вторую платят 100 % − 40 % = 60 % цены.</p><p class="st">Пара стоит d + d · 60/100. Все 7 мячей идут по полной цене.</p><div class="frm st">(1) 2(d + d · 60/100) + 7b = 252</div><p class="st"><b>Магазин «Глобус».</b></p><div class="frm st">7 = 2 + 2 + 2 + 1</div><p class="st">Три пары мячей стоят 3b. Седьмой мяч без пары стоит ещё b. За все четыре куклы платят полную цену.</p><div class="frm st">(2) 4d + 3b + b = 220</div></div><p class="st">⚠ В «Радуге» вторая кукла есть в каждой паре, поэтому скидку получат и на вторую, и на четвёртую. В «Глобусе» из семи мячей бесплатны три, платить нужно за четыре.</p><p class="st"><b>Часть 2. Решение системы.</b></p><p class="st"><b>Причёсывание.</b> В (1) заменим 60/100 на 3/5 и после раскрытия скобок умножим обе части на 5.</p><pre class="sys st">(1)   2d + 2d · 3/5 + 7b = 252    | · 5
       10d + 6d + 35b = 1260
       16d + 35b = 1260
 (2)   4d + 4b = 220               | : 4
       d + b = 55</pre><p class="st"><b>Причёсанная система:</b></p><pre class="sys st">(1) <span class="pen2">16d</span> + 35b = 1260
-(2) <span class="pen2">d</span> + b = 55</pre><p class="st"><b>Ходы:</b></p><pre class="sys st"><span class="pen2">16 · (2)</span>         16d + 16b = 880
+(2) <span class="pen2">d</span> + b = 55</pre><p class="st"><b>Умножим (2) на 16.</b> Тогда при вычитании исчезнет 16d.</p><pre class="sys st"><span class="pen2">16 · (2)</span>         16d + 16b = 880
 <span class="pen2">(1) − 16 · (2)</span>   19b = 1260 − 880 = 380    | : 19
-                 b = 20</pre><p class="st"><b>Система:</b> b найдено, подставляется в (2).</p><pre class="sys st">(2) d + <span class="pen1">20</span> = 55
-b = 20</pre><p class="st"><b>Ходы:</b></p><pre class="sys st">(2)   d = 55 − 20 = 35</pre><p class="st"><b>Система решена:</b></p><pre class="sys st">d = 35
-b = 20</pre><p class="st"><b>Проверка</b> — подстановка в (1) и (2):</p><ul class="st"><li>(1): 2 · (35 + 35 · 60/100) + 7 · 20 = 2 · (35 + 21) + 140 = 252 ✓</li><li>(2): 4 · 35 + 3 · 20 + 20 = 140 + 60 + 20 = 220 ✓</li></ul><p class="st"><b>Ответ на задачу:</b> без скидки кукла стоит $35, а мяч стоит $20.</p></details>
+                 b = 20</pre><p class="st"><b>Подставим</b> найденное значение b в (2).</p><pre class="sys st">(2) d + <span class="pen1">20</span> = 55
+b = 20</pre><p class="st"><b>Ходы:</b></p><pre class="sys st">(2)   d = 55 − 20 = 35</pre><p class="st"><b>Проверка</b> — подстановка в (1) и (2):</p><ul class="st"><li>(1): 2 · (35 + 35 · 60/100) + 7 · 20 = 2 · (35 + 21) + 140 = 252 ✓</li><li>(2): 4 · 35 + 3 · 20 + 20 = 140 + 60 + 20 = 220 ✓</li></ul><p class="st"><b>Ответ на задачу:</b> без скидки кукла стоит $35, а мяч стоит $20.</p></details>
+<p class="st"><b>★</b> Скидка 40 % на каждую вторую куклу. На сколько процентов подешевеют пять одинаковых кукол вместе?</p>
+<details class="card spoiler st"><summary>Ответ к ★</summary><p class="st">Скидка достанется двум куклам. Сбережём 2 · 40/100 цены одной куклы. От цены пяти кукол это 80/100 : 5 = 16/100, то есть 16 %.</p></details>
 <p class="st"><a href="glava-06.html">← 6. Нужна доля целого ⇒ умножь целое на эту долю</a></p>
 <p class="st"><a href="glava-08.html">8. Сказано «вдвое больше» или «на 5 больше» ⇒ запиши одно количество через другое →</a></p>
 <div class="pager"></div>
@@ -400,6 +427,123 @@ b = 20</pre><p class="st"><b>Проверка</b> — подстановка в 
     root.classList.remove('anim');       // JS сломался — текст всё равно виден
     console.error(err);
   }
+})();
+</script>
+<script>
+(function () {
+'use strict';
+// Все опыты работают локально и не зависят от порядка других подсказок.
+const tab = Array.from(document.querySelectorAll('details > summary'))
+  .find(el => el.textContent.startsWith('Опыт · '));
+const panel = tab.parentElement;
+panel.classList.add('opyt');
+const lab = document.createElement('div');
+lab.className = 'lab';
+panel.append(lab);
+
+function setup(markup, reset) {
+  lab.innerHTML = markup + '<div class="foot"><output aria-live="polite" aria-atomic="true"></output>' +
+    '<button type="button" class="reset">Сначала</button></div>';
+  lab.querySelector('.reset').onclick = reset;
+  reset();
+}
+const get = selector => lab.querySelector(selector);
+const all = selector => Array.from(lab.querySelectorAll(selector));
+function say(message, correct = false) {
+  const out = get('output');
+  out.textContent = message;
+  out.classList.toggle('ok', correct);
+}
+function buttons(values, label, click) {
+  const row = document.createElement('div');
+  row.className = 'row';
+  row.setAttribute('role', 'group');
+  row.setAttribute('aria-label', label);
+  values.forEach((value, i) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.textContent = value;
+    b.onclick = () => click(i, b);
+    row.append(b);
+  });
+  return row;
+}
+function slider(label, min, max, update) {
+  const wrap = document.createElement('div');
+  wrap.className = 'row';
+  wrap.innerHTML = '<b></b><button type="button" aria-label="Уменьшить">−</button>' +
+    '<input type="range"><button type="button" aria-label="Увеличить">+</button>';
+  const bar = wrap.querySelector('input');
+  bar.setAttribute('aria-label', label);
+  bar.min = min;
+  bar.max = max;
+  function set(n) {
+    bar.value = n;
+    const value = bar.valueAsNumber;
+    wrap.querySelector('b').textContent = label + ' = ' + value;
+    wrap.querySelector('button').disabled = value === min;
+    wrap.lastChild.disabled = value === max;
+    update(value);
+  }
+  bar.oninput = () => set(bar.value);
+  wrap.querySelector('button').onclick = () => set(bar.valueAsNumber - 1);
+  wrap.lastChild.onclick = () => set(bar.valueAsNumber + 1);
+  lab.prepend(wrap);
+  return set;
+}
+function mark(b, active) {
+  b.setAttribute('aria-pressed', String(active));
+}
+
+// Для двух мячей по цене одного любую из двух одинаковых вещей можно считать бесплатной.
+const toys=[Array(4),Array(7)];
+const figures=[
+  '<circle cy="8" r="7" fill="#f7bf89"/><path d="M-4 15L-11 32H11L4 15Z" fill="#df89a6"/><path d="M-8 7Q0 -7 8 7L0 4Z" fill="#b5734c"/>',
+  '<circle cy="17" r="13" fill="#76bfed"/><path d="M-7 6Q8 17 -7 28M7 6Q-8 17 7 28" stroke="#204f74" stroke-width="2" fill="none"/>'
+];
+const rows=toys.map((row,i)=>{
+  const box=document.createElement('div');
+  box.className='row';
+  for(let j=0;j<row.length;j++){
+    if(j%2===0){
+      const pair=document.createElement('span');
+      pair.style.cssText='display:flex;gap:4px;border:1px solid #47617d;padding:5px;border-radius:10px';
+      box.append(pair);
+    }
+    const b=document.createElement('button');
+    b.type='button';
+    const product=(i?'Мяч ':'Кукла ')+(j+1);
+    b.innerHTML=`<svg viewBox="-16 0 32 34" aria-hidden="true" style="margin:0 auto;width:32px">${figures[i]}</svg>${j+1}`;
+    b.setAttribute('aria-label',product);
+    b.onclick=()=>{
+      mark(b,b.getAttribute('aria-pressed')!=='true');
+      draw();
+    };
+    box.lastChild.append(b);
+    row[j]=b;
+  }
+  return box;
+});
+setup(`<div class="notelet">«Радуга» · скидка 40 %</div><div class="math dolls"></div>
+  <div class="notelet">«Глобус» · два мяча по цене одного</div><div class="math balls"></div>`,()=>{
+  get('.dolls').before(rows[0]);
+  get('.balls').before(rows[1]);
+  toys.flat().forEach(b=>mark(b,false));
+  draw();
+});
+function draw(){
+  const [d,b]=toys.map(row=>row.map(x=>x.getAttribute('aria-pressed')==='true'));
+  get('.dolls').textContent=d.map(on=>on?'d · 60/100':'d').join(' + ');
+  get('.balls').textContent=b.map(on=>on?'0':'b').join(' + ');
+  let hint;
+  if (d[0]||d[2]) hint='У куклы в начале пары полная цена. Посмотри на её номер.';
+  else if(b[6]) hint='Седьмой мяч остался один. Какую цену назначили мячу без пары?';
+  else if([0,2,4].some(i=>b[i]&&b[i+1])) hint='Два мяча по цене одного. За один мяч в каждой паре всё-таки платят.';
+  else if(!d[1]||!d[3]) hint='У каждой пары кукол есть своя вторая кукла. Проверь обе пары.';
+  else if(![0,2,4].every(i=>b[i]||b[i+1])) hint='У кукол всё верно. Посмотри, в какой паре мячей ещё нет бесплатного.';
+  say(hint||'Верно! В «Радуге» две куклы идут за полную цену и две за 60 %. В «Глобусе» платят за 4 мяча.', !hint);
+}
+
 })();
 </script>
 </body>

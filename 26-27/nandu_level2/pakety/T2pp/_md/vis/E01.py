@@ -36,9 +36,10 @@ V['основания 4 и 6, высота 5.'] = figure(
     f"<polygon points='4,39 32,39 53,4' fill='{BLUE}' fill-opacity='0.4' stroke='{BLUE}' stroke-width='0.8' stroke-linejoin='round'/>"
     f"<polygon points='32,39 74,39 53,4' fill='{GREEN}' fill-opacity='0.4' stroke='{GREEN}' stroke-width='0.8' stroke-linejoin='round'/>"
     f"<line x1='53' y1='4' x2='53' y2='39' stroke='{LAB}' stroke-width='0.7' stroke-dasharray='1.4 1.1'/>"
+    f"<path d='M53 36.8h2.2V39' fill='none' stroke='{LAB}' stroke-width='0.5'/>"
     + ''.join(f"<text x='{x}' y='{y}' fill='{c}' font-size='3' text-anchor='middle' font-weight='600'>{t}</text>" for x, y, c, t in
               [(58, 27, LAB, 'h = 5'), (18, 43.4, BLUE, '4'), (53, 43.4, GREEN, '6'), (28, 32, BLUE, '10'), (46, 32, GREEN, '15')])
-    + '</svg>', '4 · 5 : 2 = 10, 6 · 5 : 2 = 15; основания относятся как 4 : 6, и площади как 10 : 15, то есть как 2 : 3.')
+    + '</svg>', 'Для синего треугольника высота проходит снаружи. Площади равны 4 · 5 : 2 = 10 и 6 · 5 : 2 = 15. Получилось 10 : 15 = 4 : 6 = 2 : 3.')
 
 vT = f.line('T', HT, LAB, .7, True) + f.pryamoy(HT, 'T', 'M', LAB)
 s = p('LPT') + p('PTM') + vT + f.txt((5.6, 1.1), 'h', 2.2, 1, LAB)

@@ -16,14 +16,14 @@ V['EFN — один из трёх треугольников'] = f.risunok(t('EF
 V['DEFG состоит из DEN, EFN и NFG'] = f.risunok(''.join(t(n, .5) for n in TC), f"б) {c('DEN')} + {c('EFN')} + {c('NFG')}")
 V['сторона EF у него общая с EFN'] = f.risunok(efg(.5), f"в) площадь {c('EFG')}; пунктир — сторона EG")
 
-s = ''.join(map(t, TC)) + f.line('E', 'G', VIO, .9, True) + f.txt((7.2, 2.1), '? ③', 3, 0, VIO) + f.txt((1.27, 1.1), '36', 0, 1, LAB, 3.6) + f.txt((3.1, 1.5), '? ①', 0, 1, LAB) + f.txt((5.2, .5), '? ②', 0, 1, LAB)
+s = ''.join(map(t, TC)) + efg(.18) + f.txt((4, 2.95), 'EFG ③', 0, 1, LAB) + f.txt((1.27, 1.1), '36', 0, 1, LAB, 3.6) + f.txt((3.1, 1.5), '? ①', 0, 1, LAB) + f.txt((5.2, .5), '? ②', 0, 1, LAB)
 V['S(DEN) = 36 → S(EFN) → S(NFG) и S(EFG)'] = f.risunok(s, f"Площадь {c('DEN')} известна; номер — раздел, где найдём площадь: ① {c('EFN')}, ② {c('NFG')}, ③ {c('EFG')} (пунктир — его сторона EG).")
 
 def vys(p, niz):                                    # перпендикуляр из вершины p на другую параллельную прямую
     x, y = PT[p]; q = (x, 0 if niz else H)
     return f.line(p, q, LAB, .7, True) + f.pryamoy(q, p, (x + 1, q[1]), LAB) + f.txt((x, H / 2), 'h', 2, 1, LAB)
-s = t('DEN') + t('EFN') + vys('E', True) + vys('N', False) + f.met('D', 'N', '3', 'n', GREEN) + f.met('E', 'F', '5', 'v', RED)
-V['у DEN и EFN высота одна: h'] = f.risunok(s, f"{c('DEN')} и {c('EFN')}: пунктир h — расстояние между параллельными DG и EF.")
+s = t('DEN') + t('EFN') + vys('E', True) + vys('N', False) + f.met('D', 'N', '3 части', 'n', GREEN) + f.met('E', 'F', '5 частей', 'v', RED)
+V['у DEN и EFN высота одна: h'] = f.risunok(s, f"У {c('DEN')} и {c('EFN')} высоты отмечены белым пунктиром. Найди прямоугольник, у которого они будут противоположными сторонами.")
 s = t('EFN') + t('NFG') + vys('N', False) + vys('F', True) + f.zas((2.05, H), col=LAB) + f.zas((4.25, 0), col=LAB)
 V['у NFG и EFN высота одна: h'] = f.risunok(s, f"{c('EFN')} и {c('NFG')}: засечки — равные основания EF и NG, пунктир h — расстояние между параллельными DG и EF.")
 s = (t('EFN') + efg() + f.line('F', (8, H), MUT, .5, True) + vys('N', False) + f.line('G', (8, H), LAB, .7, True) +

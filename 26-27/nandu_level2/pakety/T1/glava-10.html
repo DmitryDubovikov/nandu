@@ -310,6 +310,32 @@
     body{background:#fff;color:#000} .st{opacity:1;transform:none}
     p,li,td,th{color:#000} b{color:#000}
   }
+  /* Необязательный опыт перед решением */
+  details.spoiler.opyt{border-left-color:var(--blue)}
+  details.opyt>summary{color:#8fc5ff}
+  .lab{font:16px/1.5 var(--sans);color:var(--ink);margin:15px auto 0;max-width:830px}
+  .lab .row,.lab .foot{display:flex;align-items:center;justify-content:center;gap:9px;flex-wrap:wrap;margin-top:12px}
+  .lab button,.lab input{accent-color:var(--blue);font:inherit;cursor:pointer}
+  .lab button{border-radius:8px;background:#1a2738;color:var(--ink);border:1px solid #405672;min-width:42px;min-height:39px;padding:6px 12px}
+  .lab button:not(:disabled):hover{border-color:#9fcfff;background:#243a56}
+  .lab button[aria-pressed=true],.lab .blue{background:#183856;border-color:var(--blue);color:#a6d6ff}
+  .lab button:disabled{opacity:.5;cursor:default}
+  .lab :focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+  .lab .row>b{min-width:78px}
+  .lab input[type=range]{width:min(350px,50%)}
+  .lab .foot{border-top:1px solid #304053;padding-top:12px;margin-top:17px;justify-content:space-between}
+  .lab output{flex:1;color:#cddcec;font-size:16px}
+  .lab .ok,.lab .foot .ok{color:var(--green)}
+  .lab .gold,.lab button.gold[aria-pressed=true]{background:#372a15;border-color:var(--gold);color:#ffc367}
+  .lab .reset{color:#c0cfde;background:none;font-size:14px;min-height:34px}
+  .lab .notelet{font-size:14px;color:#b6c6d6;text-align:center;margin-top:8px}
+  .lab .math{text-align:center;margin-top:12px;font:19px/1.55 var(--mono);font-variant-numeric:tabular-nums}
+  .lab .tile{display:inline-grid;place-items:center;border:1px solid #59728a;border-radius:7px;min-width:46px;padding:7px 12px;font:20px var(--mono)}
+  .lab svg{display:block;margin:12px auto 0;width:100%;max-width:570px}
+  .lab svg text{font-family:var(--sans);fill:var(--ink)}
+  @media (prefers-reduced-motion:no-preference){
+    .lab button,.lab rect,.lab g{transition:background-color .16s,transform .32s,opacity .25s,height .32s,width .32s,y .32s,x .32s}
+  }
 </style>
 </head>
 <body>
@@ -324,24 +350,23 @@
   <h1>10. Осталось или не хватило ⇒ запиши, сколько было (новый)</h1>
   <p class="sub">Учебник Т1</p>
 <p class="st"><a href="index.html">← оглавление учебника</a></p>
-<p class="st">Если в задаче сказано, сколько осталось (остаток, сдача), прибавь это число к тому, что израсходовали: получится, сколько было. Если сказано, сколько не хватило, вычти это число из того, что было нужно.</p>
+<p class="st">Если остались деньги, в кошельке было больше стоимости покупки. Если денег не хватило, в кошельке было меньше.</p>
 <p class="st"><small><b>Боевые задачи (5):</b> инт 2016 №1 · инт 2017 №1 · зон 2018 №1 · зон 2019 №1 · зон 2021 №1</small></p>
 <div class="card task st"><span class="tag">Условие</span><p>Тео пришёл в парк аттракционов с деньгами в кошельке. Известно:</p><ul class="st"><li>если он 3 раза скатится с горки и 2 раза проедет на машинке, то у него останется 45 песо;</li><li>чтобы 5 раз скатиться с горки и 2 раза проехать на машинке, ему не хватает 65 песо;</li><li>на 2 спуска с горки и 6 поездок на машинке он потратил бы ровно все свои деньги.</li></ul><p>Вопросы:</p><ul class="st"><li>а) Сколько стоит один спуск с горки и сколько одна поездка на машинке?</li><li>б) Сколько песо в кошельке у Тео?</li></ul></div>
-<details class="card spoiler st"><summary>Решение и ответ</summary><p class="st"><b>Часть 1. Запись системы.</b></p><p class="st">s, b — сколько песо стоит один спуск с горки, одна поездка на машинке.</p><p class="st">m — сколько песо в кошельке у Тео.</p><div class="card priem st"><span class="tag">Приём</span><p class="hook">Осталось или не хватило ⇒ запиши, сколько было</p><p class="st"><em>«Если он 3 раза скатится с горки и 2 раза проедет на машинке, то у него останется 45 песо»</em> ⇒ Тео израсходует 3s + 2b, и ещё 45 песо останется ⇒ прибавляем 45:</p><div class="frm st">(1) m = 3s + 2b + 45</div><p class="st"><em>«Чтобы 5 раз скатиться с горки и 2 раза проехать на машинке, ему не хватает 65 песо»</em> ⇒ нужно 5s + 2b, а в кошельке на 65 песо меньше ⇒ вычитаем 65:</p><div class="frm st">(2) m = 5s + 2b − 65</div></div><p class="st"><em>«На 2 спуска с горки и 6 поездок на машинке он потратил бы ровно все свои деньги»</em> ⇒</p><div class="frm st">(3) m = 2s + 6b</div><p class="st"><b>Часть 2. Решение системы.</b></p><p class="st"><b>Система:</b></p><pre class="sys st">(1) <span class="pen2">m</span> = 3s + <span class="pen2">2b</span> + 45
+<details class="card spoiler st"><summary>Опыт · По какую сторону от кошелька?</summary><p class="st">Спуск стоит s песо, поездка на машинке стоит b песо. Точка посередине означает сумму m в кошельке. Отметь стоимость каждого из двух первых вариантов слева или справа от этой точки. Попробуй объяснить расстояние между отметками.</p></details>
+<details class="card spoiler st"><summary>Решение и ответ</summary><p class="st"><b>Часть 1. Запись системы.</b></p><p class="st">s, b — цены спуска и поездки на машинке в песо. Во всех трёх вариантах Тео начинает с одной и той же суммой m.</p><div class="card priem st"><span class="tag">Приём</span><p class="hook">Осталось или не хватило ⇒ запиши, сколько было</p><p class="st">После трёх спусков и двух поездок останется 45 песо. Чтобы восстановить всю сумму, прибавим остаток к расходам.</p><div class="frm st">(1) m = 3s + 2b + 45</div><p class="st">На пять спусков и две поездки нужно 5s + 2b песо. В кошельке на 65 песо меньше.</p><div class="frm st">(2) m = 5s + 2b − 65</div></div><p class="st">В третьем варианте денег хватит в точности.</p><div class="frm st">(3) m = 2s + 6b</div><p class="st"><b>Часть 2. Решение системы.</b></p><p class="st"><b>Система:</b></p><pre class="sys st">(1) <span class="pen2">m</span> = 3s + <span class="pen2">2b</span> + 45
 (2) <span class="pen2">m</span> = 5s + <span class="pen2">2b</span> − 65
-(3) m = 2s + 6b</pre><p class="st"><b>Ходы:</b></p><pre class="sys st"><span class="pen2">(2) − (1)</span>   0 = 2s − 110    | + 110
+(3) m = 2s + 6b</pre><p class="st"><b>Сравним первые два варианта.</b> Поездок на машинке поровну. Два лишних спуска съедят и остаток в 45 песо, и ещё 65 песо, которых не хватает. При вычитании (1) из (2) числа справа дадут −65 − 45 = −110.</p><pre class="sys st"><span class="pen2">(2) − (1)</span>   0 = 2s − 110    | + 110
             2s = 110        | : 2
-            s = 55</pre><p class="st"><b>Система:</b> s найдено, подставляется в (1) и (3).</p><pre class="sys st">(1) m = 3 · <span class="pen1">55</span> + 2b + 45
+            s = 55</pre><p class="st"><b>Подставим</b> найденное значение s в (1) и (3).</p><pre class="sys st">(1) m = 3 · <span class="pen1">55</span> + 2b + 45
 (3) m = 2 · <span class="pen1">55</span> + 6b
 s = 55</pre><p class="st"><b>Система:</b></p><pre class="sys st">(4) <span class="pen3">m</span> = 2b + 210
 (5) <span class="pen3">m</span> = 6b + 110
-s = 55</pre><p class="st"><b>Ходы:</b></p><pre class="sys st"><span class="pen3">(5) − (4)</span>   0 = 4b − 100    | + 100
+s = 55</pre><p class="st"><b>Уберём m</b>, вычтя (4) из (5).</p><pre class="sys st"><span class="pen3">(5) − (4)</span>   0 = 4b − 100    | + 100
             4b = 100        | : 4
-            b = 25</pre><p class="st"><b>Система:</b> b найдено, подставляется в (4).</p><pre class="sys st">(4) m = 2 · <span class="pen1">25</span> + 210
+            b = 25</pre><p class="st"><b>Подставим</b> найденное значение b в (4).</p><pre class="sys st">(4) m = 2 · <span class="pen1">25</span> + 210
 s = 55
-b = 25</pre><p class="st"><b>Ходы:</b></p><pre class="sys st">(4)   m = 50 + 210 = 260</pre><p class="st"><b>Система решена:</b></p><pre class="sys st">s = 55
-b = 25
-m = 260</pre><p class="st"><b>Проверка</b> — подстановка в (1), (2) и (3):</p><ul class="st"><li>(1): 165 + 50 + 45 = 260 ✓</li><li>(2): 275 + 50 − 65 = 260 ✓</li><li>(3): 110 + 150 = 260 ✓</li></ul><p class="st"><b>Ответ на задачу:</b></p><ul class="st"><li>а) Один спуск с горки стоит 55 песо, одна поездка на машинке 25 песо.</li><li>б) В кошельке у Тео 260 песо.</li></ul></details>
+b = 25</pre><p class="st"><b>Ходы:</b></p><pre class="sys st">(4)   m = 50 + 210 = 260</pre><p class="st"><b>Проверка</b> — подстановка в (1), (2) и (3):</p><ul class="st"><li>(1): 165 + 50 + 45 = 260 ✓</li><li>(2): 275 + 50 − 65 = 260 ✓</li><li>(3): 110 + 150 = 260 ✓</li></ul><p class="st"><b>Ответ на задачу:</b></p><ul class="st"><li>а) Один спуск с горки стоит 55 песо, одна поездка на машинке 25 песо.</li><li>б) В кошельке у Тео 260 песо.</li></ul></details>
 <p class="st"><a href="glava-09.html">← 9. Две суммы сравнили ⇒ запиши обе через буквы и приравняй (новый)</a></p>
 <p class="st"><a href="glava-11.html">11. Одни и те же предметы разложены двумя способами ⇒ приравняй их число (новый) →</a></p>
 <div class="pager"></div>
@@ -404,6 +429,116 @@ m = 260</pre><p class="st"><b>Проверка</b> — подстановка в
     root.classList.remove('anim');       // JS сломался — текст всё равно виден
     console.error(err);
   }
+})();
+</script>
+<script>
+(function () {
+'use strict';
+// Все опыты работают локально и не зависят от порядка других подсказок.
+const tab = Array.from(document.querySelectorAll('details > summary'))
+  .find(el => el.textContent.startsWith('Опыт · '));
+const panel = tab.parentElement;
+panel.classList.add('opyt');
+const lab = document.createElement('div');
+lab.className = 'lab';
+panel.append(lab);
+
+function setup(markup, reset) {
+  lab.innerHTML = markup + '<div class="foot"><output aria-live="polite" aria-atomic="true"></output>' +
+    '<button type="button" class="reset">Сначала</button></div>';
+  lab.querySelector('.reset').onclick = reset;
+  reset();
+}
+const get = selector => lab.querySelector(selector);
+const all = selector => Array.from(lab.querySelectorAll(selector));
+function say(message, correct = false) {
+  const out = get('output');
+  out.textContent = message;
+  out.classList.toggle('ok', correct);
+}
+function buttons(values, label, click) {
+  const row = document.createElement('div');
+  row.className = 'row';
+  row.setAttribute('role', 'group');
+  row.setAttribute('aria-label', label);
+  values.forEach((value, i) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.textContent = value;
+    b.onclick = () => click(i, b);
+    row.append(b);
+  });
+  return row;
+}
+function slider(label, min, max, update) {
+  const wrap = document.createElement('div');
+  wrap.className = 'row';
+  wrap.innerHTML = '<b></b><button type="button" aria-label="Уменьшить">−</button>' +
+    '<input type="range"><button type="button" aria-label="Увеличить">+</button>';
+  const bar = wrap.querySelector('input');
+  bar.setAttribute('aria-label', label);
+  bar.min = min;
+  bar.max = max;
+  function set(n) {
+    bar.value = n;
+    const value = bar.valueAsNumber;
+    wrap.querySelector('b').textContent = label + ' = ' + value;
+    wrap.querySelector('button').disabled = value === min;
+    wrap.lastChild.disabled = value === max;
+    update(value);
+  }
+  bar.oninput = () => set(bar.value);
+  wrap.querySelector('button').onclick = () => set(bar.valueAsNumber - 1);
+  wrap.lastChild.onclick = () => set(bar.valueAsNumber + 1);
+  lab.prepend(wrap);
+  return set;
+}
+function mark(b, active) {
+  b.setAttribute('aria-pressed', String(active));
+}
+
+let side;
+const choices=['3 спуска','5 спусков'].map((name,i)=>{
+  const group=buttons(['Левее','Правее'],name,j=>{
+    side[i]=2*j-1;
+    draw();
+  });
+  const label=document.createElement('b');
+  label.textContent=(i?'Б. ':'А. ')+name+' и 2 поездки';
+  label.style.minWidth='220px';
+  group.prepend(label);
+  return group;
+});
+setup(`<svg viewBox="0 0 540 175" role="img" aria-label="Цены покупок относительно суммы в кошельке">
+  <path d="M18 88H523L513 82M523 88L513 94M270 80V96" stroke="#cbdcec" fill="none" stroke-width="2"/>
+  <text text-anchor="middle" x="270" y="68" font-size="16">В кошельке</text>
+  <text text-anchor="middle" x="270" y="116" font-size="18">m</text>
+  <g class="marks"></g>
+  </svg><div class="math"></div>`,()=>{
+    get('svg').before(...choices);
+    side=[0,0];
+    draw();
+});
+function draw(){
+  const money=[45,65];
+  const labels=side.map((s,i)=>s?'m '+(s<0?'−':'+')+' '+money[i]:'?');
+  get('.marks').innerHTML=side.map((s,i)=>{
+    const row=choices[i].querySelectorAll('button');
+    mark(row[0],s===-1);
+    mark(row[1],s===1);
+    if(!s) return '';
+    const x=270+3*s*money[i], y=i?136:40, color=i?'#ffc367':'#83c7ff';
+    return `<path d="M270 ${y}H${x}V88" fill="none" stroke="${color}" stroke-width="2" stroke-dasharray="5 3"/>
+      <circle cx="${x}" cy="88" r="6" fill="${color}"/>
+      <text x="${x}" y="${i?159:26}" text-anchor="middle" font-size="16" style="fill:${color}">${i?'Б':'А'} = ${labels[i]}</text>`;
+  }).join('');
+  get('.math').innerHTML=`3s + 2b = ${labels[0]}<br>5s + 2b = ${labels[1]}`;
+  if(side[0]>0) say('После первой покупки остались бы деньги. Могла ли она стоить больше, чем было в кошельке?');
+  else if(side[1]<0) say('На вторую покупку денег не хватит. Больше или меньше её цена, чем сумма в кошельке?');
+  else if(side.includes(0)) say('Цены растут слева направо. Поставь обе отметки относительно m.');
+  else say('От первой цены до m ещё 45 песо, от m до второй ещё 65. Разница равна 45 + 65 песо. Сколько дополнительных спусков оплатил бы Тео?',true);
+}
+
 })();
 </script>
 </body>

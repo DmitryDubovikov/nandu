@@ -3,7 +3,7 @@ import os
 from ris import *
 PT = {'A': (0, 0), 'B': (16, 0), 'C': (16, 16), 'D': (0, 16), 'E': (30, 0), 'F': (30, 10), 'G': (16, 10), 'K': (42, 5)}
 OFF = {'B': (0, 4.6), 'C': (1.6, -2), 'E': (0, 4.6), 'F': (3, -1), 'G': (-2.8, 1.2), 'K': (3, 1.2)}
-f = Ris(PT, ['AE', 'BC', 'CD', 'DA', 'EF', 'FG', 'EK', 'KF'], U=3.6, off=OFF, mw=480)
+f = Ris(PT, ['AE', 'BC', 'CD', 'DA', 'EF', 'FG', 'EK', 'KF'], U=3.6, off=OFF, mw=525, pole=14)
 V = {}
 V['в) Чему равна площадь AEFGCD?'] = f.uslovie(mw=470)
 xm = f.line('B', 'G', GOLD, 1.6) + f.met('B', 'G', 'x', 'l', GOLD, 3.6)      # исходное место x — BG
@@ -25,8 +25,8 @@ def dliny():
     return (f.razmer('A', 'E', 'x + 6 + w', 8, INK) + f.met('G', 'F', 'w', 'v', BLUE) + f.met('G', 'C', '6', 'p', INK)
             + f.met('D', 'C', 'x + 6', 'v', GREEN) + f.met('A', 'D', 'x + 6', 'l', GREEN))
 s = f.poly('AEKFGCD', VIO, .15, .3) + kray('AEKFGCD', VIO) + f.line('F', 'G', BLUE, 1.5) + f.line('E', 'F', GOLD, 1.1, True)
-s += f.met('E', 'F', 'x', 'l', GOLD) + dliny() + naklon(RED)
-V['EF входит и в периметр AEFGCD, и в периметр EFK.'] = f.risunok(s, f"б) периметр {cv(VIO, 'AEKFGCD')}: внутри только {cv(GOLD, 'EF')}", niz=6, verh=1)
+s += f.line('B', 'G', INK, .8, True) + f.met('E', 'F', 'x', 'l', GOLD) + dliny() + naklon(RED)
+V['EF входит и в периметр AEFGCD, и в периметр EFK.'] = f.risunok(s, f"б) периметр {cv(VIO, 'AEKFGCD')}: внутри {cv(INK, 'BG')} и {cv(GOLD, 'EF')}", niz=6, verh=1)
 
 s = f.poly('ABCD', GREEN, .3) + f.poly('BEFG', VIO, .3) + xm + f.met('D', 'C', 'x + 6', 'v', GREEN) + f.met('A', 'D', 'x + 6', 'l', GREEN)
 s += f.line('B', 'E', BLUE, 1.4) + f.met('B', 'E', 'w', 'n', BLUE)

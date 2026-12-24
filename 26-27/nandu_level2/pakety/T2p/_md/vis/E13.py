@@ -15,8 +15,10 @@ V['EH = FG = x.'] = f.risunok(s, f"{cv(GOLD, 'x')} — длина EH и FG")
 s = f.poly('ABH', BLUE, .4) + x + f.line('H', (2.4, 0), GREEN, 1, True) + f.txt((2.4, 0.75), 'BC − x', 7.2, 1, GREEN)
 s += f.line('B', 'C', GREEN, 1) + f.met('B', 'C', 'BC', 'p', GREEN) + f.met('A', 'B', 'AB', 'n', BLUE) + f.pryamoy((2.4, 0), 'B', 'H', GREEN)
 V['отрезок от E до AB равен BC ⇒ высота равна BC − x.'] = f.risunok(s, f"а) площадь {cv(BLUE, 'ABH')}")
+f.pole = 14
 s = f.poly('ABCD', RED, .22) + x + f.met('A', 'B', 'целое число', 'n', RED) + f.met('B', 'C', 'целое', 'p', RED) + f.txt((9, 4), 'число', 6.3, 5, RED)
-V['AB и BC — целые числа с произведением 72.'] = f.risunok(s, f"площадь {cv(RED, 'ABCD')} равна 72 см²")
+V['AB и BC — целые числа с произведением 72.'] = f.risunok(s, f"площадь {cv(RED, 'ABCD')} равна 72 см²", mw=385)
+f.pole = 9
 s = ''.join(f.line(*p, VIO, 1.2) for p in ('AB', 'BC', 'CF', 'GH', 'ED', 'DA')) + x + f.line('F', 'G', GOLD, 1.6) + f.met('F', 'G', 'x', 'p')
 V['больше периметра ABCD на два отрезка EH и FG, то есть на 2x.'] = f.risunok(s, f"край ABCFGHED: {cv(VIO, 'фиолетовые отрезки')} вместе равны периметру ABCD, ещё два отрезка по {cv(GOLD, 'x')}")
 s = f.poly('EFGH', GREEN, .4) + x + f.txt((4.9, 4.9), '30 см²', col=GREEN) + f.met('E', 'F', 'EF', 'v', GREEN)

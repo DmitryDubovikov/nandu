@@ -310,6 +310,32 @@
     body{background:#fff;color:#000} .st{opacity:1;transform:none}
     p,li,td,th{color:#000} b{color:#000}
   }
+  /* Необязательный опыт перед решением */
+  details.spoiler.opyt{border-left-color:var(--blue)}
+  details.opyt>summary{color:#8fc5ff}
+  .lab{font:16px/1.5 var(--sans);color:var(--ink);margin:15px auto 0;max-width:830px}
+  .lab .row,.lab .foot{display:flex;align-items:center;justify-content:center;gap:9px;flex-wrap:wrap;margin-top:12px}
+  .lab button,.lab input{accent-color:var(--blue);font:inherit;cursor:pointer}
+  .lab button{border-radius:8px;background:#1a2738;color:var(--ink);border:1px solid #405672;min-width:42px;min-height:39px;padding:6px 12px}
+  .lab button:not(:disabled):hover{border-color:#9fcfff;background:#243a56}
+  .lab button[aria-pressed=true],.lab .blue{background:#183856;border-color:var(--blue);color:#a6d6ff}
+  .lab button:disabled{opacity:.5;cursor:default}
+  .lab :focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+  .lab .row>b{min-width:78px}
+  .lab input[type=range]{width:min(350px,50%)}
+  .lab .foot{border-top:1px solid #304053;padding-top:12px;margin-top:17px;justify-content:space-between}
+  .lab output{flex:1;color:#cddcec;font-size:16px}
+  .lab .ok,.lab .foot .ok{color:var(--green)}
+  .lab .gold,.lab button.gold[aria-pressed=true]{background:#372a15;border-color:var(--gold);color:#ffc367}
+  .lab .reset{color:#c0cfde;background:none;font-size:14px;min-height:34px}
+  .lab .notelet{font-size:14px;color:#b6c6d6;text-align:center;margin-top:8px}
+  .lab .math{text-align:center;margin-top:12px;font:19px/1.55 var(--mono);font-variant-numeric:tabular-nums}
+  .lab .tile{display:inline-grid;place-items:center;border:1px solid #59728a;border-radius:7px;min-width:46px;padding:7px 12px;font:20px var(--mono)}
+  .lab svg{display:block;margin:12px auto 0;width:100%;max-width:570px}
+  .lab svg text{font-family:var(--sans);fill:var(--ink)}
+  @media (prefers-reduced-motion:no-preference){
+    .lab button,.lab rect,.lab g{transition:background-color .16s,transform .32s,opacity .25s,height .32s,width .32s,y .32s,x .32s}
+  }
 </style>
 </head>
 <body>
@@ -324,15 +350,11 @@
   <h1>9. Все слагаемые, кроме одного, делятся на число ⇒ оставшееся слагаемое и сумма дают один остаток (новый)</h1>
   <p class="sub">Учебник Т1‴</p>
 <p class="st"><a href="index.html">← оглавление учебника</a></p>
-<p class="st">Если в задаче известна сумма целых чисел и все слагаемые, кроме одного, делятся на одно и то же число (например, одна часть вдвое больше другой ⇒ вместе они — одно слагаемое, и оно делится на 3), раздели сумму на это число с остатком. Оставшееся слагаемое при делении на это число даёт такой же остаток, как вся сумма: из его возможных значений оставь те, что дают этот остаток.</p>
+<p class="st">Если из суммы убрать несколько полных троек, остаток при делении на 3 не изменится. Так же можно убирать полные четвёрки при делении на 4 и любые другие полные группы при делении на размер группы.</p>
 <p class="st"><small><b>Боевые задачи (2):</b> нац 2013 №1 · нац 2026 II №4</small></p>
 <div class="card task st"><span class="tag">Условие</span><p>В зале театра стоят ряды кресел и диваны:</p><ul class="st"><li>в каждом ряду 8 или 12 кресел;</li><li>есть хотя бы один ряд по 8 кресел и хотя бы один ряд по 12 кресел;</li><li>на каждом диване 3 места;</li><li>диванов не меньше 1 и не больше 8;</li><li>всего в зале 77 мест: это все кресла и все места на диванах.</li></ul><p>Сколько в зале рядов по 8 кресел, рядов по 12 кресел и диванов? Найди все возможности.</p></div>
-<details class="card spoiler st"><summary>Решение и ответ</summary><p class="st"><b>Обозначим:</b> N₈, N₁₂ — сколько рядов по 8 и по 12 кресел.</p><p class="st">N₃ — сколько диванов.</p><div class="card idea st"><span class="tag">Идея</span><p>Про места в зале сказано <em>«всего в зале 77 мест»</em> ⇒ запишем одно уравнение на N₈, N₁₂ и N₃.</p></div><p class="st">Про диваны сказано <em>«не меньше 1 и не больше 8»</em> ⇒ у N₃ границы известны прямо из условия ⇒ начнём с N₃.</p><p class="st"><b>Уравнение.</b></p><div class="frm st">S<sub>мест</sub> = (8 · N₈) + (12 · N₁₂) + (3 · N₃)</div><p class="st"><em>«всего в зале 77 мест»</em> ⇒</p><div class="res st"><div class="frm st">8 · N₈ + 12 · N₁₂ + 3 · N₃ = 77   (*)</div></div><p class="st"><b>Наименьшие и наибольшие значения.</b></p><p class="st">Остальные условия задачи дают ограничения на одну букву:</p><div class="st"><div class="tw"><table>
-<tr><th>условие</th><th>ограничение</th></tr>
-<tr><td><em>«хотя бы один ряд по 8 кресел»</em></td><td>N₈ ≥ 1</td></tr>
-<tr><td><em>«хотя бы один ряд по 12 кресел»</em></td><td>N₁₂ ≥ 1</td></tr>
-<tr><td><em>«диванов не меньше 1 и не больше 8»</em></td><td>1 ≤ N₃ ≤ 8</td></tr>
-</table></div></div><div class="res st"><p class="st">N₈ ≥ 1; N₁₂ ≥ 1; 1 ≤ N₃ ≤ 8</p></div><p class="st"><b>Все возможные значения N₃: остаток от деления на 4.</b></p><div class="card priem st"><span class="tag">Приём</span><p class="hook">Все слагаемые, кроме одного, делятся на число ⇒ оставшееся слагаемое и сумма дают один остаток</p><p class="st">В (*) слагаемые 8 · N₈ и 12 · N₁₂ делятся на 4, потому что 8 и 12 делятся на 4.</p><p class="st">Число 3 на 4 не делится ⇒ слагаемое 3 · N₃ может дать остаток.</p><p class="st"><b>Вопрос: какой остаток при делении на 4 даёт слагаемое 3 · N₃?</b></p><p class="st">Разделим на 4 всю сумму:</p><div class="frm st">77 = 4 · 19 + 1</div><p class="st">В рядах целое число четвёрок мест ⇒ остаток 1 приходится на диваны: 3 · N₃ при делении на 4 даёт остаток 1.</p><p class="st"><b>Выпишем по порядку</b> все N₃ от 1 до 8 и разделим на 4 число мест на диванах 3 · N₃.</p><div class="st"><div class="tw"><table>
+<details class="card spoiler st"><summary>Опыт · Места по четыре</summary><p class="st">В обоих видах рядов кресла можно разбить на четвёрки. Выбери число диванов. Сколько мест останется на кресла? Проверь, удастся ли собрать их в полные четвёрки.</p></details>
+<details class="card spoiler st"><summary>Решение и ответ</summary><p class="st"><b>Обозначим:</b> N₈, N₁₂ — сколько рядов по 8 и по 12 кресел.</p><p class="st">N₃ — сколько диванов.</p><div class="card idea st"><span class="tag">Идея</span><p>Число диванов ограничено, но значений целых восемь. Можно ли заранее вычеркнуть часть из них?</p></div><p class="st"><b>Уравнение.</b> Сложим места в рядах и на диванах.</p><div class="res st"><div class="frm st">8 · N₈ + 12 · N₁₂ + 3 · N₃ = 77   (*)</div></div><p class="st">Каждый вид рядов есть, а диванов от 1 до 8 ⇒</p><div class="res st"><p class="st">N₈ ≥ 1; N₁₂ ≥ 1; 1 ≤ N₃ ≤ 8</p></div><p class="st"><b>Все возможные значения N₃: остаток от деления на 4.</b></p><div class="card priem st"><span class="tag">Приём</span><p class="hook">Все слагаемые, кроме одного, делятся на число ⇒ оставшееся слагаемое и сумма дают один остаток</p><p class="st">Почему делим на 4? В одном ряду 8 = 2 · 4 или 12 = 3 · 4 кресла. При делении на 2 получим только чётность, а при делении на 4 сможем различить четыре остатка. На диване всего 3 места, и за них как раз стоит взяться.</p><p class="st"><b>Вопрос: какой остаток при делении на 4 даёт слагаемое 3 · N₃?</b></p><p class="st">Разделим на 4 всю сумму:</p><div class="frm st">77 = 4 · 19 + 1</div><p class="st">Уберём кресла ряд за рядом. Каждый раз убираем две или три полные четвёрки, поэтому одиночное место никуда не денется. Значит, остаток при делении на 4 у числа мест на диванах тоже равен 1.</p><p class="st"><b>Выпишем по порядку</b> все N₃ от 1 до 8 и разделим на 4 число мест на диванах 3 · N₃.</p><div class="st"><div class="tw"><table>
 <tr><th>N₃</th><th>3 · N₃</th><th>деление на 4</th><th>остаток</th><th>остаток равен 1?</th></tr>
 <tr><td>1</td><td>3</td><td>3 = 4 · 0 + 3</td><td>3</td><td>нет</td></tr>
 <tr><td>2</td><td>6</td><td>6 = 4 · 1 + 2</td><td>2</td><td>нет</td></tr>
@@ -342,7 +364,7 @@
 <tr><td>6</td><td>18</td><td>18 = 4 · 4 + 2</td><td>2</td><td>нет</td></tr>
 <tr><td>7</td><td>21</td><td>21 = 4 · 5 + 1</td><td>1</td><td>да</td></tr>
 <tr><td>8</td><td>24</td><td>24 = 4 · 6</td><td>0</td><td>нет</td></tr>
-</table></div></div><p class="st"><b>Как устроен список:</b> остатки идут по кругу 3, 2, 1, 0, и остаток 1 стоит только в двух строках.</p><div class="res st"><div class="frm st">N₃ = 3 или 7</div></div></div><p class="st"><b>У N₃ всего два значения ⇒ разбиваем на миры по N₃.</b></p><div class="plan st"><div class="frm st">Все возможности = <span class="pen2">возможности с N₃ = 3</span> и <span class="pen3">возможности с N₃ = 7</span></div></div><p class="sec st"><b>1. Возможности с N₃ = 3.</b></p><p class="st">Подставим N₃ = 3 в (*):</p><pre class="sys st">8 · N₈ + 12 · N₁₂ + 3 · 3 = 77   | − 3 · 3
+</table></div></div><p class="st"><b>Как устроен список.</b> Четыре дополнительных дивана дают 12 мест, ровно три четвёрки. Поэтому после первых четырёх строк остатки 3, 2, 1, 0 повторяются.</p><div class="res st"><div class="frm st">N₃ = 3 или 7</div></div></div><p class="st"><b>Остались два мира.</b> Остаток ещё не обещает, что кресла удастся расставить по рядам обоих видов. В каждом мире проверим, можно ли набрать нужное число четвёрок двойками и тройками.</p><div class="plan st"><div class="frm st">Все возможности = <span class="pen2">возможности с N₃ = 3</span> и <span class="pen3">возможности с N₃ = 7</span></div></div><p class="sec st"><b>1. Возможности с N₃ = 3.</b></p><p class="st">Подставим N₃ = 3 в (*):</p><pre class="sys st">8 · N₈ + 12 · N₁₂ + 3 · 3 = 77   | − 3 · 3
 8 · N₈ + 12 · N₁₂ = 68   | : 4
 2 · N₈ + 3 · N₁₂ = 17   | − 3 · N₁₂</pre><div class="res st"><div class="frm st">2 · N₈ = 17 − 3 · N₁₂</div></div><div class="frm st">N₈ ≥ 1<span class="imp">⇒</span>2 · N₈ ≥ 2<span class="imp">⇒</span>3 · N₁₂ ≤ 15<span class="imp">⇒</span>N₁₂ ≤ 5</div><p class="st">Выпишем все N₁₂ от 1 до 5:</p><div class="st"><div class="tw"><table>
 <tr><th>N₁₂</th><th>2 · N₈ = 17 − 3 · N₁₂</th><th>N₈</th></tr>
@@ -429,6 +451,99 @@
     root.classList.remove('anim');       // JS сломался — текст всё равно виден
     console.error(err);
   }
+})();
+</script>
+<script>
+(function () {
+'use strict';
+// Все опыты работают локально и не зависят от порядка других подсказок.
+const tab = Array.from(document.querySelectorAll('details > summary'))
+  .find(el => el.textContent.startsWith('Опыт · '));
+const panel = tab.parentElement;
+panel.classList.add('opyt');
+const lab = document.createElement('div');
+lab.className = 'lab';
+panel.append(lab);
+
+function setup(markup, reset) {
+  lab.innerHTML = markup + '<div class="foot"><output aria-live="polite" aria-atomic="true"></output>' +
+    '<button type="button" class="reset">Сначала</button></div>';
+  lab.querySelector('.reset').onclick = reset;
+  reset();
+}
+const get = selector => lab.querySelector(selector);
+const all = selector => Array.from(lab.querySelectorAll(selector));
+function say(message, correct = false) {
+  const out = get('output');
+  out.textContent = message;
+  out.classList.toggle('ok', correct);
+}
+function buttons(values, label, click) {
+  const row = document.createElement('div');
+  row.className = 'row';
+  row.setAttribute('role', 'group');
+  row.setAttribute('aria-label', label);
+  values.forEach((value, i) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.textContent = value;
+    b.onclick = () => click(i, b);
+    row.append(b);
+  });
+  return row;
+}
+function slider(label, min, max, update) {
+  const wrap = document.createElement('div');
+  wrap.className = 'row';
+  wrap.innerHTML = '<b></b><button type="button" aria-label="Уменьшить">−</button>' +
+    '<input type="range"><button type="button" aria-label="Увеличить">+</button>';
+  const bar = wrap.querySelector('input');
+  bar.setAttribute('aria-label', label);
+  bar.min = min;
+  bar.max = max;
+  function set(n) {
+    bar.value = n;
+    const value = bar.valueAsNumber;
+    wrap.querySelector('b').textContent = label + ' = ' + value;
+    wrap.querySelector('button').disabled = value === min;
+    wrap.lastChild.disabled = value === max;
+    update(value);
+  }
+  bar.oninput = () => set(bar.value);
+  wrap.querySelector('button').onclick = () => set(bar.valueAsNumber - 1);
+  wrap.lastChild.onclick = () => set(bar.valueAsNumber + 1);
+  lab.prepend(wrap);
+  return set;
+}
+function mark(b, active) {
+  b.setAttribute('aria-pressed', String(active));
+}
+
+function choose(n) {
+  all('.row button').forEach((b,k)=>mark(b,n===k+1));
+  const seats = 3*n, chairs = 77-seats;
+  function groups(y,count,label,tint) {
+    const full = count-count%4;
+    const dots = Array.from({length:count},(_,i) => {
+      const x = 18+27*Math.floor(i/4)+9*(i%2);
+      const cy = y+(Math.floor(i/2)%2)*10;
+      return '<circle cx="'+x+'" cy="'+cy+'" r="3.8" fill="'+(i<full?tint:'#ffbd62')+'"/>';
+    }).join('');
+    return '<text font-size="16" x="13" y="'+(y-18)+'">'+label+' · '+count+' = 4 · '+(full/4)+' + '+count%4+'</text>'+dots;
+  }
+  get('svg').setAttribute('viewBox',n?'0 0 550 201':'0 0 550 67');
+  get('svg').innerHTML = groups(39,77,'Все места','#98b6d4')+
+    (n ? groups(107,seats,'На диванах','#7cbaff')+groups(175,chairs,'В рядах','#63d19f') : '');
+  get('.math').textContent = n ? '77 − 3 · '+n+' = '+chairs : 'Жёлтым отмечены места вне полных четвёрок';
+  if (!n) say('Выбери число диванов. Сравни остатки для всего зала и для диванов.');
+  else if (chairs%4) say('Кресла не разбились на четвёрки. Сравни остатки у чисел '+seats+' и 77.');
+  else say('У '+seats+' и 77 одинаковый остаток! В рядах ровно '+chairs/4+' полных четвёрок. Теперь надо проверить, как собрать их в ряды по две и по три четвёрки.',true);
+}
+setup(`<svg viewBox="0 0 550 201" role="img" aria-label="Все места, места на диванах и в рядах, собранные в четвёрки"></svg>
+  <div class="math"></div>`,() => choose(0));
+lab.prepend(buttons([1,2,3,4,5,6,7,8],'Число диванов',i=>choose(i+1)));
+choose(0);
+
 })();
 </script>
 </body>

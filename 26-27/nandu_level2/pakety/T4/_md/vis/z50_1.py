@@ -57,9 +57,10 @@ PAIR = dict(p1=BLUE, p4=BLUE, p2=GOLD, p3=GOLD, l=VIOLET, r=VIOLET)
 arrows = swap(PT, 'p2', 'p3', GOLD, 5, R) + swap(PT, 'p1', 'p4', BLUE, 18, R)
 V['Числа 10 и 12 на табличках крайних арок тоже поменялись местами, а 9 и 31 остались'] = fig(
     row([sch(base(water=False), nums=vals((6, 4, 5, 7)), fill=PAIR, over=arrows),
-         sch(base(water=False), nums=vals((7, 5, 4, 6)), fill=PAIR)], PT, ['до обмена', 'после обмена'],
-        label='Числа 6, 4, 5, 7 на опорах и зеркальные 7, 5, 4, 6', mw=640, vb=VB),
-    'Обмен чисел на симметричных местах.')
+         sch(base(water=False), nums=vals((6, 5, 4, 7)), fill=dict(l=RED, r=RED)),
+         sch(base(water=False), nums=vals((7, 5, 4, 6)), fill=PAIR)], PT, ['до обмена', 'обменяли только 4 и 5', 'отразили весь мост'],
+        label='Только обмен 4 и 5 даёт две таблички с 11, а отражение всего моста сохраняет все числа', mw=795, vb=VB),
+    'В середине две одинаковые таблички. Справа все восемь чисел снова разные.')
 def four(sets, cap):
     return row([sch(nums=vals(p)) for p in sets], PT, label=cap, mw=760, vb=VB, gap=2)
 LAST = 'опоры 5, 4, 6, 7, арки 9, 10, 13, итог 32 и зеркальное: опоры 7, 6, 4, 5, арки 13, 10, 9, итог 32'   # пункт списка: рисунок встаёт под списком

@@ -310,6 +310,32 @@
     body{background:#fff;color:#000} .st{opacity:1;transform:none}
     p,li,td,th{color:#000} b{color:#000}
   }
+  /* Необязательный опыт перед решением */
+  details.spoiler.opyt{border-left-color:var(--blue)}
+  details.opyt>summary{color:#8fc5ff}
+  .lab{font:16px/1.5 var(--sans);color:var(--ink);margin:15px auto 0;max-width:830px}
+  .lab .row,.lab .foot{display:flex;align-items:center;justify-content:center;gap:9px;flex-wrap:wrap;margin-top:12px}
+  .lab button,.lab input{accent-color:var(--blue);font:inherit;cursor:pointer}
+  .lab button{border-radius:8px;background:#1a2738;color:var(--ink);border:1px solid #405672;min-width:42px;min-height:39px;padding:6px 12px}
+  .lab button:not(:disabled):hover{border-color:#9fcfff;background:#243a56}
+  .lab button[aria-pressed=true],.lab .blue{background:#183856;border-color:var(--blue);color:#a6d6ff}
+  .lab button:disabled{opacity:.5;cursor:default}
+  .lab :focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+  .lab .row>b{min-width:78px}
+  .lab input[type=range]{width:min(350px,50%)}
+  .lab .foot{border-top:1px solid #304053;padding-top:12px;margin-top:17px;justify-content:space-between}
+  .lab output{flex:1;color:#cddcec;font-size:16px}
+  .lab .ok,.lab .foot .ok{color:var(--green)}
+  .lab .gold,.lab button.gold[aria-pressed=true]{background:#372a15;border-color:var(--gold);color:#ffc367}
+  .lab .reset{color:#c0cfde;background:none;font-size:14px;min-height:34px}
+  .lab .notelet{font-size:14px;color:#b6c6d6;text-align:center;margin-top:8px}
+  .lab .math{text-align:center;margin-top:12px;font:19px/1.55 var(--mono);font-variant-numeric:tabular-nums}
+  .lab .tile{display:inline-grid;place-items:center;border:1px solid #59728a;border-radius:7px;min-width:46px;padding:7px 12px;font:20px var(--mono)}
+  .lab svg{display:block;margin:12px auto 0;width:100%;max-width:570px}
+  .lab svg text{font-family:var(--sans);fill:var(--ink)}
+  @media (prefers-reduced-motion:no-preference){
+    .lab button,.lab rect,.lab g{transition:background-color .16s,transform .32s,opacity .25s,height .32s,width .32s,y .32s,x .32s}
+  }
 </style>
 </head>
 <body>
@@ -324,26 +350,28 @@
   <h1>3. Множители при одной букве разные ⇒ умножь уравнение, потом вычти или сложи (новый)</h1>
   <p class="sub">Учебник Т1</p>
 <p class="st"><a href="index.html">← оглавление учебника</a></p>
-<p class="st">Если в системе одна и та же буква или группа букв стоит в двух уравнениях с разными множителями, умножь одно уравнение, а если нужно, то оба, на такие числа, чтобы множители стали одинаковыми или отличались только знаком. Потом вычти или сложи уравнения.</p>
+<p class="st">Подбери ненулевые множители так, чтобы после вычитания или сложения осталась одна буква, если это возможно.</p>
+<p class="st">Например, из 2x и 3x удобно сделать по 6x. Первое уравнение умножь на 3, второе на 2. Умножай целиком, вместе с правой частью.</p>
 <p class="st"><small><b>Боевые задачи (16):</b> инт 2018 №1 · инт 2020 №1 · зон 2015 №1 · зон 2020 №2 · зон 2022 №1 · зон 2023 №1 · пров 2013 №1 · рег 2014 №1 · рег 2016 №1 · рег 2019 №1 · рег 2024 №1 · нац 2018 I №1 · нац 2019 I №1 · нац 2020 II №4 · нац 2022 I №1 · нац 2025 I №1</small></p>
 <div class="card task st"><span class="tag">Условие</span><p>На складе лежат маленькие, средние и большие наборы конструктора. Известно:</p><ul class="st"><li>всего на складе 19 наборов;</li><li>маленький набор весит 3 кг, средний 5 кг;</li><li>все средние наборы вместе весят на 27 кг больше, чем все маленькие вместе;</li><li>в маленьком наборе 4 фигурки, в среднем 4 фигурки, в большом 9 фигурок;</li><li>во всех наборах вместе 96 фигурок.</li></ul><p>Сколько на складе наборов каждого вида?</p></div>
-<details class="card spoiler st"><summary>Решение и ответ</summary><p class="st"><b>Часть 1. Запись системы.</b></p><p class="st">s, m, b — сколько на складе маленьких, средних, больших наборов.</p><p class="st"><em>«Всего на складе 19 наборов»</em> ⇒</p><div class="frm st">(1) s + m + b = 19</div><p class="st"><em>«Маленький набор весит 3 кг, средний 5 кг»</em> ⇒ все маленькие наборы весят 3s кг, все средние 5m кг.</p><p class="st"><em>«Все средние наборы вместе весят на 27 кг больше, чем все маленькие вместе»</em> ⇒</p><div class="frm st">(2) 5m = 3s + 27</div><p class="st"><em>«В маленьком наборе 4 фигурки, в среднем 4 фигурки, в большом 9 фигурок»</em> ⇒ во всех маленьких наборах 4s фигурок, во всех средних 4m, во всех больших 9b.</p><p class="st"><em>«Во всех наборах вместе 96 фигурок»</em> ⇒</p><div class="frm st">(3) 4s + 4m + 9b = 96</div><p class="st">⚠ В (2) прибавляем 27 к весу маленьких наборов, а не средних: средние тяжелее.</p><p class="st"><b>Часть 2. Решение системы.</b></p><p class="st"><b>Система:</b></p><pre class="sys st">(1) s + m + b = 19
+<details class="card spoiler st"><summary>Опыт · Сколько фигурок сверх нормы?</summary><p class="st">Представь, что в каждом из 19 наборов одинаковое число фигурок. Меняй это число и сравнивай с настоящими наборами. Попробуй оставить разницу только в одном виде наборов.</p></details>
+<details class="card spoiler st"><summary>Решение и ответ</summary><p class="st"><b>Часть 1. Запись системы.</b></p><p class="st">s, m, b — сколько на складе маленьких, средних, больших наборов.</p><p class="st">Всего 19 наборов.</p><div class="frm st">(1) s + m + b = 19</div><p class="st">Маленькие вместе весят 3s кг, средние 5m кг. Чтобы уравнять вес, прибавим 27 кг к весу маленьких.</p><div class="frm st">(2) 5m = 3s + 27</div><p class="st">Считаем фигурки по видам наборов.</p><div class="frm st">(3) 4s + 4m + 9b = 96</div><p class="st"><b>Часть 2. Решение системы.</b></p><p class="st"><b>Система:</b></p><pre class="sys st">(1) s + m + b = 19
 (2) 5m = 3s + 27    | − 3s
 (3) 4s + 4m + 9b = 96</pre><p class="st"><b>Причёсанная система:</b></p><pre class="sys st">(1) <span class="pen2">s + m</span> + b = 19
 (2) −3s + 5m = 27
-(3) <span class="pen2">4s + 4m</span> + 9b = 96</pre><div class="card priem st"><span class="tag">Приём</span><p class="hook">Множители при одной группе букв разные ⇒ умножь уравнение, потом вычти</p><p class="st"><b>Заметим:</b> в (1) стоит группа s + m, а в (3) стоит 4s + 4m, то есть та же группа с множителем 4 ⇒ умножаем (1) на 4, группы становятся одинаковыми.</p><p class="st">Теперь вычитаем 4 · (1) из (3), группа исчезает.</p><p class="st"><b>Ходы:</b></p><pre class="sys st"><span class="pen2">4 · (1)</span>         4s + 4m + 4b = 76
+(3) <span class="pen2">4s + 4m</span> + 9b = 96</pre><div class="card priem st"><span class="tag">Приём</span><p class="hook">Множители при одной группе букв разные ⇒ умножь уравнение, потом вычти</p><p class="st">Можно умножить (1) на 9 и убрать b, но останутся две буквы. Как убрать сразу две?</p><p class="st">В маленьком и среднем наборах по 4 фигурки, поэтому 4s + 4m = 4(s + m). Если бы во всех 19 наборах было по 4 фигурки, получили бы 76. Каждый большой набор добавляет сверх этого ещё 9 − 4 = 5 фигурок.</p><pre class="sys st"><span class="pen2">4 · (1)</span>         4s + 4m + 4b = 76
 <span class="pen2">(3) − 4 · (1)</span>   5b = 20    | : 5
-                b = 4</pre></div><p class="st"><b>Система:</b> b найдено, подставляется в (1).</p><pre class="sys st">(1) s + m + <span class="pen1">4</span> = 19
+                b = 4</pre></div><p class="st"><b>Подставим</b> найденное значение b в (1).</p><pre class="sys st">(1) s + m + <span class="pen1">4</span> = 19
 (2) −3s + 5m = 27
 b = 4</pre><p class="st"><b>Система:</b></p><pre class="sys st">(4) <span class="pen3">s</span> + m = 15
 (2) <span class="pen3">−3s</span> + 5m = 27
-b = 4</pre><div class="card priem st"><span class="tag">Приём</span><p class="hook">Множители при одной букве разные ⇒ умножь уравнение, потом сложи</p><p class="st"><b>Заметим:</b> буква s стоит в (4) с множителем 1, а в (2) с множителем −3 ⇒ умножаем (4) на 3, множители 3 и −3 отличаются только знаком.</p><p class="st">Теперь складываем 3 · (4) и (2), буква s исчезает.</p><p class="st"><b>Ходы:</b></p><pre class="sys st"><span class="pen3">3 · (4)</span>         3s + 3m = 45
+b = 4</pre><div class="card priem st"><span class="tag">Приём</span><p class="hook">Множители при одной букве разные ⇒ умножь уравнение, потом сложи</p><p class="st">В (2) стоит −3s. Утроим (4), чтобы получить +3s, и сложим строки.</p><pre class="sys st"><span class="pen3">3 · (4)</span>         3s + 3m = 45
 <span class="pen3">3 · (4) + (2)</span>   8m = 72    | : 8
-                m = 9</pre></div><p class="st"><b>Система:</b> m найдено, подставляется в (4).</p><pre class="sys st">(4) s + <span class="pen1">9</span> = 15
+                m = 9</pre></div><p class="st"><b>Подставим</b> найденное значение m в (4).</p><pre class="sys st">(4) s + <span class="pen1">9</span> = 15
 m = 9
-b = 4</pre><p class="st"><b>Ходы:</b></p><pre class="sys st">(4)   s = 15 − 9 = 6</pre><p class="st"><b>Система решена:</b></p><pre class="sys st">s = 6
-m = 9
-b = 4</pre><p class="st"><b>Проверка</b> — подстановка в (1), (2) и (3):</p><ul class="st"><li>(1): 6 + 9 + 4 = 19 ✓</li><li>(2): 5 · 9 = 45 и 3 · 6 + 27 = 45 ✓</li><li>(3): 24 + 36 + 36 = 96 ✓</li></ul><p class="st"><b>Ответ на задачу:</b> на складе 6 маленьких, 9 средних и 4 больших набора.</p></details>
+b = 4</pre><p class="st"><b>Ходы:</b></p><pre class="sys st">(4)   s = 15 − 9 = 6</pre><p class="st"><b>Проверка</b> — подстановка в (1), (2) и (3):</p><ul class="st"><li>(1): 6 + 9 + 4 = 19 ✓</li><li>(2): 5 · 9 = 45 и 3 · 6 + 27 = 45 ✓</li><li>(3): 24 + 36 + 36 = 96 ✓</li></ul><p class="st"><b>Ответ на задачу:</b> на складе 6 маленьких, 9 средних и 4 больших набора.</p></details>
+<p class="st"><b>★</b> Могло ли во всех 19 наборах оказаться ровно 97 фигурок при том же составе каждого вида?</p>
+<details class="card spoiler st"><summary>Ответ к ★</summary><p class="st">Нет. Сверх 19 · 4 = 76 фигурок набирается по 5 за каждый большой набор, а 97 − 76 = 21 не делится на 5.</p></details>
 <p class="st"><a href="glava-02.html">← 2. В уравнении скобки, дроби или общий множитель ⇒ сначала причеши его</a></p>
 <p class="st"><a href="glava-04.html">4. Группа букв уже выражена ⇒ подставь выражение вместо всей группы (новый) →</a></p>
 <div class="pager"></div>
@@ -406,6 +434,102 @@ b = 4</pre><p class="st"><b>Проверка</b> — подстановка в (
     root.classList.remove('anim');       // JS сломался — текст всё равно виден
     console.error(err);
   }
+})();
+</script>
+<script>
+(function () {
+'use strict';
+// Все опыты работают локально и не зависят от порядка других подсказок.
+const tab = Array.from(document.querySelectorAll('details > summary'))
+  .find(el => el.textContent.startsWith('Опыт · '));
+const panel = tab.parentElement;
+panel.classList.add('opyt');
+const lab = document.createElement('div');
+lab.className = 'lab';
+panel.append(lab);
+
+function setup(markup, reset) {
+  lab.innerHTML = markup + '<div class="foot"><output aria-live="polite" aria-atomic="true"></output>' +
+    '<button type="button" class="reset">Сначала</button></div>';
+  lab.querySelector('.reset').onclick = reset;
+  reset();
+}
+const get = selector => lab.querySelector(selector);
+const all = selector => Array.from(lab.querySelectorAll(selector));
+function say(message, correct = false) {
+  const out = get('output');
+  out.textContent = message;
+  out.classList.toggle('ok', correct);
+}
+function buttons(values, label, click) {
+  const row = document.createElement('div');
+  row.className = 'row';
+  row.setAttribute('role', 'group');
+  row.setAttribute('aria-label', label);
+  values.forEach((value, i) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.textContent = value;
+    b.onclick = () => click(i, b);
+    row.append(b);
+  });
+  return row;
+}
+function slider(label, min, max, update) {
+  const wrap = document.createElement('div');
+  wrap.className = 'row';
+  wrap.innerHTML = '<b></b><button type="button" aria-label="Уменьшить">−</button>' +
+    '<input type="range"><button type="button" aria-label="Увеличить">+</button>';
+  const bar = wrap.querySelector('input');
+  bar.setAttribute('aria-label', label);
+  bar.min = min;
+  bar.max = max;
+  function set(n) {
+    bar.value = n;
+    const value = bar.valueAsNumber;
+    wrap.querySelector('b').textContent = label + ' = ' + value;
+    wrap.querySelector('button').disabled = value === min;
+    wrap.lastChild.disabled = value === max;
+    update(value);
+  }
+  bar.oninput = () => set(bar.value);
+  wrap.querySelector('button').onclick = () => set(bar.valueAsNumber - 1);
+  wrap.lastChild.onclick = () => set(bar.valueAsNumber + 1);
+  lab.prepend(wrap);
+  return set;
+}
+function mark(b, active) {
+  b.setAttribute('aria-pressed', String(active));
+}
+
+// Контур обозначает пробный набор, точки — его настоящий состав.
+let change;
+setup(`<svg role="img" aria-label="Фигурки в каждом виде наборов" viewBox="0 0 545 180">
+  <g class="parts"></g>
+  </svg><div class="notelet">В рамке — пробное число фигурок. Точки — настоящие фигурки.</div>
+  <div class="math"></div>`,()=>{
+  if(!change) change=slider('Фигурок в рамке',1,9,draw);
+  change(1);
+});
+function draw(k){
+  const labels=['Маленький','Средний','Большой'];
+  get('.parts').innerHTML=[4,4,9].map((n,i)=>{
+    const color=n===k?'#61cd9f':'#ffc367';
+    return `<g transform="translate(0 ${31+i*59})">
+      <text x="2" y="6" font-size="17">${labels[i]}</text>
+      <rect x="125" y="-21" width="${k*37}" height="42" fill="#183856" stroke="#8fc5ff" rx="8"/>
+      ${Array.from({length:Math.max(n,k)},(_,j)=>`<circle cx="${143.5+j*37}" cy="0" r="10" stroke="${j>=n?'#ffc367':'none'}" stroke-dasharray="4 3" fill="${j>=n?'none':j>=k?'#ffc367':'#a6d6ff'}"/>`).join('')}
+      <text x="535" y="6" font-size="20" text-anchor="end" style="fill:${color}">${n>k?'+':n<k?'−':''}${Math.abs(n-k)}</text>
+      </g>`;
+  }).join('');
+  const delta=96-19*k;
+  get('.math').textContent=`96 − 19 · ${k} = ${delta<0?'−'+(-delta):delta}`;
+  say(k===4?'Только большие наборы дают по 5 лишних фигурок. Сколько пятёрок в числе 20?':
+    k===9?'Большие совпали, но теперь фигурок не хватает в двух видах. Попробуй совместить сразу два ряда.':
+    k<4?'Во всех трёх видах есть лишние фигурки. Увеличь пробное число.':
+    'В первых двух рядах рамка захватила пустые места, в третьем остались лишние фигурки. Сузь рамку.', k===4);
+}
+
 })();
 </script>
 </body>

@@ -310,6 +310,32 @@
     body{background:#fff;color:#000} .st{opacity:1;transform:none}
     p,li,td,th{color:#000} b{color:#000}
   }
+  /* Необязательный опыт перед решением */
+  details.spoiler.opyt{border-left-color:var(--blue)}
+  details.opyt>summary{color:#8fc5ff}
+  .lab{font:16px/1.5 var(--sans);color:var(--ink);margin:15px auto 0;max-width:830px}
+  .lab .row,.lab .foot{display:flex;align-items:center;justify-content:center;gap:9px;flex-wrap:wrap;margin-top:12px}
+  .lab button,.lab input{accent-color:var(--blue);font:inherit;cursor:pointer}
+  .lab button{border-radius:8px;background:#1a2738;color:var(--ink);border:1px solid #405672;min-width:42px;min-height:39px;padding:6px 12px}
+  .lab button:not(:disabled):hover{border-color:#9fcfff;background:#243a56}
+  .lab button[aria-pressed=true],.lab .blue{background:#183856;border-color:var(--blue);color:#a6d6ff}
+  .lab button:disabled{opacity:.5;cursor:default}
+  .lab :focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+  .lab .row>b{min-width:78px}
+  .lab input[type=range]{width:min(350px,50%)}
+  .lab .foot{border-top:1px solid #304053;padding-top:12px;margin-top:17px;justify-content:space-between}
+  .lab output{flex:1;color:#cddcec;font-size:16px}
+  .lab .ok,.lab .foot .ok{color:var(--green)}
+  .lab .gold,.lab button.gold[aria-pressed=true]{background:#372a15;border-color:var(--gold);color:#ffc367}
+  .lab .reset{color:#c0cfde;background:none;font-size:14px;min-height:34px}
+  .lab .notelet{font-size:14px;color:#b6c6d6;text-align:center;margin-top:8px}
+  .lab .math{text-align:center;margin-top:12px;font:19px/1.55 var(--mono);font-variant-numeric:tabular-nums}
+  .lab .tile{display:inline-grid;place-items:center;border:1px solid #59728a;border-radius:7px;min-width:46px;padding:7px 12px;font:20px var(--mono)}
+  .lab svg{display:block;margin:12px auto 0;width:100%;max-width:570px}
+  .lab svg text{font-family:var(--sans);fill:var(--ink)}
+  @media (prefers-reduced-motion:no-preference){
+    .lab button,.lab rect,.lab g{transition:background-color .16s,transform .32s,opacity .25s,height .32s,width .32s,y .32s,x .32s}
+  }
 </style>
 </head>
 <body>
@@ -324,20 +350,15 @@
   <h1>12. Прямоугольник — это пара вертикалей и пара горизонталей (новый)</h1>
   <p class="sub">Учебник Т3′</p>
 <p class="st"><a href="index.html">← оглавление учебника</a></p>
-<p class="st">Если в задаче считают прямоугольники, стороны которых идут по линиям сетки, выбери две вертикальные и две горизонтальные линии: этим прямоугольник задан.</p>
+<p class="st">Стороны прямоугольника идут по сетке ⇒ выбери две вертикали и две горизонтали. Край доски тоже линия. В ряду из пяти стёкол шесть вертикалей.</p>
 <p class="st"><small><b>Боевые задачи (1):</b> нац 2026 I №3</small></p>
 <div class="taskfig"><div class="card task st"><span class="tag">Условие</span><p>Окно разделено решёткой на четыре ряда по пять квадратных стёкол, и по четырём стёклам наискосок прошла трещина, как на рисунке:</p><ul class="st"><li>линии решётки — это планки и края рамы;</li><li>Лусия считает прямоугольники, все стороны которых лежат на линиях решётки;</li><li>квадраты тоже прямоугольники, их тоже считают;</li><li>прямоугольник годится, только если у него нет ни одной общей точки с трещиной: касаться трещины даже углом нельзя.</li></ul><p>Сколько таких прямоугольников насчитает Лусия? Объясни, как ты их считал.</p></div><div class="tf-fig"><figure class='st'><svg viewBox='0 0 62 52' role='img' aria-label='Окно с трещиной' style='max-width:460px'><line x1='8' y1='44' x2='8' y2='4' stroke='#cfdae6' stroke-width='0.9'/><text x='8' y='49.2' fill='#93a1b1' font-size='4' text-anchor='middle'>0</text><line x1='18' y1='44' x2='18' y2='4' stroke='#cfdae6' stroke-width='0.4'/><text x='18' y='49.2' fill='#93a1b1' font-size='4' text-anchor='middle'>1</text><line x1='28' y1='44' x2='28' y2='4' stroke='#cfdae6' stroke-width='0.4'/><text x='28' y='49.2' fill='#93a1b1' font-size='4' text-anchor='middle'>2</text><line x1='38' y1='44' x2='38' y2='4' stroke='#cfdae6' stroke-width='0.4'/><text x='38' y='49.2' fill='#93a1b1' font-size='4' text-anchor='middle'>3</text><line x1='48' y1='44' x2='48' y2='4' stroke='#cfdae6' stroke-width='0.4'/><text x='48' y='49.2' fill='#93a1b1' font-size='4' text-anchor='middle'>4</text><line x1='58' y1='44' x2='58' y2='4' stroke='#cfdae6' stroke-width='0.9'/><text x='58' y='49.2' fill='#93a1b1' font-size='4' text-anchor='middle'>5</text><line x1='8' y1='44' x2='58' y2='44' stroke='#cfdae6' stroke-width='0.9'/><text x='5.5' y='45.4' fill='#93a1b1' font-size='4' text-anchor='end'>0</text><line x1='8' y1='34' x2='58' y2='34' stroke='#cfdae6' stroke-width='0.4'/><text x='5.5' y='35.4' fill='#93a1b1' font-size='4' text-anchor='end'>1</text><line x1='8' y1='24' x2='58' y2='24' stroke='#cfdae6' stroke-width='0.4'/><text x='5.5' y='25.4' fill='#93a1b1' font-size='4' text-anchor='end'>2</text><line x1='8' y1='14' x2='58' y2='14' stroke='#cfdae6' stroke-width='0.4'/><text x='5.5' y='15.4' fill='#93a1b1' font-size='4' text-anchor='end'>3</text><line x1='8' y1='4' x2='58' y2='4' stroke='#cfdae6' stroke-width='0.9'/><text x='5.5' y='5.4' fill='#93a1b1' font-size='4' text-anchor='end'>4</text><line x1='8' y1='44' x2='48' y2='4' stroke='#ff7a7a' stroke-width='1.3' stroke-linecap='round'/></svg><figcaption>Окно с трещиной.</figcaption></figure></div></div>
-<details class="card spoiler st"><summary>Решение и ответ</summary><p class="st"><b>Способ</b> — прямоугольник: две вертикали и две горизонтали решётки, на которых лежат его стороны.</p><div class="card idea st"><span class="tag">Идея</span><p>Трещина идёт от левого нижнего угла окна до верхнего края ⇒ прямоугольник без общих точек с трещиной лежит целиком выше трещины или ниже.</p></div><div class="frm st">N = N(выше трещины) + N(ниже трещины)</div><p class="sec st"><b>1. N(выше трещины).</b></p><div class="card priem st"><span class="tag">Приём</span><p class="hook">Прямоугольник — это пара вертикалей и пара горизонталей</p><p class="st"><b>Пронумеруем линии:</b> вертикали 0, 1, …, 5, горизонтали 0, 1, …, 4.</p><p class="st"><b>Обозначим:</b> v₁ и v₂ — номера вертикалей левой и правой сторон прямоугольника, h₁ и h₂ — номера горизонталей нижней и верхней сторон.</p><p class="st"><b>С рисунка:</b> трещина идёт через узлы, где пересекаются вертикаль и горизонталь с одним номером.</p><p class="st">Прямоугольник лежит выше трещины, если выше трещины его правый нижний угол: узел вертикали v₂ и горизонтали h₁.</p><p class="st"><b>Выпишем по порядку:</b> v₂ = 1, потом 2, 3, 4, 5.</p><div class="st"><div class="tw"><table>
-<tr><th>v₂</th><th>трещина пересекает вертикаль v₂ в узле</th><th>h₁ выше этого узла и не больше 3</th><th>v₁, v₂, h₁, h₂</th></tr>
-<tr><td>1</td><td>1 и 1</td><td>2 или 3</td><td>0, 1, 2, 3</td></tr>
-<tr><td>1</td><td>1 и 1</td><td>2 или 3</td><td>0, 1, 2, 4</td></tr>
-<tr><td>1</td><td>1 и 1</td><td>2 или 3</td><td>0, 1, 3, 4</td></tr>
-<tr><td>2</td><td>2 и 2</td><td>3</td><td>0, 2, 3, 4</td></tr>
-<tr><td>2</td><td>2 и 2</td><td>3</td><td>1, 2, 3, 4</td></tr>
-<tr><td>3</td><td>3 и 3</td><td>такого h₁ нет</td><td>прямоугольников нет</td></tr>
-<tr><td>4</td><td>4 и 4, на верхнем крае окна</td><td>такого h₁ нет</td><td>прямоугольников нет</td></tr>
-<tr><td>5</td><td>трещина до вертикали 5 не доходит: правый нижний угол лежит правее трещины, а не выше</td><td>такого h₁ нет</td><td>прямоугольников нет</td></tr>
-</table></div></div><p class="st"><small>h₁ не больше 3: выше нижней стороны нужна ещё горизонталь для h₂</small></p><p class="st"><small>h₁ = v₂ не годится: тогда правый нижний угол — узел трещины, а касаться трещины даже углом нельзя</small></p><p class="st"><b>Как устроен список:</b> в каждой строке h₁ больше v₂ ⇒ номера идут по возрастанию:</p><p class="st">v₁ &lt; v₂ &lt; h₁ &lt; h₂</p><p class="st">Строка 0, 2, 3, 4 на рисунке: номера вертикалей 0 и 2 стоят левее номеров горизонталей 3 и 4.</p><figure class='st'><svg viewBox='0 0 62 66' role='img' aria-label='Окно с трещиной' style='max-width:260px'><rect x='8' y='4' width='20' height='10' fill='#5fd38d' fill-opacity='0.18'/><line x1='8' y1='44' x2='8' y2='4' stroke='#5fd38d' stroke-width='1.1'/><text x='8' y='49.2' fill='#5fd38d' font-size='4' text-anchor='middle' font-weight='700'>0</text><line x1='18' y1='44' x2='18' y2='4' stroke='#cfdae6' stroke-width='0.4'/><text x='18' y='49.2' fill='#93a1b1' font-size='4' text-anchor='middle'>1</text><line x1='28' y1='44' x2='28' y2='4' stroke='#5fd38d' stroke-width='1.1'/><text x='28' y='49.2' fill='#5fd38d' font-size='4' text-anchor='middle' font-weight='700'>2</text><line x1='38' y1='44' x2='38' y2='4' stroke='#cfdae6' stroke-width='0.4'/><text x='38' y='49.2' fill='#93a1b1' font-size='4' text-anchor='middle'>3</text><line x1='48' y1='44' x2='48' y2='4' stroke='#cfdae6' stroke-width='0.4'/><text x='48' y='49.2' fill='#93a1b1' font-size='4' text-anchor='middle'>4</text><line x1='58' y1='44' x2='58' y2='4' stroke='#cfdae6' stroke-width='0.9'/><text x='58' y='49.2' fill='#93a1b1' font-size='4' text-anchor='middle'>5</text><line x1='8' y1='44' x2='58' y2='44' stroke='#cfdae6' stroke-width='0.9'/><text x='5.5' y='45.4' fill='#93a1b1' font-size='4' text-anchor='end'>0</text><line x1='8' y1='34' x2='58' y2='34' stroke='#cfdae6' stroke-width='0.4'/><text x='5.5' y='35.4' fill='#93a1b1' font-size='4' text-anchor='end'>1</text><line x1='8' y1='24' x2='58' y2='24' stroke='#cfdae6' stroke-width='0.4'/><text x='5.5' y='25.4' fill='#93a1b1' font-size='4' text-anchor='end'>2</text><line x1='8' y1='14' x2='58' y2='14' stroke='#f0a83c' stroke-width='1.1'/><text x='5.5' y='15.4' fill='#f0a83c' font-size='4' text-anchor='end' font-weight='700'>3</text><line x1='8' y1='4' x2='58' y2='4' stroke='#f0a83c' stroke-width='1.1'/><text x='5.5' y='5.4' fill='#f0a83c' font-size='4' text-anchor='end' font-weight='700'>4</text><line x1='8' y1='44' x2='48' y2='4' stroke='#ff7a7a' stroke-width='1.3' stroke-linecap='round'/><line x1='8' y1='58' x2='58' y2='58' stroke='#93a1b1' stroke-width='0.5'/><line x1='8' y1='56.8' x2='8' y2='59.2' stroke='#93a1b1' stroke-width='0.5'/><text x='8' y='63.6' fill='#93a1b1' font-size='3.6' text-anchor='middle'>0</text><line x1='18' y1='56.8' x2='18' y2='59.2' stroke='#93a1b1' stroke-width='0.5'/><text x='18' y='63.6' fill='#93a1b1' font-size='3.6' text-anchor='middle'>1</text><line x1='28' y1='56.8' x2='28' y2='59.2' stroke='#93a1b1' stroke-width='0.5'/><text x='28' y='63.6' fill='#93a1b1' font-size='3.6' text-anchor='middle'>2</text><line x1='38' y1='56.8' x2='38' y2='59.2' stroke='#93a1b1' stroke-width='0.5'/><text x='38' y='63.6' fill='#93a1b1' font-size='3.6' text-anchor='middle'>3</text><line x1='48' y1='56.8' x2='48' y2='59.2' stroke='#93a1b1' stroke-width='0.5'/><text x='48' y='63.6' fill='#93a1b1' font-size='3.6' text-anchor='middle'>4</text><line x1='58' y1='56.8' x2='58' y2='59.2' stroke='#93a1b1' stroke-width='0.5'/><text x='58' y='63.6' fill='#93a1b1' font-size='3.6' text-anchor='middle'>5</text><line x1='8' y1='58' x2='28' y2='58' stroke='#5fd38d' stroke-width='1.6' stroke-linecap='round'/><line x1='38' y1='58' x2='48' y2='58' stroke='#f0a83c' stroke-width='1.6' stroke-linecap='round'/><text x='18.0' y='54.4' fill='#5fd38d' font-size='3.4' text-anchor='middle'>от v₁ до v₂</text><text x='43.0' y='54.4' fill='#f0a83c' font-size='3.4' text-anchor='middle'>от h₁ до h₂</text></svg><figcaption>Вертикали 0 и 2, горизонтали 3 и 4.</figcaption></figure><p class="st"><b>Вопрос: чем одна строка списка отличается от другой?</b></p><p class="st">Только тем, какого из пяти номеров 0, 1, 2, 3, 4 в строке нет.</p><p class="st"><b>Значит:</b> прямоугольник выше трещины — это только выбор четырёх разных номеров из пяти: два меньших номера — это v₁ и v₂, два больших — h₁ и h₂, переставлять нечего.</p><div class="frm st">N(выше трещины) = C(5, 4) = 5</div></div><p class="sec st"><b>2. N(ниже трещины).</b></p><p class="st">Прямоугольник лежит ниже трещины, если ниже трещины его левый верхний угол: узел вертикали v₁ и горизонтали h₂.</p><p class="st">Горизонталь h₂ трещина пересекает на вертикали с тем же номером ⇒ v₁ больше h₂, и номера снова идут по возрастанию:</p><p class="st">h₁ &lt; h₂ &lt; v₁ &lt; v₂</p><p class="st">Строка 0, 2, 3, 5 на рисунке: номера горизонталей 0 и 2 стоят левее номеров вертикалей 3 и 5.</p><figure class='st'><svg viewBox='0 0 62 66' role='img' aria-label='Окно с трещиной' style='max-width:260px'><rect x='38' y='24' width='20' height='20' fill='#5fd38d' fill-opacity='0.18'/><line x1='8' y1='44' x2='8' y2='4' stroke='#cfdae6' stroke-width='0.9'/><text x='8' y='49.2' fill='#93a1b1' font-size='4' text-anchor='middle'>0</text><line x1='18' y1='44' x2='18' y2='4' stroke='#cfdae6' stroke-width='0.4'/><text x='18' y='49.2' fill='#93a1b1' font-size='4' text-anchor='middle'>1</text><line x1='28' y1='44' x2='28' y2='4' stroke='#cfdae6' stroke-width='0.4'/><text x='28' y='49.2' fill='#93a1b1' font-size='4' text-anchor='middle'>2</text><line x1='38' y1='44' x2='38' y2='4' stroke='#5fd38d' stroke-width='1.1'/><text x='38' y='49.2' fill='#5fd38d' font-size='4' text-anchor='middle' font-weight='700'>3</text><line x1='48' y1='44' x2='48' y2='4' stroke='#cfdae6' stroke-width='0.4'/><text x='48' y='49.2' fill='#93a1b1' font-size='4' text-anchor='middle'>4</text><line x1='58' y1='44' x2='58' y2='4' stroke='#5fd38d' stroke-width='1.1'/><text x='58' y='49.2' fill='#5fd38d' font-size='4' text-anchor='middle' font-weight='700'>5</text><line x1='8' y1='44' x2='58' y2='44' stroke='#f0a83c' stroke-width='1.1'/><text x='5.5' y='45.4' fill='#f0a83c' font-size='4' text-anchor='end' font-weight='700'>0</text><line x1='8' y1='34' x2='58' y2='34' stroke='#cfdae6' stroke-width='0.4'/><text x='5.5' y='35.4' fill='#93a1b1' font-size='4' text-anchor='end'>1</text><line x1='8' y1='24' x2='58' y2='24' stroke='#f0a83c' stroke-width='1.1'/><text x='5.5' y='25.4' fill='#f0a83c' font-size='4' text-anchor='end' font-weight='700'>2</text><line x1='8' y1='14' x2='58' y2='14' stroke='#cfdae6' stroke-width='0.4'/><text x='5.5' y='15.4' fill='#93a1b1' font-size='4' text-anchor='end'>3</text><line x1='8' y1='4' x2='58' y2='4' stroke='#cfdae6' stroke-width='0.9'/><text x='5.5' y='5.4' fill='#93a1b1' font-size='4' text-anchor='end'>4</text><line x1='8' y1='44' x2='48' y2='4' stroke='#ff7a7a' stroke-width='1.3' stroke-linecap='round'/><line x1='8' y1='58' x2='58' y2='58' stroke='#93a1b1' stroke-width='0.5'/><line x1='8' y1='56.8' x2='8' y2='59.2' stroke='#93a1b1' stroke-width='0.5'/><text x='8' y='63.6' fill='#93a1b1' font-size='3.6' text-anchor='middle'>0</text><line x1='18' y1='56.8' x2='18' y2='59.2' stroke='#93a1b1' stroke-width='0.5'/><text x='18' y='63.6' fill='#93a1b1' font-size='3.6' text-anchor='middle'>1</text><line x1='28' y1='56.8' x2='28' y2='59.2' stroke='#93a1b1' stroke-width='0.5'/><text x='28' y='63.6' fill='#93a1b1' font-size='3.6' text-anchor='middle'>2</text><line x1='38' y1='56.8' x2='38' y2='59.2' stroke='#93a1b1' stroke-width='0.5'/><text x='38' y='63.6' fill='#93a1b1' font-size='3.6' text-anchor='middle'>3</text><line x1='48' y1='56.8' x2='48' y2='59.2' stroke='#93a1b1' stroke-width='0.5'/><text x='48' y='63.6' fill='#93a1b1' font-size='3.6' text-anchor='middle'>4</text><line x1='58' y1='56.8' x2='58' y2='59.2' stroke='#93a1b1' stroke-width='0.5'/><text x='58' y='63.6' fill='#93a1b1' font-size='3.6' text-anchor='middle'>5</text><line x1='38' y1='58' x2='58' y2='58' stroke='#5fd38d' stroke-width='1.6' stroke-linecap='round'/><line x1='8' y1='58' x2='28' y2='58' stroke='#f0a83c' stroke-width='1.6' stroke-linecap='round'/><text x='48.0' y='54.4' fill='#5fd38d' font-size='3.4' text-anchor='middle'>от v₁ до v₂</text><text x='18.0' y='54.4' fill='#f0a83c' font-size='3.4' text-anchor='middle'>от h₁ до h₂</text></svg><figcaption>Горизонтали 0 и 2, вертикали 3 и 5.</figcaption></figure><p class="st"><b>Вопрос: из каких номеров взяты четыре номера теперь?</b></p><p class="st">Из шести, 0, 1, 2, 3, 4, 5: v₂ может быть 5 — это правый столбец, куда трещина не доходит.</p><p class="st"><small>h₁ и h₂ меньше v₂, то есть не больше 4: горизонтали h₁ и h₂ на решётке есть</small></p><p class="st"><b>Значит:</b> прямоугольник ниже трещины — это только выбор четырёх разных номеров из шести, то есть шесть номеров без двух.</p><p class="st"><b>Выпишем по порядку</b> два номера, которых в четвёрке нет.</p><div class="st"><div class="tw"><table>
+<details class="card spoiler st"><summary>Опыт · Угол у трещины</summary><p class="st">Выбери две вертикали и две горизонтали. Построй прямоугольник, который трещина задевает ровно в одной точке. Как сдвинуть одну сторону, чтобы касание исчезло?</p></details>
+<details class="card spoiler st"><summary>Решение и ответ</summary><p class="st"><b>Способ</b> — прямоугольник: две вертикали и две горизонтали решётки, на которых лежат его стороны.</p><div class="card idea st"><span class="tag">Идея</span><p>Трещина идёт от левого нижнего угла окна до верхнего края ⇒ прямоугольник без общих точек с трещиной лежит целиком выше трещины или ниже.</p></div><div class="frm st">N = N(выше трещины) + N(ниже трещины)</div><p class="sec st"><b>1. N(выше трещины).</b></p><div class="card priem st"><span class="tag">Приём</span><p class="hook">Прямоугольник — это пара вертикалей и пара горизонталей</p><p class="st"><b>Пронумеруем линии:</b> вертикали 0, 1, …, 5, горизонтали 0, 1, …, 4.</p><p class="st"><b>Обозначим:</b> v₁ и v₂ — номера вертикалей левой и правой сторон прямоугольника, h₁ и h₂ — номера горизонталей нижней и верхней сторон.</p><p class="st"><b>С рисунка:</b> на высоте 2 трещина проходит через вертикаль 2. На этой высоте точка левее вертикали 2 лежит выше трещины, а правее вертикали 2 — ниже. Так и на любой другой высоте от 0 до 4.</p><p class="st"><b>Вопрос: какой угол проверить, чтобы весь прямоугольник оказался выше трещины?</b></p><p class="st">Правый нижний. От него любая точка прямоугольника лежит левее или выше, либо и левее, и выше. Если в этом углу h₁ &gt; v₂, во всём прямоугольнике высота больше расстояния от левого края окна.</p><p class="st">При h₁ = v₂ угол лежит на трещине. Касаться нельзя ⇒ номера четырёх линий идут строго по возрастанию.</p><p class="st">v₁ &lt; v₂ &lt; h₁ &lt; h₂</p><p class="st">Горизонталь h₂ не выше 4 ⇒ все четыре номера берём из 0, 1, 2, 3, 4. Для правой вертикали останутся только 1 и 2, ведь после неё нужны ещё два номера.</p><div class="st"><div class="tw"><table>
+<tr><th>v₂</th><th>четвёрки (v₁, v₂, h₁, h₂)</th></tr>
+<tr><td>1</td><td>(0, 1, 2, 3), (0, 1, 2, 4), (0, 1, 3, 4)</td></tr>
+<tr><td>2</td><td>(0, 2, 3, 4), (1, 2, 3, 4)</td></tr>
+</table></div></div><p class="st">Строка 0, 2, 3, 4 на рисунке. На общей шкале оба номера вертикалей меньше обоих номеров горизонталей.</p><figure class='st'><svg viewBox='0 0 62 66' role='img' aria-label='Окно с трещиной' style='max-width:260px'><rect x='8' y='4' width='20' height='10' fill='#5fd38d' fill-opacity='0.18'/><line x1='8' y1='44' x2='8' y2='4' stroke='#5fd38d' stroke-width='1.1'/><text x='8' y='49.2' fill='#5fd38d' font-size='4' text-anchor='middle' font-weight='700'>0</text><line x1='18' y1='44' x2='18' y2='4' stroke='#cfdae6' stroke-width='0.4'/><text x='18' y='49.2' fill='#93a1b1' font-size='4' text-anchor='middle'>1</text><line x1='28' y1='44' x2='28' y2='4' stroke='#5fd38d' stroke-width='1.1'/><text x='28' y='49.2' fill='#5fd38d' font-size='4' text-anchor='middle' font-weight='700'>2</text><line x1='38' y1='44' x2='38' y2='4' stroke='#cfdae6' stroke-width='0.4'/><text x='38' y='49.2' fill='#93a1b1' font-size='4' text-anchor='middle'>3</text><line x1='48' y1='44' x2='48' y2='4' stroke='#cfdae6' stroke-width='0.4'/><text x='48' y='49.2' fill='#93a1b1' font-size='4' text-anchor='middle'>4</text><line x1='58' y1='44' x2='58' y2='4' stroke='#cfdae6' stroke-width='0.9'/><text x='58' y='49.2' fill='#93a1b1' font-size='4' text-anchor='middle'>5</text><line x1='8' y1='44' x2='58' y2='44' stroke='#cfdae6' stroke-width='0.9'/><text x='5.5' y='45.4' fill='#93a1b1' font-size='4' text-anchor='end'>0</text><line x1='8' y1='34' x2='58' y2='34' stroke='#cfdae6' stroke-width='0.4'/><text x='5.5' y='35.4' fill='#93a1b1' font-size='4' text-anchor='end'>1</text><line x1='8' y1='24' x2='58' y2='24' stroke='#cfdae6' stroke-width='0.4'/><text x='5.5' y='25.4' fill='#93a1b1' font-size='4' text-anchor='end'>2</text><line x1='8' y1='14' x2='58' y2='14' stroke='#f0a83c' stroke-width='1.1'/><text x='5.5' y='15.4' fill='#f0a83c' font-size='4' text-anchor='end' font-weight='700'>3</text><line x1='8' y1='4' x2='58' y2='4' stroke='#f0a83c' stroke-width='1.1'/><text x='5.5' y='5.4' fill='#f0a83c' font-size='4' text-anchor='end' font-weight='700'>4</text><line x1='8' y1='44' x2='48' y2='4' stroke='#ff7a7a' stroke-width='1.3' stroke-linecap='round'/><line x1='8' y1='58' x2='58' y2='58' stroke='#93a1b1' stroke-width='0.5'/><line x1='8' y1='56.8' x2='8' y2='59.2' stroke='#93a1b1' stroke-width='0.5'/><text x='8' y='63.6' fill='#93a1b1' font-size='3.6' text-anchor='middle'>0</text><line x1='18' y1='56.8' x2='18' y2='59.2' stroke='#93a1b1' stroke-width='0.5'/><text x='18' y='63.6' fill='#93a1b1' font-size='3.6' text-anchor='middle'>1</text><line x1='28' y1='56.8' x2='28' y2='59.2' stroke='#93a1b1' stroke-width='0.5'/><text x='28' y='63.6' fill='#93a1b1' font-size='3.6' text-anchor='middle'>2</text><line x1='38' y1='56.8' x2='38' y2='59.2' stroke='#93a1b1' stroke-width='0.5'/><text x='38' y='63.6' fill='#93a1b1' font-size='3.6' text-anchor='middle'>3</text><line x1='48' y1='56.8' x2='48' y2='59.2' stroke='#93a1b1' stroke-width='0.5'/><text x='48' y='63.6' fill='#93a1b1' font-size='3.6' text-anchor='middle'>4</text><line x1='58' y1='56.8' x2='58' y2='59.2' stroke='#93a1b1' stroke-width='0.5'/><text x='58' y='63.6' fill='#93a1b1' font-size='3.6' text-anchor='middle'>5</text><line x1='8' y1='58' x2='28' y2='58' stroke='#5fd38d' stroke-width='1.6' stroke-linecap='round'/><line x1='38' y1='58' x2='48' y2='58' stroke='#f0a83c' stroke-width='1.6' stroke-linecap='round'/><text x='18.0' y='54.4' fill='#5fd38d' font-size='3.4' text-anchor='middle'>от v₁ до v₂</text><text x='43.0' y='54.4' fill='#f0a83c' font-size='3.4' text-anchor='middle'>от h₁ до h₂</text></svg><figcaption>Вертикали 0 и 2, горизонтали 3 и 4.</figcaption></figure><p class="st"><b>Вопрос: чем одна четвёрка отличается от другой?</b></p><p class="st">Только тем, какого из пяти номеров в ней нет.</p><p class="st"><b>Значит:</b> прямоугольник выше трещины — это только выбор четырёх разных номеров из пяти: два меньших номера — это v₁ и v₂, два больших — h₁ и h₂, переставлять нечего.</p><div class="frm st">N(выше трещины) = C(5, 4) = 5</div></div><p class="sec st"><b>2. N(ниже трещины).</b></p><p class="st">Теперь проверяем левый верхний угол. От него можно двигаться по прямоугольнику вправо и вниз, только удаляясь от трещины.</p><p class="st">Горизонталь h₂ трещина пересекает на вертикали с тем же номером ⇒ v₁ больше h₂, и номера снова идут по возрастанию:</p><p class="st">h₁ &lt; h₂ &lt; v₁ &lt; v₂</p><p class="st">Строка 0, 2, 3, 5 на рисунке. На общей шкале номера горизонталей 0 и 2 стоят левее номеров вертикалей 3 и 5.</p><figure class='st'><svg viewBox='0 0 62 66' role='img' aria-label='Окно с трещиной' style='max-width:260px'><rect x='38' y='24' width='20' height='20' fill='#5fd38d' fill-opacity='0.18'/><line x1='8' y1='44' x2='8' y2='4' stroke='#cfdae6' stroke-width='0.9'/><text x='8' y='49.2' fill='#93a1b1' font-size='4' text-anchor='middle'>0</text><line x1='18' y1='44' x2='18' y2='4' stroke='#cfdae6' stroke-width='0.4'/><text x='18' y='49.2' fill='#93a1b1' font-size='4' text-anchor='middle'>1</text><line x1='28' y1='44' x2='28' y2='4' stroke='#cfdae6' stroke-width='0.4'/><text x='28' y='49.2' fill='#93a1b1' font-size='4' text-anchor='middle'>2</text><line x1='38' y1='44' x2='38' y2='4' stroke='#5fd38d' stroke-width='1.1'/><text x='38' y='49.2' fill='#5fd38d' font-size='4' text-anchor='middle' font-weight='700'>3</text><line x1='48' y1='44' x2='48' y2='4' stroke='#cfdae6' stroke-width='0.4'/><text x='48' y='49.2' fill='#93a1b1' font-size='4' text-anchor='middle'>4</text><line x1='58' y1='44' x2='58' y2='4' stroke='#5fd38d' stroke-width='1.1'/><text x='58' y='49.2' fill='#5fd38d' font-size='4' text-anchor='middle' font-weight='700'>5</text><line x1='8' y1='44' x2='58' y2='44' stroke='#f0a83c' stroke-width='1.1'/><text x='5.5' y='45.4' fill='#f0a83c' font-size='4' text-anchor='end' font-weight='700'>0</text><line x1='8' y1='34' x2='58' y2='34' stroke='#cfdae6' stroke-width='0.4'/><text x='5.5' y='35.4' fill='#93a1b1' font-size='4' text-anchor='end'>1</text><line x1='8' y1='24' x2='58' y2='24' stroke='#f0a83c' stroke-width='1.1'/><text x='5.5' y='25.4' fill='#f0a83c' font-size='4' text-anchor='end' font-weight='700'>2</text><line x1='8' y1='14' x2='58' y2='14' stroke='#cfdae6' stroke-width='0.4'/><text x='5.5' y='15.4' fill='#93a1b1' font-size='4' text-anchor='end'>3</text><line x1='8' y1='4' x2='58' y2='4' stroke='#cfdae6' stroke-width='0.9'/><text x='5.5' y='5.4' fill='#93a1b1' font-size='4' text-anchor='end'>4</text><line x1='8' y1='44' x2='48' y2='4' stroke='#ff7a7a' stroke-width='1.3' stroke-linecap='round'/><line x1='8' y1='58' x2='58' y2='58' stroke='#93a1b1' stroke-width='0.5'/><line x1='8' y1='56.8' x2='8' y2='59.2' stroke='#93a1b1' stroke-width='0.5'/><text x='8' y='63.6' fill='#93a1b1' font-size='3.6' text-anchor='middle'>0</text><line x1='18' y1='56.8' x2='18' y2='59.2' stroke='#93a1b1' stroke-width='0.5'/><text x='18' y='63.6' fill='#93a1b1' font-size='3.6' text-anchor='middle'>1</text><line x1='28' y1='56.8' x2='28' y2='59.2' stroke='#93a1b1' stroke-width='0.5'/><text x='28' y='63.6' fill='#93a1b1' font-size='3.6' text-anchor='middle'>2</text><line x1='38' y1='56.8' x2='38' y2='59.2' stroke='#93a1b1' stroke-width='0.5'/><text x='38' y='63.6' fill='#93a1b1' font-size='3.6' text-anchor='middle'>3</text><line x1='48' y1='56.8' x2='48' y2='59.2' stroke='#93a1b1' stroke-width='0.5'/><text x='48' y='63.6' fill='#93a1b1' font-size='3.6' text-anchor='middle'>4</text><line x1='58' y1='56.8' x2='58' y2='59.2' stroke='#93a1b1' stroke-width='0.5'/><text x='58' y='63.6' fill='#93a1b1' font-size='3.6' text-anchor='middle'>5</text><line x1='38' y1='58' x2='58' y2='58' stroke='#5fd38d' stroke-width='1.6' stroke-linecap='round'/><line x1='8' y1='58' x2='28' y2='58' stroke='#f0a83c' stroke-width='1.6' stroke-linecap='round'/><text x='48.0' y='54.4' fill='#5fd38d' font-size='3.4' text-anchor='middle'>от v₁ до v₂</text><text x='18.0' y='54.4' fill='#f0a83c' font-size='3.4' text-anchor='middle'>от h₁ до h₂</text></svg><figcaption>Горизонтали 0 и 2, вертикали 3 и 5.</figcaption></figure><p class="st"><b>Вопрос: из каких номеров взяты четыре номера теперь?</b></p><p class="st">Из шести, 0, 1, 2, 3, 4, 5: v₂ может быть 5 — это правый край окна.</p><p class="st"><small>h₁ и h₂ меньше v₂, то есть не больше 4: горизонтали h₁ и h₂ на решётке есть</small></p><p class="st"><b>Значит:</b> прямоугольник ниже трещины — это только выбор четырёх разных номеров из шести, то есть шесть номеров без двух.</p><p class="st"><b>Выпишем по порядку</b> два номера, которых в четвёрке нет.</p><div class="st"><div class="tw"><table>
 <tr><th>меньший номер, которого нет</th><th>больший номер, которого нет</th><th>строк</th></tr>
 <tr><td>0</td><td>1, 2, 3, 4, 5</td><td>5</td></tr>
 <tr><td>1</td><td>2, 3, 4, 5</td><td>4</td></tr>
@@ -345,6 +366,8 @@
 <tr><td>3</td><td>4, 5</td><td>2</td></tr>
 <tr><td>4</td><td>5</td><td>1</td></tr>
 </table></div></div><div class="frm st">N(ниже трещины) = C(6, 4) = 5 + 4 + 3 + 2 + 1 = 15</div><p class="sec st"><b>Сборка.</b></p><div class="frm st">N = 5 + 15 = 20</div><p class="st"><b>Ответ на задачу:</b> Лусия насчитает <b>20 прямоугольников</b>, у которых нет ни одной общей точки с трещиной.</p><p class="st"><b>⚠ Ловушки.</b></p><ul class="st"><li>Считать годным прямоугольник, который касается трещины только углом: выйдет 50.</li><li>Забыть правый столбец, куда трещина не доходит, и ниже трещины тоже взять C(5, 4): выйдет 10.</li><li>Не считать квадраты: выйдет 10.</li></ul></details>
+<p class="st"><b>★</b> Если убрать крайний правый столбец стёкол, сколько прямоугольников останется по обе стороны трещины?</p>
+<details class="card spoiler st"><summary>Ответ к ★</summary><p class="st">Выше трещины останутся все 5. Окно станет квадратным, и отражение в диагонали даст ровно 5 прямоугольников ниже неё. Всего 10.</p></details>
 <p class="st"><a href="glava-11.html">← 11. Слово на доске: закрепи средние буквы, крайние выбирай отдельно (новый)</a></p>
 <p class="st"><a href="glava-13.html">13. Предметы одинаковые или их порядок задан ⇒ выбирай только места →</a></p>
 <div class="pager"></div>
@@ -407,6 +430,122 @@
     root.classList.remove('anim');       // JS сломался — текст всё равно виден
     console.error(err);
   }
+})();
+</script>
+<script>
+(function () {
+'use strict';
+// Все опыты работают локально и не зависят от порядка других подсказок.
+const tab = Array.from(document.querySelectorAll('details > summary'))
+  .find(el => el.textContent.startsWith('Опыт · '));
+const panel = tab.parentElement;
+panel.classList.add('opyt');
+const lab = document.createElement('div');
+lab.className = 'lab';
+panel.append(lab);
+
+function setup(markup, reset) {
+  lab.innerHTML = markup + '<div class="foot"><output aria-live="polite" aria-atomic="true"></output>' +
+    '<button type="button" class="reset">Сначала</button></div>';
+  lab.querySelector('.reset').onclick = reset;
+  reset();
+}
+const get = selector => lab.querySelector(selector);
+const all = selector => Array.from(lab.querySelectorAll(selector));
+function say(message, correct = false) {
+  const out = get('output');
+  out.textContent = message;
+  out.classList.toggle('ok', correct);
+}
+function buttons(values, label, click) {
+  const row = document.createElement('div');
+  row.className = 'row';
+  row.setAttribute('role', 'group');
+  row.setAttribute('aria-label', label);
+  values.forEach((value, i) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.textContent = value;
+    b.onclick = () => click(i, b);
+    row.append(b);
+  });
+  return row;
+}
+function slider(label, min, max, update) {
+  const wrap = document.createElement('div');
+  wrap.className = 'row';
+  wrap.innerHTML = '<b></b><button type="button" aria-label="Уменьшить">−</button>' +
+    '<input type="range"><button type="button" aria-label="Увеличить">+</button>';
+  const bar = wrap.querySelector('input');
+  bar.setAttribute('aria-label', label);
+  bar.min = min;
+  bar.max = max;
+  function set(n) {
+    bar.value = n;
+    const value = bar.valueAsNumber;
+    wrap.querySelector('b').textContent = label + ' = ' + value;
+    wrap.querySelector('button').disabled = value === min;
+    wrap.lastChild.disabled = value === max;
+    update(value);
+  }
+  bar.oninput = () => set(bar.value);
+  wrap.querySelector('button').onclick = () => set(bar.valueAsNumber - 1);
+  wrap.lastChild.onclick = () => set(bar.valueAsNumber + 1);
+  lab.prepend(wrap);
+  return set;
+}
+function mark(b, active) {
+  b.setAttribute('aria-pressed', String(active));
+}
+
+const lines=[[],[]], V=x=>36+x*55, H=y=>244-y*55;
+function drawWindow() {
+  const [[a,b],[c,d]]=lines;
+  let pic='';
+  lines.forEach((pair,i)=>{
+    const color=i?'#ffc367':'#69d9a1';
+    all((i?'.hor':'.vert')+' button').forEach((btn,n)=>{
+      const on=pair.includes(n);
+      mark(btn,on);
+      btn.classList.toggle('gold',on&&i===1);
+      const coords=i?'x1="36" x2="311" y1="'+H(n)+'" y2="'+H(n)+'"':'y1="244" y2="24" x1="'+V(n)+'" x2="'+V(n)+'"';
+      pic+='<line '+coords+' stroke="'+(on?color:'#8194ac')+'" stroke-width="'+(on?3:1.2)+'"/>'+
+        '<text text-anchor="middle" x="'+(i?16:V(n))+'" y="'+(i?H(n)+5:266)+'" font-size="14">'+n+'</text>';
+    });
+  });
+  const ready=b!==undefined&&d!==undefined;
+  if(ready){
+    pic+='<rect x="'+V(a)+'" y="'+H(d)+'" width="'+(V(b)-V(a))+'" height="'+(H(c)-H(d))+
+      '" fill="#66afff" fill-opacity=".34" stroke="#d7efff" stroke-width="2.5"/>';
+  }
+  pic+='<path d="M36 244 L256 24" stroke="#fa7377" stroke-width="4"/>';
+  if(ready) {
+    const touch=b===c||a===d;
+    if(touch) pic+='<circle cx="'+V(b===c?b:a)+'" cy="'+H(b===c?c:d)+'" r="6" fill="#ffc367"/>';
+    if(b<c) say('Целиком выше! Даже правый нижний угол выше трещины, ведь '+c+' > '+b+'.',true);
+    else if(a>d) say('Целиком ниже! Даже левый верхний угол правее трещины на его высоте, ведь '+a+' > '+d+'.',true);
+    else if(touch) say('Касание в точке на линии '+(b===c?b:a)+'. Попробуй убрать этот угол с трещины, сдвинув сторону.');
+    else say('Трещина проходит внутри. Сравни номер правой вертикали с номером нижней горизонтали.');
+  } else say('Осталось выбрать вертикалей — '+(2-lines[0].length)+', горизонталей — '+(2-lines[1].length)+'.');
+  get('svg').innerHTML=pic;
+}
+setup('<svg style="max-width:330px" viewBox="0 0 330 277" role="img" aria-label="Окно и трещина от (0, 0) до (4, 4)"></svg><div class="vert"></div><div class="hor"></div><div class="notelet">Чтобы сдвинуть линию, сними её повторным нажатием и укажи другую.</div>',()=>{
+  ['Вертикали','Горизонтали'].forEach((s,i)=>{
+    lines[i]=[];
+    const row=buttons(Array.from({length:6-i},(_,n)=>n),s,n=>{
+      const pair=lines[i];
+      if(pair.includes(n)) pair.splice(pair.indexOf(n),1);
+      else if(pair.length===2) return say('Обе линии уже выбраны. Сними одну повторным нажатием.');
+      else pair.push(n);
+      pair.sort(); drawWindow();
+    });
+    const label=document.createElement('b'); label.textContent=s; label.style.minWidth='118px';
+    row.prepend(label);
+    get(i?'.hor':'.vert').replaceChildren(row);
+  });
+  drawWindow();
+});
+
 })();
 </script>
 </body>

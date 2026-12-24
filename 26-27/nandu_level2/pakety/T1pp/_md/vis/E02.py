@@ -1,5 +1,5 @@
 from ris import *
-CW, LEFT = 40, 54
+CW, LEFT = 40, 63
 cols = [('красная', RED), ('зелёная', GREEN), ('синяя', BLUE)]
 # подпись строки 3 — в две строчки: у момента 3 два равенства
 SUB3 = f"синяя = 3 · зелёная сначала<tspan x='{LEFT - 3}' dy='4'>всего 120</tspan>"
@@ -16,8 +16,10 @@ def T(step=None, eq=False, m3=('all', None, 'всего 120'), first=()):
     extra = ''.join(f"<rect x='{LEFT + i * (CW + 2) - 1.2}' y='8.8' width='{CW + 2.4}' height='14.4' rx='2' fill='none' stroke='{GOLD}' stroke-width='0.9'/>" for i in first)
     if first:      # связь «· 3»: от g (момент 1) по промежутку между столбцами к b − 12 (момент 3)
         x = LEFT + 2 * (CW + 2) - 1
-        extra += (f"<path d='M{x} 23.2V90.6' fill='none' stroke='{GOLD}' stroke-width='0.8'/>"
-                  f"<path d='M{x - 1.5} 89.8L{x} 92.8L{x + 1.5} 89.8z' fill='{GOLD}'/>" + txt(x - 5, 80.5, '· 3', GOLD, 4.0, '700'))
+        extra += (f"<path d='M{x-10} 23.2V29Q{x-10} 31 {x-8} 31H{x-2}Q{x} 31 {x} 33"
+                  f"V82Q{x} 84 {x+2} 84H{x+8}Q{x+10} 84 {x+10} 86V90.6' fill='none' stroke='{GOLD}' stroke-width='0.8'/>"
+                  f"<path d='M{x+8.5} 89.8L{x+10} 92.8L{x+11.5} 89.8z' fill='{GOLD}'/>" + txt(x - 6, 80.5, '· 3', GOLD, 4.0, '700'))
+
     return s.replace('</svg>', extra + '</svg>')
 
 V = {}

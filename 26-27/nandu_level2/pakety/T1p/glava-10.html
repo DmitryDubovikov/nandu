@@ -310,6 +310,32 @@
     body{background:#fff;color:#000} .st{opacity:1;transform:none}
     p,li,td,th{color:#000} b{color:#000}
   }
+  /* Необязательный опыт перед решением */
+  details.spoiler.opyt{border-left-color:var(--blue)}
+  details.opyt>summary{color:#8fc5ff}
+  .lab{font:16px/1.5 var(--sans);color:var(--ink);margin:15px auto 0;max-width:830px}
+  .lab .row,.lab .foot{display:flex;align-items:center;justify-content:center;gap:9px;flex-wrap:wrap;margin-top:12px}
+  .lab button,.lab input{accent-color:var(--blue);font:inherit;cursor:pointer}
+  .lab button{border-radius:8px;background:#1a2738;color:var(--ink);border:1px solid #405672;min-width:42px;min-height:39px;padding:6px 12px}
+  .lab button:not(:disabled):hover{border-color:#9fcfff;background:#243a56}
+  .lab button[aria-pressed=true],.lab .blue{background:#183856;border-color:var(--blue);color:#a6d6ff}
+  .lab button:disabled{opacity:.5;cursor:default}
+  .lab :focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+  .lab .row>b{min-width:78px}
+  .lab input[type=range]{width:min(350px,50%)}
+  .lab .foot{border-top:1px solid #304053;padding-top:12px;margin-top:17px;justify-content:space-between}
+  .lab output{flex:1;color:#cddcec;font-size:16px}
+  .lab .ok,.lab .foot .ok{color:var(--green)}
+  .lab .gold,.lab button.gold[aria-pressed=true]{background:#372a15;border-color:var(--gold);color:#ffc367}
+  .lab .reset{color:#c0cfde;background:none;font-size:14px;min-height:34px}
+  .lab .notelet{font-size:14px;color:#b6c6d6;text-align:center;margin-top:8px}
+  .lab .math{text-align:center;margin-top:12px;font:19px/1.55 var(--mono);font-variant-numeric:tabular-nums}
+  .lab .tile{display:inline-grid;place-items:center;border:1px solid #59728a;border-radius:7px;min-width:46px;padding:7px 12px;font:20px var(--mono)}
+  .lab svg{display:block;margin:12px auto 0;width:100%;max-width:570px}
+  .lab svg text{font-family:var(--sans);fill:var(--ink)}
+  @media (prefers-reduced-motion:no-preference){
+    .lab button,.lab rect,.lab g{transition:background-color .16s,transform .32s,opacity .25s,height .32s,width .32s,y .32s,x .32s}
+  }
 </style>
 </head>
 <body>
@@ -324,11 +350,14 @@
   <h1>10. Сказано «больше», но не сказано, на сколько ⇒ запиши всё через x и найди границы для x (новый)</h1>
   <p class="sub">Учебник Т1′</p>
 <p class="st"><a href="index.html">← оглавление учебника</a></p>
-<p class="st">Если в задаче не сказано, на сколько одно количество больше другого, вырази все количества через одну букву x и запиши каждое сравнение неравенством. Затем выбери целое x между границами.</p>
+<p class="st">Каждое строгое сравнение даёт неравенство. Проверь границы и выясни, какие значения между ними допускает условие.</p>
 <p class="st"><small><b>Боевые задачи (1):</b> нац 2019 II №4</small></p>
 <div class="card task st"><span class="tag">Условие</span><p>Три электрика, Антон, Борис и Виктор, взяли по рулону провода:</p><ul class="st"><li>все три рулона одинаковой длины;</li><li>длина рулона в метрах — целое число, которое делится на 8;</li><li>Антон израсходовал 1/2 своего рулона и ещё 22 м;</li><li>Борис израсходовал 5/8 своего рулона и ещё 3 м;</li><li>Виктор израсходовал 3/8 своего рулона и ещё 45 м;</li><li>Борис израсходовал больше провода, чем Антон, и меньше, чем Виктор.</li></ul><p>Вопросы:</p><ul class="st"><li>а) Сколько метров провода было в каждом рулоне?</li><li>б) Сколько метров провода осталось у Виктора?</li></ul></div>
-<details class="card spoiler st"><summary>Решение и ответ</summary><div class="card idea st"><span class="tag">Идея</span><p>Рулоны одинаковые, а доли 1/2, 5/8 и 3/8 взяты от рулона ⇒ разделим рулон на восемь равных частей.</p></div><p class="sec st"><b>1. а) Найдём N(рулон).</b></p><p class="st"><b>Обозначим:</b> x — сколько метров провода в 1/8 рулона ⇒</p><div class="frm st">N(рулон) = 8x</div><div class="card priem st"><span class="tag">Приём</span><p class="hook">Сказано «больше», но не сказано, на сколько ⇒ запиши всё через x и найди границы для x</p><p class="st"><b>Дано:</b> <em>«Борис израсходовал больше провода, чем Антон, и меньше, чем Виктор»</em> ⇒ не сказано, на сколько метров больше и на сколько меньше ⇒ выразим все три расхода через x и запишем два неравенства.</p><p class="st"><em>«Антон израсходовал 1/2 своего рулона и ещё 22 м»</em>, 1/2 = 4/8 ⇒</p><div class="frm st">N(израсходовал Антон) = 4x + 22</div><p class="st"><em>«Борис израсходовал 5/8 своего рулона и ещё 3 м»</em> ⇒</p><div class="frm st">N(израсходовал Борис) = 5x + 3</div><p class="st"><em>«Виктор израсходовал 3/8 своего рулона и ещё 45 м»</em> ⇒</p><div class="frm st">N(израсходовал Виктор) = 3x + 45</div><figure class='st'><svg viewBox='0 0 118 74' role='img' aria-label='Три одинаковых рулона по восемь частей x'><path d='M20.4 9.6V8H91.6V9.6' fill='none' stroke='#cfdae6' stroke-width='0.6'/><text x='56.00' y='5.50' fill='#cfdae6' font-size='3.6' text-anchor='middle' font-weight='600'>N(рулон) = 8x</text><text x='17.00' y='20.30' fill='#cfdae6' font-size='3.6' text-anchor='end' font-weight='600'>Антон</text><rect x='20' y='14' width='9' height='10' fill='#5ba8f5' fill-opacity='0.25' stroke='#cfdae6' stroke-width='0.4'/><text x='24.50' y='20.20' fill='#e8eef6' font-size='4' text-anchor='middle' font-weight='600'>x</text><rect x='29' y='14' width='9' height='10' fill='#5ba8f5' fill-opacity='0.25' stroke='#cfdae6' stroke-width='0.4'/><text x='33.50' y='20.20' fill='#e8eef6' font-size='4' text-anchor='middle' font-weight='600'>x</text><rect x='38' y='14' width='9' height='10' fill='#5ba8f5' fill-opacity='0.25' stroke='#cfdae6' stroke-width='0.4'/><text x='42.50' y='20.20' fill='#e8eef6' font-size='4' text-anchor='middle' font-weight='600'>x</text><rect x='47' y='14' width='9' height='10' fill='#5ba8f5' fill-opacity='0.25' stroke='#cfdae6' stroke-width='0.4'/><text x='51.50' y='20.20' fill='#e8eef6' font-size='4' text-anchor='middle' font-weight='600'>x</text><rect x='56' y='14' width='9' height='10' fill='none' fill-opacity='0.25' stroke='#4a5866' stroke-width='0.4'/><rect x='65' y='14' width='9' height='10' fill='none' fill-opacity='0.25' stroke='#4a5866' stroke-width='0.4'/><rect x='74' y='14' width='9' height='10' fill='none' fill-opacity='0.25' stroke='#4a5866' stroke-width='0.4'/><rect x='83' y='14' width='9' height='10' fill='none' fill-opacity='0.25' stroke='#4a5866' stroke-width='0.4'/><rect x='20' y='14' width='36' height='10' fill='none' stroke='#5ba8f5' stroke-width='0.9'/><text x='38.00' y='28.60' fill='#5ba8f5' font-size='3.6' text-anchor='middle' font-weight='600'>1/2 = 4/8</text><text x='95.00' y='20.30' fill='#5ba8f5' font-size='3.6' text-anchor='start' font-weight='600'>и ещё 22 м</text><text x='17.00' y='41.30' fill='#cfdae6' font-size='3.6' text-anchor='end' font-weight='600'>Борис</text><rect x='20' y='35' width='9' height='10' fill='#5fd38d' fill-opacity='0.25' stroke='#cfdae6' stroke-width='0.4'/><text x='24.50' y='41.20' fill='#e8eef6' font-size='4' text-anchor='middle' font-weight='600'>x</text><rect x='29' y='35' width='9' height='10' fill='#5fd38d' fill-opacity='0.25' stroke='#cfdae6' stroke-width='0.4'/><text x='33.50' y='41.20' fill='#e8eef6' font-size='4' text-anchor='middle' font-weight='600'>x</text><rect x='38' y='35' width='9' height='10' fill='#5fd38d' fill-opacity='0.25' stroke='#cfdae6' stroke-width='0.4'/><text x='42.50' y='41.20' fill='#e8eef6' font-size='4' text-anchor='middle' font-weight='600'>x</text><rect x='47' y='35' width='9' height='10' fill='#5fd38d' fill-opacity='0.25' stroke='#cfdae6' stroke-width='0.4'/><text x='51.50' y='41.20' fill='#e8eef6' font-size='4' text-anchor='middle' font-weight='600'>x</text><rect x='56' y='35' width='9' height='10' fill='#5fd38d' fill-opacity='0.25' stroke='#cfdae6' stroke-width='0.4'/><text x='60.50' y='41.20' fill='#e8eef6' font-size='4' text-anchor='middle' font-weight='600'>x</text><rect x='65' y='35' width='9' height='10' fill='none' fill-opacity='0.25' stroke='#4a5866' stroke-width='0.4'/><rect x='74' y='35' width='9' height='10' fill='none' fill-opacity='0.25' stroke='#4a5866' stroke-width='0.4'/><rect x='83' y='35' width='9' height='10' fill='none' fill-opacity='0.25' stroke='#4a5866' stroke-width='0.4'/><rect x='20' y='35' width='45' height='10' fill='none' stroke='#5fd38d' stroke-width='0.9'/><text x='42.50' y='49.60' fill='#5fd38d' font-size='3.6' text-anchor='middle' font-weight='600'>5/8</text><text x='95.00' y='41.30' fill='#5fd38d' font-size='3.6' text-anchor='start' font-weight='600'>и ещё 3 м</text><text x='17.00' y='62.30' fill='#cfdae6' font-size='3.6' text-anchor='end' font-weight='600'>Виктор</text><rect x='20' y='56' width='9' height='10' fill='#b48cf2' fill-opacity='0.25' stroke='#cfdae6' stroke-width='0.4'/><text x='24.50' y='62.20' fill='#e8eef6' font-size='4' text-anchor='middle' font-weight='600'>x</text><rect x='29' y='56' width='9' height='10' fill='#b48cf2' fill-opacity='0.25' stroke='#cfdae6' stroke-width='0.4'/><text x='33.50' y='62.20' fill='#e8eef6' font-size='4' text-anchor='middle' font-weight='600'>x</text><rect x='38' y='56' width='9' height='10' fill='#b48cf2' fill-opacity='0.25' stroke='#cfdae6' stroke-width='0.4'/><text x='42.50' y='62.20' fill='#e8eef6' font-size='4' text-anchor='middle' font-weight='600'>x</text><rect x='47' y='56' width='9' height='10' fill='none' fill-opacity='0.25' stroke='#4a5866' stroke-width='0.4'/><rect x='56' y='56' width='9' height='10' fill='none' fill-opacity='0.25' stroke='#4a5866' stroke-width='0.4'/><rect x='65' y='56' width='9' height='10' fill='none' fill-opacity='0.25' stroke='#4a5866' stroke-width='0.4'/><rect x='74' y='56' width='9' height='10' fill='none' fill-opacity='0.25' stroke='#4a5866' stroke-width='0.4'/><rect x='83' y='56' width='9' height='10' fill='none' fill-opacity='0.25' stroke='#4a5866' stroke-width='0.4'/><rect x='20' y='56' width='27' height='10' fill='none' stroke='#b48cf2' stroke-width='0.9'/><text x='33.50' y='70.60' fill='#b48cf2' font-size='3.6' text-anchor='middle' font-weight='600'>3/8</text><text x='95.00' y='62.30' fill='#b48cf2' font-size='3.6' text-anchor='start' font-weight='600'>и ещё 45 м</text></svg><figcaption>Три рулона: закрашена израсходованная доля, ещё 22, 3 и 45 м израсходованы из того же рулона.</figcaption></figure><p class="st"><b>Граница снизу.</b> Борис израсходовал больше, чем Антон ⇒</p><pre class="sys st">5x + 3 &gt; 4x + 22    | − 4x − 3</pre><div class="res st"><p class="st">x &gt; 19</p></div><p class="st"><b>Граница сверху.</b> Борис израсходовал меньше, чем Виктор ⇒</p><pre class="sys st">5x + 3 &lt; 3x + 45    | − 3x − 3
-2x &lt; 42             | : 2</pre><div class="res st"><p class="st">x &lt; 21</p></div><p class="st"><b>Дано:</b> <em>«длина рулона в метрах — целое число, которое делится на 8»</em> ⇒ x — целое число.</p><p class="st"><b>Значит:</b> x — целое число больше 19 и меньше 21 ⇒</p><figure class='st'><svg viewBox='0 0 108 25' role='img' aria-label='Числа между 19 и 21'><path d='M5 14H103' stroke='#4a5866' stroke-width='0.7'/><path d='M34 14H74' stroke='#f0a83c' stroke-width='1.4'/><path d='M14 12.6V15.4' stroke='#93a1b1' stroke-width='0.6'/><text x='14.00' y='22.00' fill='#93a1b1' font-size='4' text-anchor='middle' font-weight='600'>18</text><path d='M34 12.6V15.4' stroke='#93a1b1' stroke-width='0.6'/><text x='34.00' y='22.00' fill='#e8eef6' font-size='4' text-anchor='middle' font-weight='600'>19</text><path d='M54 12.6V15.4' stroke='#93a1b1' stroke-width='0.6'/><text x='54.00' y='22.00' fill='#f0a83c' font-size='4' text-anchor='middle' font-weight='600'>20</text><path d='M74 12.6V15.4' stroke='#93a1b1' stroke-width='0.6'/><text x='74.00' y='22.00' fill='#e8eef6' font-size='4' text-anchor='middle' font-weight='600'>21</text><path d='M94 12.6V15.4' stroke='#93a1b1' stroke-width='0.6'/><text x='94.00' y='22.00' fill='#93a1b1' font-size='4' text-anchor='middle' font-weight='600'>22</text><circle cx='34' cy='14' r='1.7' fill='#121821' stroke='#cfdae6' stroke-width='0.8'/><circle cx='74' cy='14' r='1.7' fill='#121821' stroke='#cfdae6' stroke-width='0.8'/><circle cx='54' cy='14' r='1.9' fill='#f0a83c'/><text x='34.00' y='7.00' fill='#cfdae6' font-size='3.6' text-anchor='middle' font-weight='600'>x &gt; 19</text><text x='74.00' y='7.00' fill='#cfdae6' font-size='3.6' text-anchor='middle' font-weight='600'>x &lt; 21</text></svg><figcaption>Целые числа между границами.</figcaption></figure><div class="res st"><div class="frm st">x = 20</div></div></div><div class="frm st">N(рулон) = 8 · 20 = 160</div><p class="st">⚠ x = 19 не подходит: Антон и Борис израсходовали бы поровну, по 98 м.</p><p class="st">⚠ x = 21 не подходит: Борис и Виктор израсходовали бы поровну, по 108 м.</p><p class="sec st"><b>2. б) Найдём N(осталось у Виктора).</b></p><p class="st"><b>Из раздела 1:</b> x = 20 ⇒</p><div class="frm st">N(израсходовал Виктор) = 3 · 20 + 45 = 105</div><div class="frm st">N(осталось у Виктора) = 160 − 105 = 55</div><p class="st">⚠ Спрошено, сколько метров осталось, а 105 м Виктор израсходовал.</p><p class="st"><b>Проверка</b> — подстановка в условие:</p><ul class="st"><li>рулон: 160 : 8 = 20, делится на 8 ✓</li><li>Антон: 160 · 1/2 + 22 = 80 + 22 = 102</li><li>Борис: 160 · 5/8 + 3 = 100 + 3 = 103</li><li>Виктор: 160 · 3/8 + 45 = 60 + 45 = 105</li><li>Борис израсходовал больше, чем Антон, и меньше, чем Виктор: 102 &lt; 103 &lt; 105 ✓</li></ul><p class="st"><b>Ответ на задачу:</b></p><p class="st">а) в каждом рулоне было <b>160</b> м провода;</p><p class="st">б) у Виктора осталось <b>55</b> м провода.</p></details>
+<details class="card spoiler st"><summary>Опыт · Кто потратил больше?</summary><p class="st">Меняй длину одной восьмой рулона. Найди два случая, когда Борис потратил столько же провода, сколько один из товарищей. Что происходит между ними?</p></details>
+<details class="card spoiler st"><summary>Решение и ответ</summary><div class="card idea st"><span class="tag">Идея</span><p>В расходах встречаются половины и восьмые. Половина — это четыре восьмых ⇒ удобно считать восьмыми.</p></div><p class="sec st"><b>1. а) Найдём N(рулон).</b></p><p class="st"><b>Обозначим:</b> x — число метров в 1/8 рулона.</p><div class="frm st">N(рулон) = 8x</div><p class="st">Длина рулона в метрах делится на 8 без остатка ⇒ x целое.</p><div class="card priem st"><span class="tag">Приём</span><p class="hook">Сказано «больше», но не сказано, на сколько ⇒ запиши всё через x и найди границы для x</p><p class="st">Рулоны одинаковой длины, значит, одна восьмая у всех троих одна и та же.</p><div class="frm st">N(израсходовал Антон) = 4x + 22</div><div class="frm st">N(израсходовал Борис) = 5x + 3</div><div class="frm st">N(израсходовал Виктор) = 3x + 45</div><figure class='st'><svg viewBox='0 0 118 74' role='img' aria-label='Три одинаковых рулона по восемь частей x'><path d='M20.4 9.6V8H91.6V9.6' fill='none' stroke='#cfdae6' stroke-width='0.6'/><text x='56.00' y='5.50' fill='#cfdae6' font-size='3.6' text-anchor='middle' font-weight='600'>N(рулон) = 8x</text><text x='17.00' y='20.30' fill='#cfdae6' font-size='3.6' text-anchor='end' font-weight='600'>Антон</text><rect x='20' y='14' width='9' height='10' fill='#5ba8f5' fill-opacity='0.25' stroke='#cfdae6' stroke-width='0.4'/><text x='24.50' y='20.20' fill='#e8eef6' font-size='4' text-anchor='middle' font-weight='600'>x</text><rect x='29' y='14' width='9' height='10' fill='#5ba8f5' fill-opacity='0.25' stroke='#cfdae6' stroke-width='0.4'/><text x='33.50' y='20.20' fill='#e8eef6' font-size='4' text-anchor='middle' font-weight='600'>x</text><rect x='38' y='14' width='9' height='10' fill='#5ba8f5' fill-opacity='0.25' stroke='#cfdae6' stroke-width='0.4'/><text x='42.50' y='20.20' fill='#e8eef6' font-size='4' text-anchor='middle' font-weight='600'>x</text><rect x='47' y='14' width='9' height='10' fill='#5ba8f5' fill-opacity='0.25' stroke='#cfdae6' stroke-width='0.4'/><text x='51.50' y='20.20' fill='#e8eef6' font-size='4' text-anchor='middle' font-weight='600'>x</text><rect x='56' y='14' width='9' height='10' fill='none' fill-opacity='0.25' stroke='#4a5866' stroke-width='0.4'/><rect x='65' y='14' width='9' height='10' fill='none' fill-opacity='0.25' stroke='#4a5866' stroke-width='0.4'/><rect x='74' y='14' width='9' height='10' fill='none' fill-opacity='0.25' stroke='#4a5866' stroke-width='0.4'/><rect x='83' y='14' width='9' height='10' fill='none' fill-opacity='0.25' stroke='#4a5866' stroke-width='0.4'/><rect x='20' y='14' width='36' height='10' fill='none' stroke='#5ba8f5' stroke-width='0.9'/><text x='38.00' y='28.60' fill='#5ba8f5' font-size='3.6' text-anchor='middle' font-weight='600'>1/2 = 4/8</text><text x='95.00' y='20.30' fill='#5ba8f5' font-size='3.6' text-anchor='start' font-weight='600'>и ещё 22 м</text><text x='17.00' y='41.30' fill='#cfdae6' font-size='3.6' text-anchor='end' font-weight='600'>Борис</text><rect x='20' y='35' width='9' height='10' fill='#5fd38d' fill-opacity='0.25' stroke='#cfdae6' stroke-width='0.4'/><text x='24.50' y='41.20' fill='#e8eef6' font-size='4' text-anchor='middle' font-weight='600'>x</text><rect x='29' y='35' width='9' height='10' fill='#5fd38d' fill-opacity='0.25' stroke='#cfdae6' stroke-width='0.4'/><text x='33.50' y='41.20' fill='#e8eef6' font-size='4' text-anchor='middle' font-weight='600'>x</text><rect x='38' y='35' width='9' height='10' fill='#5fd38d' fill-opacity='0.25' stroke='#cfdae6' stroke-width='0.4'/><text x='42.50' y='41.20' fill='#e8eef6' font-size='4' text-anchor='middle' font-weight='600'>x</text><rect x='47' y='35' width='9' height='10' fill='#5fd38d' fill-opacity='0.25' stroke='#cfdae6' stroke-width='0.4'/><text x='51.50' y='41.20' fill='#e8eef6' font-size='4' text-anchor='middle' font-weight='600'>x</text><rect x='56' y='35' width='9' height='10' fill='#5fd38d' fill-opacity='0.25' stroke='#cfdae6' stroke-width='0.4'/><text x='60.50' y='41.20' fill='#e8eef6' font-size='4' text-anchor='middle' font-weight='600'>x</text><rect x='65' y='35' width='9' height='10' fill='none' fill-opacity='0.25' stroke='#4a5866' stroke-width='0.4'/><rect x='74' y='35' width='9' height='10' fill='none' fill-opacity='0.25' stroke='#4a5866' stroke-width='0.4'/><rect x='83' y='35' width='9' height='10' fill='none' fill-opacity='0.25' stroke='#4a5866' stroke-width='0.4'/><rect x='20' y='35' width='45' height='10' fill='none' stroke='#5fd38d' stroke-width='0.9'/><text x='42.50' y='49.60' fill='#5fd38d' font-size='3.6' text-anchor='middle' font-weight='600'>5/8</text><text x='95.00' y='41.30' fill='#5fd38d' font-size='3.6' text-anchor='start' font-weight='600'>и ещё 3 м</text><text x='17.00' y='62.30' fill='#cfdae6' font-size='3.6' text-anchor='end' font-weight='600'>Виктор</text><rect x='20' y='56' width='9' height='10' fill='#b48cf2' fill-opacity='0.25' stroke='#cfdae6' stroke-width='0.4'/><text x='24.50' y='62.20' fill='#e8eef6' font-size='4' text-anchor='middle' font-weight='600'>x</text><rect x='29' y='56' width='9' height='10' fill='#b48cf2' fill-opacity='0.25' stroke='#cfdae6' stroke-width='0.4'/><text x='33.50' y='62.20' fill='#e8eef6' font-size='4' text-anchor='middle' font-weight='600'>x</text><rect x='38' y='56' width='9' height='10' fill='#b48cf2' fill-opacity='0.25' stroke='#cfdae6' stroke-width='0.4'/><text x='42.50' y='62.20' fill='#e8eef6' font-size='4' text-anchor='middle' font-weight='600'>x</text><rect x='47' y='56' width='9' height='10' fill='none' fill-opacity='0.25' stroke='#4a5866' stroke-width='0.4'/><rect x='56' y='56' width='9' height='10' fill='none' fill-opacity='0.25' stroke='#4a5866' stroke-width='0.4'/><rect x='65' y='56' width='9' height='10' fill='none' fill-opacity='0.25' stroke='#4a5866' stroke-width='0.4'/><rect x='74' y='56' width='9' height='10' fill='none' fill-opacity='0.25' stroke='#4a5866' stroke-width='0.4'/><rect x='83' y='56' width='9' height='10' fill='none' fill-opacity='0.25' stroke='#4a5866' stroke-width='0.4'/><rect x='20' y='56' width='27' height='10' fill='none' stroke='#b48cf2' stroke-width='0.9'/><text x='33.50' y='70.60' fill='#b48cf2' font-size='3.6' text-anchor='middle' font-weight='600'>3/8</text><text x='95.00' y='62.30' fill='#b48cf2' font-size='3.6' text-anchor='start' font-weight='600'>и ещё 45 м</text></svg><figcaption>Три рулона: закрашена израсходованная доля, ещё 22, 3 и 45 м израсходованы из того же рулона.</figcaption></figure><p class="st"><b>Граница снизу.</b> Борис взял на одну восьмую больше, чем Антон, зато добавил на 22 − 3 = 19 м меньше. Чтобы Борис израсходовал больше, одна восьмая должна быть длиннее 19 м.</p><pre class="sys st">5x + 3 &gt; 4x + 22    | − 4x − 3</pre><div class="res st"><p class="st">x &gt; 19</p></div><p class="st"><b>Граница сверху.</b> У Бориса на две восьмых больше, чем у Виктора, зато добавка на 45 − 3 = 42 м меньше. Чтобы Борис израсходовал меньше Виктора, две восьмых должны быть короче 42 м.</p><pre class="sys st">5x + 3 &lt; 3x + 45    | − 3x − 3
+2x &lt; 42             | : 2</pre><div class="res st"><p class="st">x &lt; 21</p></div><p class="st">Итак, x — целое число больше 19 и меньше 21. Подходит только одно.</p><figure class='st'><svg viewBox='0 0 108 25' role='img' aria-label='Числа между 19 и 21'><path d='M5 14H103' stroke='#4a5866' stroke-width='0.7'/><path d='M34 14H74' stroke='#f0a83c' stroke-width='1.4'/><path d='M14 12.6V15.4' stroke='#93a1b1' stroke-width='0.6'/><text x='14.00' y='22.00' fill='#93a1b1' font-size='4' text-anchor='middle' font-weight='600'>18</text><path d='M34 12.6V15.4' stroke='#93a1b1' stroke-width='0.6'/><text x='34.00' y='22.00' fill='#e8eef6' font-size='4' text-anchor='middle' font-weight='600'>19</text><path d='M54 12.6V15.4' stroke='#93a1b1' stroke-width='0.6'/><text x='54.00' y='22.00' fill='#f0a83c' font-size='4' text-anchor='middle' font-weight='600'>20</text><path d='M74 12.6V15.4' stroke='#93a1b1' stroke-width='0.6'/><text x='74.00' y='22.00' fill='#e8eef6' font-size='4' text-anchor='middle' font-weight='600'>21</text><path d='M94 12.6V15.4' stroke='#93a1b1' stroke-width='0.6'/><text x='94.00' y='22.00' fill='#93a1b1' font-size='4' text-anchor='middle' font-weight='600'>22</text><circle cx='34' cy='14' r='1.7' fill='#121821' stroke='#cfdae6' stroke-width='0.8'/><circle cx='74' cy='14' r='1.7' fill='#121821' stroke='#cfdae6' stroke-width='0.8'/><circle cx='54' cy='14' r='1.9' fill='#f0a83c'/><text x='34.00' y='7.00' fill='#cfdae6' font-size='3.6' text-anchor='middle' font-weight='600'>x &gt; 19</text><text x='74.00' y='7.00' fill='#cfdae6' font-size='3.6' text-anchor='middle' font-weight='600'>x &lt; 21</text></svg><figcaption>Пустые кружки напоминают, что равенство не подходит.</figcaption></figure><div class="res st"><div class="frm st">x = 20</div></div></div><div class="frm st">N(рулон) = 8 · 20 = 160</div><p class="st">⚠ x = 19 не подходит: Антон и Борис израсходовали бы поровну, по 98 м.</p><p class="st">⚠ x = 21 не подходит: Борис и Виктор израсходовали бы поровну, по 108 м.</p><p class="sec st"><b>2. б) Найдём N(осталось у Виктора).</b></p><div class="frm st">N(израсходовал Виктор) = 3 · 20 + 45 = 105</div><div class="frm st">N(осталось у Виктора) = 160 − 105 = 55</div><p class="st"><b>Проверка</b> — подстановка в условие:</p><ul class="st"><li>рулон: 160 : 8 = 20, делится на 8 ✓</li><li>Антон: 160 · 1/2 + 22 = 80 + 22 = 102</li><li>Борис: 160 · 5/8 + 3 = 100 + 3 = 103</li><li>Виктор: 160 · 3/8 + 45 = 60 + 45 = 105</li><li>Борис израсходовал больше, чем Антон, и меньше, чем Виктор: 102 &lt; 103 &lt; 105 ✓</li><li>даже самый большой расход, 105 м, меньше длины рулона 160 м ✓</li></ul><p class="st"><b>Ответ на задачу:</b></p><p class="st">а) в каждом рулоне было <b>160</b> м провода;</p><p class="st">б) у Виктора осталось <b>55</b> м провода.</p></details>
+<p class="st"><b>★</b> Сколько целых длин рулона подойдёт, если убрать требование делимости на 8? Расходовать можно и части метра.</p>
+<details class="card spoiler st"><summary>Ответ к ★</summary><p class="st">Теперь x может быть дробным. Из 19 &lt; x &lt; 21 получаем 152 &lt; 8x &lt; 168. Каждому хватит провода, ведь даже самый большой расход, 3x + 45, меньше 3 · 21 + 45 = 108 м. Подходят все 15 целых длин от 153 до 167 м.</p></details>
 <p class="st"><a href="glava-09.html">← 9. Каждая часть — это доля целого и ещё число ⇒ вычти из 1 все доли: эти числа вместе составляют оставшуюся долю (новый)</a></p>
 <div class="pager"></div>
 </main>
@@ -390,6 +419,112 @@
     root.classList.remove('anim');       // JS сломался — текст всё равно виден
     console.error(err);
   }
+})();
+</script>
+<script>
+(function () {
+'use strict';
+// Все опыты работают локально и не зависят от порядка других подсказок.
+const tab = Array.from(document.querySelectorAll('details > summary'))
+  .find(el => el.textContent.startsWith('Опыт · '));
+const panel = tab.parentElement;
+panel.classList.add('opyt');
+const lab = document.createElement('div');
+lab.className = 'lab';
+panel.append(lab);
+
+function setup(markup, reset) {
+  lab.innerHTML = markup + '<div class="foot"><output aria-live="polite" aria-atomic="true"></output>' +
+    '<button type="button" class="reset">Сначала</button></div>';
+  lab.querySelector('.reset').onclick = reset;
+  reset();
+}
+const get = selector => lab.querySelector(selector);
+const all = selector => Array.from(lab.querySelectorAll(selector));
+function say(message, correct = false) {
+  const out = get('output');
+  out.textContent = message;
+  out.classList.toggle('ok', correct);
+}
+function buttons(values, label, click) {
+  const row = document.createElement('div');
+  row.className = 'row';
+  row.setAttribute('role', 'group');
+  row.setAttribute('aria-label', label);
+  values.forEach((value, i) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.textContent = value;
+    b.onclick = () => click(i, b);
+    row.append(b);
+  });
+  return row;
+}
+function slider(label, min, max, update) {
+  const wrap = document.createElement('div');
+  wrap.className = 'row';
+  wrap.innerHTML = '<b></b><button type="button" aria-label="Уменьшить">−</button>' +
+    '<input type="range"><button type="button" aria-label="Увеличить">+</button>';
+  const bar = wrap.querySelector('input');
+  bar.setAttribute('aria-label', label);
+  bar.min = min;
+  bar.max = max;
+  function set(n) {
+    bar.value = n;
+    const value = bar.valueAsNumber;
+    wrap.querySelector('b').textContent = label + ' = ' + value;
+    wrap.querySelector('button').disabled = value === min;
+    wrap.lastChild.disabled = value === max;
+    update(value);
+  }
+  bar.oninput = () => set(bar.value);
+  wrap.querySelector('button').onclick = () => set(bar.valueAsNumber - 1);
+  wrap.lastChild.onclick = () => set(bar.valueAsNumber + 1);
+  lab.prepend(wrap);
+  return set;
+}
+function mark(b, active) {
+  b.setAttribute('aria-pressed', String(active));
+}
+
+let change;
+const rows=[['Антон',4,22,'#5ba8f5'],['Борис',5,3,'#5fd38d'],['Виктор',3,45,'#b48cf2']];
+const strips=rows.map(([name,k,m,color],i)=>
+  `<g transform="translate(82,${23+66*i})">
+    <text x="-10" y="6" font-size="16" text-anchor="end">${name}</text>
+    <rect width="0" y="-15" height="30" fill="${color}" fill-opacity=".3" stroke="${color}"/>
+    <path stroke="${color}" fill="none"/>
+    <rect width="${m*3.5}" y="-15" height="30" fill="#f0a83c" fill-opacity=".3" stroke="#f0a83c"/>
+    <text y="37" font-size="16"></text>
+   </g>`).join('');
+setup(`<div class="notelet">В каждом кирпичике по одной восьмой рулона. Золотом отмечены добавки в метрах.</div>
+  <svg viewBox="0 0 524 202" role="img" aria-label="Расход провода в метрах">
+    ${strips}<path class="guide" d="M0 2V172" stroke="#5fd38d" stroke-width="1.5" stroke-dasharray="4 3"/>
+  </svg><div class="math"></div>`,()=>{
+    if (!change) change=slider('Одна восьмая рулона, м',17,23,draw);
+    change(17);
+  });
+function draw(x) {
+  const values=rows.map(([name,k,m],i)=>{
+    const g=all('svg g')[i], w=3.5*x, total=k*x+m;
+    const [part,extra]=g.querySelectorAll('rect');
+    part.setAttribute('width',k*w);
+    extra.setAttribute('x',k*w);
+    g.querySelector('path').setAttribute('d',Array.from({length:k-1},(_,j)=>`M${(j+1)*w} -15v30`).join(''));
+    g.lastElementChild.textContent=`${k} · ${x} + ${m} = ${total} м`;
+    return total;
+  });
+  const [a,b,v]=values;
+  get('.guide').setAttribute('transform','translate('+(82+b*3.5)+',0)');
+  const sign=(p,q)=>p<q?'<':p===q?'=':'>';
+  get('.math').textContent=`${a} ${sign(a,b)} ${b} ${sign(b,v)} ${v}`;
+  say(a===b?'Антон и Борис сравнялись. Это граница. Что изменится при увеличении на один метр?':
+      b===v?'Борис и Виктор сравнялись. Условие требует строгого неравенства. Проверь соседние значения.':
+      a>b?'Антон потратил больше Бориса. Увеличь одну восьмую на метр и посмотри, как изменится разница.':
+      b>v?'Борис обогнал Виктора. На сколько изменится разница при шаге назад?':
+      'Оба сравнения верны! Проверь соседей. Почему при каждом шаге расход Бориса растёт быстрее обоих других расходов?',a<b&&b<v);
+}
+
 })();
 </script>
 </body>

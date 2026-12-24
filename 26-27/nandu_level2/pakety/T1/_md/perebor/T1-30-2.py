@@ -1,9 +1,10 @@
 sols = []
-for a in range(0, 51):
-    for c in range(0, 51):
-        for u in range(0, 51):
-            if a + c + u == 50 and a + c == 44 and a + u == 3 * (c + u):
-                sols.append((a, c, u))
+for b in range(0, 51):
+    for f in range(0, 51):
+        for t in range(0, 51):
+            if b + f + t == 50 and b + f == 44 and b + t == 3 * (f + t):
+                sols.append((b, f, t))
 print("решений:", len(sols))
-for a, c, u in sols:
-    print("Аргентина", a, "Чили", c, "Уругвай", u)
+for b, f, t in sols:
+    print("с птицами", b, "с цветами", f, "с поездами", t)
+assert sols == [(36, 8, 6)]

@@ -18,7 +18,7 @@ def kontur(niz, prav, verh, lev):
 def otr(p): return [(p[i], p[(i + 1) % len(p)]) for i in range(len(p))]
 K = kontur([9.5], [14.5], [25], [7.5])
 OFF = {'E': (-1.6, -2.2), 'H': (1.6, -2.2), 'F': (-2.6, 3.6), 'G': (2.6, 3.6)}
-f = Ris(PT, otr(K), U=1.7, mw=460, off=OFF)
+f = Ris(PT, otr(K), U=1.7, mw=460, off=OFF, pole=14)
 def stenki(k, col=GOLD, w=1.3):
     """Отрезки края, которые идут от стороны листа внутрь."""
     out = ''
@@ -35,7 +35,7 @@ s += f.met('F', 'G', 'x', 'n') + f.met('E', 'F', 'x', 'l') + f.met('G', 'H', 'x'
 s += f.razmer('A', 'B', '44', 7, MUT)
 (xb, yb), (xc, yc) = f.xy('B'), f.xy('C')
 s += ''.join(f"<line x1='{r2(p)}' y1='{r2(q)}' x2='{r2(u)}' y2='{r2(v)}' stroke='{MUT}' stroke-width='0.5'/>" for p, q, u, v in
-             ((xb + 6, yb, xb + 6, yc), (xb + 5, yb, xb + 7, yb), (xb + 5, yc, xb + 7, yc))) + f.txt((W, 15), '30', 9, 1.1, MUT)
+             ((xb + 6, yb, xb + 6, yc), (xb + 5, yb, xb + 7, yb), (xb + 5, yc, xb + 7, yc))) + f.txt((W, 15), '30', 10, 1.1, MUT)
 V['EF = FG = GH = EH = x, AB = CD = 44, BC = DA = 30.'] = f.risunok(s, f"{cv(GOLD, 'x')} — сторона каждого выреза", fon=FON, niz=4)
 
 s = f.line('D', 'E', INK, 1.1) + f.line('H', 'C', INK, 1.1) + f.line('E', 'F', GOLD, 1.5) + f.line('G', 'H', GOLD, 1.5) + f.line('F', 'G', BLUE, 1.5)
@@ -61,6 +61,6 @@ s = stenki(K8, GREEN) + stenki(K)
 for i, (a, b) in enumerate([(12, H), (28, H), (W, 17.5), (36, 0), (25, 0), (12.5, 0), (0, 10.5)], 1):
     d = (0, 6.2) if b == H else (0, -4) if b == 0 else (5.1, 1.1) if a == 0 else (-5.1, 1.1)
     s += g.txt((a, b), str(i), *d, GREEN if i in (1, 4, 5) else GOLD)
-V['число вырезов = (232 − 148) : 2x = 84 : 12 = 7'] = g.risunok(
+V['число вырезов = (232 − 148) : (2x) = 84 : 12 = 7'] = g.risunok(
     s, f"б) например, так: {cv(GOLD, 'четыре прежних выреза')} и {cv(GREEN, 'три новых')}", fon=g.poly(K8, INK, .07, 0))
 zapisat(V, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'T2_glava_08.vis.json'))

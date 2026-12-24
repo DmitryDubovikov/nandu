@@ -34,7 +34,7 @@ V['две стороны AE = w = 18 и две стороны AG = h.'] = f.risu
 # ---------- пример 2: AECD синий, EBC красный, ABCD зелёный, EBFC фиолетовый
 PT = {'A': (0, 0), 'E': (34, 0), 'B': (50, 0), 'F': (50, 30), 'C': (34, 30), 'D': (0, 30)}
 g = Ris(PT, ['AB', 'BF', 'FD', 'DA', 'EC', 'BC'], U=1.5, mw=380)
-V['б) Чему равна площадь ABCD?'] = g.uslovie(mw=360)
+V['б) Чему равна площадь четырёхугольника ABCD?'] = g.uslovie(mw=360)
 xm = g.line('A', 'E', GOLD, 1.6) + g.met('A', 'E', 'x', 'n')
 bc = lambda col: g.txt((42, 15), 'x', 3, -.6, col)
 s = xm + g.line('E', 'B', GOLD) + g.line('E', 'C', GOLD) + g.line('B', 'C', GOLD) + g.met('E', 'B', 'w', 'n') + g.met('E', 'C', 'h', 'l') + bc(GOLD) + g.met('D', 'C', 'x', 'v')

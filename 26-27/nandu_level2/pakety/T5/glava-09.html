@@ -310,6 +310,32 @@
     body{background:#fff;color:#000} .st{opacity:1;transform:none}
     p,li,td,th{color:#000} b{color:#000}
   }
+  /* Необязательный опыт перед решением */
+  details.spoiler.opyt{border-left-color:var(--blue)}
+  details.opyt>summary{color:#8fc5ff}
+  .lab{font:16px/1.5 var(--sans);color:var(--ink);margin:15px auto 0;max-width:830px}
+  .lab .row,.lab .foot{display:flex;align-items:center;justify-content:center;gap:9px;flex-wrap:wrap;margin-top:12px}
+  .lab button,.lab input{accent-color:var(--blue);font:inherit;cursor:pointer}
+  .lab button{border-radius:8px;background:#1a2738;color:var(--ink);border:1px solid #405672;min-width:42px;min-height:39px;padding:6px 12px}
+  .lab button:not(:disabled):hover{border-color:#9fcfff;background:#243a56}
+  .lab button[aria-pressed=true],.lab .blue{background:#183856;border-color:var(--blue);color:#a6d6ff}
+  .lab button:disabled{opacity:.5;cursor:default}
+  .lab :focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+  .lab .row>b{min-width:78px}
+  .lab input[type=range]{width:min(350px,50%)}
+  .lab .foot{border-top:1px solid #304053;padding-top:12px;margin-top:17px;justify-content:space-between}
+  .lab output{flex:1;color:#cddcec;font-size:16px}
+  .lab .ok,.lab .foot .ok{color:var(--green)}
+  .lab .gold,.lab button.gold[aria-pressed=true]{background:#372a15;border-color:var(--gold);color:#ffc367}
+  .lab .reset{color:#c0cfde;background:none;font-size:14px;min-height:34px}
+  .lab .notelet{font-size:14px;color:#b6c6d6;text-align:center;margin-top:8px}
+  .lab .math{text-align:center;margin-top:12px;font:19px/1.55 var(--mono);font-variant-numeric:tabular-nums}
+  .lab .tile{display:inline-grid;place-items:center;border:1px solid #59728a;border-radius:7px;min-width:46px;padding:7px 12px;font:20px var(--mono)}
+  .lab svg{display:block;margin:12px auto 0;width:100%;max-width:570px}
+  .lab svg text{font-family:var(--sans);fill:var(--ink)}
+  @media (prefers-reduced-motion:no-preference){
+    .lab button,.lab rect,.lab g{transition:background-color .16s,transform .32s,opacity .25s,height .32s,width .32s,y .32s,x .32s}
+  }
 </style>
 </head>
 <body>
@@ -324,10 +350,11 @@
   <h1>9. Шагов больше, чем мест ⇒ повтор неизбежен: найди первый повтор</h1>
   <p class="sub">Учебник Т5</p>
 <p class="st"><a href="index.html">← оглавление учебника</a></p>
-<p class="st">Если в задаче одно и то же действие повторяют много раз, следующее место зависит только от того, где стоишь сейчас (например, прыжок на одно и то же число клеток по кругу), и шагов больше, чем разных мест (клеток, остатков, последних цифр), на какое-то место попадут второй раз. Найди, через сколько шагов случится первый повтор: после него всё идёт так же, как после первого раза на этом месте, и новых мест не будет.</p>
+<p class="st">Считай и начальную остановку. Остановок больше, чем мест ⇒ какое-то место повторится. Если следующее место зависит только от нынешнего, после первого повтора новых мест уже не будет.</p>
 <p class="st"><small><b>Боевые задачи (1):</b> нац 2018 I №3</small></p>
 <div class="card task st"><span class="tag">Условие</span><p>Вокруг пруда по кругу стоят 54 фонаря, и вечером их зажигает робот:</p><ul class="st"><li>фонари пронумерованы от 1 до 54 по возрастанию, по часовой стрелке, а после фонаря 54 снова идёт фонарь 1;</li><li>сначала ни один фонарь не горит, а робот стоит у фонаря 1 и зажигает его;</li><li>за один переход робот проходит по часовой стрелке на 24 фонаря вперёд: от фонаря 1 к фонарю 25, потом к фонарю 49 и так далее, круг за кругом;</li><li>после каждого перехода робот зажигает фонарь, у которого остановился, а если этот фонарь уже горит, оставляет его гореть;</li><li>фонари, мимо которых робот проходит без остановки, он не трогает;</li><li>всего робот сделал 100 переходов.</li></ul><p>Сколько фонарей так и не загорелись? Объясни, как ты их считал.</p></div>
-<details class="card spoiler st"><summary>Решение и ответ</summary><div class="card idea st"><span class="tag">Идея</span><p>Зажжённые фонари идут по порядку переходов робота, а незажжённые разбросаны по кругу:</p></div><div class="plan st"><div class="frm st">N = 54 − N(зажжённых фонарей)</div></div><p class="sec st"><b>1. N(зажжённых фонарей).</b></p><div class="card priem st"><span class="tag">Приём</span><p class="hook">Шагов больше, чем мест ⇒ повтор неизбежен: найди первый повтор</p><p class="st"><em>«всего робот сделал 100 переходов»</em> ⇒ робот стоял у фонарей 101 раз, а фонарей всего 54 ⇒ у какого-то фонаря робот остановился второй раз.</p><p class="st"><b>Вопрос: через сколько переходов робот впервые остановится у фонаря, где уже стоял (первый повтор)?</b></p><p class="st"><b>Выпишем по порядку:</b> у какого фонаря стоит робот после перехода 1, потом 2, 3 и так далее, пока фонарь не повторится.</p><p class="st">После фонаря 54 снова идёт фонарь 1 ⇒ если сумма больше 54, вычитаем 54.</p><div class="st"><div class="tw"><table>
+<details class="card spoiler st"><summary>Опыт · По кругу у пруда</summary><p class="st">Предскажи номер следующего фонаря и сделай переход. Сколько полных кругов пройдёт робот к первому повтору? После повтора проверь ещё два перехода.</p></details>
+<details class="card spoiler st"><summary>Решение и ответ</summary><div class="card idea st"><span class="tag">Идея</span><p>Робот отмечает остановками зажжённые фонари. Сосчитаем их и вычтем из общего числа.</p></div><div class="plan st"><div class="frm st">N = 54 − N(зажжённых фонарей)</div></div><p class="sec st"><b>1. N(зажжённых фонарей).</b></p><div class="card priem st"><span class="tag">Приём</span><p class="hook">Шагов больше, чем мест ⇒ повтор неизбежен: найди первый повтор</p><p class="st"><em>«всего робот сделал 100 переходов»</em> ⇒ робот стоял у фонарей 101 раз, а фонарей всего 54 ⇒ у какого-то фонаря робот остановился второй раз.</p><p class="st"><b>Вопрос: через сколько переходов робот впервые остановится у фонаря, где уже стоял (первый повтор)?</b></p><p class="st"><b>Выпишем по порядку:</b> у какого фонаря стоит робот после перехода 1, потом 2, 3 и так далее, пока фонарь не повторится.</p><p class="st">После фонаря 54 снова идёт фонарь 1 ⇒ если сумма больше 54, вычитаем 54. При сумме ровно 54 остались бы у последнего фонаря, ведь фонаря 0 нет.</p><div class="st"><div class="tw"><table>
 <tr><th>переход</th><th>фонарь</th><th>как получили</th></tr>
 <tr><td>начало</td><td>1</td><td></td></tr>
 <tr><td>1</td><td>25</td><td>1 + 24</td></tr>
@@ -339,7 +366,7 @@
 <tr><td>7</td><td>7</td><td>37 + 24 = 61, 61 − 54 = 7</td></tr>
 <tr><td>8</td><td>31</td><td>7 + 24</td></tr>
 <tr><td>9</td><td>1</td><td>31 + 24 = 55, 55 − 54 = 1</td></tr>
-</table></div></div><p class="st"><b>Как устроен список:</b> первый повтор случился после перехода 9, робот снова стоит у фонаря 1.</p><p class="st">Следующий фонарь зависит только от того, у какого фонаря робот стоит сейчас ⇒ после фонаря 1 снова идут 25, 49, 19 и так далее, и новых фонарей не будет.</p><p class="st">До первого повтора все фонари разные: один в начале и ещё восемь после переходов 1–8, всего 1 + 8 = 9.</p><p class="st">Переходов до первого повтора тоже 9 ⇒ зажжённых фонарей столько, сколько переходов до первого повтора:</p><div class="frm st">N(зажжённых фонарей) = N(переходов до первого повтора) = 9</div></div><p class="sec st"><b>Сборка.</b></p><div class="frm st">N = 54 − 9 = 45</div><p class="st"><b>Ответ на задачу:</b> так и не загорелись <b>45 фонарей</b>.</p><p class="st"><b>⚠ Ловушки.</b></p><ul class="st"><li>Решить, что за 100 переходов робот зажжёт все 54 фонаря, ведь переходов больше: выйдет 0.</li><li>Решить, что на каждом круге робот останавливается у тех же трёх фонарей 1, 25 и 49: выйдет 51.</li><li>Посчитать фонарь 1 два раза, в начале и после перехода 9: выйдет 44.</li></ul></details>
+</table></div></div><p class="st"><b>Как устроен список:</b> переход 9 вернул робота к фонарю 1. Именно теперь повторится весь путь. Робот всегда идёт на 24 фонаря вперёд, независимо от того, горит ли фонарь. После 1 снова будут 25, 49, 19 и так далее.</p><p class="st">Засчитаем начало и восемь новых остановок. На девятом переходе новый фонарь не добавился, не добавится и на оставшихся 91.</p><div class="frm st">N(зажжённых фонарей) = N(переходов до первого повтора) = 9</div></div><p class="sec st"><b>Сборка.</b></p><div class="frm st">N = 54 − 9 = 45</div><p class="st"><b>Ответ на задачу:</b> так и не загорелись <b>45 фонарей</b>.</p><p class="st"><b>⚠ Ловушки.</b></p><ul class="st"><li>Решить, что за 100 переходов робот зажжёт все 54 фонаря, ведь переходов больше: выйдет 0.</li><li>Решить, что на каждом круге робот останавливается у тех же трёх фонарей 1, 25 и 49: выйдет 51.</li><li>Посчитать фонарь 1 два раза, в начале и после перехода 9: выйдет 44.</li></ul></details>
 <p class="st"><a href="glava-08.html">← 8. Число делится на 3 ⇒ замени цифры их остатками</a></p>
 <p class="st"><a href="glava-10.html">10. Произведение с неизвестным множителем делится на число ⇒ сократи общий множитель с этим числом →</a></p>
 <div class="pager"></div>
@@ -402,6 +429,124 @@
     root.classList.remove('anim');       // JS сломался — текст всё равно виден
     console.error(err);
   }
+})();
+</script>
+<script>
+(function () {
+'use strict';
+// Все опыты работают локально и не зависят от порядка других подсказок.
+const tab = Array.from(document.querySelectorAll('details > summary'))
+  .find(el => el.textContent.startsWith('Опыт · '));
+const panel = tab.parentElement;
+panel.classList.add('opyt');
+const lab = document.createElement('div');
+lab.className = 'lab';
+panel.append(lab);
+
+function setup(markup, reset) {
+  lab.innerHTML = markup + '<div class="foot"><output aria-live="polite" aria-atomic="true"></output>' +
+    '<button type="button" class="reset">Сначала</button></div>';
+  lab.querySelector('.reset').onclick = reset;
+  reset();
+}
+const get = selector => lab.querySelector(selector);
+const all = selector => Array.from(lab.querySelectorAll(selector));
+function say(message, correct = false) {
+  const out = get('output');
+  out.textContent = message;
+  out.classList.toggle('ok', correct);
+}
+function buttons(values, label, click) {
+  const row = document.createElement('div');
+  row.className = 'row';
+  row.setAttribute('role', 'group');
+  row.setAttribute('aria-label', label);
+  values.forEach((value, i) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.textContent = value;
+    b.onclick = () => click(i, b);
+    row.append(b);
+  });
+  return row;
+}
+function slider(label, min, max, update) {
+  const wrap = document.createElement('div');
+  wrap.className = 'row';
+  wrap.innerHTML = '<b></b><button type="button" aria-label="Уменьшить">−</button>' +
+    '<input type="range"><button type="button" aria-label="Увеличить">+</button>';
+  const bar = wrap.querySelector('input');
+  bar.setAttribute('aria-label', label);
+  bar.min = min;
+  bar.max = max;
+  function set(n) {
+    bar.value = n;
+    const value = bar.valueAsNumber;
+    wrap.querySelector('b').textContent = label + ' = ' + value;
+    wrap.querySelector('button').disabled = value === min;
+    wrap.lastChild.disabled = value === max;
+    update(value);
+  }
+  bar.oninput = () => set(bar.value);
+  wrap.querySelector('button').onclick = () => set(bar.valueAsNumber - 1);
+  wrap.lastChild.onclick = () => set(bar.valueAsNumber + 1);
+  lab.prepend(wrap);
+  return set;
+}
+function mark(b, active) {
+  b.setAttribute('aria-pressed', String(active));
+}
+
+let path, repeat;
+const point = (i,r) => {
+  const a = (i-1)*Math.PI/27;
+  return [220+r*Math.sin(a),220-r*Math.cos(a)];
+};
+function draw() {
+  const step = path.length-1, current = path[step], lit = new Set(path);
+  const prev = path[step-1];
+  const tracks = path.map(n=>point(n,174).join(',')).join(' ');
+  let svg = '<circle cx="220" cy="220" r="174" fill="#102337" stroke="#355b78"/>'+
+    '<polyline points="'+tracks+'" fill="none" stroke="#6496c4" stroke-width="1.8"/>';
+  for (let n=1;n<=54;n++) {
+    const [x,y]=point(n,174), [tx,ty]=point(n,197);
+    svg += '<circle cx="'+x+'" cy="'+y+'" r="'+(current===n?8:6)+'" stroke="'+(current===n?'#fff':'#516781')+'" fill="'+
+      (current===n?'#69b9ff':lit.has(n)?'#ffbf53':'#182638')+'"/>'+
+      '<text x="'+tx+'" y="'+(ty+4.5)+'" font-size="13" text-anchor="middle">'+n+'</text>';
+  }
+  get('svg').innerHTML = svg + '<rect x="146" y="175" width="148" height="90" rx="22" fill="#102337"/>'+
+    '<g text-anchor="middle" font-size="16"><text x="220" y="201">Переходов '+step+'</text>'+
+    '<text x="220" y="225">Горит '+lit.size+'</text><text x="220" y="249">Полных кругов '+Math.floor(24*step/54)+'</text></g>';
+  get('svg').setAttribute('aria-label','Робот у фонаря '+current+'. Горит '+lit.size+'. Переходов '+step+'.');
+  get('.math').textContent = step ? prev+' + 24'+(prev+24>54?' − 54':'')+' = '+current : 'Начало у фонаря 1';
+  get('.back').disabled = step===0;
+  get('.next').disabled = step===100;
+  if (!step) return say('Горит только фонарь 1. Мысленно прибавь 24 и проверь себя.');
+  if (repeat!==null) return say((step===repeat?'Первый повтор! ':'Этот фонарь уже горит. ')+
+    'За '+repeat+' переходов робот вернулся к началу. '+(step===100?'Сколько фонарей осталось тёмными?':'Из того же места он снова пойдёт тем же путём.'),true);
+  say('Зажёгся новый фонарь. '+(prev+24>54?'Прошли через начало круга, поэтому вычли 54. ':'')+'Где будет следующая остановка?');
+}
+function reset() {
+  path = [1];
+  repeat = null;
+  draw();
+}
+setup('<svg style="max-width:460px" role="img" viewBox="0 0 440 440"></svg>'+
+  '<div class="notelet">Голубой огонёк показывает, где робот сейчас. Золотые отмечают прежние остановки.</div>'+
+  '<div class="math"></div><div class="row"><button type="button" class="back">Назад</button>'+
+  '<button type="button" class="next">Вперёд на 24</button></div>',reset);
+get('.next').onclick=()=>{
+  const next = (path[path.length-1]-1+24)%54+1;
+  if (repeat===null && path.includes(next)) repeat=path.length;
+  path.push(next);
+  draw();
+};
+get('.back').onclick=()=>{
+  path.pop();
+  if (repeat!==null && path.length<=repeat) repeat=null;
+  draw();
+};
+
 })();
 </script>
 </body>

@@ -38,7 +38,7 @@ anim = lambda s: s.replace("class='st'", "class='fx st'", 1)
 
 # ——— пример 1 ———
 PT = {'A': (0, 0), 'B': (12, 0), 'C': (12, 6), 'D': (0, 6), 'K': (0, 1), 'L': (8, 0), 'M': (12, 3)}
-f = Ris(PT, ['AB', 'BC', 'CD', 'DA', 'KL', 'LM', 'KC'], U=6, mw=420)
+f = Ris(PT, ['AB', 'BC', 'CD', 'DA', 'KL', 'LM', 'KC'], U=6, mw=420, off={'K': (-3.2, -1.2)})
 G = f.setka(0, 0, 12, 6)
 xm = f.line('A', 'K', GOLD, 1.6) + f.txt((0, .5), 'x', -3, 1.1)      # исходное место x — отрезок AK
 V['б) Чему равна площадь KLMC?'] = f.uslovie(mw=400)

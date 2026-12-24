@@ -310,6 +310,32 @@
     body{background:#fff;color:#000} .st{opacity:1;transform:none}
     p,li,td,th{color:#000} b{color:#000}
   }
+  /* Необязательный опыт перед решением */
+  details.spoiler.opyt{border-left-color:var(--blue)}
+  details.opyt>summary{color:#8fc5ff}
+  .lab{font:16px/1.5 var(--sans);color:var(--ink);margin:15px auto 0;max-width:830px}
+  .lab .row,.lab .foot{display:flex;align-items:center;justify-content:center;gap:9px;flex-wrap:wrap;margin-top:12px}
+  .lab button,.lab input{accent-color:var(--blue);font:inherit;cursor:pointer}
+  .lab button{border-radius:8px;background:#1a2738;color:var(--ink);border:1px solid #405672;min-width:42px;min-height:39px;padding:6px 12px}
+  .lab button:not(:disabled):hover{border-color:#9fcfff;background:#243a56}
+  .lab button[aria-pressed=true],.lab .blue{background:#183856;border-color:var(--blue);color:#a6d6ff}
+  .lab button:disabled{opacity:.5;cursor:default}
+  .lab :focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+  .lab .row>b{min-width:78px}
+  .lab input[type=range]{width:min(350px,50%)}
+  .lab .foot{border-top:1px solid #304053;padding-top:12px;margin-top:17px;justify-content:space-between}
+  .lab output{flex:1;color:#cddcec;font-size:16px}
+  .lab .ok,.lab .foot .ok{color:var(--green)}
+  .lab .gold,.lab button.gold[aria-pressed=true]{background:#372a15;border-color:var(--gold);color:#ffc367}
+  .lab .reset{color:#c0cfde;background:none;font-size:14px;min-height:34px}
+  .lab .notelet{font-size:14px;color:#b6c6d6;text-align:center;margin-top:8px}
+  .lab .math{text-align:center;margin-top:12px;font:19px/1.55 var(--mono);font-variant-numeric:tabular-nums}
+  .lab .tile{display:inline-grid;place-items:center;border:1px solid #59728a;border-radius:7px;min-width:46px;padding:7px 12px;font:20px var(--mono)}
+  .lab svg{display:block;margin:12px auto 0;width:100%;max-width:570px}
+  .lab svg text{font-family:var(--sans);fill:var(--ink)}
+  @media (prefers-reduced-motion:no-preference){
+    .lab button,.lab rect,.lab g{transition:background-color .16s,transform .32s,opacity .25s,height .32s,width .32s,y .32s,x .32s}
+  }
 </style>
 </head>
 <body>
@@ -324,23 +350,24 @@
   <h1>4. Число предметов и сумма очков известны ⇒ дай каждому наименьшее и вычти</h1>
   <p class="sub">Учебник Т1‴</p>
 <p class="st"><a href="index.html">← оглавление учебника</a></p>
-<p class="st">Если в задаче известно, сколько всего предметов (учеников, фишек, монет) и сколько очков (баллов, рублей) у них вместе, сначала дай каждому предмету наименьшее число очков, какое у него может быть, и вычти эти очки из общей суммы. Останутся очки сверх наименьшего: их набирают только предметы, у которых очков больше наименьшего. Запиши для этих очков одно уравнение.</p>
-<p class="st"><small>Предметов, у которых очков больше наименьшего, не больше, чем всех предметов. Предметы разбиты на группы, и число предметов известно в каждой группе ⇒ каждому предмету дай наименьшее его группы.</small></p>
+<p class="st">Дай каждому предмету наименьшее число очков и вычти уже розданные очки из общей суммы. Кто мог получить оставшиеся очки?</p>
+<p class="st"><small>Сколько предметов осталось без прибавки? Вычти из общего числа предметов те, что получили прибавку. Если предметы разделены на группы и размер каждой известен, можно дать каждой группе свой минимум.</small></p>
 <p class="st"><small><b>Боевые задачи (2):</b> нац 2017 I №3 · нац 2024 I №1</small></p>
 <div class="card task st"><span class="tag">Условие</span><p>Касса музея продаёт билеты трёх видов — детские, школьные и взрослые:</p><ul class="st"><li>детский билет стоит 3 песо, школьный 4 песо, взрослый 6 песо;</li><li>за утро касса продала 20 билетов;</li><li>за все 20 билетов вместе заплатили 90 песо;</li><li>билетов каждого вида продали хотя бы один.</li></ul><p>Сколько билетов каждого вида продала касса за утро? Найди все возможности.</p></div>
-<details class="card spoiler st"><summary>Решение и ответ</summary><p class="st"><b>Обозначим:</b> N₃, N₄, N₆ — сколько продали детских, школьных и взрослых билетов (по 3, 4 и 6 песо).</p><div class="card idea st"><span class="tag">Идея</span><p><em>«20 билетов»</em> и <em>«90 песо»</em> ⇒ сведём их в одно уравнение.</p></div><p class="st"><b>Уравнение.</b></p><div class="card priem st"><span class="tag">Приём</span><p class="hook">Число предметов и сумма очков известны ⇒ дай каждому наименьшее и вычти</p><p class="st"><em>«детский билет стоит 3 песо, школьный 4 песо, взрослый 6 песо»</em> ⇒ любой билет стоит не меньше 3 песо.</p><p class="st"><b>Вопрос: сколько песо заплатили сверх 3 песо за каждый билет?</b></p><p class="st">Если бы все 20 билетов были детскими, за них заплатили бы (3 · 20) песо.</p><p class="st">Каждый школьный билет вместо детского добавляет 1 песо, каждый взрослый вместо детского добавляет 3 песо.</p><p class="st"><em>«за все 20 билетов вместе заплатили 90 песо»</em> ⇒</p><pre class="sys st">(3 · 20) + (1 · N₄) + (3 · N₆) = 90        | − 3 · 20</pre><div class="res st"><div class="frm st">N₄ + 3 · N₆ = 30   (*)</div></div></div><p class="st"><b>Наименьшие и наибольшие значения.</b></p><p class="st">Остальные условия задачи дают ограничения:</p><div class="st"><div class="tw"><table>
+<details class="card spoiler st"><summary>Опыт · Двадцать билетов</summary><p class="st">Начни с двадцати детских билетов. Замени часть из них школьными и взрослыми, чтобы набрать ровно 90 песо. Удастся ли сохранить выручку, если добавить ещё один взрослый билет?</p></details>
+<details class="card spoiler st"><summary>Решение и ответ</summary><p class="st"><b>Обозначим:</b> N₃, N₄, N₆ — сколько продали детских, школьных и взрослых билетов (по 3, 4 и 6 песо).</p><p class="st"><b>Уравнение.</b></p><div class="card priem st"><span class="tag">Приём</span><p class="hook">Число предметов и сумма очков известны ⇒ дай каждому наименьшее и вычти</p><p class="st"><em>«детский билет стоит 3 песо, школьный 4 песо, взрослый 6 песо»</em> ⇒ любой билет стоит не меньше 3 песо.</p><p class="st"><b>Вопрос: какую часть выручки можно посчитать, пока неизвестно, какие билеты продали?</b></p><p class="st">Отложим по 3 песо с каждого билета. Это уже 3 · 20 = 60 песо. С детского мы взяли всю цену, поэтому N₃ в уравнение для доплаты не войдёт.</p><p class="st">Каждый школьный билет вместо детского добавляет 1 песо, каждый взрослый вместо детского добавляет 3 песо.</p><p class="st"><em>«за все 20 билетов вместе заплатили 90 песо»</em> ⇒</p><pre class="sys st">(3 · 20) + (1 · N₄) + (3 · N₆) = 90        | − 3 · 20</pre><div class="res st"><div class="frm st">N₄ + 3 · N₆ = 30   (*)</div></div></div><p class="st"><b>Наименьшие и наибольшие значения.</b></p><div class="st"><div class="tw"><table>
 <tr><th>условие</th><th>ограничение</th></tr>
 <tr><td><em>«билетов каждого вида продали хотя бы один»</em></td><td>N₃ ≥ 1, N₄ ≥ 1, N₆ ≥ 1</td></tr>
 <tr><td><em>«20 билетов»</em>: N₃ = 20 − N₄ − N₆ ≥ 1</td><td>N₄ + N₆ ≤ 19</td></tr>
-</table></div></div><div class="res st"><p class="st">N₃ ≥ 1; N₄ ≥ 1; N₆ ≥ 1; N₄ + N₆ ≤ 19</p></div><p class="st"><b>Заметим:</b> в (*) при N₄ стоит множитель 1 ⇒ любое целое N₆ даёт целое N₄ ⇒ ищем значения N₆.</p><p class="st"><b>Все возможные значения N₆: граница сверху из N₄ ≥ 1, граница снизу из N₄ + N₆ ≤ 19.</b></p><p class="st"><b>Граница сверху.</b> Выразим из (*) 3 · N₆:</p><pre class="sys st">N₄ + 3 · N₆ = 30   | − N₄
-3 · N₆ = 30 − N₄</pre><p class="st">Вычитаемое N₄ не меньше 1, а чем больше вычитаем, тем меньше остаётся:</p><div class="frm st">3 · N₆ ≤ 30 − 1 = 29</div><div class="frm st">3 · N₆ ≤ 29<span class="imp">⇒</span>N₆ ≤ 9</div><p class="st"><b>Граница снизу.</b> Выделим в (*) сумму N₄ + N₆ и выразим 2 · N₆:</p><pre class="sys st">(N₄ + N₆) + 2 · N₆ = 30   | − (N₄ + N₆)
-2 · N₆ = 30 − (N₄ + N₆)</pre><p class="st">Вычитаемое N₄ + N₆ не больше 19, а чем меньше вычитаем, тем больше остаётся:</p><div class="frm st">2 · N₆ ≥ 30 − 19 = 11</div><div class="frm st">2 · N₆ ≥ 11<span class="imp">⇒</span>N₆ ≥ 6</div><div class="res st"><div class="frm st">N₆ = 6, 7, 8 или 9</div></div><p class="st"><b>При каждом N₆ остальные буквы вычисляются ⇒ каждое N₆ даёт одну возможность.</b></p><p class="st">N₄ находим из уравнения, а N₃ находим из условия <em>«20 билетов»</em>:</p><div class="res st"><p class="st">N₄ = 30 − 3 · N₆; N₃ = 20 − N₄ − N₆</p></div><div class="plan st"><div class="frm st">Все возможности = по одной возможности на каждое N₆ = 6, 7, 8, 9</div></div><p class="sec st"><b>1. Возможности с N₆ = 6, 7, 8, 9.</b></p><div class="st"><div class="tw"><table>
+</table></div></div><p class="st"><b>Заметим:</b> в (*) при N₄ стоит множитель 1 ⇒ любое целое N₆ даёт целое N₄ ⇒ ищем значения N₆.</p><p class="st"><b>Граница сверху.</b> Выразим из (*) 3 · N₆:</p><pre class="sys st">N₄ + 3 · N₆ = 30   | − N₄
+3 · N₆ = 30 − N₄</pre><p class="st">Вычитаемое N₄ не меньше 1, а чем больше вычитаем, тем меньше остаётся:</p><div class="frm st">3 · N₆ ≤ 30 − 1 = 29</div><div class="frm st">3 · N₆ ≤ 29<span class="imp">⇒</span>N₆ ≤ 9</div><p class="st"><b>Граница снизу.</b> Что делать с условием N₄ + N₆ ≤ 19? Из доплаты за взрослый билет выделим 1 песо, как у школьного. Останется ещё по 2 песо только со взрослых.</p><pre class="sys st">(N₄ + N₆) + 2 · N₆ = 30   | − (N₄ + N₆)
+2 · N₆ = 30 − (N₄ + N₆)</pre><p class="st">Вычитаемое N₄ + N₆ не больше 19, а чем меньше вычитаем, тем больше остаётся:</p><div class="frm st">2 · N₆ ≥ 30 − 19 = 11</div><div class="frm st">2 · N₆ ≥ 11<span class="imp">⇒</span>N₆ ≥ 6</div><div class="res st"><div class="frm st">N₆ = 6, 7, 8 или 9</div></div><p class="st"><b>Найдём остальные числа.</b> Из (*) получим N₄, а до 20 билетов доберём детскими.</p><div class="st"><div class="tw"><table>
 <tr><th>N₆</th><th>N₄ = 30 − 3 · N₆</th><th>N₃ = 20 − N₄ − N₆</th></tr>
 <tr><td>6</td><td>12</td><td>2</td></tr>
 <tr><td>7</td><td>9</td><td>4</td></tr>
 <tr><td>8</td><td>6</td><td>6</td></tr>
 <tr><td>9</td><td>3</td><td>8</td></tr>
-</table></div></div><p class="sec st"><b>Сборка.</b></p><p class="st">Все возможности = по одной на каждое N₆ = 6, 7, 8, 9, всего четыре.</p><p class="st"><b>Ответ на задачу:</b> возможностей четыре.</p><p class="st">Других возможностей нет: при пяти взрослых билетах и меньше школьных и взрослых вместе не меньше 20, при десяти и больше школьных меньше одного.</p><div class="st"><div class="tw"><table>
+</table></div></div><p class="sec st"><b>Сборка.</b></p><p class="st">Каждый шаг заменяет три школьных билета одним взрослым и двумя детскими. Число билетов то же и выручка та же, ведь 3 · 4 = 6 + 2 · 3.</p><p class="st"><b>Ответ на задачу:</b> возможностей четыре.</p><p class="st">При N₆ ≤ 5 на детские билеты не остаётся места, а при N₆ ≥ 10 не остаётся денег на доплату за школьный. Других возможностей нет.</p><div class="st"><div class="tw"><table>
 <tr><th></th><th>детских</th><th>школьных</th><th>взрослых</th><th>заплатили, песо</th></tr>
 <tr><td>1</td><td>2</td><td>12</td><td>6</td><td>6 + 48 + 36 = 90</td></tr>
 <tr><td>2</td><td>4</td><td>9</td><td>7</td><td>12 + 36 + 42 = 90</td></tr>
@@ -409,6 +436,128 @@
     root.classList.remove('anim');       // JS сломался — текст всё равно виден
     console.error(err);
   }
+})();
+</script>
+<script>
+(function () {
+'use strict';
+// Все опыты работают локально и не зависят от порядка других подсказок.
+const tab = Array.from(document.querySelectorAll('details > summary'))
+  .find(el => el.textContent.startsWith('Опыт · '));
+const panel = tab.parentElement;
+panel.classList.add('opyt');
+const lab = document.createElement('div');
+lab.className = 'lab';
+panel.append(lab);
+
+function setup(markup, reset) {
+  lab.innerHTML = markup + '<div class="foot"><output aria-live="polite" aria-atomic="true"></output>' +
+    '<button type="button" class="reset">Сначала</button></div>';
+  lab.querySelector('.reset').onclick = reset;
+  reset();
+}
+const get = selector => lab.querySelector(selector);
+const all = selector => Array.from(lab.querySelectorAll(selector));
+function say(message, correct = false) {
+  const out = get('output');
+  out.textContent = message;
+  out.classList.toggle('ok', correct);
+}
+function buttons(values, label, click) {
+  const row = document.createElement('div');
+  row.className = 'row';
+  row.setAttribute('role', 'group');
+  row.setAttribute('aria-label', label);
+  values.forEach((value, i) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.textContent = value;
+    b.onclick = () => click(i, b);
+    row.append(b);
+  });
+  return row;
+}
+function slider(label, min, max, update) {
+  const wrap = document.createElement('div');
+  wrap.className = 'row';
+  wrap.innerHTML = '<b></b><button type="button" aria-label="Уменьшить">−</button>' +
+    '<input type="range"><button type="button" aria-label="Увеличить">+</button>';
+  const bar = wrap.querySelector('input');
+  bar.setAttribute('aria-label', label);
+  bar.min = min;
+  bar.max = max;
+  function set(n) {
+    bar.value = n;
+    const value = bar.valueAsNumber;
+    wrap.querySelector('b').textContent = label + ' = ' + value;
+    wrap.querySelector('button').disabled = value === min;
+    wrap.lastChild.disabled = value === max;
+    update(value);
+  }
+  bar.oninput = () => set(bar.value);
+  wrap.querySelector('button').onclick = () => set(bar.valueAsNumber - 1);
+  wrap.lastChild.onclick = () => set(bar.valueAsNumber + 1);
+  lab.prepend(wrap);
+  return set;
+}
+function mark(b, active) {
+  b.setAttribute('aria-pressed', String(active));
+}
+
+let school, adult;
+setup(`<div class="control"></div>
+  <svg viewBox="0 0 540 151" role="img" aria-label="Двадцать билетов с доплатами к цене детского билета"></svg>
+  <div class="notelet">На каждом билете указана доплата сверх 3 песо.</div>
+  <div class="math"></div>`, () => {
+  school = adult = 0;
+  if (!get('.control button')) {
+    for (const [i,label] of ['Школьных','Взрослых'].entries()) {
+      const row = buttons(['−','+'],label,j => {
+        const d = j===1 ? 1 : -1;
+        if (i===0) school += d;
+        else adult += d;
+        draw();
+      });
+      const count = document.createElement('b');
+      count.style.minWidth = '140px';
+      row.prepend(count);
+      Array.from(row.querySelectorAll('button')).forEach((b,k) => {
+        b.setAttribute('aria-label',label+' билетов, '+(k ? 'добавить' : 'убрать')+' один');
+      });
+      get('.control').append(row);
+    }
+  }
+  draw();
+});
+
+function draw() {
+  const child = 20-school-adult;
+  const total = 60+school+3*adult;
+  all('.control .row').forEach((row,i) => {
+    const n = i ? adult : school;
+    row.querySelector('b').textContent = (i ? 'Взрослых ' : 'Школьных ')+n;
+    row.querySelector('button').disabled = n===0;
+    row.lastChild.disabled = child===0;
+  });
+  get('svg').innerHTML = '<text x="270" y="20" font-size="17" text-anchor="middle">Детских '+child+' · школьных '+school+' · взрослых '+adult+'</text>'+
+    Array.from({length:20},(_,k) => {
+      const fill = k<child ? '#85a4c5' : k<child+school ? '#61c5ff' : '#ffc464';
+      const extra = k<child ? '0' : k<child+school ? '+1' : '+3';
+      const x = 3+54*(k%10), y = k<10 ? 31 : 92;
+      return '<g transform="translate('+x+' '+y+')">'+
+        '<rect width="48" height="52" rx="6" fill="'+fill+'" fill-opacity=".16" stroke="'+fill+'"/>'+
+        '<path d="M0 38H48" stroke="'+fill+'" stroke-dasharray="4 3"/>'+
+        '<text x="24" y="25" text-anchor="middle" font-size="18">'+extra+'</text></g>';
+    }).join('');
+  get('.math').textContent = '60 + '+school+' · 1 + '+adult+' · 3 = '+total+' песо';
+  if (total===90 && child===0) say('Выручка верна, но нет детских билетов. Попробуй заменить три школьных одним взрослым и двумя детскими.');
+  else if (total===90 && school===0) say('Выручка верна, но нет школьных билетов. Можно ли разменять одну доплату в 3 песо?');
+  else if (total===90) say('Подходит! Попробуй заменить три доплаты по 1 песо одной по 3 или наоборот. Удалось сохранить все три вида билетов?',true);
+  else if (total>90) say('Лишних песо '+(total-90)+'. Верни часть билетов в детские.');
+  else if (child===0) say('Детских билетов не осталось. Уменьши число школьных, потом увеличь число взрослых.');
+  else say('До 90 песо не хватает '+(90-total)+'. Сколько добавит замена детского билета взрослым?');
+}
+
 })();
 </script>
 </body>

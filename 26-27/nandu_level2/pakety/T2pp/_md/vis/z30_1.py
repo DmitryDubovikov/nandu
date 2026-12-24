@@ -43,7 +43,7 @@ V['UBW — часть UVW, и его площадь найдём из площа
     s, f"в) площадь {cv(GOLD, 'UBW')}: отрезок UB проведён, вторая часть UVW — {cv(INK, 'UBV')}")
 s = p('ABC') + ''.join(p(t, .25) for t in ('BCV', 'ABW', 'UAW'))
 s += vnutri('ABC', '24') + vnutri('BCV', '? ①', -.6, 1.8, 2.8) + vnutri('ABW', '? ②') + vnutri('UAW', '? ③', -.4, 1.1, 3)
-V['S(ABC) = 24 → S(BCV) → S(ABW) → S(UAW)'] = f.risunok(s, f"площадь {n('ABC')} известна; ①, ② и ③ — номера разделов")
+V['S(ABC) = 24 → S(BCV) → S(ABV) → S(ABW) → S(AVW) → S(UAW)'] = f.risunok(s, f"площадь {n('ABC')} известна. Перед шагом ② соберём ABV, перед шагом ③ — AVW.")
 s = p('ABC') + p('BCV') + vysota('B', 'U', 'V') + f.txt((HB[0], 1.8), 'h', -3.4, 1, LAB)
 V['из B перпендикуляр h к прямой UV'] = f.risunok(s, f"{n('ABC')} и {n('BCV')}: вершина B общая, высота h одна.")
 s = p('ABC', .3) + p('BCV', .3) + f.line('A', 'C', RED, 1.4) + f.line('C', 'V', GREEN, 1.4) + chasti('A', 'V', 7)

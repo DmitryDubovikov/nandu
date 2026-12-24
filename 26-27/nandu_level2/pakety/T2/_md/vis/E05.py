@@ -24,7 +24,7 @@ strelka = (f"<line x1='{X1}' y1='{Y}' x2='{X2 - 1.5}' y2='{Y}' stroke='{BLUE}' s
            + f.txt((7, 12), 'сдвиг на CD', 0, -9.8, BLUE))
 s = f.poly('DEFC', RED, .08, 0) + ''.join(f.line((d, 12), (5 + d, 0), RED, .5, True) for d in (14 / 3, 28 / 3))
 s += f.line('D', 'C', BLUE) + f.line('E', 'F', BLUE) + f.line('D', 'E', RED, 1.3) + f.line('C', 'F', RED, 1.3) + strelka
-V['и точка F лежит на прямой AB ⇒ точка E придёт в точку F.'] = f.risunok(s, f"{cv(RED, 'DE')} сдвигаем вправо, пока D не придёт в C", verh=6)
+V['пересекаются в единственной точке F ⇒ точка E придёт в точку F.'] = f.risunok(s, f"{cv(RED, 'DE')} сдвигаем вправо, пока D не придёт в C", verh=6)
 s = f.poly('CDE', VIO, .2, 0) + f.poly('AED', GOLD, .2, 0) + f.line('C', 'E', GREEN, 1.3) + f.line('D', 'E', RED, 1.3)
 s += f.txt((1.8, 4), '30', 0, 0, GOLD) + f.txt((6.3, 8.5), '42', 0, 0, VIO)
 V['сначала найдём DE из периметра AED, потом CE из периметра CDE.'] = f.risunok(

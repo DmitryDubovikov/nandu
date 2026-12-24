@@ -153,6 +153,9 @@ def moments(cols, rows, moves=(), step=None, eq=False, eqs=None, label='Табл
         s += txt(left - 3, y + GAP / 2 + 3.8, parts[0][3], c, 3.5, anchor='end')
     last = len(rows)
     h = rowy(last - 1) + CH + (12 if (step == last and eq and last in eqs and eqs[last][1]) else 2)
+    # У многострочной подписи нижнего момента вторая строка ниже рамки клеток.
+    if '<tspan' in rows[-1][1]:
+        h = max(h, rowy(last - 1) + CH + 6)
     return svg(s, label, EQX + 12, h, mw)
 
 

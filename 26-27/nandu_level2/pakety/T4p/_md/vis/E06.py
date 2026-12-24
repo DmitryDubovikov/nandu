@@ -55,7 +55,7 @@ vals = [place[n] if n <= STOP else '' for n in range(p, q + 1)]
 fills = [color(place[n]) if n <= STOP else None for n in range(p, q + 1)]
 s = strip(vals, fills, start=p, hi=(last(x - 1), STOP), dash=range(STOP + 1, q + 1))
 done = STOP - last(x - 1)
-s += brace(2 * CW + 0.8, (2 + done) * CW - 0.8, CH + 1.2, f'напечатано {done} чисел {x}', color(x), up=False, size=4)
+s += brace(2 * CW + 0.8, (2 + done) * CW - 0.8, CH + 1.2, f'число {x} напечатано {done} раз', color(x), up=False, size=4)
 s += brace((2 + done) * CW + 0.8, (q - p + 1) * CW - 0.8, CH + 1.2, 'не напечатано', MUT, up=False, size=4)
 V[f'только на местах от {last(x - 1) + 1} до {STOP}'] = fig(
     svg(s, (q - p + 1) * CW, CH + 8, 'Кусок 20 обрезан на месте 200', mw=760),

@@ -310,6 +310,32 @@
     body{background:#fff;color:#000} .st{opacity:1;transform:none}
     p,li,td,th{color:#000} b{color:#000}
   }
+  /* Необязательный опыт перед решением */
+  details.spoiler.opyt{border-left-color:var(--blue)}
+  details.opyt>summary{color:#8fc5ff}
+  .lab{font:16px/1.5 var(--sans);color:var(--ink);margin:15px auto 0;max-width:830px}
+  .lab .row,.lab .foot{display:flex;align-items:center;justify-content:center;gap:9px;flex-wrap:wrap;margin-top:12px}
+  .lab button,.lab input{accent-color:var(--blue);font:inherit;cursor:pointer}
+  .lab button{border-radius:8px;background:#1a2738;color:var(--ink);border:1px solid #405672;min-width:42px;min-height:39px;padding:6px 12px}
+  .lab button:not(:disabled):hover{border-color:#9fcfff;background:#243a56}
+  .lab button[aria-pressed=true],.lab .blue{background:#183856;border-color:var(--blue);color:#a6d6ff}
+  .lab button:disabled{opacity:.5;cursor:default}
+  .lab :focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+  .lab .row>b{min-width:78px}
+  .lab input[type=range]{width:min(350px,50%)}
+  .lab .foot{border-top:1px solid #304053;padding-top:12px;margin-top:17px;justify-content:space-between}
+  .lab output{flex:1;color:#cddcec;font-size:16px}
+  .lab .ok,.lab .foot .ok{color:var(--green)}
+  .lab .gold,.lab button.gold[aria-pressed=true]{background:#372a15;border-color:var(--gold);color:#ffc367}
+  .lab .reset{color:#c0cfde;background:none;font-size:14px;min-height:34px}
+  .lab .notelet{font-size:14px;color:#b6c6d6;text-align:center;margin-top:8px}
+  .lab .math{text-align:center;margin-top:12px;font:19px/1.55 var(--mono);font-variant-numeric:tabular-nums}
+  .lab .tile{display:inline-grid;place-items:center;border:1px solid #59728a;border-radius:7px;min-width:46px;padding:7px 12px;font:20px var(--mono)}
+  .lab svg{display:block;margin:12px auto 0;width:100%;max-width:570px}
+  .lab svg text{font-family:var(--sans);fill:var(--ink)}
+  @media (prefers-reduced-motion:no-preference){
+    .lab button,.lab rect,.lab g{transition:background-color .16s,transform .32s,opacity .25s,height .32s,width .32s,y .32s,x .32s}
+  }
 </style>
 </head>
 <body>
@@ -324,22 +350,23 @@
   <h1>5. Все способы минус способы, где условие нарушено (новый)</h1>
   <p class="sub">Учебник Т3</p>
 <p class="st"><a href="index.html">← оглавление учебника</a></p>
-<p class="st">Если в задаче условие проще нарушить, чем выполнить, посчитай все способы без него и вычти те, где оно нарушено. Если условие касается нескольких частей и бывает нарушено сразу в двух, такие способы вычтены дважды: прибавь их по одному разу.</p>
-<p class="st"><small>Например, «на каждой полке хотя бы одна книга»: вычти расстановки с пустой полкой.</small></p>
-<p class="st"><small>Если условие бывает нарушено сразу в трёх частях, то после возврата такие способы надо вычесть ещё один раз.</small></p>
+<p class="st">Сними одно требование и посчитай все способы. Какие из них пришлось бы вычеркнуть? Проверь, может ли один способ попасть сразу в два списка на вычёркивание.</p>
+<p class="st">Если вычитаешь два списка, верни по одному разу способы, общие для обоих.</p>
+<p class="st">А если списков три? Верни общие способы для каждой пары списков. Способ из всех трёх ты вычел три раза и вернул три раза ⇒ вычти его ещё раз.</p>
 <p class="st"><small><b>Боевые задачи (6):</b> инт 2022 №3 · зон 2013 №3 · зон 2020 №5 · пров 2014 metro №3 · пров 2025 №3 · нац 2024 II №6</small></p>
 <div class="card task st"><span class="tag">Условие</span><p>Мартина собирает в подарок коробку пирожных:</p><ul class="st"><li>на витрине лежат два эклера, три корзиночки и пять безе;</li><li>все десять пирожных разные: у каждого своя начинка;</li><li>Мартина кладёт в коробку пять пирожных с витрины;</li><li>в коробке должно быть хотя бы одно пирожное каждого вида: эклер, корзиночка и безе;</li><li>порядок пирожных в коробке не важен: коробки с одними и теми же пятью пирожными одинаковые.</li></ul><p>Сколькими разными способами Мартина может собрать коробку? Объясни, как ты их считал.</p></div>
-<details class="card spoiler st"><summary>Решение и ответ</summary><p class="st"><b>Дано:</b> <em>«порядок пирожных в коробке не важен»</em> ⇒ коробку задаёт только то, какие пять пирожных в ней лежат.</p><p class="st"><b>Способ</b> — набор пяти разных пирожных из десяти.</p><div class="card priem split st"><span class="tag">Приём</span><p class="hook">Все способы минус способы, где условие нарушено</p><p class="st"><em>«в коробке должно быть хотя бы одно пирожное каждого вида»</em> ⇒ условие нарушено, если какого-то вида в наборе нет.</p><p class="st">Из всех наборов вычтем наборы без эклеров, без корзиночек и без безе:</p><p class="st">N(всех наборов) − N(без эклеров) − N(без корзиночек) − N(без безе)</p><p class="st"><b>Вопрос: сколько раз вычтен набор, в котором нет сразу двух видов?</b></p><p class="st">Дважды: набор без эклеров и без корзиночек посчитан и в N(без эклеров), и в N(без корзиночек).</p><p class="st"><b>Выпишем по порядку</b> пары видов: эклеры и корзиночки, потом эклеры и безе, корзиночки и безе, и для каждой пары посмотрим, из чего собран набор без этих двух видов.</p><div class="st"><div class="tw"><table>
+<details class="card spoiler st"><summary>Опыт · Куда попала коробка?</summary><p class="st">Собери коробку из пяти пирожных. Сначала обойдись без одного вида, потом без двух. Проследи, сколько раз вычтут твою коробку. Чтобы вынуть пирожное, нажми на него ещё раз.</p></details>
+<details class="card spoiler st"><summary>Решение и ответ</summary><p class="st"><b>Дано:</b> <em>«порядок пирожных в коробке не важен»</em> ⇒ коробку задаёт только то, какие пять пирожных в ней лежат.</p><p class="st"><b>Способ</b> — набор пяти разных пирожных из десяти.</p><div class="card priem st"><span class="tag">Приём</span><p class="hook">Все способы минус способы, где условие нарушено</p><p class="st"><em>«в коробке должно быть хотя бы одно пирожное каждого вида»</em> ⇒ условие нарушено, если какого-то вида в наборе нет.</p><p class="st">Из всех наборов вычтем наборы без эклеров, без корзиночек и без безе:</p><p class="st">N(всех наборов) − N(без эклеров) − N(без корзиночек) − N(без безе)</p><p class="st"><b>Вопрос: сколько раз вычтен набор, в котором нет сразу двух видов?</b></p><p class="st">Дважды: набор без эклеров и без корзиночек посчитан и в N(без эклеров), и в N(без корзиночек).</p><p class="st"><b>Выпишем по порядку</b> все пары пропавших видов. Возможно ли набрать целую коробку из оставшегося вида?</p><div class="st"><div class="tw"><table>
 <tr><th>нет видов</th><th>все пять пирожных набора</th><th>пирожных этого вида на витрине</th><th>пять набираются?</th></tr>
 <tr><td>эклеров и корзиночек</td><td>безе</td><td>5</td><td>да</td></tr>
 <tr><td>эклеров и безе</td><td>корзиночки</td><td>3</td><td>нет</td></tr>
 <tr><td>корзиночек и безе</td><td>эклеры</td><td>2</td><td>нет</td></tr>
-</table></div></div><p class="st"><b>Как устроен список:</b> пять пирожных набираются только в первой строке ⇒ набор без двух видов один: все пять безе.</p><p class="st">Набор «все пять безе» посчитан в N(всех наборов) один раз, а вычтен дважды ⇒ вернём его один раз:</p><p class="st">N(наборов) = N(всех наборов) − N(без эклеров) − N(без корзиночек) − N(без безе) + N(без эклеров и корзиночек)</p><p class="st">Ни в одном N(…) справа от знака «=» не нужно следить, чтобы в наборе были все три вида ⇒ каждое N(…) считается гораздо проще, чем задача в целом.</p><p class="st">Цель приёма: разбить одну сложную задачу на несколько простых.</p></div><p class="sec st"><b>1. N(всех наборов).</b></p><p class="st">В набор идут любые пять пирожных из десяти.</p><p class="st">Если брать пирожные по одному, то первое — любое из 10, второе любое из 9 оставшихся, третье любое из 8, четвёртое любое из 7, пятое любое из 6:</p><div class="frm st">10 · 9 · 8 · 7 · 6 = 30 240</div><p class="st">Порядок не важен ⇒ один и тот же набор посчитан по одному разу на каждый порядок, в котором можно взять его пять пирожных, а порядков столько:</p><div class="frm st">5 · 4 · 3 · 2 · 1 = 120</div><p class="st">C(10, 5) — выбор пяти из десяти без порядка:</p><div class="frm st">N(всех наборов) = C(10, 5) = 10 · 9 · 8 · 7 · 6 : (5 · 4 · 3 · 2 · 1) = 252</div><p class="sec st"><b>2. N(без эклеров), N(без корзиночек), N(без безе).</b></p><p class="st">Если в наборе нет одного вида, то все пять пирожных берутся из двух других видов.</p><div class="st"><div class="tw"><table>
+</table></div></div><p class="st"><b>Как устроен список:</b> пять пирожных набираются только в первой строке ⇒ набор без двух видов один: все пять безе.</p><p class="st">После первого вычитания эта коробка уже не учитывается. Второй раз мы вычли её зря ⇒ вернём один раз.</p><div class="frm st">N(наборов) = N(всех наборов) − N(без эклеров) − N(без корзиночек)</div><p class="st">− N(без безе) + N(без эклеров и корзиночек)</p><p class="st">Если нет ровно одного вида, набор вычтен ровно один раз. Если есть все три, он остался в счёте. Вычесть одну коробку трижды невозможно, ведь в ней тогда не было бы ни одного пирожного.</p></div><p class="sec st"><b>1. N(всех наборов).</b></p><p class="st">Берём любые пять пирожных по одному. На каждом шаге остаётся на одно меньше.</p><div class="frm st">10 · 9 · 8 · 7 · 6 = 30 240</div><p class="st">В каком порядке мы брали пирожные, по набору не узнать. У каждого набора одно и то же число порядков.</p><div class="frm st">5 · 4 · 3 · 2 · 1 = 120</div><div class="frm st">N(всех наборов) = C(10, 5) = 30 240 : 120 = 252</div><p class="sec st"><b>2. N(без эклеров), N(без корзиночек), N(без безе).</b></p><p class="st">Уберём с витрины один вид. Из остальных пирожных выберем любые пять, даже если они все одного вида.</p><div class="st"><div class="tw"><table>
 <tr><th>нет вида</th><th>пирожные берутся из</th><th>пирожных там</th></tr>
 <tr><td>эклеров</td><td>корзиночек и безе</td><td>3 + 5 = 8</td></tr>
 <tr><td>корзиночек</td><td>эклеров и безе</td><td>2 + 5 = 7</td></tr>
 <tr><td>безе</td><td>эклеров и корзиночек</td><td>2 + 3 = 5</td></tr>
-</table></div></div><p class="st">Счёт тот же, что в N(всех наборов), только пирожных не десять, а восемь, семь и пять:</p><div class="frm st">N(без эклеров) = C(8, 5) = 8 · 7 · 6 · 5 · 4 : (5 · 4 · 3 · 2 · 1) = 56</div><div class="frm st">N(без корзиночек) = C(7, 5) = 7 · 6 · 5 · 4 · 3 : (5 · 4 · 3 · 2 · 1) = 21</div><p class="st">Если безе нет, то пять пирожных берутся из пяти: двух эклеров и трёх корзиночек ⇒ в наборе оба эклера и все три корзиночки:</p><div class="frm st">N(без безе) = C(5, 5) = 1</div><p class="sec st"><b>3. N(без эклеров и корзиночек).</b></p><p class="st">В наборе только безе, а безе на витрине ровно пять ⇒ в наборе все пять безе:</p><div class="frm st">N(без эклеров и корзиночек) = C(5, 5) = 1</div><p class="sec st"><b>Сборка.</b></p><div class="frm st">N(наборов) = 252 − 56 − 21 − 1 + 1 = 175</div><p class="st"><b>Ответ на задачу:</b> Мартина может собрать коробку <b>175 способами</b>.</p><p class="st"><b>⚠ Ловушки.</b></p><ul class="st"><li>Вычесть наборы без эклеров, без корзиночек и без безе и не вернуть набор «все пять безе»: выйдет 174.</li><li>Решить, что без безе пять пирожных не набрать, и не вычесть набор из всех эклеров и корзиночек: выйдет 176.</li><li>Положить сначала по одному пирожному каждого вида, а остальные два взять из семи оставшихся: один набор посчитан по нескольку раз, выйдет 630.</li></ul></details>
+</table></div></div><p class="st">Счёт тот же, что в N(всех наборов), только пирожных не десять, а восемь, семь и пять:</p><div class="frm st">N(без эклеров) = C(8, 5) = 8 · 7 · 6 · 5 · 4 : (5 · 4 · 3 · 2 · 1) = 56</div><div class="frm st">N(без корзиночек) = C(7, 5) = 7 · 6 · 5 · 4 · 3 : (5 · 4 · 3 · 2 · 1) = 21</div><p class="st">Если безе нет, то пять пирожных берутся из пяти: двух эклеров и трёх корзиночек ⇒ в наборе оба эклера и все три корзиночки:</p><div class="frm st">N(без безе) = C(5, 5) = 1</div><p class="sec st"><b>3. N(без эклеров и корзиночек).</b></p><p class="st">В наборе только безе, а безе на витрине ровно пять ⇒ в наборе все пять безе:</p><div class="frm st">N(без эклеров и корзиночек) = C(5, 5) = 1</div><p class="sec st"><b>Сборка.</b></p><div class="frm st">N(наборов) = 252 − 56 − 21 − 1 + 1 = 175</div><p class="st"><b>Ответ на задачу:</b> Мартина может собрать коробку <b>175 способами</b>.</p><p class="st"><b>⚠ Ловушки.</b></p><ul class="st"><li>Вычесть наборы без эклеров, без корзиночек и без безе и не вернуть набор «все пять безе»: выйдет 174.</li><li>Решить, что без безе пять пирожных не набрать, и не вычесть набор из всех эклеров и корзиночек: выйдет 176.</li><li>Положить сначала по одному пирожному каждого вида, а остальные два взять из семи оставшихся. Получится 630 вариантов. В наборе из двух эклеров, двух корзиночек и одного безе первыми могли быть любой эклер и любая корзиночка ⇒ один набор посчитан четырежды.</li></ul></details>
 <p class="st"><a href="glava-04.html">← 4. Два числа связаны неравенствами ⇒ миры по одному, границы для другого (новый)</a></p>
 <p class="st"><a href="glava-06.html">6. Предметы, стоящие подряд, склей в блок (новый) →</a></p>
 <div class="pager"></div>
@@ -402,6 +429,108 @@
     root.classList.remove('anim');       // JS сломался — текст всё равно виден
     console.error(err);
   }
+})();
+</script>
+<script>
+(function () {
+'use strict';
+// Все опыты работают локально и не зависят от порядка других подсказок.
+const tab = Array.from(document.querySelectorAll('details > summary'))
+  .find(el => el.textContent.startsWith('Опыт · '));
+const panel = tab.parentElement;
+panel.classList.add('opyt');
+const lab = document.createElement('div');
+lab.className = 'lab';
+panel.append(lab);
+
+function setup(markup, reset) {
+  lab.innerHTML = markup + '<div class="foot"><output aria-live="polite" aria-atomic="true"></output>' +
+    '<button type="button" class="reset">Сначала</button></div>';
+  lab.querySelector('.reset').onclick = reset;
+  reset();
+}
+const get = selector => lab.querySelector(selector);
+const all = selector => Array.from(lab.querySelectorAll(selector));
+function say(message, correct = false) {
+  const out = get('output');
+  out.textContent = message;
+  out.classList.toggle('ok', correct);
+}
+function buttons(values, label, click) {
+  const row = document.createElement('div');
+  row.className = 'row';
+  row.setAttribute('role', 'group');
+  row.setAttribute('aria-label', label);
+  values.forEach((value, i) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.textContent = value;
+    b.onclick = () => click(i, b);
+    row.append(b);
+  });
+  return row;
+}
+function slider(label, min, max, update) {
+  const wrap = document.createElement('div');
+  wrap.className = 'row';
+  wrap.innerHTML = '<b></b><button type="button" aria-label="Уменьшить">−</button>' +
+    '<input type="range"><button type="button" aria-label="Увеличить">+</button>';
+  const bar = wrap.querySelector('input');
+  bar.setAttribute('aria-label', label);
+  bar.min = min;
+  bar.max = max;
+  function set(n) {
+    bar.value = n;
+    const value = bar.valueAsNumber;
+    wrap.querySelector('b').textContent = label + ' = ' + value;
+    wrap.querySelector('button').disabled = value === min;
+    wrap.lastChild.disabled = value === max;
+    update(value);
+  }
+  bar.oninput = () => set(bar.value);
+  wrap.querySelector('button').onclick = () => set(bar.valueAsNumber - 1);
+  wrap.lastChild.onclick = () => set(bar.valueAsNumber + 1);
+  lab.prepend(wrap);
+  return set;
+}
+function mark(b, active) {
+  b.setAttribute('aria-pressed', String(active));
+}
+
+let box;
+const kinds = ['Эклер','Корзиночка','Безе'];
+const names = ['без эклеров','без корзиночек','без безе'];
+const list = [0,0,1,1,1,2,2,2,2,2];
+setup('<div class="cakes"></div><div class="math"></div><div class="row missing"></div>', () => {
+  if (!get('.cakes button')) {
+    kinds.forEach((name,k) => {
+      const items = list.filter(n => n===k).map((_,i) => name+' '+(i+1));
+      get('.cakes').append(buttons(items, name, i => toggle(list.indexOf(k)+i)));
+    });
+  }
+  box = [];
+  draw();
+});
+function toggle(i) {
+  if (box.includes(i)) box = box.filter(j => j !== i);
+  else if (box.length === 5) return say('В коробке уже пять пирожных. Вынь одно, чтобы заменить его.');
+  else box.push(i);
+  draw();
+}
+function draw() {
+  all('.cakes button').forEach((b,i) => mark(b,box.includes(i)));
+  const counts = kinds.map((_,k) => box.filter(i => list[i] === k).length);
+  const miss = names.filter((_,i) => !counts[i]);
+  get('.math').textContent = 'В коробке  ' + counts.join(' + ') + ' = ' + box.length;
+  get('.missing').innerHTML = '';
+  if (box.length < 5) return say('Выбрано ' + box.length + ' из 5. Готовую коробку проверим по трём спискам.');
+  get('.missing').innerHTML = '<span class="tile blue">+1 коробка</span>' +
+    miss.map(label => '<span class="tile gold">−1 '+label+'</span>').join('');
+  if (!miss.length) return say('Есть все три вида. Коробка не попала ни в один список на вычёркивание.',true);
+  if (miss.length === 1) return say('Эту коробку вычли один раз. Получилось 1 − 1 = 0, как и нужно. Попробуй обойтись без двух видов.');
+  say('Коробку из пяти безе вычли дважды. Вернём её разок ⇒ 1 − 1 − 1 + 1 = 0.',true);
+}
+
 })();
 </script>
 </body>

@@ -29,8 +29,8 @@ assert sorted(sets) == [
     (7, 35, (6, 12), (5, 10), (8, 9)), (7, 35, (8, 10), (6, 9), (5, 12)), (10, 36, (7, 12), (5, 8), (6, 9))]
 # строки списка
 assert sum(range(4, 14)) == 85
-rows = [(x, 85 + 13 + x, (85 + 13 + x) % 3 == 0) for x in range(5, 11)]
-assert rows == [(5, 103, False), (6, 104, False), (7, 105, True), (8, 106, False), (9, 107, False), (10, 108, True)]
+rows = [(x, 85 + 13 + x, (85 + 13 + x) % 3 == 0) for x in free]
+assert rows == [(5, 103, False), (6, 104, False), (7, 105, True), (8, 106, False), (9, 107, False), (10, 108, True), (12, 110, False)]
 assert 105 == 3 * 35 and 108 == 3 * 36
 assert [x for x in range(4, 14) if (98 + x) % 3 == 0] == [4, 7, 10, 13]
 assert [x for x in free if (98 + x) % 3 == 0] == [7, 10]

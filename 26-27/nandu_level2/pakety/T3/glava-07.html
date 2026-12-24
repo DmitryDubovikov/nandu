@@ -310,6 +310,32 @@
     body{background:#fff;color:#000} .st{opacity:1;transform:none}
     p,li,td,th{color:#000} b{color:#000}
   }
+  /* Необязательный опыт перед решением */
+  details.spoiler.opyt{border-left-color:var(--blue)}
+  details.opyt>summary{color:#8fc5ff}
+  .lab{font:16px/1.5 var(--sans);color:var(--ink);margin:15px auto 0;max-width:830px}
+  .lab .row,.lab .foot{display:flex;align-items:center;justify-content:center;gap:9px;flex-wrap:wrap;margin-top:12px}
+  .lab button,.lab input{accent-color:var(--blue);font:inherit;cursor:pointer}
+  .lab button{border-radius:8px;background:#1a2738;color:var(--ink);border:1px solid #405672;min-width:42px;min-height:39px;padding:6px 12px}
+  .lab button:not(:disabled):hover{border-color:#9fcfff;background:#243a56}
+  .lab button[aria-pressed=true],.lab .blue{background:#183856;border-color:var(--blue);color:#a6d6ff}
+  .lab button:disabled{opacity:.5;cursor:default}
+  .lab :focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+  .lab .row>b{min-width:78px}
+  .lab input[type=range]{width:min(350px,50%)}
+  .lab .foot{border-top:1px solid #304053;padding-top:12px;margin-top:17px;justify-content:space-between}
+  .lab output{flex:1;color:#cddcec;font-size:16px}
+  .lab .ok,.lab .foot .ok{color:var(--green)}
+  .lab .gold,.lab button.gold[aria-pressed=true]{background:#372a15;border-color:var(--gold);color:#ffc367}
+  .lab .reset{color:#c0cfde;background:none;font-size:14px;min-height:34px}
+  .lab .notelet{font-size:14px;color:#b6c6d6;text-align:center;margin-top:8px}
+  .lab .math{text-align:center;margin-top:12px;font:19px/1.55 var(--mono);font-variant-numeric:tabular-nums}
+  .lab .tile{display:inline-grid;place-items:center;border:1px solid #59728a;border-radius:7px;min-width:46px;padding:7px 12px;font:20px var(--mono)}
+  .lab svg{display:block;margin:12px auto 0;width:100%;max-width:570px}
+  .lab svg text{font-family:var(--sans);fill:var(--ink)}
+  @media (prefers-reduced-motion:no-preference){
+    .lab button,.lab rect,.lab g{transition:background-color .16s,transform .32s,opacity .25s,height .32s,width .32s,y .32s,x .32s}
+  }
 </style>
 </head>
 <body>
@@ -324,10 +350,12 @@
   <h1>7. Запрет стоять рядом ⇒ найди места, которые закрывает один предмет (новый)</h1>
   <p class="sub">Учебник Т3</p>
 <p class="st"><a href="index.html">← оглавление учебника</a></p>
-<p class="st">Если в задаче предметы не должны стоять рядом, найди, какие места закрывает один предмет: на них другой предмет не встанет. Если в ряду между предметами должно быть не меньше k свободных мест, номера их мест отличаются хотя бы на k + 1 (просто не стоят рядом ⇒ хотя бы на 2).</p>
+<p class="st">Рядом стоять нельзя ⇒ отметь соседей занятого места. В середине ряда их два, с краю один. Одно и то же место может оказаться закрыто дважды.</p>
+<p class="st">Если между двумя предметами в ряду нужно оставить хотя бы k мест, номера самих предметов должны отличаться хотя бы на k + 1. Эти k мест могут быть заняты другими предметами.</p>
 <p class="st"><small><b>Боевые задачи (2):</b> инт 2014 №3 · рег 2019 №3</small></p>
 <div class="card task st"><span class="tag">Условие</span><p>Космонавт составляет расписание на 7 дней перед полётом, дни идут подряд и пронумерованы от 1 до 7:</p><ul class="st"><li>в каждый день в расписании стоит ровно одно дело: центрифуга, барокамера, прыжок с парашютом, медосмотр или отдых;</li><li>центрифуга стоит ровно в 3 днях;</li><li>никакие два дня центрифуги не идут подряд;</li><li>барокамера, прыжок с парашютом, медосмотр и отдых стоят каждый ровно в 1 дне;</li><li>два расписания разные, если хотя бы в один день в них стоят разные дела.</li></ul><p>Сколькими различными способами космонавт может составить расписание? Объясни, как ты их считал.</p></div>
-<details class="card spoiler st"><summary>Решение и ответ</summary><p class="st"><b>Способ</b> — расписание: какое дело стоит в каждый из дней 1–7.</p><p class="st">При любой тройке дней для центрифуги свободных дней остаётся четыре, а про барокамеру, прыжок с парашютом, медосмотр и отдых условие не говорит, в какие дни им стоять ⇒ умножение:</p><p class="st">N(расписаний) = N(троек дней для центрифуги) · N(расстановок четырёх дел по свободным дням)</p><p class="sec st"><b>1. N(троек дней для центрифуги).</b></p><div class="card priem st"><span class="tag">Приём</span><p class="hook">Запрет стоять рядом ⇒ найди места, которые закрывает один предмет</p><p class="st"><em>«никакие два дня центрифуги не идут подряд»</em>, а дни стоят в ряд от 1 до 7.</p><p class="st"><b>Вопрос: какие дни закрывает один день центрифуги?</b></p><p class="st">Соседние с ним: день 4 закрывает дни 3 и 5.</p><p class="st">Значит, номера любых двух дней центрифуги отличаются хотя бы на 2.</p><p class="st"><b>Выпишем по порядку:</b> ранний день центрифуги по возрастанию, для него средний, потом поздний; средний день хотя бы на 2 позже раннего, поздний хотя бы на 2 позже среднего.</p><div class="st"><div class="tw"><table>
+<details class="card spoiler st"><summary>Опыт · Дни центрифуги</summary><p class="st">Отметь три дня для центрифуги. Нажми на день ещё раз, чтобы освободить его. Сравни начало 1, 3 и начало 1, 4. Как поздно можно поставить первую тренировку?</p></details>
+<details class="card spoiler st"><summary>Решение и ответ</summary><p class="st"><b>Способ</b> — расписание: какое дело стоит в каждый из дней 1–7.</p><p class="st">При любой тройке дней для центрифуги свободных дней остаётся четыре, а про барокамеру, прыжок с парашютом, медосмотр и отдых условие не говорит, в какие дни им стоять ⇒ умножение:</p><p class="st">N(расписаний) = N(троек дней для центрифуги) · N(расстановок четырёх дел по свободным дням)</p><p class="sec st"><b>1. N(троек дней для центрифуги).</b></p><div class="card priem st"><span class="tag">Приём</span><p class="hook">Запрет стоять рядом ⇒ найди места, которые закрывает один предмет</p><p class="st"><em>«никакие два дня центрифуги не идут подряд»</em>, а дни стоят в ряд от 1 до 7.</p><p class="st"><b>Вопрос: какие дни закрывает один день центрифуги?</b></p><p class="st">День 4 закрывает для центрифуги дни 3 и 5. День 1 закрывает только день 2. Если выбрали 1 и 3, день 2 закрыт с обеих сторон, но это всего один день.</p><p class="st"><b>Выпишем по порядку.</b> Запишем дни от раннего к позднему, тогда каждая тройка встретится ровно один раз. От раннего дня до среднего и от среднего до позднего хотя бы по два шага ⇒ средний день не позже 7 − 2 = 5, ранний не позже 5 − 2 = 3.</p><div class="st"><div class="tw"><table>
 <tr><th>ранний день</th><th>средний день</th><th>поздний день</th><th>строк</th></tr>
 <tr><td>1</td><td>3</td><td>5, 6, 7</td><td>3</td></tr>
 <tr><td>1</td><td>4</td><td>6, 7</td><td>2</td></tr>
@@ -339,7 +367,7 @@
 <tr><td>3</td><td>5</td><td>7</td><td>1</td></tr>
 <tr><td>3</td><td>6 или 7</td><td>нужен день 8 или позже, его нет</td><td>0</td></tr>
 <tr><td>4 или позже</td><td>6 или позже</td><td>нужен день 8 или позже, его нет</td><td>0</td></tr>
-</table></div></div><p class="st"><b>Как устроен список:</b> в группе раннего дня 1 каждый сдвиг среднего дня на день позже оставляет позднему дню на один вариант меньше ⇒ троек в этой группе 3 + 2 + 1.</p><p class="st">Каждый сдвиг раннего дня на день позже убирает из суммы первое слагаемое ⇒ в группе раннего дня 2 троек 2 + 1, в группе раннего дня 3 тройка одна.</p><div class="frm st">N(троек дней для центрифуги) = (3 + 2 + 1) + (2 + 1) + 1 = 10</div></div><p class="sec st"><b>2. N(расстановок четырёх дел по свободным дням).</b></p><p class="st">Например, при тройке дней для центрифуги 1, 3, 5 свободны дни 2, 4, 6, 7.</p><p class="st">Ставим дела по ходам:</p><ul class="st"><li>барокамера: любой из четырёх свободных дней;</li><li>прыжок с парашютом: любой из трёх дней, оставшихся после барокамеры;</li><li>медосмотр: любой из двух оставшихся дней;</li><li>отдых: последний свободный день.</li></ul><p class="st">Число вариантов хода не зависит от того, какие дни заняли прошлые ходы ⇒ перемножаем:</p><div class="frm st">N(расстановок четырёх дел по свободным дням) = 4 · 3 · 2 · 1 = 24</div><p class="sec st"><b>Сборка.</b></p><div class="frm st">N(расписаний) = 10 · 24 = 240</div><p class="st"><b>Ответ на задачу:</b> космонавт может составить расписание <b>240 способами</b>.</p><p class="st"><b>⚠ Ловушки.</b></p><ul class="st"><li>Забыть, что дни центрифуги не идут подряд: троек дней станет 35 вместо 10, выйдет 840.</li><li>Считать три дня центрифуги тремя разными тренировками и переставлять их внутри тройки: выйдет 1440.</li><li>Прочитать «никакие два дня центрифуги не идут подряд» как «не все три дня подряд»: выйдет 720.</li></ul></details>
+</table></div></div><p class="st"><b>Как устроен список.</b> Если начали с дня 1, средний день может быть 3, 4 или 5. Для позднего остаётся соответственно три варианта, два или один.</p><p class="st">Начали с дня 2 ⇒ средний день 3 уже не годится, остаются 4 и 5. Начали с дня 3 ⇒ возможна только тройка 3, 5, 7.</p><div class="frm st">N(троек дней для центрифуги) = (3 + 2 + 1) + (2 + 1) + 1 = 10</div></div><p class="sec st"><b>2. N(расстановок четырёх дел по свободным дням).</b></p><p class="st">Например, при тройке дней для центрифуги 1, 3, 5 свободны дни 2, 4, 6, 7.</p><p class="st">Ставим дела по ходам:</p><ul class="st"><li>барокамера: любой из четырёх свободных дней;</li><li>прыжок с парашютом: любой из трёх дней, оставшихся после барокамеры;</li><li>медосмотр: любой из двух оставшихся дней;</li><li>отдых: последний свободный день.</li></ul><p class="st">Число вариантов хода не зависит от того, какие дни заняли прошлые ходы ⇒ перемножаем:</p><div class="frm st">N(расстановок четырёх дел по свободным дням) = 4 · 3 · 2 · 1 = 24</div><p class="sec st"><b>Сборка.</b></p><div class="frm st">N(расписаний) = 10 · 24 = 240</div><p class="st"><b>Ответ на задачу:</b> космонавт может составить расписание <b>240 способами</b>.</p><p class="st"><b>⚠ Ловушки.</b></p><ul class="st"><li>Забыть, что дни центрифуги не идут подряд: троек дней станет 35 вместо 10, выйдет 840.</li><li>Считать три дня центрифуги тремя разными тренировками и переставлять их внутри тройки: выйдет 1440.</li><li>Запретить только три дня подряд. Тогда проскочит, например, тройка 1, 2, 5 и выйдет 720.</li></ul></details>
 <p class="st"><a href="glava-06.html">← 6. Предметы, стоящие подряд, склей в блок (новый)</a></p>
 <p class="st"><a href="glava-08.html">8. Условие об одном предмете или месте ⇒ начни с него →</a></p>
 <div class="pager"></div>
@@ -402,6 +430,113 @@
     root.classList.remove('anim');       // JS сломался — текст всё равно виден
     console.error(err);
   }
+})();
+</script>
+<script>
+(function () {
+'use strict';
+// Все опыты работают локально и не зависят от порядка других подсказок.
+const tab = Array.from(document.querySelectorAll('details > summary'))
+  .find(el => el.textContent.startsWith('Опыт · '));
+const panel = tab.parentElement;
+panel.classList.add('opyt');
+const lab = document.createElement('div');
+lab.className = 'lab';
+panel.append(lab);
+
+function setup(markup, reset) {
+  lab.innerHTML = markup + '<div class="foot"><output aria-live="polite" aria-atomic="true"></output>' +
+    '<button type="button" class="reset">Сначала</button></div>';
+  lab.querySelector('.reset').onclick = reset;
+  reset();
+}
+const get = selector => lab.querySelector(selector);
+const all = selector => Array.from(lab.querySelectorAll(selector));
+function say(message, correct = false) {
+  const out = get('output');
+  out.textContent = message;
+  out.classList.toggle('ok', correct);
+}
+function buttons(values, label, click) {
+  const row = document.createElement('div');
+  row.className = 'row';
+  row.setAttribute('role', 'group');
+  row.setAttribute('aria-label', label);
+  values.forEach((value, i) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.textContent = value;
+    b.onclick = () => click(i, b);
+    row.append(b);
+  });
+  return row;
+}
+function slider(label, min, max, update) {
+  const wrap = document.createElement('div');
+  wrap.className = 'row';
+  wrap.innerHTML = '<b></b><button type="button" aria-label="Уменьшить">−</button>' +
+    '<input type="range"><button type="button" aria-label="Увеличить">+</button>';
+  const bar = wrap.querySelector('input');
+  bar.setAttribute('aria-label', label);
+  bar.min = min;
+  bar.max = max;
+  function set(n) {
+    bar.value = n;
+    const value = bar.valueAsNumber;
+    wrap.querySelector('b').textContent = label + ' = ' + value;
+    wrap.querySelector('button').disabled = value === min;
+    wrap.lastChild.disabled = value === max;
+    update(value);
+  }
+  bar.oninput = () => set(bar.value);
+  wrap.querySelector('button').onclick = () => set(bar.valueAsNumber - 1);
+  wrap.lastChild.onclick = () => set(bar.valueAsNumber + 1);
+  lab.prepend(wrap);
+  return set;
+}
+function mark(b, active) {
+  b.setAttribute('aria-pressed', String(active));
+}
+
+let days;
+setup('<div class="days"></div><div class="notelet">Синим отмечены дни центрифуги. Золотым — закрытые для неё дни.</div>' +
+  '<div class="math"></div>', () => {
+  if (!get('.days button')) get('.days').append(buttons([1,2,3,4,5,6,7], 'Дни центрифуги', i => toggle(i+1)));
+  for (const b of all('.days button')) b.style.width = '68px';
+  days = [];
+  draw();
+});
+function toggle(n) {
+  if (days.includes(n)) days = days.filter(d => d !== n);
+  else if (days.length === 3) return say('Три дня уже выбраны. Сними отметку с одного из них.');
+  else days.push(n);
+  days.sort((a,b) => a-b);
+  draw();
+}
+function draw() {
+  const clash = days.find(n => days.includes(n+1));
+  const free = [];
+  all('.days button').forEach((b,i) => {
+    const n = i+1, active = days.includes(n), near = days.filter(d => Math.abs(n-d)===1);
+    if (!active && !near.length) free.push(n);
+    mark(b,active);
+    b.classList.toggle('gold', !active && !!near.length);
+    b.textContent = n+(active ? ' Ц' : near.length ? ' ×' : '');
+    b.setAttribute('aria-label','День '+n+(active ? ', центрифуга' : near.length ? ', закрыт днями '+near.join(' и ') : ', свободен'));
+  });
+  get('.math').textContent = days.length ? 'Дни '+days.join(', ') : 'Выбрано 0 из 3';
+  if (clash) return say('Дни '+clash+' и '+(clash+1)+' соседние. Сними одну из этих отметок.');
+  if (days.length === 3) return say('Тройка подходит. Порядок нажатий не влияет на расписание центрифуги.',true);
+  if (!days.length) return say('Выбери первый день для центрифуги.');
+  const later = free.filter(d => d>days[days.length-1]);
+  if (days.length === 2 && !free.length) return say('Эти два дня закрыли все остальные. Попробуй сдвинуть одну тренировку.');
+  if (days.length === 2) return say(later.length ?
+    'Если это первые две тренировки, вот варианты для третьей — ' + later.join(', ') + '.' :
+    'Позже свободного дня для центрифуги нет. Сдвинь тренировку или попробуй вставить ещё одну раньше.');
+  if (days[0]>3) return say('Если это первая тренировка, две следующие не поместятся. Проверь, где придётся поставить третью.');
+  say('Для следующей тренировки выбери день из списка ' + later.join(', ') + '. Оставь место и для третьей.');
+}
+
 })();
 </script>
 </body>

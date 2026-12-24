@@ -102,7 +102,7 @@ def scheme(nodes, arrows, step=None, label='Схема решения'):
         cur = step in ks if step else False
         col = GOLD if cur or n in src else INK if step is None or min(ks) < step else DIM
         s += f"<rect x='{x}' y='{y}' width='{W[n]:.1f}' height='10' rx='2' fill='{GOLD if cur else BG}' fill-opacity='{0.22 if cur else 1}' stroke='{col}' stroke-width='{1.0 if cur else 0.6}'/>" + txt(x + W[n] / 2, y + 6.3, name, col)
-    return svg(s, label, max(x + W[k] for k, (x, y, _) in nodes.items()) + 3, max(v[1] for v in nodes.values()) + 14)
+    return svg(s, label, max(x + W[k] for k, (x, y, _) in nodes.items()) + 3, max(v[1] for v in nodes.values()) + 14, mw=760)
 
 def save(V, name):
     p = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', name + '.vis.json')

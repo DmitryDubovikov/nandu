@@ -310,6 +310,32 @@
     body{background:#fff;color:#000} .st{opacity:1;transform:none}
     p,li,td,th{color:#000} b{color:#000}
   }
+  /* Необязательный опыт перед решением */
+  details.spoiler.opyt{border-left-color:var(--blue)}
+  details.opyt>summary{color:#8fc5ff}
+  .lab{font:16px/1.5 var(--sans);color:var(--ink);margin:15px auto 0;max-width:830px}
+  .lab .row,.lab .foot{display:flex;align-items:center;justify-content:center;gap:9px;flex-wrap:wrap;margin-top:12px}
+  .lab button,.lab input{accent-color:var(--blue);font:inherit;cursor:pointer}
+  .lab button{border-radius:8px;background:#1a2738;color:var(--ink);border:1px solid #405672;min-width:42px;min-height:39px;padding:6px 12px}
+  .lab button:not(:disabled):hover{border-color:#9fcfff;background:#243a56}
+  .lab button[aria-pressed=true],.lab .blue{background:#183856;border-color:var(--blue);color:#a6d6ff}
+  .lab button:disabled{opacity:.5;cursor:default}
+  .lab :focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+  .lab .row>b{min-width:78px}
+  .lab input[type=range]{width:min(350px,50%)}
+  .lab .foot{border-top:1px solid #304053;padding-top:12px;margin-top:17px;justify-content:space-between}
+  .lab output{flex:1;color:#cddcec;font-size:16px}
+  .lab .ok,.lab .foot .ok{color:var(--green)}
+  .lab .gold,.lab button.gold[aria-pressed=true]{background:#372a15;border-color:var(--gold);color:#ffc367}
+  .lab .reset{color:#c0cfde;background:none;font-size:14px;min-height:34px}
+  .lab .notelet{font-size:14px;color:#b6c6d6;text-align:center;margin-top:8px}
+  .lab .math{text-align:center;margin-top:12px;font:19px/1.55 var(--mono);font-variant-numeric:tabular-nums}
+  .lab .tile{display:inline-grid;place-items:center;border:1px solid #59728a;border-radius:7px;min-width:46px;padding:7px 12px;font:20px var(--mono)}
+  .lab svg{display:block;margin:12px auto 0;width:100%;max-width:570px}
+  .lab svg text{font-family:var(--sans);fill:var(--ink)}
+  @media (prefers-reduced-motion:no-preference){
+    .lab button,.lab rect,.lab g{transition:background-color .16s,transform .32s,opacity .25s,height .32s,width .32s,y .32s,x .32s}
+  }
 </style>
 </head>
 <body>
@@ -324,34 +350,35 @@
   <h1>0. Ритуал: выпиши способы по порядку</h1>
   <p class="sub">Учебник Т3</p>
 <p class="st"><a href="index.html">← оглавление учебника</a></p>
-<p class="st">Не видно, с чего начать ⇒ выписывай способы в строгом порядке: сначала все способы с наименьшим первым выбором, потом со следующим, и так до конца. Способы с одинаковым первым выбором составляют группу.</p>
-<p class="st"><small>Первый выбор: место первого предмета, число предметов одного вида, меньшее из двух чисел.</small></p>
-<p class="st">Первым выбирай предмет или место, о котором говорит условие: двое должны стоять рядом ⇒ выписывай по местам этой пары.</p>
-<p class="st">Строгий порядок нужен для двух вещей: ни один способ не пропущен и не выписан дважды, и список сам показывает формулу.</p>
-<p class="st">Выписывай, пока не станет видно, как устроен список: сколько в нём групп и сколько строк в каждой группе.</p>
+<p class="st">Выпиши несколько способов в строгом порядке. Что меняется от строки к строке, а что остаётся тем же?</p>
+<p class="st">Начни с того, о чём говорит условие. Двое должны стоять рядом ⇒ сначала выбери места этой пары.</p>
+<p class="st">Способы с одинаковым первым выбором составляют группу. Если разбираем такие группы по отдельности, будем называть их <b>мирами</b>. Перебери первые выборы по порядку, а внутри каждой группы так же разбери второй выбор.</p>
+<p class="st">Проверь две вещи. В какой мир попадает каждый способ? Можно ли один и тот же способ выписать второй раз?</p>
 <div class="st"><div class="tw"><table>
-<tr><th>что видно в списке</th><th>формула</th></tr>
-<tr><td>группы одной длины</td><td>умножение: число групп · длина группы</td></tr>
-<tr><td>каждая группа на 1 короче предыдущей</td><td>сумма 3 + 2 + 1</td></tr>
-<tr><td>длина группы зависит от первого выбора</td><td>миры по первому выбору: сумма длин групп</td></tr>
-<tr><td>группа пустая</td><td>этот случай невозможен, мира нет</td></tr>
+<tr><th>что видно в списке</th><th>как считать</th></tr>
+<tr><td>группы одной длины</td><td>число групп · длина группы</td></tr>
+<tr><td>каждая группа на 1 короче предыдущей</td><td>лесенка, например 3 + 2 + 1</td></tr>
+<tr><td>длина группы зависит от первого выбора</td><td>сложи длины всех групп</td></tr>
+<tr><td>группа пустая</td><td>этот выбор не даёт ни одного способа</td></tr>
 </table></div></div>
+<p class="st">Первые строки подсказывают формулу. Объясни, почему по тому же правилу получится и весь список.</p>
 <div id="a0" data-art="0"><h4 class="st">Пример 1. Награды финалистам</h4></div>
 <div class="card task st"><span class="tag">Условие</span><p>В финал конкурса чтецов вышли четыре ученика с номерами 1, 2, 3, 4, и двое из них получают по одной награде.</p></div>
 <p class="st">Вопросы:</p>
 <ul class="st"><li>а) Сколькими способами можно вручить кубок и медаль?</li><li>б) Сколькими способами можно вручить две одинаковые грамоты?</li></ul>
-<details class="card spoiler st"><summary>Решение и ответ</summary><p class="st"><b>а) Выпишем по порядку:</b> кубок у финалиста 1, потом у финалиста 2, 3, 4.</p><div class="st"><div class="tw"><table>
+<details class="card spoiler st"><summary>Опыт · Награды поменялись местами</summary><p class="st">Выбери двоих по очереди. Теперь назови их в обратном порядке. Повтори с двумя грамотами. Когда в списке появится ещё один способ?</p></details>
+<details class="card spoiler st"><summary>Решение и ответ</summary><p class="st"><b>а) Выпишем по порядку.</b> У кого кубок? Для каждого ответа перечислим, кому досталась медаль. В таблице целая группа занимает одну строчку, а каждый номер в среднем столбце даёт отдельный способ.</p><div class="st"><div class="tw"><table>
 <tr><th>у кого кубок</th><th>у кого медаль</th><th>строк</th></tr>
 <tr><td>1</td><td>2, 3, 4</td><td>3</td></tr>
 <tr><td>2</td><td>1, 3, 4</td><td>3</td></tr>
 <tr><td>3</td><td>1, 2, 4</td><td>3</td></tr>
 <tr><td>4</td><td>1, 2, 3</td><td>3</td></tr>
-</table></div></div><p class="st"><b>Как устроен список:</b> групп четыре, в каждой три строки ⇒ умножение.</p><div class="frm st">N(кубок и медаль) = 4 · 3 = 12</div><p class="st"><b>б) Выпишем по порядку:</b> грамоты одинаковые ⇒ строки «грамоты у 1 и 2» и «грамоты у 2 и 1» — это один и тот же способ, поэтому первым называем финалиста с меньшим номером.</p><div class="st"><div class="tw"><table>
+</table></div></div><p class="st"><b>Как устроен список.</b> У кого бы ни был кубок, медаль получает один из трёх остальных. «Кубок у 1, медаль у 2» и «кубок у 2, медаль у 1» — разные способы.</p><div class="frm st">N(кубок и медаль) = 4 · 3 = 12</div><p class="st"><b>б) Выпишем по порядку:</b> грамоты одинаковые ⇒ строки «грамоты у 1 и 2» и «грамоты у 2 и 1» — это один и тот же способ, поэтому первым называем финалиста с меньшим номером.</p><div class="st"><div class="tw"><table>
 <tr><th>меньший номер</th><th>больший номер</th><th>строк</th></tr>
 <tr><td>1</td><td>2, 3, 4</td><td>3</td></tr>
 <tr><td>2</td><td>3, 4</td><td>2</td></tr>
 <tr><td>3</td><td>4</td><td>1</td></tr>
-</table></div></div><p class="st"><b>Как устроен список:</b> меньший номер вырос на 1 ⇒ для большего номера осталось на один номер меньше ⇒ каждая группа на 1 короче предыдущей.</p><div class="frm st">N(две грамоты) = 3 + 2 + 1 = 6</div><p class="st">Это приём «Предметы одинаковые или их порядок задан ⇒ выбирай только места»: вручить две одинаковые грамоты — это только выбрать двух финалистов из четырёх без порядка, а число таких выборов C(4, 2) называется числом сочетаний.</p></details>
+</table></div></div><p class="st"><b>Как устроен список:</b> меньший номер вырос на 1 ⇒ для большего номера осталось на один номер меньше ⇒ каждая группа на 1 короче предыдущей.</p><div class="frm st">N(две грамоты) = 3 + 2 + 1 = 6</div><p class="st"><b>Выбор двух из четырёх без порядка</b> называют сочетанием. Число таких пар записывают C(4, 2). У каждой пары есть два порядка ⇒ можно было и разделить 12 на 2.</p><p class="st">Так работает приём «Предметы одинаковые или их порядок задан ⇒ выбирай только места».</p></details>
 <div id="a1" data-art="1"><h4 class="st">Пример 2. Пряники для внуков</h4></div>
 <div class="card task st"><span class="tag">Условие</span><p>Бабушка раздаёт пять одинаковых пряников внукам Ане, Боре и Вере так, чтобы:</p><ul class="st"><li>все пять пряников были розданы;</li><li>каждый внук получил хотя бы один пряник.</li></ul><p>Сколькими способами бабушка может раздать пряники?</p></div>
 <details class="card spoiler st"><summary>Решение и ответ</summary><p class="st"><b>Выпишем по порядку:</b> у Ани 1 пряник, потом 2, 3 (Боре и Вере нужно оставить хотя бы по одному); строка — это числа пряников у Ани, Бори и Веры, внутри группы строки идут по числу пряников у Бори.</p><div class="st"><div class="tw"><table>
@@ -359,16 +386,16 @@
 <tr><td>1</td><td>(1, 1, 3), (1, 2, 2), (1, 3, 1)</td><td>3</td></tr>
 <tr><td>2</td><td>(2, 1, 2), (2, 2, 1)</td><td>2</td></tr>
 <tr><td>3</td><td>(3, 1, 1)</td><td>1</td></tr>
-</table></div></div><p class="st"><b>Как устроен список:</b> у Ани на один пряник больше ⇒ Боре и Вере остаётся на один меньше ⇒ каждая группа на 1 короче предыдущей.</p><div class="frm st">N = 3 + 2 + 1 = 6</div><p class="st"><b>Вопрос: почему длины групп снова 3, 2, 1?</b></p><p class="st">Выложим пряники в ряд и поставим две перегородки: левее первой перегородки пряники Ани, между перегородками пряники Бори, правее второй пряники Веры.</p><p class="st">Строка (1, 2, 2) — это перегородки после 1-го и после 3-го пряника, то есть в промежутках 1 и 3 между соседними пряниками.</p><figure class='st'><svg viewBox='-1 -9 74 42' role='img' aria-label='Пряники и перегородки' style='max-width:360px'><circle cx='8' cy='10' r='5' fill='#5ba8f5' fill-opacity='0.22' stroke='#5ba8f5' stroke-width='0.6'/><circle cx='22' cy='10' r='5' fill='#5ba8f5' fill-opacity='0.22' stroke='#5ba8f5' stroke-width='0.6'/><circle cx='36' cy='10' r='5' fill='#5ba8f5' fill-opacity='0.22' stroke='#5ba8f5' stroke-width='0.6'/><circle cx='50' cy='10' r='5' fill='#5ba8f5' fill-opacity='0.22' stroke='#5ba8f5' stroke-width='0.6'/><circle cx='64' cy='10' r='5' fill='#5ba8f5' fill-opacity='0.22' stroke='#5ba8f5' stroke-width='0.6'/><text x='15' y='27' fill='#93a1b1' font-size='4.4' text-anchor='middle' font-style='italic'>1</text><text x='29' y='27' fill='#93a1b1' font-size='4.4' text-anchor='middle' font-style='italic'>2</text><text x='43' y='27' fill='#93a1b1' font-size='4.4' text-anchor='middle' font-style='italic'>3</text><text x='57' y='27' fill='#93a1b1' font-size='4.4' text-anchor='middle' font-style='italic'>4</text><line x1='15' y1='1' x2='15' y2='19' stroke='#f0a83c' stroke-width='1.6'/><line x1='43' y1='1' x2='43' y2='19' stroke='#f0a83c' stroke-width='1.6'/><text x='8' y='-3' fill='#cfdae6' font-size='4.4' text-anchor='middle'>Аня</text><text x='29' y='-3' fill='#cfdae6' font-size='4.4' text-anchor='middle'>Боря</text><text x='57' y='-3' fill='#cfdae6' font-size='4.4' text-anchor='middle'>Вера</text></svg><figcaption>Строка (1, 2, 2).</figcaption></figure><p class="st">Каждый внук получает хотя бы один пряник ⇒ перегородки стоят в разных промежутках между соседними пряниками, а таких промежутков четыре.</p><p class="st">Номер промежутка первой перегородки равен числу пряников у Ани, вторая перегородка стоит правее ⇒ это выбор двух промежутков из четырёх без порядка: при первой перегородке в промежутке 1 для второй три промежутка, потом два, потом один.</p><div class="frm st">N = C(4, 2) = 6</div><p class="st">Это приём «Одинаковые предметы по разным коробкам, пустых нет ⇒ выбирай места перегородок»: раздать пряники — это только выбрать, в каких двух промежутках из четырёх стоят перегородки.</p></details>
+</table></div></div><p class="st"><b>Как устроен список:</b> у Ани на один пряник больше ⇒ Боре и Вере остаётся на один меньше ⇒ каждая группа на 1 короче предыдущей.</p><div class="frm st">N = 3 + 2 + 1 = 6</div><p class="st"><b>Вопрос: почему длины групп снова 3, 2, 1?</b></p><p class="st">Выложим пряники в ряд и поставим две перегородки: левее первой перегородки пряники Ани, между перегородками пряники Бори, правее второй пряники Веры.</p><p class="st">Строка (1, 2, 2) — это перегородки после 1-го и после 3-го пряника, то есть в промежутках 1 и 3 между соседними пряниками.</p><figure class='st'><svg viewBox='-1 -9 74 42' role='img' aria-label='Пряники и перегородки' style='max-width:360px'><circle cx='8' cy='10' r='5' fill='#5ba8f5' fill-opacity='0.22' stroke='#5ba8f5' stroke-width='0.6'/><circle cx='22' cy='10' r='5' fill='#5ba8f5' fill-opacity='0.22' stroke='#5ba8f5' stroke-width='0.6'/><circle cx='36' cy='10' r='5' fill='#5ba8f5' fill-opacity='0.22' stroke='#5ba8f5' stroke-width='0.6'/><circle cx='50' cy='10' r='5' fill='#5ba8f5' fill-opacity='0.22' stroke='#5ba8f5' stroke-width='0.6'/><circle cx='64' cy='10' r='5' fill='#5ba8f5' fill-opacity='0.22' stroke='#5ba8f5' stroke-width='0.6'/><text x='15' y='27' fill='#93a1b1' font-size='4.4' text-anchor='middle' font-style='italic'>1</text><text x='29' y='27' fill='#93a1b1' font-size='4.4' text-anchor='middle' font-style='italic'>2</text><text x='43' y='27' fill='#93a1b1' font-size='4.4' text-anchor='middle' font-style='italic'>3</text><text x='57' y='27' fill='#93a1b1' font-size='4.4' text-anchor='middle' font-style='italic'>4</text><line x1='15' y1='1' x2='15' y2='19' stroke='#f0a83c' stroke-width='1.6'/><line x1='43' y1='1' x2='43' y2='19' stroke='#f0a83c' stroke-width='1.6'/><text x='8' y='-3' fill='#cfdae6' font-size='4.4' text-anchor='middle'>Аня</text><text x='29' y='-3' fill='#cfdae6' font-size='4.4' text-anchor='middle'>Боря</text><text x='57' y='-3' fill='#cfdae6' font-size='4.4' text-anchor='middle'>Вера</text></svg><figcaption>Промежутки 1 и 3 дают строку (1, 2, 2).</figcaption></figure><p class="st">Каждый внук получает хотя бы один пряник ⇒ перегородки стоят в разных промежутках между соседними пряниками, а таких промежутков четыре.</p><p class="st">Выберем промежутки 3 и 1 или 1 и 3 ⇒ в обоих случаях Аня получит один пряник, Боря и Вера по два.</p><p class="st">Первая перегородка после 1, 2 или 3 пряников ⇒ правее неё остаётся три промежутка, два или один. Вот откуда та же лесенка, что и у грамот.</p><div class="frm st">N = C(4, 2) = 6</div><p class="st">Это приём «Одинаковые предметы по разным коробкам, пустых нет ⇒ выбирай места перегородок».</p></details>
 <div id="a2" data-art="2"><h4 class="st">Пример 3. Контрольные на неделе</h4></div>
 <div class="card task st"><span class="tag">Условие</span><p>Учительница назначает на неделю две контрольные по математике так, чтобы:</p><ul class="st"><li>контрольные были в разные дни с понедельника по пятницу;</li><li>контрольные не были в соседние дни.</li></ul><p>Сколькими способами учительница может выбрать два дня для контрольных?</p></div>
-<details class="card spoiler st"><summary>Решение и ответ</summary><p class="st"><b>Выпишем по порядку:</b> первая контрольная, более ранняя из двух, в понедельник, потом во вторник, в среду, в четверг; для каждого дня выписываем дни второй контрольной.</p><div class="st"><div class="tw"><table>
+<details class="card spoiler st"><summary>Решение и ответ</summary><p class="st"><b>Выпишем по порядку.</b> Из двух дней назовём сначала более ранний. Пятница тут сразу отпадает, ведь за ней в списке дней ничего нет.</p><div class="st"><div class="tw"><table>
 <tr><th>первая контрольная</th><th>вторая контрольная</th><th>строк</th></tr>
 <tr><td>Пн</td><td>Ср, Чт, Пт</td><td>3</td></tr>
 <tr><td>Вт</td><td>Чт, Пт</td><td>2</td></tr>
 <tr><td>Ср</td><td>Пт</td><td>1</td></tr>
 <tr><td>Чт</td><td>Пт соседний с Чт, а позже дней нет</td><td>0</td></tr>
-</table></div></div><p class="st"><b>Как устроен список:</b> первая контрольная закрывает для второй свой день и следующий ⇒ когда первая контрольная на день позже, для второй остаётся на один день меньше ⇒ каждая группа на 1 короче предыдущей, а в четверг группа пустая.</p><div class="frm st">N = 3 + 2 + 1 = 6</div><p class="st">Это приём «Запрет стоять рядом ⇒ найди места, которые закрывает один предмет»: контрольная закрывает соседний день, поэтому вторая контрольная стоит хотя бы через день после первой: если считать понедельник днём 1, номер её дня больше хотя бы на 2.</p></details>
+</table></div></div><p class="st"><b>Как устроен список.</b> Первая контрольная закрывает для второй следующий день. Если понедельник считать днём 1, то номер второго дня должен быть хотя бы на 2 больше номера первого. Сдвигаем первую контрольную на день ⇒ для второй пропадает один вариант.</p><div class="frm st">N = 3 + 2 + 1 = 6</div><p class="st">Это приём «Запрет стоять рядом ⇒ найди места, которые закрывает один предмет».</p></details>
 <div id="a3" data-art="3"><h4 class="st">Пример 4. Яблоки и груши в корзинке</h4></div>
 <div class="card task st"><span class="tag">Условие</span><p>Соня кладёт в корзинку яблоки и груши так, чтобы:</p><ul class="st"><li>в корзинке было хотя бы одно яблоко;</li><li>груш было хотя бы на две больше, чем яблок;</li><li>всего фруктов было не больше девяти.</li></ul><p>Сколькими способами Соня может выбрать, сколько положить яблок и сколько груш?</p></div>
 <details class="card spoiler st"><summary>Решение и ответ</summary><p class="st"><b>Выпишем по порядку:</b> яблок 1, потом 2, 3, 4; для каждого числа яблок выписываем числа груш от наименьшего до наибольшего.</p><div class="st"><div class="tw"><table>
@@ -377,7 +404,7 @@
 <tr><td>2</td><td>4, 5, 6, 7</td><td>4</td></tr>
 <tr><td>3</td><td>5, 6</td><td>2</td></tr>
 <tr><td>4</td><td>хотя бы 6, а 4 + 6 = 10 больше 9</td><td>0</td></tr>
-</table></div></div><p class="st"><b>Как устроен список:</b> на одно яблоко больше ⇒ наименьшее число груш на 1 больше, наибольшее на 1 меньше ⇒ каждая группа на 2 короче предыдущей, а при четырёх яблоках группа пустая ⇒ миры по числу яблок, складываем длины групп.</p><div class="frm st">N = 6 + 4 + 2 = 12</div><p class="st">Это приём «Два числа связаны неравенствами ⇒ миры по одному, границы для другого»: при каждом числе яблок условия дают для числа груш наименьшее и наибольшее значение.</p></details>
+</table></div></div><p class="st"><b>Как устроен список.</b> Добавим яблоко ⇒ груш нужно хотя бы на одну больше, а поместится их на одну меньше. Каждая следующая группа короче на 2, пока при четырёх яблоках не останется ни одного способа. При пяти и дальше границы разойдутся ещё сильнее.</p><div class="frm st">N = 6 + 4 + 2 = 12</div><p class="st">Это приём «Два числа связаны неравенствами ⇒ миры по одному, границы для другого».</p></details>
 <div id="a4" data-art="4"><h4 class="st">Пример 5. Братья на фотографии</h4></div>
 <div class="card task st"><span class="tag">Условие</span><p>Братья Лёва и Миша и их подруги Нина и Оля встают в ряд для фотографии так, чтобы Лёва и Миша стояли рядом.</p></div>
 <p class="st">Сколькими способами они могут встать?</p>
@@ -386,7 +413,7 @@
 <tr><td>1 и 2</td><td>ЛМНО, ЛМОН, МЛНО, МЛОН</td><td>4</td></tr>
 <tr><td>2 и 3</td><td>НЛМО, НМЛО, ОЛМН, ОМЛН</td><td>4</td></tr>
 <tr><td>3 и 4</td><td>НОЛМ, НОМЛ, ОНЛМ, ОНМЛ</td><td>4</td></tr>
-</table></div></div><p class="st"><b>Как устроен список:</b> групп три, в каждой четыре строки: любой из двух порядков братьев с любым из двух порядков подруг ⇒ умножение.</p><div class="frm st">N = 3 · 2 · 2 = 12</div><p class="st">Это приём «Предметы, стоящие подряд, склей в блок»: братья стоят одним блоком, и строки отличаются только местом блока, порядком внутри блока и порядком подруг.</p></details>
+</table></div></div><p class="st"><b>Как устроен список:</b> групп три, в каждой четыре строки: любой из двух порядков братьев с любым из двух порядков подруг ⇒ умножение.</p><div class="frm st">N = 3 · 2 · 2 = 12</div><p class="st">Это приём «Предметы, стоящие подряд, склей в блок». По фотографии легко восстановить все три выбора. Места братьев задают группу, а порядок братьев и порядок подруг указывают ровно одну строку в ней.</p></details>
 <p class="st"><a href="glava-01.html">1. Одинаковые предметы по разным коробкам, пустых нет ⇒ выбирай места перегородок (новый) →</a></p>
 <div class="pager"></div>
 </main>
@@ -448,6 +475,117 @@
     root.classList.remove('anim');       // JS сломался — текст всё равно виден
     console.error(err);
   }
+})();
+</script>
+<script>
+(function () {
+'use strict';
+// Все опыты работают локально и не зависят от порядка других подсказок.
+const tab = Array.from(document.querySelectorAll('details > summary'))
+  .find(el => el.textContent.startsWith('Опыт · '));
+const panel = tab.parentElement;
+panel.classList.add('opyt');
+const lab = document.createElement('div');
+lab.className = 'lab';
+panel.append(lab);
+
+function setup(markup, reset) {
+  lab.innerHTML = markup + '<div class="foot"><output aria-live="polite" aria-atomic="true"></output>' +
+    '<button type="button" class="reset">Сначала</button></div>';
+  lab.querySelector('.reset').onclick = reset;
+  reset();
+}
+const get = selector => lab.querySelector(selector);
+const all = selector => Array.from(lab.querySelectorAll(selector));
+function say(message, correct = false) {
+  const out = get('output');
+  out.textContent = message;
+  out.classList.toggle('ok', correct);
+}
+function buttons(values, label, click) {
+  const row = document.createElement('div');
+  row.className = 'row';
+  row.setAttribute('role', 'group');
+  row.setAttribute('aria-label', label);
+  values.forEach((value, i) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.textContent = value;
+    b.onclick = () => click(i, b);
+    row.append(b);
+  });
+  return row;
+}
+function slider(label, min, max, update) {
+  const wrap = document.createElement('div');
+  wrap.className = 'row';
+  wrap.innerHTML = '<b></b><button type="button" aria-label="Уменьшить">−</button>' +
+    '<input type="range"><button type="button" aria-label="Увеличить">+</button>';
+  const bar = wrap.querySelector('input');
+  bar.setAttribute('aria-label', label);
+  bar.min = min;
+  bar.max = max;
+  function set(n) {
+    bar.value = n;
+    const value = bar.valueAsNumber;
+    wrap.querySelector('b').textContent = label + ' = ' + value;
+    wrap.querySelector('button').disabled = value === min;
+    wrap.lastChild.disabled = value === max;
+    update(value);
+  }
+  bar.oninput = () => set(bar.value);
+  wrap.querySelector('button').onclick = () => set(bar.valueAsNumber - 1);
+  wrap.lastChild.onclick = () => set(bar.valueAsNumber + 1);
+  lab.prepend(wrap);
+  return set;
+}
+function mark(b, active) {
+  b.setAttribute('aria-pressed', String(active));
+}
+
+let mode, first, lists;
+setup('<div class="awards"></div><div class="players"></div><div class="math"></div><div class="row list"></div>', () => {
+  if (!get('.awards button')) {
+    get('.awards').append(buttons(['Кубок и медаль', 'Две грамоты'], 'Награды', i => choose(i)));
+    get('.players').append(buttons([1, 2, 3, 4], 'Номера финалистов', i => pick(i + 1)));
+  }
+  lists = [[], []];
+  choose(0);
+});
+function choose(i) {
+  mode = i;
+  first = null;
+  all('.awards button').forEach((b,j) => mark(b, j === i));
+  render();
+  say(mode ? 'Кому вручишь первую грамоту?' : 'Кому вручишь кубок?');
+}
+function render() {
+  all('.players button').forEach((b,i) => mark(b, first === i+1));
+  get('.math').textContent = (mode ? 'Грамота' : 'Кубок') + ' → ' + (first || '?') +
+    '   ·   ' + (mode ? 'Грамота' : 'Медаль') + ' → ?';
+  get('.list').innerHTML = lists[mode].map(pair => '<span class="tile">' + pair + '</span>').join('');
+}
+function pick(n) {
+  if (first === n) return say('Один финалист не может получить обе награды. Выбери другого.');
+  if (!first) {
+    first = n;
+    render();
+    return say(mode ? 'Теперь выбери второго получателя грамоты.' : 'Кому вручишь медаль?');
+  }
+  const a = first, label = (mode ? [a,n].sort() : [a,n]).join(mode ? ' и ' : ' → ');
+  const same = lists[mode].includes(label);
+  const reversed = lists[mode].includes([n,a].join(' → '));
+  if (!same) lists[mode].push(label);
+  first = null;
+  render();
+  get('.math').textContent = (mode ? 'Грамота' : 'Кубок') + ' → ' + a +
+    '   ·   ' + (mode ? 'Грамота' : 'Медаль') + ' → ' + n;
+  say(same ? (mode ? 'Такая пара уже была. Кто первым получил грамоту, по результату не узнать.' :
+      'И кубок, и медаль уже доставались именно так. Попробуй поменять получателей.') :
+    reversed ? 'Новый способ! Те же финалисты поменялись наградами. Теперь попробуй вручить две грамоты.' :
+    'Записали. Теперь выбери сначала ' + n + ', затем ' + a + '.', reversed || (same && mode === 1));
+}
+
 })();
 </script>
 </body>

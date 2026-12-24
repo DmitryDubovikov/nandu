@@ -12,11 +12,13 @@ V['берём основание AE и высоту из O.'] = f.risunok(s, f"�
 
 # рамка: прямоугольник AECD, его диагонали, прямая через середины AD и CE, высота O над AE
 s = f.poly('AECD', VIO, .13, 1.0) + f.line('E', 'C', VIO, 1.2, True) + f.line('A', 'C', VIO, 1.2) + f.line('D', 'E', VIO, 1.2)
-s += f.line((0, 6), (15, 6), MUT, .5, True) + f.line('O', H, RED, 1.2) + f.pryamoy(H, 'O', 'E')
+s += f.line((7.5, 12), H, MUT, .5, True) + f.line((0, 6), (15, 6), MUT, .5, True) + f.line('O', H, RED, 1.2) + f.pryamoy(H, 'O', 'E')
+f.off['O'] = (2.2, -3.7)
 s += f.met('O', H, '6', 'p', RED) + f.met('A', (0, 6), '6', 'l', RED) + f.met((0, 6), 'D', '6', 'l', RED)
 s += f.zas((0, 6), True, RED) + f.pryamoy('A', 'D', 'E') + f.pryamoy('D', 'A', 'C')
-V['AD : 2 = 12 : 2 = 6'] = f.risunok(s, f"прямоугольник {cv(VIO, 'AECD')}: диагонали пересекаются на пунктирной прямой через середины AD и CE", niz=6)
+V['AD : 2 = 12 : 2 = 6'] = f.risunok(s, f"прямоугольник {cv(VIO, 'AECD')}: пунктиром показаны оба сгиба, {cv(RED, 'красным')} — высота AEO", niz=6)
 
+f.off['O'] = (0, -2.6)
 s = f.poly('AEO', BLUE, .15, .6) + f.poly('EBCO', GREEN, .4) + f.razmer('A', 'B', '18', 9, GREEN)
 s += f.line('C', 'E', RED, 1.1, True) + f.pryamoy('E', 'C', 'A') + f.met('C', 'E', '12', 'l', RED, t=.42) + f.met('A', 'D', '12', 'l', RED)
 V['у треугольника ABC основание AB и высота CE = 12.'] = f.risunok(s, f"б) площадь {cv(GREEN, 'EBCO')}: ABC без {cv(BLUE, 'AEO')}, {cv(RED, 'высота')} ABC — отрезок CE", niz=6)

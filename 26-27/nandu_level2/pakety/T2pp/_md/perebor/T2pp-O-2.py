@@ -39,6 +39,8 @@ for nx, jx, jy in product(range(5, 31, 5), range(-6, 25, 3), range(2, 20, 3)):
     assert vek(J, P) == tuple(5 * q for q in vek(T, P))
     assert vek(P, V) == tuple(2 * q for q in vek(N, P))
     assert (o, m) == (VERNO, CEP) and sum(m) == o[1]
+    # Объединение NPT и PTV перед сравнением NTV и GTV.
+    assert o[0] == m[2] + m[3] and 2 * m[4] == 3 * o[0]
     c = (G, J, N, V)                                                 # выпуклый
     zn = [det(vek(c[i], c[(i + 1) % 4]), vek(c[(i + 1) % 4], c[(i + 2) % 4])) for i in range(4)]
     assert all(z < 0 for z in zn)
@@ -46,7 +48,7 @@ for nx, jx, jy in product(range(5, 31, 5), range(-6, 25, 3), range(2, 20, 3)):
     assert all(det(u, v) != 0 for u, v in combinations(otr, 2))      # среди всех отрезков чертежа нет параллельных
     assert det(vek(J, T), vek(T, V)) != 0                            # T не на второй диагонали
     k += 1
-print('ok: данные выполнены, цепочка 120 → 80 → 20 → 40 → 90, а) 60, б) 350 на', k, 'разных фигурах')
+print('ok: данные выполнены, цепочка 120 → 80 → 20 → 40 → 60 → 90, а) 60, б) 350 на', k, 'разных фигурах')
 
 f = ((0, 0), (15, 0), (4, 9))
 assert all(otvety(*f, **{q: z})[0] != VERNO for q, z in (('gt', F(2)), ('jp', F(4)), ('pv', F(1))))

@@ -31,9 +31,17 @@ ris = lambda s, p, fon='', **kw: f.risunok(s, p, fon=fon + SHTR, **kw)
 V['г) Чему равна площадь DRNL?'] = figure(f.svg(zakr(MUT, MUT, w=.1) + f.chertezh(INK, .55) + chet(BLUE, 1.1) + f.bukvy(LAB), 'Рисунок условия'))
 
 s = xm + f.line('D', 'E', GOLD, 1.1) + f.zas('D') + f.zas('E') + f.met('D', 'E', '2x', 'v')
-s += f.razmer('Z', 'V', '8x', 8, INK) + f.txt('G', '6x', -7, 36 + 1.1, INK)
+s += f.razmer('Z', 'V', '8x', 8, INK) + f.txt('G', '6x', -4.2, 36 + 1.1, INK)
 V['GD = x, DE = 2x, GK = 8x, GZ = 6x.'] = ris(s, f"{cv(GOLD, 'x')} = GD, сторона маленького квадрата", niz=6)
 
+# У вершины крыши среднего домика сходятся три квадрата.
+s = f.poly(PYAT[4], BLUE, .45) + ''.join(f.poly(q, GREEN, .23, .65) for q in (ZBOL[0], ZBOL[1], BBOL[1]))
+s += ''.join(f.line((i, 6), (i, 5), GOLD, 1.2) + f.met((i, 5), (i, 6), 'x', 'l') for i in (1, 3, 5, 7))
+s += f.line((3, 5), (5, 5), INK, .6, True) + f.met((3, 5), (5, 5), '2x', 'v', INK)
+s += f.line((4, 5), (4, 4), GOLD, .75, True) + f.txt((4, 4.6), 'x', 2.4, .8)
+s += f.pryamoy((4, 4), (3, 5), (5, 5), INK, 2.4)
+V['от середины основания крыши до её вершины ровно x.'] = ris(
+    s, f"У {cv(BLUE, 'среднего домика')} оба ската граничат с {cv(GREEN, 'большими квадратами')}.")
 # пятиугольник на стороне GK, основание DE
 P = PYAT[3]
 KL = [[(a, 5), (a + 1, 5), (a + 1, 6), (a, 6)] for a in (1, 2)]
@@ -46,7 +54,7 @@ B = ''.join(f.poly(q, GREEN, .45) for q in BBOL + MAL)
 V['это весь GKVZ минус закрашенная часть; площадь закрашенной части дана.'] = ris(f.poly('GKVZ', MUT, .0, .8) + zakr(MUT, MUT, .3, .3, .2) + B + xm,
                                            f"б) площадь {cv(GREEN, 'незакрашенной части')}")
 s = ''.join(f.line(a, b, BLUE, 1.5) for a, b in ('GK', 'KV', 'VZ', 'ZG')) + xm
-s += f.razmer('Z', 'V', '8x', 8, BLUE) + f.txt('G', '6x', -7, 36 + 1.1, BLUE)
+s += f.razmer('Z', 'V', '8x', 8, BLUE) + f.txt('G', '6x', -4.2, 36 + 1.1, BLUE)
 V['в периметре GKVZ две стороны по 8x и две стороны по 6x.'] = ris(s, f"в) {cv(BLUE, 'периметр GKVZ')}", niz=6)
 
 KUS = [('GDL', RED), ('KRD', GOLD), ('VNR', GREEN), ('ZLN', VIO)]

@@ -37,7 +37,7 @@ s += vnutri('HOR', '75') + vnutri('ORV', '? ①', size=3.2) + vnutri('BOV', '? �
 V['S(HOR) = 75 → S(ORV) → S(BOV) → S(BOH)'] = f.risunok(s, f"площадь {n('HOR')} известна; ①, ② и ③ — номера разделов")
 
 s = p('HOR') + p('ORV') + f.line('H', 'O', GREEN, 1.4) + f.line('O', 'V', RED, 1.4) + vysota('R', 'H', 'V', 0, -1.4)
-V['у ORV и HOR общая вершина R'] = f.risunok(s, f"{n('ORV')} и {n('HOR')}: высота h из R на прямую HV одна")
+V['У ORV и HOR общая вершина R'] = f.risunok(s, f"{n('ORV')} и {n('HOR')}: высота h из R на прямую HV одна")
 s = p('HOR', .25) + p('ORV', .25) + f.line('H', 'O', GREEN, 1.4) + f.line('O', 'V', RED, 1.4) + chasti('H', 'V', 7)
 s += f.txt((1.75, 4.5), '5', -3.2, .6, GREEN) + f.txt((-.7, -1.8), '2', -4.2, .4, RED)
 V['HO : OV = (7 − 2) : 2 = 5 : 2'] = f.risunok(s, f"в HV {cv(LAB, '7 равных частей')}: в {cv(RED, 'OV')} две, в {cv(GREEN, 'HO')} пять")

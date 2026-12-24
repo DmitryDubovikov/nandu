@@ -15,6 +15,6 @@ V = {}
 V['б) Чему равна площадь четырёхугольника GJNV?'] = f.uslovie()
 s = p('GJT') + ''.join(p(t, .22) for t in ('JNT', 'NPT', 'PTV', 'GTV'))
 s += vnutri('GJT', '120') + vnutri('JNT', '? ①') + vnutri('NPT', '? ②', size=3) + vnutri('PTV', '? ③', size=3) + vnutri('GTV', '? ④')
-V['S(GJT) = 120 → S(JNT) → S(NPT) → S(PTV) → S(GTV)'] = f.risunok(
-    s, f"площадь {n('GJT')} известна; ①, ②, ③ и ④ — порядок, в котором найдём остальные")
+V['S(GJT) = 120 → S(JNT) → S(NPT) → S(PTV) → S(NTV) → S(GTV)'] = f.risunok(
+    s, f"площадь {n('GJT')} известна. Перед шагом ④ сложим площади ② и ③, чтобы получить площадь NTV.")
 zapisat(V, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'T2pp-O-2.vis.json'))

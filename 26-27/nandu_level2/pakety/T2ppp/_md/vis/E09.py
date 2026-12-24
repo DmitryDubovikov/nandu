@@ -46,8 +46,11 @@ s += xs + g.line('F', 'N', GREEN) + g.met('F', 'N', '3h − 2x', 'v', GREEN) + g
 V['NR = h'] = g.risunok(s, f"{cv(GREEN, 'FN')} — это {cv(VIO, '3h')} без {cv(GOLD, '2x')}", fon=ZAK)
 
 V['у детали две стороны x и две стороны h.'] = g.risunok(dt(0, 0, 2, 1, BLUE, 0) + m, f"а) периметр {cv(BLUE, 'детали')}", fon=ZAK)
+# Справа от PV оставляем место под длину всей стороны.
+g.pole = 16
 s = g.poly('KPVZ', GREEN, .3) + g.met('Z', 'V', '3h', 'v', GREEN) + g.met('P', 'V', 'h + 2x', 'p', GREEN) + m
-V['KPVZ — прямоугольник со сторонами KP = 3h и KZ = h + 2x.'] = g.risunok(s, f"б) площадь {cv(GREEN, 'KPVZ')}", fon=ZAK)
+V['KPVZ — прямоугольник со сторонами KP = 3h и KZ = h + 2x.'] = g.risunok(s, f"б) площадь {cv(GREEN, 'KPVZ')}", mw=466, fon=ZAK)
+g.pole = 9
 
 d8 = [(0, 3, 2, 1), (2, 3, 2, 1), (4, 3, 2, 1), (0, 1, 1, 2), (5, 1, 1, 2), (0, 0, 2, 1), (2, 0, 2, 1), (4, 0, 2, 1)]
 s = g.poly('FNRT', RED, .35) + ''.join(dt(*d) + g.txt((d[0] + d[2] / 2, d[1] + d[3] / 2), str(i), 0, 1.2, BLUE) for i, d in enumerate(d8, 1))

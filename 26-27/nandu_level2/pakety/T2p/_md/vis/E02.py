@@ -17,8 +17,9 @@ V['DC = 8x, GF = 6x, сетка с шагом x.'] = f.risunok(s, f"{cv(GOLD, 'x
 s = f.poly('DGF', BLUE, .4) + f.line((0, 5), 'G', BLUE, .6, True) + f.line('G', 'F', BLUE, 1.4)
 s += f.line('D', 'C', INK, .7) + f.line('D', (0, 5), RED, 1.1, True) + f.line('C', 'G', RED, 1.3)
 s += f.pryamoy('G', 'C', 'F') + f.pryamoy('C', 'D', 'G') + f.pryamoy((0, 5), 'D', 'G')
+s += f.txt((0, 5), 'H', -3.2, 3.7, LAB, 3.4)
 s += f.met('D', (0, 5), '2x', 'l', RED) + CGm(RED) + f.met('G', 'F', '6x', 'n', BLUE) + xm
-V['высота из D равна CG = 2x.'] = f.risunok(s, f"а) площадь {cv(BLUE, 'DGF')}: основание GF, {cv(RED, 'высота')} равна CG")
+V['высота из D равна CG = 2x.'] = f.risunok(s, f"а) площадь {cv(BLUE, 'DGF')}: основание GF, {cv(RED, 'высота DH')} равна CG")
 
 # б) перпендикуляр DC падает на продолжение BG
 s = f.poly('DBG', GREEN, .4) + f.line('B', 'G', GREEN, 1.4) + f.line('G', 'C', GREEN, .8, True)

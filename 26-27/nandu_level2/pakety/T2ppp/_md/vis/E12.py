@@ -16,7 +16,7 @@ V['режем её по линии сетки KQ на прямоугольник
 
 def para(U, shir, vys, dx, k, mw, metka, col, podpis):
     """Стрелка FHKNQTV слева и та же стрелка в k раз крупнее справа со сдвигом dx; в обеих выделена одна клетка."""
-    g = Ris(PT, SEG, U=U, pole=9, mw=mw, off=OFF)
+    g = Ris(PT, SEG, U=U, pole=12, mw=mw, off=OFF)
     g.x1, g.y1 = shir, vys
     t = lambda p: (dx + p[0] * k, p[1] * k)
     s = ''.join(g.line((i, 0), (i, 8), GRID, .25) + g.line((0, i), (8, i), GRID, .25) for i in range(9))

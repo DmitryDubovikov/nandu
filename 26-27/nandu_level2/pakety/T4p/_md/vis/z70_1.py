@@ -38,7 +38,7 @@ def priznaki(same):
     for y, t, c in ((-2.2, 'столбец', MUT), (4 * h + 5, 'числа растут', BLUE), (4 * h + 10.5, 'сколько чисел', GOLD)):
         s += txt(-4, y, t, c, 3.2, '600', 'end')
     i, j = same
-    s += brace(X(i) + w / 2, X(j) + w / 2, -6, 'через 6 столбцов: одинаковые')
+    s += brace(X(i) + w / 2, X(j) + w / 2, -6, 'та же схема через 6 столбцов')
     return svg(s, 8 * (w + gap) - gap, 4 * h + 13, 'Направление и количество чисел в столбцах 1–8', mw=560, x=-30, y=-14)
 
 
@@ -65,7 +65,7 @@ def daleko(hot, x1, x2, label, uid):
         s += (f"<path d='M{6 * CW + 0.8} {y}H{X2 - 0.8}' stroke='{GOLD}' stroke-width='0.7' "
               f"stroke-dasharray='1.4 1'/>")
     p, q = (x1 - .5) * CW, X2 + CW / 2
-    s += arrow(p, -6, q, -6, bend=8, uid=uid) + txt((p + q) / 2, -12, label, GOLD, 3.6, '700')
+    s += arrow(p, -6, q, -6, bend=8, uid=uid) + txt(min((p + q) / 2, X2 + CW - 22), -12, label, GOLD, 3.6, '700')
     return svg(s, X2 + CW, 4 * CH, label, mw=520, y=-17)
 
 

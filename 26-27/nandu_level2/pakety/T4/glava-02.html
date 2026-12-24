@@ -310,6 +310,32 @@
     body{background:#fff;color:#000} .st{opacity:1;transform:none}
     p,li,td,th{color:#000} b{color:#000}
   }
+  /* Необязательный опыт перед решением */
+  details.spoiler.opyt{border-left-color:var(--blue)}
+  details.opyt>summary{color:#8fc5ff}
+  .lab{font:16px/1.5 var(--sans);color:var(--ink);margin:15px auto 0;max-width:830px}
+  .lab .row,.lab .foot{display:flex;align-items:center;justify-content:center;gap:9px;flex-wrap:wrap;margin-top:12px}
+  .lab button,.lab input{accent-color:var(--blue);font:inherit;cursor:pointer}
+  .lab button{border-radius:8px;background:#1a2738;color:var(--ink);border:1px solid #405672;min-width:42px;min-height:39px;padding:6px 12px}
+  .lab button:not(:disabled):hover{border-color:#9fcfff;background:#243a56}
+  .lab button[aria-pressed=true],.lab .blue{background:#183856;border-color:var(--blue);color:#a6d6ff}
+  .lab button:disabled{opacity:.5;cursor:default}
+  .lab :focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+  .lab .row>b{min-width:78px}
+  .lab input[type=range]{width:min(350px,50%)}
+  .lab .foot{border-top:1px solid #304053;padding-top:12px;margin-top:17px;justify-content:space-between}
+  .lab output{flex:1;color:#cddcec;font-size:16px}
+  .lab .ok,.lab .foot .ok{color:var(--green)}
+  .lab .gold,.lab button.gold[aria-pressed=true]{background:#372a15;border-color:var(--gold);color:#ffc367}
+  .lab .reset{color:#c0cfde;background:none;font-size:14px;min-height:34px}
+  .lab .notelet{font-size:14px;color:#b6c6d6;text-align:center;margin-top:8px}
+  .lab .math{text-align:center;margin-top:12px;font:19px/1.55 var(--mono);font-variant-numeric:tabular-nums}
+  .lab .tile{display:inline-grid;place-items:center;border:1px solid #59728a;border-radius:7px;min-width:46px;padding:7px 12px;font:20px var(--mono)}
+  .lab svg{display:block;margin:12px auto 0;width:100%;max-width:570px}
+  .lab svg text{font-family:var(--sans);fill:var(--ink)}
+  @media (prefers-reduced-motion:no-preference){
+    .lab button,.lab rect,.lab g{transition:background-color .16s,transform .32s,opacity .25s,height .32s,width .32s,y .32s,x .32s}
+  }
 </style>
 </head>
 <body>
@@ -324,15 +350,16 @@
   <h1>2. Сложил несколько равных сумм ⇒ их общая сумма делится на их количество (новый)</h1>
   <p class="sub">Учебник Т4</p>
 <p class="st"><a href="index.html">← оглавление учебника</a></p>
-<p class="st">Если в задаче суммы чисел нескольких линий или фигур равны и ты их сложил, общая сумма делится на количество этих сумм: она равна одной сумме, умноженной на это количество. Выпиши по порядку числа для места, обозначенного буквой, и оставь те, при которых общая сумма делится.</p>
-<p class="st"><small>Например: суммы трёх линий равны ⇒ общая сумма делится на 3.</small></p>
+<p class="st">Если каждая из четырёх сумм равна целому числу S, вместе они дают 4 · S. Если итог не делится на 4 без остатка, такой расстановки нет.</p>
+<p class="st"><small>Если делится, ты узнал S. Ещё нужно проверить, найдутся ли для него все числа.</small></p>
 <p class="st"><small><b>Боевые задачи (1):</b> нац 2023 I №1</small></p>
-<div class="taskfig"><div class="card task st"><span class="tag">Условие</span><p>У квадратной крепости восемь башен, четыре угловые и четыре средние, как на рисунке:</p><ul class="st"><li>на каждой из четырёх стен стоят три башни: две угловые и средняя между ними;</li><li>у коменданта восемь флагов с номерами от 1 до 8, и на каждую башню он поднимает один флаг;</li><li>суммы номеров на всех четырёх стенах должны быть равны;</li><li>флаги 1, 4 и 5 уже подняты на трёх угловых башнях.</li></ul><p>Сколькими способами комендант может поднять пять остальных флагов? Приведи все возможности.</p></div><div class="tf-fig"><figure class='st'><svg viewBox='-13.00 -13.00 78.00 78.00' role='img' aria-label='Крепость: восемь башен, флаги 4, 1 и 5 подняты' style='max-width:250px'><line x1='7.00' y1='0.00' x2='19.00' y2='0.00' stroke='#cfdae6' stroke-width='0.6'/><line x1='33.00' y1='0.00' x2='45.00' y2='0.00' stroke='#cfdae6' stroke-width='0.6'/><line x1='52.00' y1='7.00' x2='52.00' y2='19.00' stroke='#cfdae6' stroke-width='0.6'/><line x1='52.00' y1='33.00' x2='52.00' y2='45.00' stroke='#cfdae6' stroke-width='0.6'/><line x1='45.00' y1='52.00' x2='33.00' y2='52.00' stroke='#cfdae6' stroke-width='0.6'/><line x1='19.00' y1='52.00' x2='7.00' y2='52.00' stroke='#cfdae6' stroke-width='0.6'/><line x1='0.00' y1='45.00' x2='0.00' y2='33.00' stroke='#cfdae6' stroke-width='0.6'/><line x1='0.00' y1='19.00' x2='0.00' y2='7.00' stroke='#cfdae6' stroke-width='0.6'/><rect x='-7.00' y='-7.00' width='14' height='14' rx='1' fill='#121821' stroke='#cfdae6' stroke-width='0.6'/><text x='0.00' y='2.30' fill='#e8eef6' font-size='6.4' text-anchor='middle' font-weight='700'>4</text><rect x='19.00' y='-7.00' width='14' height='14' rx='1' fill='#121821' stroke='#cfdae6' stroke-width='0.6'/><rect x='45.00' y='-7.00' width='14' height='14' rx='1' fill='#121821' stroke='#cfdae6' stroke-width='0.6'/><text x='52.00' y='2.30' fill='#e8eef6' font-size='6.4' text-anchor='middle' font-weight='700'>1</text><rect x='45.00' y='19.00' width='14' height='14' rx='1' fill='#121821' stroke='#cfdae6' stroke-width='0.6'/><rect x='45.00' y='45.00' width='14' height='14' rx='1' fill='#121821' stroke='#cfdae6' stroke-width='0.6'/><text x='52.00' y='54.30' fill='#e8eef6' font-size='6.4' text-anchor='middle' font-weight='700'>5</text><rect x='19.00' y='45.00' width='14' height='14' rx='1' fill='#121821' stroke='#cfdae6' stroke-width='0.6'/><rect x='-7.00' y='45.00' width='14' height='14' rx='1' fill='#121821' stroke='#cfdae6' stroke-width='0.6'/><rect x='-7.00' y='19.00' width='14' height='14' rx='1' fill='#121821' stroke='#cfdae6' stroke-width='0.6'/></svg><figcaption>Крепость.</figcaption></figure></div></div>
-<details class="card spoiler st"><summary>Решение и ответ</summary><p class="st"><b>Способ</b> — какой из флагов 2, 3, 6, 7, 8 на какой из пяти пустых башен.</p><div class="card priem split st"><span class="tag">Приём</span><p class="hook">Сложил несколько равных сумм ⇒ их общая сумма делится на их количество</p><p class="st"><em>«суммы номеров на всех четырёх стенах должны быть равны»</em> ⇒ обозначим сумму номеров на одной стене S и сложим четыре суммы.</p><p class="st">Номер флага на пустой угловой башне обозначим x, номера флагов на средних башнях обозначим t, r, b, l.</p><figure class='st'><svg viewBox='-13.00 -13.00 78.00 78.00' role='img' aria-label='Четыре стены обведены, пустая угловая башня x выделена' style='max-width:250px'><polyline points='0.00,0.00 26.00,0.00 52.00,0.00' fill='none' stroke='#5ba8f5' stroke-opacity='0.16' stroke-width='20.40' stroke-linecap='round' stroke-linejoin='round'/><polyline points='52.00,0.00 52.00,26.00 52.00,52.00' fill='none' stroke='#5fd38d' stroke-opacity='0.16' stroke-width='20.40' stroke-linecap='round' stroke-linejoin='round'/><polyline points='52.00,52.00 26.00,52.00 0.00,52.00' fill='none' stroke='#b48cf2' stroke-opacity='0.16' stroke-width='20.40' stroke-linecap='round' stroke-linejoin='round'/><polyline points='0.00,52.00 0.00,26.00 0.00,0.00' fill='none' stroke='#f0a83c' stroke-opacity='0.16' stroke-width='20.40' stroke-linecap='round' stroke-linejoin='round'/><line x1='7.00' y1='0.00' x2='19.00' y2='0.00' stroke='#cfdae6' stroke-width='0.6'/><line x1='33.00' y1='0.00' x2='45.00' y2='0.00' stroke='#cfdae6' stroke-width='0.6'/><line x1='52.00' y1='7.00' x2='52.00' y2='19.00' stroke='#cfdae6' stroke-width='0.6'/><line x1='52.00' y1='33.00' x2='52.00' y2='45.00' stroke='#cfdae6' stroke-width='0.6'/><line x1='45.00' y1='52.00' x2='33.00' y2='52.00' stroke='#cfdae6' stroke-width='0.6'/><line x1='19.00' y1='52.00' x2='7.00' y2='52.00' stroke='#cfdae6' stroke-width='0.6'/><line x1='0.00' y1='45.00' x2='0.00' y2='33.00' stroke='#cfdae6' stroke-width='0.6'/><line x1='0.00' y1='19.00' x2='0.00' y2='7.00' stroke='#cfdae6' stroke-width='0.6'/><rect x='-7.00' y='-7.00' width='14' height='14' rx='1' fill='#121821' stroke='#cfdae6' stroke-width='0.6'/><text x='0.00' y='2.30' fill='#e8eef6' font-size='6.4' text-anchor='middle' font-weight='700'>4</text><rect x='19.00' y='-7.00' width='14' height='14' rx='1' fill='#121821' stroke='#cfdae6' stroke-width='0.6'/><text x='26.00' y='2.09' fill='#93a1b1' font-size='5.8' text-anchor='middle' font-weight='400' font-style='italic'>t</text><rect x='45.00' y='-7.00' width='14' height='14' rx='1' fill='#121821' stroke='#cfdae6' stroke-width='0.6'/><text x='52.00' y='2.30' fill='#e8eef6' font-size='6.4' text-anchor='middle' font-weight='700'>1</text><rect x='45.00' y='19.00' width='14' height='14' rx='1' fill='#121821' stroke='#cfdae6' stroke-width='0.6'/><text x='52.00' y='28.09' fill='#93a1b1' font-size='5.8' text-anchor='middle' font-weight='400' font-style='italic'>r</text><rect x='45.00' y='45.00' width='14' height='14' rx='1' fill='#121821' stroke='#cfdae6' stroke-width='0.6'/><text x='52.00' y='54.30' fill='#e8eef6' font-size='6.4' text-anchor='middle' font-weight='700'>5</text><rect x='19.00' y='45.00' width='14' height='14' rx='1' fill='#121821' stroke='#cfdae6' stroke-width='0.6'/><text x='26.00' y='54.09' fill='#93a1b1' font-size='5.8' text-anchor='middle' font-weight='400' font-style='italic'>b</text><rect x='-7.00' y='45.00' width='14' height='14' rx='1' fill='#121821' stroke='#f0a83c' stroke-width='1.2'/><text x='0.00' y='54.09' fill='#93a1b1' font-size='5.8' text-anchor='middle' font-weight='400' font-style='italic'>x</text><rect x='-7.00' y='19.00' width='14' height='14' rx='1' fill='#121821' stroke='#cfdae6' stroke-width='0.6'/><text x='0.00' y='28.09' fill='#93a1b1' font-size='5.8' text-anchor='middle' font-weight='400' font-style='italic'>l</text></svg><figcaption>Четыре стены крепости.</figcaption></figure><div class="frm st">4 · S = (4 + t + 1) + (1 + r + 5) + (5 + b + x) + (x + l + 4)</div><p class="st">Угловая башня стоит сразу на двух стенах ⇒ номера 4, 1, 5 и x вошли по два раза, а t, r, b, l вошли по одному разу.</p><div class="frm st">4 · S = (1 + 2 + … + 8) + (4 + 1 + 5 + x)</div><p class="st"><small>все восемь номеров по одному разу: 1 + 2 + … + 8 = 36</small></p><p class="st"><small>угловые номера ещё раз: 4 + 1 + 5 + x = 10 + x</small></p><div class="res st"><div class="frm st">4 · S = 46 + x   (*)</div></div><p class="st">4 · S делится на 4 ⇒ 46 + x тоже делится на 4.</p><p class="st"><b>Вопрос: при каких x число 46 + x делится на 4?</b></p><p class="st"><b>Выпишем по порядку:</b> x = 2, потом 3, 6, 7, 8: это номера флагов, которые ещё не подняты.</p><div class="st"><div class="tw"><table>
+<div class="taskfig"><div class="card task st"><span class="tag">Условие</span><p>У квадратной крепости восемь башен, четыре угловые и четыре средние, как на рисунке:</p><ul class="st"><li>на каждой из четырёх стен стоят три башни: две угловые и средняя между ними;</li><li>у коменданта восемь флагов с номерами от 1 до 8, и на каждую башню он поднимает один флаг;</li><li>суммы номеров на всех четырёх стенах должны быть равны;</li><li>на угловых башнях уже подняты флаги 4 вверху слева, 1 вверху справа и 5 внизу справа.</li></ul><p>Сколькими способами комендант может поднять пять остальных флагов? Приведи все возможности.</p></div><div class="tf-fig"><figure class='st'><svg viewBox='-13.00 -13.00 78.00 78.00' role='img' aria-label='Крепость: восемь башен, флаги 4, 1 и 5 подняты' style='max-width:250px'><line x1='7.00' y1='0.00' x2='19.00' y2='0.00' stroke='#cfdae6' stroke-width='0.6'/><line x1='33.00' y1='0.00' x2='45.00' y2='0.00' stroke='#cfdae6' stroke-width='0.6'/><line x1='52.00' y1='7.00' x2='52.00' y2='19.00' stroke='#cfdae6' stroke-width='0.6'/><line x1='52.00' y1='33.00' x2='52.00' y2='45.00' stroke='#cfdae6' stroke-width='0.6'/><line x1='45.00' y1='52.00' x2='33.00' y2='52.00' stroke='#cfdae6' stroke-width='0.6'/><line x1='19.00' y1='52.00' x2='7.00' y2='52.00' stroke='#cfdae6' stroke-width='0.6'/><line x1='0.00' y1='45.00' x2='0.00' y2='33.00' stroke='#cfdae6' stroke-width='0.6'/><line x1='0.00' y1='19.00' x2='0.00' y2='7.00' stroke='#cfdae6' stroke-width='0.6'/><rect x='-7.00' y='-7.00' width='14' height='14' rx='1' fill='#121821' stroke='#cfdae6' stroke-width='0.6'/><text x='0.00' y='2.30' fill='#e8eef6' font-size='6.4' text-anchor='middle' font-weight='700'>4</text><rect x='19.00' y='-7.00' width='14' height='14' rx='1' fill='#121821' stroke='#cfdae6' stroke-width='0.6'/><rect x='45.00' y='-7.00' width='14' height='14' rx='1' fill='#121821' stroke='#cfdae6' stroke-width='0.6'/><text x='52.00' y='2.30' fill='#e8eef6' font-size='6.4' text-anchor='middle' font-weight='700'>1</text><rect x='45.00' y='19.00' width='14' height='14' rx='1' fill='#121821' stroke='#cfdae6' stroke-width='0.6'/><rect x='45.00' y='45.00' width='14' height='14' rx='1' fill='#121821' stroke='#cfdae6' stroke-width='0.6'/><text x='52.00' y='54.30' fill='#e8eef6' font-size='6.4' text-anchor='middle' font-weight='700'>5</text><rect x='19.00' y='45.00' width='14' height='14' rx='1' fill='#121821' stroke='#cfdae6' stroke-width='0.6'/><rect x='-7.00' y='45.00' width='14' height='14' rx='1' fill='#121821' stroke='#cfdae6' stroke-width='0.6'/><rect x='-7.00' y='19.00' width='14' height='14' rx='1' fill='#121821' stroke='#cfdae6' stroke-width='0.6'/></svg><figcaption>Крепость.</figcaption></figure></div></div>
+<details class="card spoiler st"><summary>Опыт · Четыре стены</summary><p class="st">Выбери флаг для угла. Предскажи, можно ли разделить общую сумму поровну между стенами. Если можно, проверь, хватит ли флагов.</p></details>
+<details class="card spoiler st"><summary>Решение и ответ</summary><p class="st"><b>Способ</b> — какой из флагов 2, 3, 6, 7, 8 на какой из пяти пустых башен.</p><div class="card priem st"><span class="tag">Приём</span><p class="hook">Сложил несколько равных сумм ⇒ их общая сумма делится на их количество</p><p class="st">Сумму номеров на одной стене обозначим S и сложим четыре равные суммы.</p><p class="st">Номер флага на пустой угловой башне обозначим x, на средних башнях по часовой стрелке от верхней t, r, b, l.</p><figure class='st'><svg viewBox='-13.00 -13.00 78.00 78.00' role='img' aria-label='Четыре стены обведены, пустая угловая башня x выделена' style='max-width:250px'><polyline points='0.00,0.00 26.00,0.00 52.00,0.00' fill='none' stroke='#5ba8f5' stroke-opacity='0.16' stroke-width='20.40' stroke-linecap='round' stroke-linejoin='round'/><polyline points='52.00,0.00 52.00,26.00 52.00,52.00' fill='none' stroke='#5fd38d' stroke-opacity='0.16' stroke-width='20.40' stroke-linecap='round' stroke-linejoin='round'/><polyline points='52.00,52.00 26.00,52.00 0.00,52.00' fill='none' stroke='#b48cf2' stroke-opacity='0.16' stroke-width='20.40' stroke-linecap='round' stroke-linejoin='round'/><polyline points='0.00,52.00 0.00,26.00 0.00,0.00' fill='none' stroke='#f0a83c' stroke-opacity='0.16' stroke-width='20.40' stroke-linecap='round' stroke-linejoin='round'/><line x1='7.00' y1='0.00' x2='19.00' y2='0.00' stroke='#cfdae6' stroke-width='0.6'/><line x1='33.00' y1='0.00' x2='45.00' y2='0.00' stroke='#cfdae6' stroke-width='0.6'/><line x1='52.00' y1='7.00' x2='52.00' y2='19.00' stroke='#cfdae6' stroke-width='0.6'/><line x1='52.00' y1='33.00' x2='52.00' y2='45.00' stroke='#cfdae6' stroke-width='0.6'/><line x1='45.00' y1='52.00' x2='33.00' y2='52.00' stroke='#cfdae6' stroke-width='0.6'/><line x1='19.00' y1='52.00' x2='7.00' y2='52.00' stroke='#cfdae6' stroke-width='0.6'/><line x1='0.00' y1='45.00' x2='0.00' y2='33.00' stroke='#cfdae6' stroke-width='0.6'/><line x1='0.00' y1='19.00' x2='0.00' y2='7.00' stroke='#cfdae6' stroke-width='0.6'/><rect x='-7.00' y='-7.00' width='14' height='14' rx='1' fill='#121821' stroke='#cfdae6' stroke-width='0.6'/><text x='0.00' y='2.30' fill='#e8eef6' font-size='6.4' text-anchor='middle' font-weight='700'>4</text><rect x='19.00' y='-7.00' width='14' height='14' rx='1' fill='#121821' stroke='#cfdae6' stroke-width='0.6'/><text x='26.00' y='2.09' fill='#93a1b1' font-size='5.8' text-anchor='middle' font-weight='400' font-style='italic'>t</text><rect x='45.00' y='-7.00' width='14' height='14' rx='1' fill='#121821' stroke='#cfdae6' stroke-width='0.6'/><text x='52.00' y='2.30' fill='#e8eef6' font-size='6.4' text-anchor='middle' font-weight='700'>1</text><rect x='45.00' y='19.00' width='14' height='14' rx='1' fill='#121821' stroke='#cfdae6' stroke-width='0.6'/><text x='52.00' y='28.09' fill='#93a1b1' font-size='5.8' text-anchor='middle' font-weight='400' font-style='italic'>r</text><rect x='45.00' y='45.00' width='14' height='14' rx='1' fill='#121821' stroke='#cfdae6' stroke-width='0.6'/><text x='52.00' y='54.30' fill='#e8eef6' font-size='6.4' text-anchor='middle' font-weight='700'>5</text><rect x='19.00' y='45.00' width='14' height='14' rx='1' fill='#121821' stroke='#cfdae6' stroke-width='0.6'/><text x='26.00' y='54.09' fill='#93a1b1' font-size='5.8' text-anchor='middle' font-weight='400' font-style='italic'>b</text><rect x='-7.00' y='45.00' width='14' height='14' rx='1' fill='#121821' stroke='#f0a83c' stroke-width='1.2'/><text x='0.00' y='54.09' fill='#93a1b1' font-size='5.8' text-anchor='middle' font-weight='400' font-style='italic'>x</text><rect x='-7.00' y='19.00' width='14' height='14' rx='1' fill='#121821' stroke='#cfdae6' stroke-width='0.6'/><text x='0.00' y='28.09' fill='#93a1b1' font-size='5.8' text-anchor='middle' font-weight='400' font-style='italic'>l</text></svg><figcaption>Четыре стены крепости.</figcaption></figure><div class="frm st">4 · S = (4 + t + 1) + (1 + r + 5) + (5 + b + x) + (x + l + 4)</div><p class="st">Каждый угол лежит на двух стенах ⇒ угловые номера вошли по два раза, остальные по одному.</p><div class="frm st">4 · S = (1 + 2 + … + 8) + (4 + 1 + 5 + x)</div><p class="st"><small>Все номера вместе дают 36. Угловые ещё раз дают 4 + 1 + 5 + x = 10 + x.</small></p><div class="res st"><div class="frm st">4 · S = 46 + x   (*)</div></div><p class="st"><b>Выпишем по порядку</b> все свободные номера x. Какие из них дают сумму 46 + x, которая делится на 4?</p><div class="st"><div class="tw"><table>
 <tr><th>x</th><th>2</th><th>3</th><th>6</th><th>7</th><th>8</th></tr>
 <tr><td>46 + x</td><td>48</td><td>49</td><td>52</td><td>53</td><td>54</td></tr>
 <tr><td>делится на 4</td><td>✓</td><td></td><td>✓</td><td></td><td></td></tr>
-</table></div></div><p class="st"><b>Как устроен список:</b> из пяти номеров годятся только два, x = 2 и x = 6 ⇒ миров два.</p><div class="frm st">N = <span class="pen2">N(x = 2)</span> + <span class="pen3">N(x = 6)</span></div><p class="st">В каждом мире известно x, а из (*) известна и сумма S ⇒ каждый мир считается гораздо проще, чем задача в целом.</p><p class="st">Цель приёма: разбить одну сложную задачу на несколько простых.</p></div><p class="sec st"><b>1. N(x = 2).</b></p><p class="st">Подставим x = 2 в (*):</p><pre class="sys st">4 · S = 46 + 2
+</table></div></div><p class="st"><b>Как устроен список.</b> Только при x = 2 и x = 6 сумма делится на 4 ⇒ проверим два мира.</p><div class="frm st">N = <span class="pen2">N(x = 2)</span> + <span class="pen3">N(x = 6)</span></div><p class="st">В каждом мире знаем x ⇒ из (*) получим S, а по ней и все средние номера.</p></div><p class="sec st"><b>1. N(x = 2).</b></p><p class="st">Подставим x = 2 в (*):</p><pre class="sys st">4 · S = 46 + 2
 4 · S = 48              | : 4</pre><div class="res st"><div class="frm st">S = 12</div></div><p class="st">На каждой стене номера двух угловых флагов известны ⇒ номер среднего флага находим вычитанием из 12.</p><div class="st"><div class="tw"><table>
 <tr><th>стена</th><th>угловые номера</th><th>номер среднего флага</th><th>годится?</th></tr>
 <tr><td>верхняя</td><td>4 и 1</td><td>t = 12 − 4 − 1 = 7</td><td>да</td></tr>
@@ -346,7 +373,7 @@
 <tr><td>правая</td><td>1 и 5</td><td>r = 13 − 1 − 5 = 7</td><td>да</td></tr>
 <tr><td>нижняя</td><td>5 и 6</td><td>b = 13 − 5 − 6 = 2</td><td>да</td></tr>
 <tr><td>левая</td><td>6 и 4</td><td>l = 13 − 6 − 4 = 3</td><td>да</td></tr>
-</table></div></div><p class="st">Номера 8, 7, 2, 3 разные, и все эти флаги ещё не подняты ⇒ при x = 6 способ ровно один.</p><figure class='st'><svg viewBox='-13.00 -13.00 78.00 78.00' role='img' aria-label='x = 6: все флаги подняты' style='max-width:250px'><line x1='7.00' y1='0.00' x2='19.00' y2='0.00' stroke='#cfdae6' stroke-width='0.6'/><line x1='33.00' y1='0.00' x2='45.00' y2='0.00' stroke='#cfdae6' stroke-width='0.6'/><line x1='52.00' y1='7.00' x2='52.00' y2='19.00' stroke='#cfdae6' stroke-width='0.6'/><line x1='52.00' y1='33.00' x2='52.00' y2='45.00' stroke='#cfdae6' stroke-width='0.6'/><line x1='45.00' y1='52.00' x2='33.00' y2='52.00' stroke='#cfdae6' stroke-width='0.6'/><line x1='19.00' y1='52.00' x2='7.00' y2='52.00' stroke='#cfdae6' stroke-width='0.6'/><line x1='0.00' y1='45.00' x2='0.00' y2='33.00' stroke='#cfdae6' stroke-width='0.6'/><line x1='0.00' y1='19.00' x2='0.00' y2='7.00' stroke='#cfdae6' stroke-width='0.6'/><rect x='-7.00' y='-7.00' width='14' height='14' rx='1' fill='#121821' stroke='#cfdae6' stroke-width='0.6'/><text x='0.00' y='2.30' fill='#e8eef6' font-size='6.4' text-anchor='middle' font-weight='700'>4</text><rect x='19.00' y='-7.00' width='14' height='14' rx='1' fill='#121821' stroke='#cfdae6' stroke-width='0.6'/><text x='26.00' y='2.30' fill='#f0a83c' font-size='6.4' text-anchor='middle' font-weight='700'>8</text><rect x='45.00' y='-7.00' width='14' height='14' rx='1' fill='#121821' stroke='#cfdae6' stroke-width='0.6'/><text x='52.00' y='2.30' fill='#e8eef6' font-size='6.4' text-anchor='middle' font-weight='700'>1</text><rect x='45.00' y='19.00' width='14' height='14' rx='1' fill='#121821' stroke='#cfdae6' stroke-width='0.6'/><text x='52.00' y='28.30' fill='#f0a83c' font-size='6.4' text-anchor='middle' font-weight='700'>7</text><rect x='45.00' y='45.00' width='14' height='14' rx='1' fill='#121821' stroke='#cfdae6' stroke-width='0.6'/><text x='52.00' y='54.30' fill='#e8eef6' font-size='6.4' text-anchor='middle' font-weight='700'>5</text><rect x='19.00' y='45.00' width='14' height='14' rx='1' fill='#121821' stroke='#cfdae6' stroke-width='0.6'/><text x='26.00' y='54.30' fill='#f0a83c' font-size='6.4' text-anchor='middle' font-weight='700'>2</text><rect x='-7.00' y='45.00' width='14' height='14' rx='1' fill='#121821' stroke='#cfdae6' stroke-width='0.6'/><text x='0.00' y='54.30' fill='#f0a83c' font-size='6.4' text-anchor='middle' font-weight='700'>6</text><rect x='-7.00' y='19.00' width='14' height='14' rx='1' fill='#121821' stroke='#cfdae6' stroke-width='0.6'/><text x='0.00' y='28.30' fill='#f0a83c' font-size='6.4' text-anchor='middle' font-weight='700'>3</text></svg><figcaption>x = 6, S = 13.</figcaption></figure><div class="frm st"><span class="pen3">N(x = 6)</span> = <span class="pen3">1</span></div><p class="sec st"><b>Сборка.</b></p><div class="frm st">N = <span class="pen2">0</span> + <span class="pen3">1</span> = 1</div><p class="st"><b>Ответ на задачу:</b> комендант может поднять пять остальных флагов <b>одним способом</b>: на пустой угловой башне флаг 6, на верхней стене 8, на правой 7, на нижней 2, на левой 3.</p><p class="st"><b>⚠ Ловушки.</b></p><ul class="st"><li>Сложить четыре суммы, забыв, что угловые номера входят по два раза: 4 · S = 36, S = 9, на верхней стене нужен второй флаг 4, и выйдет «способов нет».</li><li>Посчитать два раза только 4, 1 и 5, а про x забыть: 4 · S = 46 не делится на 4, и снова выйдет «способов нет».</li><li>Засчитать x = 2 только потому, что 48 делится на 4, и не найти средние номера: выйдет 2 вместо 1.</li></ul></details>
+</table></div></div><p class="st">Номера 8, 7, 2, 3 разные, и все эти флаги ещё не подняты ⇒ при x = 6 способ ровно один.</p><figure class='st'><svg viewBox='-13.00 -13.00 78.00 78.00' role='img' aria-label='x = 6: все флаги подняты' style='max-width:250px'><line x1='7.00' y1='0.00' x2='19.00' y2='0.00' stroke='#cfdae6' stroke-width='0.6'/><line x1='33.00' y1='0.00' x2='45.00' y2='0.00' stroke='#cfdae6' stroke-width='0.6'/><line x1='52.00' y1='7.00' x2='52.00' y2='19.00' stroke='#cfdae6' stroke-width='0.6'/><line x1='52.00' y1='33.00' x2='52.00' y2='45.00' stroke='#cfdae6' stroke-width='0.6'/><line x1='45.00' y1='52.00' x2='33.00' y2='52.00' stroke='#cfdae6' stroke-width='0.6'/><line x1='19.00' y1='52.00' x2='7.00' y2='52.00' stroke='#cfdae6' stroke-width='0.6'/><line x1='0.00' y1='45.00' x2='0.00' y2='33.00' stroke='#cfdae6' stroke-width='0.6'/><line x1='0.00' y1='19.00' x2='0.00' y2='7.00' stroke='#cfdae6' stroke-width='0.6'/><rect x='-7.00' y='-7.00' width='14' height='14' rx='1' fill='#121821' stroke='#cfdae6' stroke-width='0.6'/><text x='0.00' y='2.30' fill='#e8eef6' font-size='6.4' text-anchor='middle' font-weight='700'>4</text><rect x='19.00' y='-7.00' width='14' height='14' rx='1' fill='#121821' stroke='#cfdae6' stroke-width='0.6'/><text x='26.00' y='2.30' fill='#f0a83c' font-size='6.4' text-anchor='middle' font-weight='700'>8</text><rect x='45.00' y='-7.00' width='14' height='14' rx='1' fill='#121821' stroke='#cfdae6' stroke-width='0.6'/><text x='52.00' y='2.30' fill='#e8eef6' font-size='6.4' text-anchor='middle' font-weight='700'>1</text><rect x='45.00' y='19.00' width='14' height='14' rx='1' fill='#121821' stroke='#cfdae6' stroke-width='0.6'/><text x='52.00' y='28.30' fill='#f0a83c' font-size='6.4' text-anchor='middle' font-weight='700'>7</text><rect x='45.00' y='45.00' width='14' height='14' rx='1' fill='#121821' stroke='#cfdae6' stroke-width='0.6'/><text x='52.00' y='54.30' fill='#e8eef6' font-size='6.4' text-anchor='middle' font-weight='700'>5</text><rect x='19.00' y='45.00' width='14' height='14' rx='1' fill='#121821' stroke='#cfdae6' stroke-width='0.6'/><text x='26.00' y='54.30' fill='#f0a83c' font-size='6.4' text-anchor='middle' font-weight='700'>2</text><rect x='-7.00' y='45.00' width='14' height='14' rx='1' fill='#121821' stroke='#cfdae6' stroke-width='0.6'/><text x='0.00' y='54.30' fill='#f0a83c' font-size='6.4' text-anchor='middle' font-weight='700'>6</text><rect x='-7.00' y='19.00' width='14' height='14' rx='1' fill='#121821' stroke='#cfdae6' stroke-width='0.6'/><text x='0.00' y='28.30' fill='#f0a83c' font-size='6.4' text-anchor='middle' font-weight='700'>3</text></svg><figcaption>x = 6, S = 13.</figcaption></figure><div class="frm st"><span class="pen3">N(x = 6)</span> = <span class="pen3">1</span></div><p class="sec st"><b>Сборка.</b></p><div class="frm st">N = <span class="pen2">0</span> + <span class="pen3">1</span> = 1</div><p class="st"><b>Ответ на задачу:</b> комендант может поднять пять остальных флагов <b>одним способом</b>: на пустой угловой башне флаг 6, на верхней стене 8, на правой 7, на нижней 2, на левой 3.</p><p class="st"><b>⚠ Ловушки.</b></p><ul class="st"><li>Взять 4 · S = 36 ⇒ S = 9, наверху понадобится ещё один флаг 4.</li><li>Посчитать дважды только 4, 1 и 5 ⇒ получится 46, которое не делится на 4.</li><li>Засчитать x = 2 сразу после деления ⇒ выйдет 2 способа вместо 1.</li></ul></details>
 <p class="st"><a href="glava-01.html">← 1. Место входит в несколько сумм ⇒ сложи суммы: его число посчитано несколько раз (новый)</a></p>
 <p class="st"><a href="glava-03.html">3. Сумма сама стоит на месте схемы ⇒ дай слагаемым наименьшие разные числа (новый) →</a></p>
 <div class="pager"></div>
@@ -409,6 +436,130 @@
     root.classList.remove('anim');       // JS сломался — текст всё равно виден
     console.error(err);
   }
+})();
+</script>
+<script>
+(function () {
+'use strict';
+// Все опыты работают локально и не зависят от порядка других подсказок.
+const tab = Array.from(document.querySelectorAll('details > summary'))
+  .find(el => el.textContent.startsWith('Опыт · '));
+const panel = tab.parentElement;
+panel.classList.add('opyt');
+const lab = document.createElement('div');
+lab.className = 'lab';
+panel.append(lab);
+
+function setup(markup, reset) {
+  lab.innerHTML = markup + '<div class="foot"><output aria-live="polite" aria-atomic="true"></output>' +
+    '<button type="button" class="reset">Сначала</button></div>';
+  lab.querySelector('.reset').onclick = reset;
+  reset();
+}
+const get = selector => lab.querySelector(selector);
+const all = selector => Array.from(lab.querySelectorAll(selector));
+function say(message, correct = false) {
+  const out = get('output');
+  out.textContent = message;
+  out.classList.toggle('ok', correct);
+}
+function buttons(values, label, click) {
+  const row = document.createElement('div');
+  row.className = 'row';
+  row.setAttribute('role', 'group');
+  row.setAttribute('aria-label', label);
+  values.forEach((value, i) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.textContent = value;
+    b.onclick = () => click(i, b);
+    row.append(b);
+  });
+  return row;
+}
+function slider(label, min, max, update) {
+  const wrap = document.createElement('div');
+  wrap.className = 'row';
+  wrap.innerHTML = '<b></b><button type="button" aria-label="Уменьшить">−</button>' +
+    '<input type="range"><button type="button" aria-label="Увеличить">+</button>';
+  const bar = wrap.querySelector('input');
+  bar.setAttribute('aria-label', label);
+  bar.min = min;
+  bar.max = max;
+  function set(n) {
+    bar.value = n;
+    const value = bar.valueAsNumber;
+    wrap.querySelector('b').textContent = label + ' = ' + value;
+    wrap.querySelector('button').disabled = value === min;
+    wrap.lastChild.disabled = value === max;
+    update(value);
+  }
+  bar.oninput = () => set(bar.value);
+  wrap.querySelector('button').onclick = () => set(bar.valueAsNumber - 1);
+  wrap.lastChild.onclick = () => set(bar.valueAsNumber + 1);
+  lab.prepend(wrap);
+  return set;
+}
+function mark(b, active) {
+  b.setAttribute('aria-pressed', String(active));
+}
+
+const flags = [2,3,6,7,8];
+const coords = [[40,40],[145,40],[250,40],[250,145],[250,250],[145,250],[40,250],[40,145]];
+let corner, phase;
+
+function draw() {
+  const total = 46 + corner;
+  const s = total / 4;
+  const fill = phase === 'walls';
+  const values = [4, fill ? s-4-1 : null, 1, fill ? s-1-5 : null, 5,
+    fill ? s-5-corner : null, corner, fill ? s-corner-4 : null];
+  const chart = get('svg');
+  chart.innerHTML = '<path d="M40,40H250V250H40Z" fill="none" stroke="#586c83" stroke-width="5"/>' +
+    coords.map(([x,y], i) => {
+      const n = values[i];
+      const repeat = n && values.filter(v => v === n).length > 1;
+      const col = repeat ? '#ff8887' : i === 6 ? '#ffd17b' : i%2 ? '#8ccaff' : '#d9e5ef';
+      return '<g transform="translate('+x+' '+y+')"><rect x="-26" y="-26" width="52" height="52" rx="4" stroke="'+col+
+        '" stroke-width="2" fill="'+(repeat ? '#532932' : '#152334')+'"/><text text-anchor="middle" y="8" font-size="24" style="fill:'+col+'">'+
+        (n || (i===6 ? 'x' : '·'))+'</text></g>';
+    }).join('') + '<text x="145" y="154" text-anchor="middle" font-size="23">'+
+      (phase==='division' || fill ? 'S = '+s : 'S = ?')+'</text>';
+  chart.setAttribute('aria-label', 'От левого верхнего угла по часовой стрелке: '+values.map(n => n || 'пусто').join(', '));
+  all('.choose button').forEach((b,i) => mark(b,flags[i]===corner));
+  all('.predict button').forEach(b => { b.disabled = phase!=='guess'; });
+  get('.check').disabled = phase!=='division';
+  get('.math').textContent = corner ? '36 + 4 + 1 + 5 + '+corner+' = '+total : 'Сумма четырёх стен';
+  if (!corner) say('Поставь свободный флаг на нижнюю левую башню.');
+  else if (phase==='guess') say('К 36 прибавили четыре угловых номера ещё раз. Разделится ли '+total+' на 4 без остатка?');
+  else if (phase==='division') say('Да, на каждой стене нужно '+s+'. Вычти из этого числа угловые номера. Проверь средние флаги.');
+  else if (phase==='reject') say('Верно, '+total+' не делится на 4. Попробуй другой номер углового флага.', true);
+  else if (new Set(values).size !== 8) say('Суммы равны, но для двух башен нужен флаг 5, и ещё для двух нужен флаг 6. Поменяй угол.');
+  else say('Каждая стена даёт '+s+', все номера разные. Проверь, бывает ли так, что суммы равны, а флаги повторяются.', true);
+}
+function reset() {
+  corner = null;
+  phase = 'start';
+  draw();
+}
+setup('<div class="choose"></div><svg viewBox="0 0 290 290" role="img" style="max-width:275px"></svg>'+
+  '<div class="math"></div><div class="predict"></div><div class="row"><button class="check" type="button">Проверить средние флаги</button></div>', reset);
+get('.choose').append(buttons(flags,'Угловой флаг',i => {
+  corner = flags[i]; phase = 'guess'; draw();
+}));
+get('.predict').append(buttons(['Делится на 4','Не делится'], 'Деление суммы стен', i => {
+  const total = 46 + corner;
+  if ((total%4===0) !== (i===0)) {
+    const k = Math.floor(total / 4);
+    say('Проверь ещё раз. '+k+' · 4 = '+(4*k)+', '+(k+1)+' · 4 = '+(4*k+4)+'. А у нас '+total+'.');
+    return;
+  }
+  phase = i===0 ? 'division' : 'reject';
+  draw();
+}));
+get('.check').onclick = () => { phase='walls'; draw(); };
+reset();
+
 })();
 </script>
 </body>

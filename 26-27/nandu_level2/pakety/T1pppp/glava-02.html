@@ -310,6 +310,32 @@
     body{background:#fff;color:#000} .st{opacity:1;transform:none}
     p,li,td,th{color:#000} b{color:#000}
   }
+  /* Необязательный опыт перед решением */
+  details.spoiler.opyt{border-left-color:var(--blue)}
+  details.opyt>summary{color:#8fc5ff}
+  .lab{font:16px/1.5 var(--sans);color:var(--ink);margin:15px auto 0;max-width:830px}
+  .lab .row,.lab .foot{display:flex;align-items:center;justify-content:center;gap:9px;flex-wrap:wrap;margin-top:12px}
+  .lab button,.lab input{accent-color:var(--blue);font:inherit;cursor:pointer}
+  .lab button{border-radius:8px;background:#1a2738;color:var(--ink);border:1px solid #405672;min-width:42px;min-height:39px;padding:6px 12px}
+  .lab button:not(:disabled):hover{border-color:#9fcfff;background:#243a56}
+  .lab button[aria-pressed=true],.lab .blue{background:#183856;border-color:var(--blue);color:#a6d6ff}
+  .lab button:disabled{opacity:.5;cursor:default}
+  .lab :focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+  .lab .row>b{min-width:78px}
+  .lab input[type=range]{width:min(350px,50%)}
+  .lab .foot{border-top:1px solid #304053;padding-top:12px;margin-top:17px;justify-content:space-between}
+  .lab output{flex:1;color:#cddcec;font-size:16px}
+  .lab .ok,.lab .foot .ok{color:var(--green)}
+  .lab .gold,.lab button.gold[aria-pressed=true]{background:#372a15;border-color:var(--gold);color:#ffc367}
+  .lab .reset{color:#c0cfde;background:none;font-size:14px;min-height:34px}
+  .lab .notelet{font-size:14px;color:#b6c6d6;text-align:center;margin-top:8px}
+  .lab .math{text-align:center;margin-top:12px;font:19px/1.55 var(--mono);font-variant-numeric:tabular-nums}
+  .lab .tile{display:inline-grid;place-items:center;border:1px solid #59728a;border-radius:7px;min-width:46px;padding:7px 12px;font:20px var(--mono)}
+  .lab svg{display:block;margin:12px auto 0;width:100%;max-width:570px}
+  .lab svg text{font-family:var(--sans);fill:var(--ink)}
+  @media (prefers-reduced-motion:no-preference){
+    .lab button,.lab rect,.lab g{transition:background-color .16s,transform .32s,opacity .25s,height .32s,width .32s,y .32s,x .32s}
+  }
 </style>
 </head>
 <body>
@@ -324,10 +350,12 @@
   <h1>2. Сказано про всех, у кого есть признак, без слова «только» ⇒ это две группы вместе: «только этот» и «оба»</h1>
   <p class="sub">Учебник Т1⁗</p>
 <p class="st"><a href="index.html">← оглавление учебника</a></p>
-<p class="st">Если в задаче число, доля или сравнение («вдвое больше») даны для всех, у кого есть признак («в шахматы играют 40 ребят», без слова «только»), это две группы вместе: «только этот» и «оба». Обе группы известны ⇒ сложи их; известна только одна ⇒ вычти её из всех, у кого есть этот признак. <small>Сложишь всех, у кого есть первый признак, и всех, у кого есть второй, ⇒ группа «оба» посчитана дважды: вычти её один раз.</small></p>
+<p class="st">Спроси, подходит ли человек из группы «оба». «Играет в шахматы» ⇒ подходит. «Играет в шахматы, а в футбол не играет» ⇒ исключён, хотя слова «только» нет.</p>
+<p class="st">Накрой скобкой всех шахматистов — группы «только шахматы» и «оба». Знаешь обе группы ⇒ сложи их. Знаешь общее число и размер одной группы ⇒ вычти его из общего числа.</p>
 <p class="st"><small><b>Боевые задачи (3):</b> рег 2012 №1 · рег 2013 №1 · рег 2020 №1</small></p>
 <div class="card task st"><span class="tag">Условие</span><p>В музыкальной школе ребята учатся играть на гитаре и на флейте:</p><ul class="st"><li>на гитаре играет 41 ученик;</li><li>13 учеников играют и на гитаре, и на флейте;</li><li>21 ученик играет на флейте, а на гитаре не играет.</li></ul><p>Вопросы:</p><ul class="st"><li>а) Сколько учеников играют на гитаре, а на флейте не играют?</li><li>б) Сколько учеников играют на флейте?</li><li>в) Сколько учеников играют хотя бы на одном из двух инструментов?</li></ul></div>
-<details class="card spoiler st"><summary>Решение и ответ</summary><p class="st"><b>Дано:</b> <em>«играют и на гитаре, и на флейте»</em> ⇒ ученики, которые играют хотя бы на одном из двух инструментов, делятся на три группы: «только гитара», «оба», «только флейта».</p><p class="st"><b>Дано:</b> <em>«13 учеников играют и на гитаре, и на флейте»</em> ⇒ в группе «оба» 13 учеников.</p><p class="st"><b>Дано:</b> <em>«21 ученик играет на флейте, а на гитаре не играет»</em> ⇒ в группе «только флейта» 21 ученик.</p><div class="card priem st"><span class="tag">Приём</span><p class="hook">Сказано про всех, у кого есть признак, без слова «только» ⇒ это две группы вместе: «только этот» и «оба»</p><p class="st"><em>«на гитаре играет 41 ученик»</em> ⇒ нет ни слова «только», ни слов «а на флейте не играет» ⇒ 41 ученик — это все, кто играет на гитаре: группы «только гитара» и «оба» вместе:</p><figure class='st'><svg viewBox='0 0 114 28' role='img' aria-label='Скобка «гитара: 41» накрывает две группы: «только гитара» и «оба»' style='max-width:560px'><rect x='5.00' y='12' width='39.00' height='14' fill='#5ba8f5' fill-opacity='0.22' stroke='#5ba8f5' stroke-width='0.9'/><text x='24.50' y='17.40' fill='#5ba8f5' font-size='3.0' text-anchor='middle' font-weight='700' stroke='#121821' stroke-width='1.3' paint-order='stroke' stroke-linejoin='round'>только гитара</text><text x='24.50' y='22.80' fill='#5ba8f5' font-size='3.6' text-anchor='middle' font-weight='700' stroke='#121821' stroke-width='1.3' paint-order='stroke' stroke-linejoin='round'>?</text><rect x='44.00' y='12' width='26.00' height='14' fill='#f0a83c' fill-opacity='0.22' stroke='#f0a83c' stroke-width='0.9'/><text x='57.00' y='17.40' fill='#f0a83c' font-size='3.0' text-anchor='middle' font-weight='700' stroke='#121821' stroke-width='1.3' paint-order='stroke' stroke-linejoin='round'>оба</text><text x='57.00' y='22.80' fill='#f0a83c' font-size='3.6' text-anchor='middle' font-weight='700' stroke='#121821' stroke-width='1.3' paint-order='stroke' stroke-linejoin='round'>13</text><rect x='70.00' y='12' width='39.00' height='14' fill='#5fd38d' fill-opacity='0.22' stroke='#5fd38d' stroke-width='0.9'/><text x='89.50' y='17.40' fill='#5fd38d' font-size='3.0' text-anchor='middle' font-weight='700' stroke='#121821' stroke-width='1.3' paint-order='stroke' stroke-linejoin='round'>только флейта</text><text x='89.50' y='22.80' fill='#5fd38d' font-size='3.6' text-anchor='middle' font-weight='700' stroke='#121821' stroke-width='1.3' paint-order='stroke' stroke-linejoin='round'>21</text><path d='M5.60 11.3V9.5H69.40V11.3' fill='none' stroke='#5ba8f5' stroke-width='0.8'/><text x='37.50' y='7.90' fill='#5ba8f5' font-size='3.6' text-anchor='middle' font-weight='600'>гитара: 41</text></svg><figcaption>Скобка «гитара: 41» накрывает две группы: «только гитара» и «оба».</figcaption></figure><div class="frm st">N(гитара) = N(только гитара) + N(оба)</div></div><p class="sec st"><b>1. а) Найдём N(только гитара).</b></p><p class="st"><b>Заметим:</b> из двух групп, которые играют на гитаре, известна одна: в группе «оба» 13 учеников ⇒</p><div class="frm st">N(только гитара) = N(гитара) − N(оба)</div><div class="frm st">N(только гитара) = 41 − 13 = 28</div><p class="st">⚠ 41 — это не группа «только гитара»: в 41 входят и 13 учеников, которые играют ещё и на флейте.</p><p class="sec st"><b>2. б) Найдём N(флейта).</b></p><p class="st"><b>Заметим:</b> в вопросе <em>«Сколько учеников играют на флейте?»</em> нет ни слова «только», ни слов «а на гитаре не играют» ⇒ спрошены группы «оба» и «только флейта» вместе, и обе группы известны:</p><figure class='st'><svg viewBox='0 0 114 27.5' role='img' aria-label='Все, кто играет на флейте: группы «оба» и «только флейта»' style='max-width:560px'><rect x='5.00' y='4' width='39.00' height='14' fill='#4a5866' fill-opacity='0.1' stroke='#4a5866' stroke-width='0.9'/><text x='24.50' y='9.40' fill='#93a1b1' font-size='3.0' text-anchor='middle' font-weight='700' stroke='#121821' stroke-width='1.3' paint-order='stroke' stroke-linejoin='round'>только гитара</text><text x='24.50' y='14.80' fill='#93a1b1' font-size='3.6' text-anchor='middle' font-weight='700' stroke='#121821' stroke-width='1.3' paint-order='stroke' stroke-linejoin='round'>28</text><rect x='44.00' y='4' width='26.00' height='14' fill='#f0a83c' fill-opacity='0.22' stroke='#f0a83c' stroke-width='0.9'/><text x='57.00' y='9.40' fill='#f0a83c' font-size='3.0' text-anchor='middle' font-weight='700' stroke='#121821' stroke-width='1.3' paint-order='stroke' stroke-linejoin='round'>оба</text><text x='57.00' y='14.80' fill='#f0a83c' font-size='3.6' text-anchor='middle' font-weight='700' stroke='#121821' stroke-width='1.3' paint-order='stroke' stroke-linejoin='round'>13</text><rect x='70.00' y='4' width='39.00' height='14' fill='#5fd38d' fill-opacity='0.22' stroke='#5fd38d' stroke-width='0.9'/><text x='89.50' y='9.40' fill='#5fd38d' font-size='3.0' text-anchor='middle' font-weight='700' stroke='#121821' stroke-width='1.3' paint-order='stroke' stroke-linejoin='round'>только флейта</text><text x='89.50' y='14.80' fill='#5fd38d' font-size='3.6' text-anchor='middle' font-weight='700' stroke='#121821' stroke-width='1.3' paint-order='stroke' stroke-linejoin='round'>21</text><path d='M44.60 18.7V20.5H108.40V18.7' fill='none' stroke='#5fd38d' stroke-width='0.8'/><text x='76.50' y='24.90' fill='#5fd38d' font-size='3.6' text-anchor='middle' font-weight='600'>флейта: ?</text></svg><figcaption>Все, кто играет на флейте: группы «оба» и «только флейта».</figcaption></figure><div class="frm st">N(флейта) = N(оба) + N(только флейта)</div><div class="frm st">N(флейта) = 13 + 21 = 34</div><p class="st">⚠ 21 — это не все, кто играет на флейте, а только те, кто не играет на гитаре.</p><p class="sec st"><b>3. в) Найдём N(хотя бы один).</b></p><p class="st"><b>Заметим:</b> хотя бы на одном из двух инструментов играют все три группы:</p><div class="frm st">N(хотя бы один) = N(только гитара) + N(оба) + N(только флейта)</div><div class="frm st">N(хотя бы один) = 28 + 13 + 21 = 62</div><figure class='st'><svg viewBox='0 0 114 43' role='img' aria-label='Группа «оба» входит и в 41, и в 34, а в сумме 62 посчитана один раз' style='max-width:560px'><rect x='5.00' y='12' width='39.00' height='14' fill='#5ba8f5' fill-opacity='0.22' stroke='#5ba8f5' stroke-width='0.9'/><text x='24.50' y='17.40' fill='#5ba8f5' font-size='3.0' text-anchor='middle' font-weight='700' stroke='#121821' stroke-width='1.3' paint-order='stroke' stroke-linejoin='round'>только гитара</text><text x='24.50' y='22.80' fill='#5ba8f5' font-size='3.6' text-anchor='middle' font-weight='700' stroke='#121821' stroke-width='1.3' paint-order='stroke' stroke-linejoin='round'>28</text><rect x='44.00' y='12' width='26.00' height='14' fill='#f0a83c' fill-opacity='0.22' stroke='#f0a83c' stroke-width='0.9'/><text x='57.00' y='17.40' fill='#f0a83c' font-size='3.0' text-anchor='middle' font-weight='700' stroke='#121821' stroke-width='1.3' paint-order='stroke' stroke-linejoin='round'>оба</text><text x='57.00' y='22.80' fill='#f0a83c' font-size='3.6' text-anchor='middle' font-weight='700' stroke='#121821' stroke-width='1.3' paint-order='stroke' stroke-linejoin='round'>13</text><rect x='70.00' y='12' width='39.00' height='14' fill='#5fd38d' fill-opacity='0.22' stroke='#5fd38d' stroke-width='0.9'/><text x='89.50' y='17.40' fill='#5fd38d' font-size='3.0' text-anchor='middle' font-weight='700' stroke='#121821' stroke-width='1.3' paint-order='stroke' stroke-linejoin='round'>только флейта</text><text x='89.50' y='22.80' fill='#5fd38d' font-size='3.6' text-anchor='middle' font-weight='700' stroke='#121821' stroke-width='1.3' paint-order='stroke' stroke-linejoin='round'>21</text><path d='M5.60 11.3V9.5H69.40V11.3' fill='none' stroke='#5ba8f5' stroke-width='0.8'/><text x='37.50' y='7.90' fill='#5ba8f5' font-size='3.6' text-anchor='middle' font-weight='600'>гитара: 41</text><path d='M44.60 26.7V28.5H108.40V26.7' fill='none' stroke='#5fd38d' stroke-width='0.8'/><text x='76.50' y='32.90' fill='#5fd38d' font-size='3.6' text-anchor='middle' font-weight='600'>флейта: 34</text><path d='M5.60 34.2V36.0H108.40V34.2' fill='none' stroke='#cfdae6' stroke-width='0.8'/><text x='57.00' y='40.40' fill='#cfdae6' font-size='3.6' text-anchor='middle' font-weight='600'>хотя бы один инструмент: 62</text></svg><figcaption>Группа «оба» входит и в 41, и в 34, а в сумме 62 посчитана один раз.</figcaption></figure><p class="st">⚠ 41 + 34 = 75 — это не ответ: группа «оба» посчитана дважды, вычтем её один раз: 75 − 13 = 62.</p><p class="st"><b>Проверка</b> — подстановка в условие:</p><ul class="st"><li>на гитаре играют группы «только гитара» и «оба»: 28 + 13 = 41 ✓</li><li>хотя бы на одном инструменте играют все, кто играет на гитаре, и группа «только флейта»: 41 + 21 = 62 ✓</li></ul><p class="st"><b>Ответ на задачу:</b></p><p class="st">а) на гитаре играют, а на флейте не играют <b>28</b> учеников;</p><p class="st">б) на флейте играют <b>34</b> ученика;</p><p class="st">в) хотя бы на одном из двух инструментов играют <b>62</b> ученика.</p></details>
+<details class="card spoiler st"><summary>Опыт · Два списка музыкантов</summary><p class="st">В маленьком ансамбле у всех разные имена. Нажимай на записи, чтобы вычеркнуть лишние. Оставь каждого музыканта ровно один раз. Повторное нажатие вернёт запись.</p></details>
+<details class="card spoiler st"><summary>Решение и ответ</summary><p class="st"><b>Заметим.</b> Ученик, который играет только на скрипке, ни в одном из трёх ответов не учитывается. Группу «ни одного» можно не рисовать, даже если она непустая.</p><div class="card priem st"><span class="tag">Приём</span><p class="hook">Сказано про всех, у кого есть признак, без слова «только» ⇒ это две группы вместе: «только этот» и «оба»</p><p class="st">Включим ли в список гитаристов тех, кто играет ещё и на флейте? Да ⇒ 41 ученик — это все, кто играет на гитаре.</p><figure class='st'><svg viewBox='0 0 114 28' role='img' aria-label='Скобка «гитара: 41» накрывает две группы: «только гитара» и «оба»' style='max-width:560px'><rect x='5.00' y='12' width='39.00' height='14' fill='#5ba8f5' fill-opacity='0.22' stroke='#5ba8f5' stroke-width='0.9'/><text x='24.50' y='17.40' fill='#5ba8f5' font-size='3.0' text-anchor='middle' font-weight='700' stroke='#121821' stroke-width='1.3' paint-order='stroke' stroke-linejoin='round'>только гитара</text><text x='24.50' y='22.80' fill='#5ba8f5' font-size='3.6' text-anchor='middle' font-weight='700' stroke='#121821' stroke-width='1.3' paint-order='stroke' stroke-linejoin='round'>?</text><rect x='44.00' y='12' width='26.00' height='14' fill='#f0a83c' fill-opacity='0.22' stroke='#f0a83c' stroke-width='0.9'/><text x='57.00' y='17.40' fill='#f0a83c' font-size='3.0' text-anchor='middle' font-weight='700' stroke='#121821' stroke-width='1.3' paint-order='stroke' stroke-linejoin='round'>оба</text><text x='57.00' y='22.80' fill='#f0a83c' font-size='3.6' text-anchor='middle' font-weight='700' stroke='#121821' stroke-width='1.3' paint-order='stroke' stroke-linejoin='round'>13</text><rect x='70.00' y='12' width='39.00' height='14' fill='#5fd38d' fill-opacity='0.22' stroke='#5fd38d' stroke-width='0.9'/><text x='89.50' y='17.40' fill='#5fd38d' font-size='3.0' text-anchor='middle' font-weight='700' stroke='#121821' stroke-width='1.3' paint-order='stroke' stroke-linejoin='round'>только флейта</text><text x='89.50' y='22.80' fill='#5fd38d' font-size='3.6' text-anchor='middle' font-weight='700' stroke='#121821' stroke-width='1.3' paint-order='stroke' stroke-linejoin='round'>21</text><path d='M5.60 11.3V9.5H69.40V11.3' fill='none' stroke='#5ba8f5' stroke-width='0.8'/><text x='37.50' y='7.90' fill='#5ba8f5' font-size='3.6' text-anchor='middle' font-weight='600'>гитара: 41</text></svg><figcaption>Скобка «гитара: 41» накрывает две группы: «только гитара» и «оба».</figcaption></figure><div class="frm st">N(гитара) = N(только гитара) + N(оба)</div></div><p class="sec st"><b>1. а) Найдём N(только гитара).</b></p><p class="st">Из 41 ученика 13 играют ещё и на флейте. Уберём их из списка гитаристов.</p><div class="frm st">N(только гитара) = N(гитара) − N(оба) = 41 − 13 = 28</div><p class="sec st"><b>2. б) Найдём N(флейта).</b></p><p class="st">К 21 ученику из группы «только флейта» добавим 13 гитаристов, которые играют и на флейте. Значит, спрошены группы «оба» и «только флейта» вместе.</p><figure class='st'><svg viewBox='0 0 114 27.5' role='img' aria-label='Все, кто играет на флейте: группы «оба» и «только флейта»' style='max-width:560px'><rect x='5.00' y='4' width='39.00' height='14' fill='#4a5866' fill-opacity='0.1' stroke='#4a5866' stroke-width='0.9'/><text x='24.50' y='9.40' fill='#93a1b1' font-size='3.0' text-anchor='middle' font-weight='700' stroke='#121821' stroke-width='1.3' paint-order='stroke' stroke-linejoin='round'>только гитара</text><text x='24.50' y='14.80' fill='#93a1b1' font-size='3.6' text-anchor='middle' font-weight='700' stroke='#121821' stroke-width='1.3' paint-order='stroke' stroke-linejoin='round'>28</text><rect x='44.00' y='4' width='26.00' height='14' fill='#f0a83c' fill-opacity='0.22' stroke='#f0a83c' stroke-width='0.9'/><text x='57.00' y='9.40' fill='#f0a83c' font-size='3.0' text-anchor='middle' font-weight='700' stroke='#121821' stroke-width='1.3' paint-order='stroke' stroke-linejoin='round'>оба</text><text x='57.00' y='14.80' fill='#f0a83c' font-size='3.6' text-anchor='middle' font-weight='700' stroke='#121821' stroke-width='1.3' paint-order='stroke' stroke-linejoin='round'>13</text><rect x='70.00' y='4' width='39.00' height='14' fill='#5fd38d' fill-opacity='0.22' stroke='#5fd38d' stroke-width='0.9'/><text x='89.50' y='9.40' fill='#5fd38d' font-size='3.0' text-anchor='middle' font-weight='700' stroke='#121821' stroke-width='1.3' paint-order='stroke' stroke-linejoin='round'>только флейта</text><text x='89.50' y='14.80' fill='#5fd38d' font-size='3.6' text-anchor='middle' font-weight='700' stroke='#121821' stroke-width='1.3' paint-order='stroke' stroke-linejoin='round'>21</text><path d='M44.60 18.7V20.5H108.40V18.7' fill='none' stroke='#5fd38d' stroke-width='0.8'/><text x='76.50' y='24.90' fill='#5fd38d' font-size='3.6' text-anchor='middle' font-weight='600'>флейта: ?</text></svg><figcaption>Все, кто играет на флейте: группы «оба» и «только флейта».</figcaption></figure><div class="frm st">N(флейта) = N(оба) + N(только флейта) = 13 + 21 = 34</div><p class="sec st"><b>3. в) Найдём N(хотя бы один).</b></p><p class="st">Сложим три группы на полосе. Каждый, кто играет хотя бы на одном инструменте из двух, попадёт ровно в одну группу.</p><div class="frm st">N(хотя бы один) = 28 + 13 + 21 = 62</div><figure class='st'><svg viewBox='0 0 114 43' role='img' aria-label='Группа «оба» входит и в 41, и в 34, а в сумме 62 посчитана один раз' style='max-width:560px'><rect x='5.00' y='12' width='39.00' height='14' fill='#5ba8f5' fill-opacity='0.22' stroke='#5ba8f5' stroke-width='0.9'/><text x='24.50' y='17.40' fill='#5ba8f5' font-size='3.0' text-anchor='middle' font-weight='700' stroke='#121821' stroke-width='1.3' paint-order='stroke' stroke-linejoin='round'>только гитара</text><text x='24.50' y='22.80' fill='#5ba8f5' font-size='3.6' text-anchor='middle' font-weight='700' stroke='#121821' stroke-width='1.3' paint-order='stroke' stroke-linejoin='round'>28</text><rect x='44.00' y='12' width='26.00' height='14' fill='#f0a83c' fill-opacity='0.22' stroke='#f0a83c' stroke-width='0.9'/><text x='57.00' y='17.40' fill='#f0a83c' font-size='3.0' text-anchor='middle' font-weight='700' stroke='#121821' stroke-width='1.3' paint-order='stroke' stroke-linejoin='round'>оба</text><text x='57.00' y='22.80' fill='#f0a83c' font-size='3.6' text-anchor='middle' font-weight='700' stroke='#121821' stroke-width='1.3' paint-order='stroke' stroke-linejoin='round'>13</text><rect x='70.00' y='12' width='39.00' height='14' fill='#5fd38d' fill-opacity='0.22' stroke='#5fd38d' stroke-width='0.9'/><text x='89.50' y='17.40' fill='#5fd38d' font-size='3.0' text-anchor='middle' font-weight='700' stroke='#121821' stroke-width='1.3' paint-order='stroke' stroke-linejoin='round'>только флейта</text><text x='89.50' y='22.80' fill='#5fd38d' font-size='3.6' text-anchor='middle' font-weight='700' stroke='#121821' stroke-width='1.3' paint-order='stroke' stroke-linejoin='round'>21</text><path d='M5.60 11.3V9.5H69.40V11.3' fill='none' stroke='#5ba8f5' stroke-width='0.8'/><text x='37.50' y='7.90' fill='#5ba8f5' font-size='3.6' text-anchor='middle' font-weight='600'>гитара: 41</text><path d='M44.60 26.7V28.5H108.40V26.7' fill='none' stroke='#5fd38d' stroke-width='0.8'/><text x='76.50' y='32.90' fill='#5fd38d' font-size='3.6' text-anchor='middle' font-weight='600'>флейта: 34</text><path d='M5.60 34.2V36.0H108.40V34.2' fill='none' stroke='#cfdae6' stroke-width='0.8'/><text x='57.00' y='40.40' fill='#cfdae6' font-size='3.6' text-anchor='middle' font-weight='600'>хотя бы один инструмент: 62</text></svg><figcaption>Группа «оба» входит и в 41, и в 34, а в сумме 62 посчитана один раз.</figcaption></figure><p class="st">⚠ А что считает сумма 41 + 34 = 75? Столько записей в двух списках. Каждый из 13 учеников группы «оба» записан дважды. Оставим каждому по одной записи ⇒ 75 − 13 = 62.</p><p class="st"><b>Проверка.</b> На гитаре играют 28 + 13 = 41 ✓ Добавим к гитаристам только новых ребят из списка флейтистов ⇒ 41 + 21 = 62 ✓</p><p class="st"><b>Ответ на задачу:</b></p><p class="st">а) на гитаре играют, а на флейте не играют <b>28</b> учеников;</p><p class="st">б) на флейте играют <b>34</b> ученика;</p><p class="st">в) хотя бы на одном из двух инструментов играют <b>62</b> ученика.</p></details>
 <p class="st"><a href="glava-01.html">← 1. Один человек может иметь сразу два признака ⇒ раздели всех на четыре группы</a></p>
 <p class="st"><a href="glava-03.html">3. Спрошено «только один из двух» или «ни одного» ⇒ вычти из всех людей остальные группы →</a></p>
 <div class="pager"></div>
@@ -390,6 +418,116 @@
     root.classList.remove('anim');       // JS сломался — текст всё равно виден
     console.error(err);
   }
+})();
+</script>
+<script>
+(function () {
+'use strict';
+// Все опыты работают локально и не зависят от порядка других подсказок.
+const tab = Array.from(document.querySelectorAll('details > summary'))
+  .find(el => el.textContent.startsWith('Опыт · '));
+const panel = tab.parentElement;
+panel.classList.add('opyt');
+const lab = document.createElement('div');
+lab.className = 'lab';
+panel.append(lab);
+
+function setup(markup, reset) {
+  lab.innerHTML = markup + '<div class="foot"><output aria-live="polite" aria-atomic="true"></output>' +
+    '<button type="button" class="reset">Сначала</button></div>';
+  lab.querySelector('.reset').onclick = reset;
+  reset();
+}
+const get = selector => lab.querySelector(selector);
+const all = selector => Array.from(lab.querySelectorAll(selector));
+function say(message, correct = false) {
+  const out = get('output');
+  out.textContent = message;
+  out.classList.toggle('ok', correct);
+}
+function buttons(values, label, click) {
+  const row = document.createElement('div');
+  row.className = 'row';
+  row.setAttribute('role', 'group');
+  row.setAttribute('aria-label', label);
+  values.forEach((value, i) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.textContent = value;
+    b.onclick = () => click(i, b);
+    row.append(b);
+  });
+  return row;
+}
+function slider(label, min, max, update) {
+  const wrap = document.createElement('div');
+  wrap.className = 'row';
+  wrap.innerHTML = '<b></b><button type="button" aria-label="Уменьшить">−</button>' +
+    '<input type="range"><button type="button" aria-label="Увеличить">+</button>';
+  const bar = wrap.querySelector('input');
+  bar.setAttribute('aria-label', label);
+  bar.min = min;
+  bar.max = max;
+  function set(n) {
+    bar.value = n;
+    const value = bar.valueAsNumber;
+    wrap.querySelector('b').textContent = label + ' = ' + value;
+    wrap.querySelector('button').disabled = value === min;
+    wrap.lastChild.disabled = value === max;
+    update(value);
+  }
+  bar.oninput = () => set(bar.value);
+  wrap.querySelector('button').onclick = () => set(bar.valueAsNumber - 1);
+  wrap.lastChild.onclick = () => set(bar.valueAsNumber + 1);
+  lab.prepend(wrap);
+  return set;
+}
+function mark(b, active) {
+  b.setAttribute('aria-pressed', String(active));
+}
+
+const lists = [
+  ['Гитара', ['Лев', 'Ася', 'Вера', 'Илья'], '#5ba8f5'],
+  ['Флейта', ['Илья', 'Лиза', 'Вера'], '#5fd38d']
+];
+const names = [...new Set(lists.flatMap(list => list[1]))];
+function count() {
+  const kept = all('.lists button[aria-pressed=false]');
+  const left = names.map(name => kept.filter(b => b.textContent === name).length);
+  get('.math').textContent = 'Осталось записей: ' + kept.length;
+  const missing = left.indexOf(0);
+  if (missing >= 0) {
+    say('Имя «' + names[missing] + '» совсем исчезло. Верни одну запись с этим именем.');
+  } else if (left.includes(2)) {
+    say(kept.length === 7 ? 'Какие имена встретились в обоих списках?' :
+      'Некоторые имена ещё повторяются. Убери одну из двух записей.');
+  } else {
+    say('Каждое имя осталось один раз! Две лишние записи вычеркнуты. В ансамбле 4 + 3 − 2 = 5 музыкантов.', true);
+  }
+}
+function strike(b, on) {
+  mark(b, on);
+  b.style.textDecoration = on ? 'line-through 2px #f2686c' : 'none';
+}
+function reset() {
+  all('.lists button').forEach(b => strike(b, false));
+  count();
+}
+setup('<div class="lists" style="width:max-content;max-width:100%;margin:auto"></div><div class="math"></div>', reset);
+for (const [title, row, color] of lists) {
+  const line = buttons(row, title, (_, b) => {
+    strike(b, b.getAttribute('aria-pressed') !== 'true');
+    count();
+  });
+  const label = document.createElement('b');
+  label.textContent = title;
+  label.style.color = color;
+  line.prepend(label);
+  line.style.justifyContent = 'flex-start';
+  get('.lists').append(line);
+}
+reset();
+
 })();
 </script>
 </body>

@@ -21,12 +21,15 @@ s = f.poly('ABCDEF', PINK, 0, 1.3) + xm + f.met('B', 'C', 'x', 'p', PINK) + f.me
 s += f.met('F', 'E', 'x', 'v', PINK) + f.met('G', 'F', 'h', 'l', PINK) + f.met('A', 'G', 'x', 'l', PINK)
 V['AF = x + h'] = f.risunok(s, f"а) периметр {cv(PINK, 'ABCDEF')}")
 s = f.poly('CDE', VIO, .4) + xm + f.met('C', 'D', 'w', 'n', VIO) + f.met('C', 'E', 'h', 'l', VIO) + f.pryamoy('C', 'D', 'E', VIO)
-V['с катетами CD = w и CE = h.'] = f.risunok(s, f"б) площадь {cv(VIO, 'CDE')}")
+# Вторая половина прямоугольника достроена за пределами исходной фигуры.
+ugol = (36, 32)
+s += f.poly(['E', ugol, 'D'], VIO, .1, 0) + f.line('E', ugol, VIO, .65, True) + f.line(ugol, 'D', VIO, .65, True)
+V['с катетами CD = w и CE = h.'] = f.risunok(s, f"б) {cv(VIO, 'CDE')} занимает половину прямоугольника со сторонами w и h")
 s = f.poly('ABCG', BLUE, .3) + xm + f.met('A', 'G', 'x', 'l', BLUE) + f.met('B', 'C', 'x', 'p', BLUE) + f.met('G', 'C', 'x', 'n', BLUE)
-V['у квадрата ABCG четыре стороны AB = x.'] = f.risunok(s, f"периметр {cv(BLUE, 'ABCG')} равен 80 см")
+V['У квадрата четыре стороны длины AB = x.'] = f.risunok(s, f"периметр {cv(BLUE, 'ABCG')} равен 80 см")
 x20 = f.line('A', 'B', GOLD, 1.6) + f.met('A', 'B', '20', 'n')      # x найден
 s = f.poly('GCEF', GREEN, .35) + x20 + f.met('G', 'C', '20', 'n', GREEN) + f.met('F', 'E', '20', 'v', GREEN) + f.met('G', 'F', 'h', 'l', GREEN) + f.met('C', 'E', 'h', 'l', GREEN)
-V['две стороны CG = x = 20 и две стороны CE = h.'] = f.risunok(s, f"периметр {cv(GREEN, 'GCEF')} равен 64 см")
+V['две стороны длины CG = x = 20 и две стороны длины CE = h.'] = f.risunok(s, f"периметр {cv(GREEN, 'GCEF')} равен 64 см")
 s = f.poly('CDE', RED, .4) + x20 + de('20', RED) + f.met('C', 'E', '12', 'l', RED) + f.met('C', 'D', 'w', 'n', RED)
 V['у CDE стороны DE = x = 20, CE = h = 12 и CD = w.'] = f.risunok(s, f"периметр {cv(RED, 'CDE')} равен 48 см")
 

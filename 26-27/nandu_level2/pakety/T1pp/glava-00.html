@@ -310,6 +310,32 @@
     body{background:#fff;color:#000} .st{opacity:1;transform:none}
     p,li,td,th{color:#000} b{color:#000}
   }
+  /* Необязательный опыт перед решением */
+  details.spoiler.opyt{border-left-color:var(--blue)}
+  details.opyt>summary{color:#8fc5ff}
+  .lab{font:16px/1.5 var(--sans);color:var(--ink);margin:15px auto 0;max-width:830px}
+  .lab .row,.lab .foot{display:flex;align-items:center;justify-content:center;gap:9px;flex-wrap:wrap;margin-top:12px}
+  .lab button,.lab input{accent-color:var(--blue);font:inherit;cursor:pointer}
+  .lab button{border-radius:8px;background:#1a2738;color:var(--ink);border:1px solid #405672;min-width:42px;min-height:39px;padding:6px 12px}
+  .lab button:not(:disabled):hover{border-color:#9fcfff;background:#243a56}
+  .lab button[aria-pressed=true],.lab .blue{background:#183856;border-color:var(--blue);color:#a6d6ff}
+  .lab button:disabled{opacity:.5;cursor:default}
+  .lab :focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+  .lab .row>b{min-width:78px}
+  .lab input[type=range]{width:min(350px,50%)}
+  .lab .foot{border-top:1px solid #304053;padding-top:12px;margin-top:17px;justify-content:space-between}
+  .lab output{flex:1;color:#cddcec;font-size:16px}
+  .lab .ok,.lab .foot .ok{color:var(--green)}
+  .lab .gold,.lab button.gold[aria-pressed=true]{background:#372a15;border-color:var(--gold);color:#ffc367}
+  .lab .reset{color:#c0cfde;background:none;font-size:14px;min-height:34px}
+  .lab .notelet{font-size:14px;color:#b6c6d6;text-align:center;margin-top:8px}
+  .lab .math{text-align:center;margin-top:12px;font:19px/1.55 var(--mono);font-variant-numeric:tabular-nums}
+  .lab .tile{display:inline-grid;place-items:center;border:1px solid #59728a;border-radius:7px;min-width:46px;padding:7px 12px;font:20px var(--mono)}
+  .lab svg{display:block;margin:12px auto 0;width:100%;max-width:570px}
+  .lab svg text{font-family:var(--sans);fill:var(--ink)}
+  @media (prefers-reduced-motion:no-preference){
+    .lab button,.lab rect,.lab g{transition:background-color .16s,transform .32s,opacity .25s,height .32s,width .32s,y .32s,x .32s}
+  }
 </style>
 </head>
 <body>
@@ -324,31 +350,29 @@
   <h1>0. Ритуал: выпиши шаги по порядку</h1>
   <p class="sub">Учебник Т1″</p>
 <p class="st"><a href="index.html">← оглавление учебника</a></p>
-<p class="st">Не видно, с чего начать ⇒ выписывай шаги в строгом порядке: сначала что есть до первого действия, потом после первого действия, после второго, и так до конца. Каждая строка получается из предыдущей строки и действия.</p>
-<p class="st"><small>Что выписывать: сколько у кого после каждого дня, сколько осталось после каждой траты, что лежит в копилке каждое утро.</small></p>
-<p class="st">Строгий порядок нужен для двух вещей: ни одно действие не пропущено, и список сам показывает формулу.</p>
-<p class="st">Выписывай, пока не станет видно, как строка переходит в следующую.</p>
+<p class="st">В строку 0 запиши, что было до первого действия. В следующие строки впиши, что стало после первого действия, второго, третьего.</p>
+<p class="st">Слева нумеруй шаги, сверху подпиши столбцы. Если шаг — день, в строке 3 будет то, что осталось к вечеру третьего дня. Сколько строк понадобится для трёх дней? Четыре, ведь утро первого дня тоже надо записать.</p>
 <div class="st"><div class="tw"><table>
-<tr><th>что видно в списке</th><th>формула</th></tr>
-<tr><td>каждая строка больше или меньше предыдущей на одно и то же число</td><td>число действий = всё изменение : изменение за действие</td></tr>
-<tr><td>несколько действий вместе повторяются</td><td>круг: изменение за круг = сумма действий круга, потом деление с остатком</td></tr>
-<tr><td>начиная не с первой строки, каждая строка отличается от строки на круг раньше на одно и то же число</td><td>круг начинается со строки, где начался повтор; дальняя строка = строка таблицы + изменение за круг · число кругов</td></tr>
-<tr><td>каждая строка — это предыдущая, умноженная на долю</td><td>множители копятся: перемножь доли</td></tr>
-<tr><td>очередное действие выполнить нельзя</td><td>процесс кончился на предыдущей строке: последние действия перед концом пройди по одному</td></tr>
+<tr><th>что видно в списке</th><th>что делать</th></tr>
+<tr><td>за каждый шаг прибавляется или уходит поровну</td><td>раздели всё изменение на изменение за шаг</td></tr>
+<tr><td>одни и те же действия идут по кругу</td><td>посчитай шаги в круге и изменение за круг</td></tr>
+<tr><td>повтор начался позже</td><td>сначала пройди первые шаги, потом считай круги</td></tr>
+<tr><td>каждый раз берут долю остатка</td><td>перемножь доли, которые <b>остаются</b></td></tr>
+<tr><td>запас на исходе</td><td>перед каждым из последних шагов проверь, хватит ли запаса</td></tr>
 </table></div></div>
 <div id="a0" data-art="0"><h4 class="st">Пример 1. Саженцы в питомнике</h4></div>
 <div class="card task st"><span class="tag">Условие</span><p>В питомнике продают саженцы ёлок:</p><ul class="st"><li>сначала в питомнике 10 саженцев;</li><li>каждое утро в питомник привозят 7 новых саженцев;</li><li>каждый день до вечера продают 3 саженца;</li><li>однажды вечером в питомнике оказалось 94 саженца.</li></ul><p>Сколько всего саженцев продали к этому вечеру?</p></div>
-<details class="card spoiler st"><summary>Решение и ответ</summary><p class="st"><b>Выпишем по порядку:</b> строка 0 — что есть сначала, потом после дня 1, дня 2, дня 3, дня 4.</p><div class="st"><div class="tw"><table>
+<details class="card spoiler st"><summary>Решение и ответ</summary><p class="st"><b>Выпишем по порядку</b> первые четыре дня.</p><div class="st"><div class="tw"><table>
 <tr><th>после дня</th><th>привезли всего</th><th>продали всего</th><th>саженцев в питомнике</th></tr>
 <tr><td>0 (сначала)</td><td>0</td><td>0</td><td>10</td></tr>
 <tr><td>1</td><td>7</td><td>3</td><td>14</td></tr>
 <tr><td>2</td><td>14</td><td>6</td><td>18</td></tr>
 <tr><td>3</td><td>21</td><td>9</td><td>22</td></tr>
 <tr><td>4</td><td>28</td><td>12</td><td>26</td></tr>
-</table></div></div><p class="st"><b>Как устроен список:</b> в последнем столбце 10, 14, 18, 22, 26: каждая строка на 4 больше предыдущей ⇒ число дней = всё изменение : изменение за день.</p><div class="frm st">N(дней) = (94 − 10) : 4 = 84 : 4 = 21</div><p class="st">В столбце «продали всего» каждая строка на 3 больше предыдущей:</p><div class="frm st">N(проданных саженцев) = 3 · 21 = 63</div><p class="st"><b>Ответ на задачу:</b> к этому вечеру продали <b>63</b> саженца.</p><p class="st">Это приём «Действия повторяются по кругу ⇒ посчитай изменение за один круг и раздели на него с остатком»: круг здесь из одного дня, а остаток равен 0.</p></details>
+</table></div></div><p class="st"><b>Как устроен список.</b> В последнем столбце каждый раз прибавляется 4. Так будет и дальше, ведь за день привозят 7 и продают 3.</p><p class="st">Начальные 10 уже были в питомнике ⇒ делим на 4 только прибавку.</p><div class="frm st">N(дней) = (94 − 10) : 4 = 84 : 4 = 21</div><p class="st">Спрашивают о продажах ⇒ смотрим в столбец «продали всего».</p><div class="frm st">N(проданных саженцев) = 3 · 21 = 63</div><p class="st"><b>Ответ на задачу:</b> к этому вечеру продали <b>63</b> саженца.</p><p class="st"><b>Круг</b> — самый короткий набор действий, который повторяется в одном порядке. Здесь круг занимает один день.</p></details>
 <div id="a1" data-art="1"><h4 class="st">Пример 2. Белка и дупло</h4></div>
 <div class="card task st"><span class="tag">Условие</span><p>Белка хранит в дупле орехи и каждый день делает одно действие:</p><ul class="st"><li>сначала в дупле 5 орехов;</li><li>в день 1 белка приносит 9 орехов;</li><li>в день 2 она съедает 4 ореха из дупла;</li><li>в день 3 она приносит 2 ореха;</li><li>с дня 4 всё повторяется в том же порядке: 9 принесла, 4 съела, 2 принесла, и так далее.</li></ul><p>Сколько орехов будет в дупле после дня 38?</p></div>
-<details class="card spoiler st"><summary>Решение и ответ</summary><p class="st"><b>Выпишем по порядку:</b> строка 0 — что есть сначала, потом после дня 1, дня 2 и так до дня 6.</p><div class="st"><div class="tw"><table>
+<details class="card spoiler st"><summary>Решение и ответ</summary><p class="st"><b>Выпишем по порядку</b> первые шесть дней.</p><div class="st"><div class="tw"><table>
 <tr><th>после дня</th><th>действие</th><th>орехов в дупле</th></tr>
 <tr><td>0</td><td>сначала</td><td>5</td></tr>
 <tr><td>1</td><td>+9</td><td>14</td></tr>
@@ -357,35 +381,37 @@
 <tr><td>4</td><td>+9</td><td>21</td></tr>
 <tr><td>5</td><td>−4</td><td>17</td></tr>
 <tr><td>6</td><td>+2</td><td>19</td></tr>
-</table></div></div><p class="st"><b>Как устроен список:</b></p><ul class="st"><li>в столбце «действие» строки 4–6 повторяют строки 1–3 ⇒ круг здесь 3 дня;</li><li>строка 3 на 7 больше строки 0, строка 6 на 7 больше строки 3 ⇒ за круг орехов становится на 7 больше.</li></ul><div class="frm st">Это сумма действий круга: 9 − 4 + 2 = 7</div><p class="st">Число кругов: 38 : 3 = 12 (ост. 2)</p><p class="st">После 12 целых кругов прошло 36 дней:</p><div class="frm st">N(орехов после дня 36) = 5 + 7 · 12 = 89</div><p class="st">Остаток 2 ⇒ впереди ещё два дня, пройдём их по одному:</p><ul class="st"><li>день 37: 89 + 9 = 98;</li><li>день 38: 98 − 4 = 94.</li></ul><p class="st"><b>Ответ на задачу:</b> после дня 38 в дупле будет <b>94</b> ореха.</p><p class="st">Это приём «Действия повторяются по кругу ⇒ посчитай изменение за один круг и раздели на него с остатком».</p></details>
+</table></div></div><p class="st"><b>Как устроен список.</b> В столбце «действие» строки 4–6 повторяют строки 1–3. Числа орехов разные, зато каждый круг занимает 3 дня и добавляет 9 − 4 + 2 = 7 орехов.</p><p class="st">Что делить на что? Даны 38 <b>дней</b> ⇒ делим на 3 <b>дня</b> в круге.</p><p class="st">38 : 3 = 12 (ост. 2)</p><p class="st">Проверим деление. 12 целых кругов занимают 3 · 12 = 36 дней, остаются 2 дня. Ещё один круг не поместится, ведь 2 &lt; 3.</p><p class="st">Теперь считаем орехи.</p><div class="frm st">N(орехов после дня 36) = 5 + 7 · 12 = 89</div><p class="st">Остаток 2 ⇒ впереди ещё два дня, пройдём их по одному:</p><ul class="st"><li>день 37: 89 + 9 = 98;</li><li>день 38: 98 − 4 = 94.</li></ul><p class="st"><b>Ответ на задачу:</b> после дня 38 в дупле будет <b>94</b> ореха.</p><p class="st">⚠ Остаток 2 показывает, сколько <b>действий</b> осталось выполнить. Вместе они добавляют 9 − 4 = 5 орехов.</p></details>
 <div id="a2" data-art="2"><h4 class="st">Пример 3. Две поленницы</h4></div>
 <div class="card task st"><span class="tag">Условие</span><p>У лесника две поленницы, одна у дома, другая у сарая:</p><ul class="st"><li>сначала у дома 70 поленьев, а у сарая 53;</li><li>каждый день лесник берёт 5 поленьев из той поленницы, где их в этот день больше;</li><li>из этих 5 поленьев он 3 перекладывает в другую поленницу, а 2 сжигает в печи.</li></ul><p>Сколько поленьев будет в каждой поленнице после дня 27?</p></div>
-<details class="card spoiler st"><summary>Решение и ответ</summary><p class="st"><b>Выпишем по порядку:</b> строка 0 — поленья у дома и у сарая сначала, потом после дня 1, дня 2 и так до дня 6.</p><figure class='st'><svg viewBox='0 0 144 117' role='img' aria-label='Поленья в двух поленницах после дней 0–6' style='max-width:520px'><defs><marker id='st1_65752' viewBox='0 0 6 6' refX='5' refY='3' markerWidth='4' markerHeight='4' orient='auto'><path d='M0 0L6 3L0 6z' fill='#f0a83c'/></marker></defs><text x='69.00' y='6.00' fill='#f0a83c' font-size='4.0' text-anchor='middle' font-weight='600'>у дома</text><text x='97.00' y='6.00' fill='#5ba8f5' font-size='4.0' text-anchor='middle' font-weight='600'>у сарая</text><text x='53.00' y='15.30' fill='#cfdae6' font-size='3.6' text-anchor='end' font-weight='700'>строка 0: сначала</text><rect x='56' y='9' width='26' height='10' rx='1' fill='#f0a83c' fill-opacity='0.12' stroke='#f0a83c' stroke-width='0.5'/><text x='69.00' y='15.40' fill='#e8eef6' font-size='4.2' text-anchor='middle' font-weight='700'>70</text><rect x='84' y='9' width='26' height='10' rx='1' fill='#5ba8f5' fill-opacity='0.12' stroke='#5ba8f5' stroke-width='0.5'/><text x='97.00' y='15.40' fill='#e8eef6' font-size='4.2' text-anchor='middle' font-weight='700'>53</text><text x='53.00' y='31.30' fill='#cfdae6' font-size='3.6' text-anchor='end' font-weight='700'>строка 1: после дня 1</text><rect x='56' y='25' width='26' height='10' rx='1' fill='#f0a83c' fill-opacity='0.12' stroke='#f0a83c' stroke-width='0.5'/><text x='69.00' y='31.40' fill='#e8eef6' font-size='4.2' text-anchor='middle' font-weight='700'>65</text><rect x='84' y='25' width='26' height='10' rx='1' fill='#5ba8f5' fill-opacity='0.12' stroke='#5ba8f5' stroke-width='0.5'/><text x='97.00' y='31.40' fill='#e8eef6' font-size='4.2' text-anchor='middle' font-weight='700'>56</text><text x='69.00' y='23.20' fill='#93a1b1' font-size='3.2' text-anchor='middle' font-weight='600'>−5</text><text x='97.00' y='23.20' fill='#93a1b1' font-size='3.2' text-anchor='middle' font-weight='600'>+3</text><text x='53.00' y='47.30' fill='#f0a83c' font-size='3.6' text-anchor='end' font-weight='700'>строка 2: после дня 2</text><rect x='56' y='41' width='26' height='10' rx='1' fill='#f0a83c' fill-opacity='0.12' stroke='#f0a83c' stroke-width='0.5'/><text x='69.00' y='47.40' fill='#e8eef6' font-size='4.2' text-anchor='middle' font-weight='700'>60</text><rect x='84' y='41' width='26' height='10' rx='1' fill='#5ba8f5' fill-opacity='0.12' stroke='#5ba8f5' stroke-width='0.5'/><text x='97.00' y='47.40' fill='#e8eef6' font-size='4.2' text-anchor='middle' font-weight='700'>59</text><rect x='54.8' y='39.8' width='56.4' height='12.4' rx='2' fill='none' stroke='#f0a83c' stroke-width='0.9'/><text x='69.00' y='38.45' fill='#93a1b1' font-size='3.2' text-anchor='middle' font-weight='600'>−5</text><text x='97.00' y='38.45' fill='#93a1b1' font-size='3.2' text-anchor='middle' font-weight='600'>+3</text><text x='53.00' y='63.30' fill='#cfdae6' font-size='3.6' text-anchor='end' font-weight='700'>строка 3: после дня 3</text><rect x='56' y='57' width='26' height='10' rx='1' fill='#f0a83c' fill-opacity='0.12' stroke='#f0a83c' stroke-width='0.5'/><text x='69.00' y='63.40' fill='#e8eef6' font-size='4.2' text-anchor='middle' font-weight='700'>55</text><rect x='84' y='57' width='26' height='10' rx='1' fill='#5ba8f5' fill-opacity='0.12' stroke='#5ba8f5' stroke-width='0.5'/><text x='97.00' y='63.40' fill='#e8eef6' font-size='4.2' text-anchor='middle' font-weight='700'>62</text><text x='69.00' y='55.85' fill='#93a1b1' font-size='3.2' text-anchor='middle' font-weight='600'>−5</text><text x='97.00' y='55.85' fill='#93a1b1' font-size='3.2' text-anchor='middle' font-weight='600'>+3</text><text x='53.00' y='79.30' fill='#f0a83c' font-size='3.6' text-anchor='end' font-weight='700'>строка 4: после дня 4</text><rect x='56' y='73' width='26' height='10' rx='1' fill='#f0a83c' fill-opacity='0.12' stroke='#f0a83c' stroke-width='0.5'/><text x='69.00' y='79.40' fill='#e8eef6' font-size='4.2' text-anchor='middle' font-weight='700'>58</text><rect x='84' y='73' width='26' height='10' rx='1' fill='#5ba8f5' fill-opacity='0.12' stroke='#5ba8f5' stroke-width='0.5'/><text x='97.00' y='79.40' fill='#e8eef6' font-size='4.2' text-anchor='middle' font-weight='700'>57</text><rect x='54.8' y='71.8' width='56.4' height='12.4' rx='2' fill='none' stroke='#f0a83c' stroke-width='0.9'/><text x='69.00' y='70.45' fill='#93a1b1' font-size='3.2' text-anchor='middle' font-weight='600'>+3</text><text x='97.00' y='70.45' fill='#93a1b1' font-size='3.2' text-anchor='middle' font-weight='600'>−5</text><text x='53.00' y='95.30' fill='#cfdae6' font-size='3.6' text-anchor='end' font-weight='700'>строка 5: после дня 5</text><rect x='56' y='89' width='26' height='10' rx='1' fill='#f0a83c' fill-opacity='0.12' stroke='#f0a83c' stroke-width='0.5'/><text x='69.00' y='95.40' fill='#e8eef6' font-size='4.2' text-anchor='middle' font-weight='700'>53</text><rect x='84' y='89' width='26' height='10' rx='1' fill='#5ba8f5' fill-opacity='0.12' stroke='#5ba8f5' stroke-width='0.5'/><text x='97.00' y='95.40' fill='#e8eef6' font-size='4.2' text-anchor='middle' font-weight='700'>60</text><text x='69.00' y='87.85' fill='#93a1b1' font-size='3.2' text-anchor='middle' font-weight='600'>−5</text><text x='97.00' y='87.85' fill='#93a1b1' font-size='3.2' text-anchor='middle' font-weight='600'>+3</text><text x='53.00' y='111.30' fill='#f0a83c' font-size='3.6' text-anchor='end' font-weight='700'>строка 6: после дня 6</text><rect x='56' y='105' width='26' height='10' rx='1' fill='#f0a83c' fill-opacity='0.12' stroke='#f0a83c' stroke-width='0.5'/><text x='69.00' y='111.40' fill='#e8eef6' font-size='4.2' text-anchor='middle' font-weight='700'>56</text><rect x='84' y='105' width='26' height='10' rx='1' fill='#5ba8f5' fill-opacity='0.12' stroke='#5ba8f5' stroke-width='0.5'/><text x='97.00' y='111.40' fill='#e8eef6' font-size='4.2' text-anchor='middle' font-weight='700'>55</text><rect x='54.8' y='103.8' width='56.4' height='12.4' rx='2' fill='none' stroke='#f0a83c' stroke-width='0.9'/><text x='69.00' y='102.45' fill='#93a1b1' font-size='3.2' text-anchor='middle' font-weight='600'>+3</text><text x='97.00' y='102.45' fill='#93a1b1' font-size='3.2' text-anchor='middle' font-weight='600'>−5</text><path d='M113 46.0 C120 46.0 120 78.0 114 78.0' fill='none' stroke='#f0a83c' stroke-width='0.8' marker-end='url(#st1_65752)'/><text x='121.00' y='63.20' fill='#f0a83c' font-size='3.4' text-anchor='start' font-weight='700'>−2 в каждой</text><path d='M113 78.0 C120 78.0 120 110.0 114 110.0' fill='none' stroke='#f0a83c' stroke-width='0.8' marker-end='url(#st1_65752)'/><text x='121.00' y='95.20' fill='#f0a83c' font-size='3.4' text-anchor='start' font-weight='700'>−2 в каждой</text></svg><figcaption>Мелко между строками — изменение за день.</figcaption></figure><p class="st"><b>Как устроен список:</b></p><ul class="st"><li>в строке 2 у дома на 1 полено больше, чем у сарая, и в строке 4 снова на 1 больше ⇒ после дня 4 всё идёт так же, как после дня 2;</li><li>круг здесь 2 дня, и начинается он со строки 2, а строки 0 и 1 в него не входят;</li><li>за круг каждая поленница один раз отдаёт 5 и один раз получает 3 ⇒ в каждой становится на 5 − 3 = 2 полена меньше.</li></ul><div class="frm st">Дальняя строка = строка таблицы − 2 · число кругов</div><p class="st">До дня 27 от строки 2 остаётся 27 − 2 = 25 дней.</p><p class="st">Число кругов: 25 : 2 = 12 (ост. 1)</p><p class="st">В строке 2 у дома 60 поленьев, а у сарая 59, и после 12 целых кругов идёт строка 26:</p><div class="frm st">N(у дома после дня 26) = 60 − 2 · 12 = 36</div><div class="frm st">N(у сарая после дня 26) = 59 − 2 · 12 = 35</div><p class="st">Остаток 1 ⇒ впереди ещё один день, день 27, и в этот день больше поленьев у дома:</p><ul class="st"><li>у дома: 36 − 5 = 31;</li><li>у сарая: 35 + 3 = 38.</li></ul><p class="st"><b>Ответ на задачу:</b> после дня 27 у дома будет <b>31</b> полено, а у сарая <b>38</b>.</p><p class="st">Это приём «Действия повторяются по кругу ⇒ посчитай изменение за один круг и раздели на него с остатком»: круг в условии не назван, его показал список.</p></details>
+<details class="card spoiler st"><summary>Решение и ответ</summary><p class="st"><b>Выпишем по порядку:</b> строка 0 — поленья у дома и у сарая сначала, потом после дня 1, дня 2 и так до дня 6.</p><figure class='st'><svg viewBox='0 0 132 117' role='img' aria-label='Поленья у дома, у сарая и разность за первые шесть дней' style='max-width:590px'><defs><marker id='st1_87385' viewBox='0 0 6 6' refX='5' refY='3' markerWidth='4' markerHeight='4' orient='auto'><path d='M0 0L6 3L0 6z' fill='#f0a83c'/></marker></defs><text x='34.00' y='6.00' fill='#f0a83c' font-size='4.0' text-anchor='middle' font-weight='600'>у дома</text><text x='60.00' y='6.00' fill='#5ba8f5' font-size='4.0' text-anchor='middle' font-weight='600'>у сарая</text><text x='86.00' y='6.00' fill='#5fd38d' font-size='4.0' text-anchor='middle' font-weight='600'>разность</text><text x='19.00' y='15.30' fill='#cfdae6' font-size='3.6' text-anchor='end' font-weight='700'>сначала</text><rect x='22' y='9' width='24' height='10' rx='1' fill='#f0a83c' fill-opacity='0.12' stroke='#f0a83c' stroke-width='0.5'/><text x='34.00' y='15.40' fill='#e8eef6' font-size='4.2' text-anchor='middle' font-weight='700'>70</text><rect x='48' y='9' width='24' height='10' rx='1' fill='#5ba8f5' fill-opacity='0.12' stroke='#5ba8f5' stroke-width='0.5'/><text x='60.00' y='15.40' fill='#e8eef6' font-size='4.2' text-anchor='middle' font-weight='700'>53</text><rect x='74' y='9' width='24' height='10' rx='1' fill='#5fd38d' fill-opacity='0.12' stroke='#5fd38d' stroke-width='0.5'/><text x='86.00' y='15.40' fill='#e8eef6' font-size='4.2' text-anchor='middle' font-weight='700'>17</text><text x='19.00' y='31.30' fill='#cfdae6' font-size='3.6' text-anchor='end' font-weight='700'>день 1</text><rect x='22' y='25' width='24' height='10' rx='1' fill='#f0a83c' fill-opacity='0.12' stroke='#f0a83c' stroke-width='0.5'/><text x='34.00' y='31.40' fill='#e8eef6' font-size='4.2' text-anchor='middle' font-weight='700'>65</text><rect x='48' y='25' width='24' height='10' rx='1' fill='#5ba8f5' fill-opacity='0.12' stroke='#5ba8f5' stroke-width='0.5'/><text x='60.00' y='31.40' fill='#e8eef6' font-size='4.2' text-anchor='middle' font-weight='700'>56</text><rect x='74' y='25' width='24' height='10' rx='1' fill='#5fd38d' fill-opacity='0.12' stroke='#5fd38d' stroke-width='0.5'/><text x='86.00' y='31.40' fill='#e8eef6' font-size='4.2' text-anchor='middle' font-weight='700'>9</text><text x='34.00' y='23.20' fill='#93a1b1' font-size='3.2' text-anchor='middle' font-weight='600'>−5</text><text x='60.00' y='23.20' fill='#93a1b1' font-size='3.2' text-anchor='middle' font-weight='600'>+3</text><text x='19.00' y='47.30' fill='#f0a83c' font-size='3.6' text-anchor='end' font-weight='700'>день 2</text><rect x='22' y='41' width='24' height='10' rx='1' fill='#f0a83c' fill-opacity='0.12' stroke='#f0a83c' stroke-width='0.5'/><text x='34.00' y='47.40' fill='#e8eef6' font-size='4.2' text-anchor='middle' font-weight='700'>60</text><rect x='48' y='41' width='24' height='10' rx='1' fill='#5ba8f5' fill-opacity='0.12' stroke='#5ba8f5' stroke-width='0.5'/><text x='60.00' y='47.40' fill='#e8eef6' font-size='4.2' text-anchor='middle' font-weight='700'>59</text><rect x='74' y='41' width='24' height='10' rx='1' fill='#5fd38d' fill-opacity='0.12' stroke='#5fd38d' stroke-width='0.5'/><text x='86.00' y='47.40' fill='#e8eef6' font-size='4.2' text-anchor='middle' font-weight='700'>1</text><rect x='20.8' y='39.8' width='78.4' height='12.4' rx='2' fill='none' stroke='#f0a83c' stroke-width='0.9'/><text x='34.00' y='38.45' fill='#93a1b1' font-size='3.2' text-anchor='middle' font-weight='600'>−5</text><text x='60.00' y='38.45' fill='#93a1b1' font-size='3.2' text-anchor='middle' font-weight='600'>+3</text><text x='19.00' y='63.30' fill='#cfdae6' font-size='3.6' text-anchor='end' font-weight='700'>день 3</text><rect x='22' y='57' width='24' height='10' rx='1' fill='#f0a83c' fill-opacity='0.12' stroke='#f0a83c' stroke-width='0.5'/><text x='34.00' y='63.40' fill='#e8eef6' font-size='4.2' text-anchor='middle' font-weight='700'>55</text><rect x='48' y='57' width='24' height='10' rx='1' fill='#5ba8f5' fill-opacity='0.12' stroke='#5ba8f5' stroke-width='0.5'/><text x='60.00' y='63.40' fill='#e8eef6' font-size='4.2' text-anchor='middle' font-weight='700'>62</text><rect x='74' y='57' width='24' height='10' rx='1' fill='#5fd38d' fill-opacity='0.12' stroke='#5fd38d' stroke-width='0.5'/><text x='86.00' y='63.40' fill='#e8eef6' font-size='4.2' text-anchor='middle' font-weight='700'>−7</text><text x='34.00' y='55.85' fill='#93a1b1' font-size='3.2' text-anchor='middle' font-weight='600'>−5</text><text x='60.00' y='55.85' fill='#93a1b1' font-size='3.2' text-anchor='middle' font-weight='600'>+3</text><text x='19.00' y='79.30' fill='#f0a83c' font-size='3.6' text-anchor='end' font-weight='700'>день 4</text><rect x='22' y='73' width='24' height='10' rx='1' fill='#f0a83c' fill-opacity='0.12' stroke='#f0a83c' stroke-width='0.5'/><text x='34.00' y='79.40' fill='#e8eef6' font-size='4.2' text-anchor='middle' font-weight='700'>58</text><rect x='48' y='73' width='24' height='10' rx='1' fill='#5ba8f5' fill-opacity='0.12' stroke='#5ba8f5' stroke-width='0.5'/><text x='60.00' y='79.40' fill='#e8eef6' font-size='4.2' text-anchor='middle' font-weight='700'>57</text><rect x='74' y='73' width='24' height='10' rx='1' fill='#5fd38d' fill-opacity='0.12' stroke='#5fd38d' stroke-width='0.5'/><text x='86.00' y='79.40' fill='#e8eef6' font-size='4.2' text-anchor='middle' font-weight='700'>1</text><rect x='20.8' y='71.8' width='78.4' height='12.4' rx='2' fill='none' stroke='#f0a83c' stroke-width='0.9'/><text x='34.00' y='70.45' fill='#93a1b1' font-size='3.2' text-anchor='middle' font-weight='600'>+3</text><text x='60.00' y='70.45' fill='#93a1b1' font-size='3.2' text-anchor='middle' font-weight='600'>−5</text><text x='19.00' y='95.30' fill='#cfdae6' font-size='3.6' text-anchor='end' font-weight='700'>день 5</text><rect x='22' y='89' width='24' height='10' rx='1' fill='#f0a83c' fill-opacity='0.12' stroke='#f0a83c' stroke-width='0.5'/><text x='34.00' y='95.40' fill='#e8eef6' font-size='4.2' text-anchor='middle' font-weight='700'>53</text><rect x='48' y='89' width='24' height='10' rx='1' fill='#5ba8f5' fill-opacity='0.12' stroke='#5ba8f5' stroke-width='0.5'/><text x='60.00' y='95.40' fill='#e8eef6' font-size='4.2' text-anchor='middle' font-weight='700'>60</text><rect x='74' y='89' width='24' height='10' rx='1' fill='#5fd38d' fill-opacity='0.12' stroke='#5fd38d' stroke-width='0.5'/><text x='86.00' y='95.40' fill='#e8eef6' font-size='4.2' text-anchor='middle' font-weight='700'>−7</text><text x='34.00' y='87.85' fill='#93a1b1' font-size='3.2' text-anchor='middle' font-weight='600'>−5</text><text x='60.00' y='87.85' fill='#93a1b1' font-size='3.2' text-anchor='middle' font-weight='600'>+3</text><text x='19.00' y='111.30' fill='#f0a83c' font-size='3.6' text-anchor='end' font-weight='700'>день 6</text><rect x='22' y='105' width='24' height='10' rx='1' fill='#f0a83c' fill-opacity='0.12' stroke='#f0a83c' stroke-width='0.5'/><text x='34.00' y='111.40' fill='#e8eef6' font-size='4.2' text-anchor='middle' font-weight='700'>56</text><rect x='48' y='105' width='24' height='10' rx='1' fill='#5ba8f5' fill-opacity='0.12' stroke='#5ba8f5' stroke-width='0.5'/><text x='60.00' y='111.40' fill='#e8eef6' font-size='4.2' text-anchor='middle' font-weight='700'>55</text><rect x='74' y='105' width='24' height='10' rx='1' fill='#5fd38d' fill-opacity='0.12' stroke='#5fd38d' stroke-width='0.5'/><text x='86.00' y='111.40' fill='#e8eef6' font-size='4.2' text-anchor='middle' font-weight='700'>1</text><rect x='20.8' y='103.8' width='78.4' height='12.4' rx='2' fill='none' stroke='#f0a83c' stroke-width='0.9'/><text x='34.00' y='102.45' fill='#93a1b1' font-size='3.2' text-anchor='middle' font-weight='600'>+3</text><text x='60.00' y='102.45' fill='#93a1b1' font-size='3.2' text-anchor='middle' font-weight='600'>−5</text><path d='M101 46.0 C108 46.0 108 78.0 102 78.0' fill='none' stroke='#f0a83c' stroke-width='0.8' marker-end='url(#st1_87385)'/><text x='109.00' y='63.20' fill='#f0a83c' font-size='3.4' text-anchor='start' font-weight='700'>−2 в каждой</text><path d='M101 78.0 C108 78.0 108 110.0 102 110.0' fill='none' stroke='#f0a83c' stroke-width='0.8' marker-end='url(#st1_87385)'/><text x='109.00' y='95.20' fill='#f0a83c' font-size='3.4' text-anchor='start' font-weight='700'>−2 в каждой</text></svg><figcaption>Разность — число поленьев у дома минус число поленьев у сарая. Рамкой отмечены строки с разностью 1.</figcaption></figure><p class="st"><b>Как устроен список.</b> Лесник берёт там, где поленьев больше. Поэтому посчитаем разность — сколько у дома минус сколько у сарая. Если больше у сарая, разность отрицательная.</p><p class="st">В строке 2 разность равна 1, и в строке 4 снова 1. Почему она вернётся и в следующий раз?</p><ul class="st"><li>Когда у дома на 1 полено больше, у дома убудет 5, а у сарая прибавится 3 ⇒ разность станет 1 − 5 − 3 = −7.</li><li>Теперь больше у сарая ⇒ разность станет −7 + 3 + 5 = 1.</li></ul><p class="st">Пока хватает поленьев, эти два шага повторяются. За круг каждая поленница отдаёт 5 и получает 3 ⇒ в каждой на 2 полена меньше.</p><p class="st">До дня 27 от строки 2 остаётся 27 − 2 = 25 дней.</p><p class="st">Число кругов: 25 : 2 = 12 (ост. 1)</p><p class="st">В строке 2 у дома 60 поленьев, а у сарая 59, и после 12 целых кругов идёт строка 26:</p><div class="frm st">N(у дома после дня 26) = 60 − 2 · 12 = 36</div><div class="frm st">N(у сарая после дня 26) = 59 − 2 · 12 = 35</div><p class="st">Хватало ли поленьев на все эти дни? Даже перед последним кругом в обеих поленницах больше 5 поленьев, а в каждом предыдущем круге ещё больше.</p><p class="st">Остаток 1 ⇒ на день 27 берём поленья у дома, где их больше.</p><ul class="st"><li>у дома: 36 − 5 = 31;</li><li>у сарая: 35 + 3 = 38.</li></ul><p class="st"><b>Ответ на задачу:</b> после дня 27 у дома будет <b>31</b> полено, а у сарая <b>38</b>.</p><p class="st">⚠ Дни 1 и 2 в круги не входят. Оба раза лесник брал поленья у дома.</p></details>
 <div id="a3" data-art="3"><h4 class="st">Пример 4. Длинный забор</h4></div>
 <div class="card task st"><span class="tag">Условие</span><p>Маляр красит забор три дня:</p><ul class="st"><li>в первый день он покрасил 1/4 всего забора;</li><li>во второй день он покрасил 1/3 того, что осталось;</li><li>в третий день он покрасил 2/5 того, что осталось после второго дня;</li><li>после третьего дня осталось покрасить 36 м забора.</li></ul><p>Сколько метров в длину весь забор?</p></div>
-<details class="card spoiler st"><summary>Решение и ответ</summary><p class="st"><b>Выпишем по порядку:</b> строка 0 — весь забор, его длина f метров, потом сколько метров осталось покрасить после дня 1, дня 2, дня 3.</p><div class="st"><div class="tw"><table>
+<details class="card spoiler st"><summary>Решение и ответ</summary><p class="st"><b>Выпишем по порядку</b> длину некрашеной части. Сначала это весь забор длиной f метров.</p><div class="st"><div class="tw"><table>
 <tr><th>после дня</th><th>покрасил</th><th>не покрасил</th><th>осталось покрасить, м</th></tr>
 <tr><td>0</td><td>—</td><td>—</td><td>f</td></tr>
 <tr><td>1</td><td>1/4</td><td>1 − 1/4 = 3/4</td><td>f · 3/4</td></tr>
 <tr><td>2</td><td>1/3 остатка</td><td>1 − 1/3 = 2/3 остатка</td><td>f · 3/4 · 2/3</td></tr>
 <tr><td>3</td><td>2/5 остатка</td><td>1 − 2/5 = 3/5 остатка</td><td>f · 3/4 · 2/3 · 3/5</td></tr>
-</table></div></div><p class="st"><b>Как устроен список:</b> в столбце «осталось покрасить» каждая строка — это строка над ней с ещё одним множителем, долей «не покрасил» из своей строки ⇒ в строке 3 стоят все три множителя ⇒ перемножим их.</p><div class="frm st">3/4 · 2/3 · 3/5 = 3/10</div><p class="st">В последней строке 36 м:</p><div class="frm st">f · 3/10 = 36</div><div class="frm st">f = 36 : 3 · 10 = 120</div><p class="st"><b>Ответ на задачу:</b> длина всего забора <b>120</b> м.</p><p class="st">Это приём «Несколько раз подряд забирают долю остатка ⇒ перемножь доли, которые остаются».</p></details>
+</table></div></div><p class="st"><b>Как устроен список.</b> На второй день маляр оставил некрашеными 2/3 от вчерашних 3/4. Это 3/4 · 2/3 = 1/2 всего забора. На третий день осталось 3/5 от этой половины.</p><div class="frm st">3/4 · 2/3 · 3/5 = 3/10</div><p class="st">В последней строке 36 м:</p><div class="frm st">f · 3/10 = 36</div><p class="st">Три десятых забора — это 36 м ⇒ одна десятая равна 36 : 3 = 12 м.</p><div class="frm st">f = 12 · 10 = 120</div><p class="st"><b>Ответ на задачу:</b> длина всего забора <b>120</b> м.</p><p class="st">⚠ Каждый раз умножали на долю, которую осталось покрасить.</p></details>
 <div id="a4" data-art="4"><h4 class="st">Пример 5. Крышки от сока</h4></div>
 <div class="card task st"><span class="tag">Условие</span><p>Марк меняет в киоске крышки от бутылок на сок:</p><ul class="st"><li>сначала у Марка 110 крышек;</li><li>за 6 крышек в киоске дают одну полную бутылку сока с крышкой;</li><li>Марк выпивает сок и оставляет крышку от этой бутылки себе;</li><li>он меняет крышки снова и снова, пока их хватает на обмен.</li></ul><p>Сколько бутылок сока получит Марк?</p></div>
-<details class="card spoiler st"><summary>Решение и ответ</summary><p class="st"><b>Выпишем по порядку:</b> строка 0 — сколько крышек сначала, потом после обмена 1, 2, 3, 4.</p><div class="st"><div class="tw"><table>
+<details class="card spoiler st"><summary>Опыт · Хватит на вторую бутылку?</summary><p class="st">Для пробы возьми 10 крышек. Хватит ли их на две бутылки? Проверь, а потом добавь одну крышку и сравни.</p></details>
+<details class="card spoiler st"><summary>Решение и ответ</summary><p class="st"><b>Выпишем по порядку</b> первые четыре обмена.</p><div class="st"><div class="tw"><table>
 <tr><th>после обмена</th><th>действие</th><th>крышек у Марка</th></tr>
 <tr><td>0</td><td>сначала</td><td>110</td></tr>
 <tr><td>1</td><td>−6 и +1</td><td>105</td></tr>
 <tr><td>2</td><td>−6 и +1</td><td>100</td></tr>
 <tr><td>3</td><td>−6 и +1</td><td>95</td></tr>
 <tr><td>4</td><td>−6 и +1</td><td>90</td></tr>
-</table></div></div><p class="st"><b>Как устроен список:</b> каждая строка на 6 − 1 = 5 меньше предыдущей ⇒ деление на 5 покажет, где конец близко.</p><div class="frm st">110 : 5 = 22</div><p class="st">Если бы на обмен хватало 5 крышек, обменов было бы 22.</p><p class="st">Но для обмена нужно 6 крышек, а не 5 ⇒ отступим на три обмена назад, к обмену 22 − 3 = 19, и пройдём последние строки по одной.</p><div class="frm st">N(крышек после обмена 19) = 110 − 5 · 19 = 15</div><div class="st"><div class="tw"><table>
-<tr><th>после обмена</th><th>действие</th><th>крышек у Марка</th></tr>
-<tr><td>19</td><td>−6 и +1</td><td>15</td></tr>
-<tr><td>20</td><td>−6 и +1</td><td>10</td></tr>
-<tr><td>21</td><td>−6 и +1</td><td>5</td></tr>
-<tr><td>22</td><td>нужно 6, а есть 5</td><td>обмен невозможен</td></tr>
-</table></div></div><p class="st">Процесс кончается после обмена 21, и за каждый обмен Марк получает одну бутылку:</p><div class="frm st">N(бутылок) = 21</div><p class="st"><b>Ответ на задачу:</b> Марк получит <b>21</b> бутылку сока.</p><p class="st">Это приём «Действия повторяются по кругу ⇒ посчитай изменение за один круг и раздели на него с остатком»: круг здесь из одного обмена, а в конце каждое действие проверено, выполнимо ли оно.</p></details>
+</table></div></div><p class="st"><b>Как устроен список.</b> На обмен надо принести 6 крышек, одну Марк получает обратно. За обмен он теряет 6 − 1 = 5 крышек.</p><div class="frm st">110 : 5 = 22</div><p class="st">Почему нельзя сразу ответить «22 бутылки»? После любого обмена у Марка останется хотя бы одна крышка — от последней бутылки. А после 22 обменов осталось бы 110 − 5 · 22 = 0.</p><p class="st">Проверим, получится ли сделать 21 обмен.</p><div class="st"><div class="tw"><table>
+<tr><th>перед обменом</th><th>крышек</th><th>наберётся ли шесть</th><th>после обмена</th></tr>
+<tr><td>20</td><td>110 − 5 · 19 = 15</td><td>да</td><td>10</td></tr>
+<tr><td>21</td><td>10</td><td>да</td><td>5</td></tr>
+<tr><td>22</td><td>5</td><td>нет</td><td>обмен невозможен</td></tr>
+</table></div></div><p class="st">Перед предыдущими обменами крышек было ещё больше. За каждый обмен Марк получал одну бутылку.</p><p class="st"><b>Ответ на задачу:</b> Марк получит <b>21</b> бутылку сока.</p></details>
+<p class="st"><b>★</b> Можно ли получить 22 бутылки, если одолжить у друга одну крышку и в конце вернуть её?</p>
+<details class="card spoiler st"><summary>Ответ к ★</summary><p class="st">Да. После 21 обмена у Марка 5 крышек. С одолженной будет 6, а крышку от новой бутылки Марк вернёт другу.</p></details>
 <p class="st"><a href="glava-01.html">1. Предметы перекладывают, добавляют или забирают ⇒ нарисуй таблицу моментов →</a></p>
 <div class="pager"></div>
 </main>
@@ -447,6 +473,118 @@
     root.classList.remove('anim');       // JS сломался — текст всё равно виден
     console.error(err);
   }
+})();
+</script>
+<script>
+(function () {
+'use strict';
+// Все опыты работают локально и не зависят от порядка других подсказок.
+const tab = Array.from(document.querySelectorAll('details > summary'))
+  .find(el => el.textContent.startsWith('Опыт · '));
+const panel = tab.parentElement;
+panel.classList.add('opyt');
+const lab = document.createElement('div');
+lab.className = 'lab';
+panel.append(lab);
+
+function setup(markup, reset) {
+  lab.innerHTML = markup + '<div class="foot"><output aria-live="polite" aria-atomic="true"></output>' +
+    '<button type="button" class="reset">Сначала</button></div>';
+  lab.querySelector('.reset').onclick = reset;
+  reset();
+}
+const get = selector => lab.querySelector(selector);
+const all = selector => Array.from(lab.querySelectorAll(selector));
+function say(message, correct = false) {
+  const out = get('output');
+  out.textContent = message;
+  out.classList.toggle('ok', correct);
+}
+function buttons(values, label, click) {
+  const row = document.createElement('div');
+  row.className = 'row';
+  row.setAttribute('role', 'group');
+  row.setAttribute('aria-label', label);
+  values.forEach((value, i) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.textContent = value;
+    b.onclick = () => click(i, b);
+    row.append(b);
+  });
+  return row;
+}
+function slider(label, min, max, update) {
+  const wrap = document.createElement('div');
+  wrap.className = 'row';
+  wrap.innerHTML = '<b></b><button type="button" aria-label="Уменьшить">−</button>' +
+    '<input type="range"><button type="button" aria-label="Увеличить">+</button>';
+  const bar = wrap.querySelector('input');
+  bar.setAttribute('aria-label', label);
+  bar.min = min;
+  bar.max = max;
+  function set(n) {
+    bar.value = n;
+    const value = bar.valueAsNumber;
+    wrap.querySelector('b').textContent = label + ' = ' + value;
+    wrap.querySelector('button').disabled = value === min;
+    wrap.lastChild.disabled = value === max;
+    update(value);
+  }
+  bar.oninput = () => set(bar.value);
+  wrap.querySelector('button').onclick = () => set(bar.valueAsNumber - 1);
+  wrap.lastChild.onclick = () => set(bar.valueAsNumber + 1);
+  lab.prepend(wrap);
+  return set;
+}
+function mark(b, active) {
+  b.setAttribute('aria-pressed', String(active));
+}
+
+// Шесть крышек несём в киоск, крышку от сока возвращаем в запас.
+let stock, made, start;
+function draw() {
+  const caps = Array.from({length: 18}, (_, i) => {
+    const next = i < 6;
+    const x = 35 + i % 6 * 52, y = 26 + Math.floor(i / 6) * 48;
+    if (i >= stock) return '<circle cx="' + x + '" cy="' + y +
+      '" r="18" fill="none" stroke="#344355" stroke-dasharray="3 4"/>';
+    const c = next ? '#f0a83c' : '#5ba8f5';
+    return '<g transform="translate(' + x + ' ' + y + ')">' +
+      '<circle r="18" fill="' + c + '" fill-opacity=".22" stroke="' + c + '" stroke-width="2"/>' +
+      '<circle r="12" fill="none" stroke="' + c + '"/></g>';
+  }).join('');
+  get('.notelet').textContent = stock >= 6 ? 'Золотые крышки пойдут на ближайший обмен.' : 'Первый ряд пока не заполнен.';
+  get('svg').innerHTML = caps;
+  get('.math').textContent = 'Крышек ' + stock + ' · Бутылок ' + made;
+}
+function exchange() {
+  if (stock < 6) {
+    say('Сейчас есть ' + stock + ' из 6. До следующего обмена не хватает ' + (6 - stock) +
+      '. Попробуй изменить начальный запас.');
+    return;
+  }
+  const before = stock;
+  stock -= 5;
+  made++;
+  draw();
+  const result = before + ' − 6 + 1 = ' + stock + '. ';
+  if (made === 1) say(result + 'Одну крышку вернули. Попробуешь ещё раз?');
+  else say(result + 'За две бутылки ушло 10 крышек. Почему для начала понадобилось хотя бы 11?', true);
+}
+setup('<svg role="img" aria-label="Крышки рядами по шесть" viewBox="0 0 330 149" style="max-width:350px"></svg>' +
+  '<div class="math"></div><div class="notelet"></div>' +
+  '<div class="row"><button type="button" class="trade">Обменять 6 крышек</button></div>', () => {
+  if (!start) start = slider('Крышек вначале', 5, 15, n => {
+    stock = n;
+    made = 0;
+    draw();
+    say('На сколько обменов хватит этих крышек? Проверь своё предположение.');
+  });
+  start(10);
+  get('.trade').onclick = exchange;
+});
+
 })();
 </script>
 </body>

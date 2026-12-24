@@ -310,6 +310,32 @@
     body{background:#fff;color:#000} .st{opacity:1;transform:none}
     p,li,td,th{color:#000} b{color:#000}
   }
+  /* Необязательный опыт перед решением */
+  details.spoiler.opyt{border-left-color:var(--blue)}
+  details.opyt>summary{color:#8fc5ff}
+  .lab{font:16px/1.5 var(--sans);color:var(--ink);margin:15px auto 0;max-width:830px}
+  .lab .row,.lab .foot{display:flex;align-items:center;justify-content:center;gap:9px;flex-wrap:wrap;margin-top:12px}
+  .lab button,.lab input{accent-color:var(--blue);font:inherit;cursor:pointer}
+  .lab button{border-radius:8px;background:#1a2738;color:var(--ink);border:1px solid #405672;min-width:42px;min-height:39px;padding:6px 12px}
+  .lab button:not(:disabled):hover{border-color:#9fcfff;background:#243a56}
+  .lab button[aria-pressed=true],.lab .blue{background:#183856;border-color:var(--blue);color:#a6d6ff}
+  .lab button:disabled{opacity:.5;cursor:default}
+  .lab :focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+  .lab .row>b{min-width:78px}
+  .lab input[type=range]{width:min(350px,50%)}
+  .lab .foot{border-top:1px solid #304053;padding-top:12px;margin-top:17px;justify-content:space-between}
+  .lab output{flex:1;color:#cddcec;font-size:16px}
+  .lab .ok,.lab .foot .ok{color:var(--green)}
+  .lab .gold,.lab button.gold[aria-pressed=true]{background:#372a15;border-color:var(--gold);color:#ffc367}
+  .lab .reset{color:#c0cfde;background:none;font-size:14px;min-height:34px}
+  .lab .notelet{font-size:14px;color:#b6c6d6;text-align:center;margin-top:8px}
+  .lab .math{text-align:center;margin-top:12px;font:19px/1.55 var(--mono);font-variant-numeric:tabular-nums}
+  .lab .tile{display:inline-grid;place-items:center;border:1px solid #59728a;border-radius:7px;min-width:46px;padding:7px 12px;font:20px var(--mono)}
+  .lab svg{display:block;margin:12px auto 0;width:100%;max-width:570px}
+  .lab svg text{font-family:var(--sans);fill:var(--ink)}
+  @media (prefers-reduced-motion:no-preference){
+    .lab button,.lab rect,.lab g{transition:background-color .16s,transform .32s,opacity .25s,height .32s,width .32s,y .32s,x .32s}
+  }
 </style>
 </head>
 <body>
@@ -324,28 +350,29 @@
   <h1>3. Спрашивают место числа в списке ⇒ блоки по первой цифре (новый)</h1>
   <p class="sub">Учебник Т3″</p>
 <p class="st"><a href="index.html">← оглавление учебника</a></p>
-<p class="st">Если в задаче числа одной длины выписаны от меньшего к большему (или от большего к меньшему) и спрашивают, какое число стоит на данном месте или на каком месте стоит данное число, раздели список на блоки и посчитай, сколько чисел в каждом: блок — это все числа с одной и той же первой цифрой, они стоят в списке подряд. Блок, в котором лежит нужное место или нужное число, так же раздели по второй цифре, потом по третьей.</p>
+<p class="st">Когда числа одной длины идут по возрастанию или убыванию, все числа с одной первой цифрой стоят подряд, одним блоком. Нужный блок раздели по второй цифре, потом по третьей.</p>
 <p class="st"><small><b>Боевые задачи (1):</b> нац 2026 I №1</small></p>
 <div class="card task st"><span class="tag">Условие</span><p>В архиве на каждую папку наклеен свой номер:</p><ul class="st"><li>номера — это все пятизначные числа, которые получаются перестановкой цифр числа 22479;</li><li>папки стоят на полке по порядку, от меньшего номера к большему.</li></ul><p>Вопросы:</p><ul class="st"><li>а) Сколько папок стоит на полке?</li><li>б) Какой номер у папки, которая стоит на месте 40?</li><li>в) На каком месте стоит папка с номером 49227?</li></ul></div>
-<details class="card spoiler st"><summary>Решение и ответ</summary><p class="st"><b>Дано:</b> <em>«перестановкой цифр числа 22479»</em> ⇒ в каждом номере стоят цифры 2, 2, 4, 7, 9: 2 встречается дважды, остальные цифры по одному разу.</p><div class="card priem split st"><span class="tag">Приём</span><p class="hook">Спрашивают место числа в списке ⇒ блоки по первой цифре</p><p class="st"><em>«от меньшего номера к большему»</em> ⇒ номера с одной и той же первой цифрой стоят на полке подряд, одним блоком.</p><p class="st"><b>Вопрос: какие блоки стоят на полке и в каком порядке?</b></p><p class="st"><b>Выпишем по порядку:</b> первая цифра 2, потом 4, 7, 9, у каждого блока только начало.</p><div class="st"><div class="tw"><table>
+<details class="card spoiler st"><summary>Опыт · Полка поменьше</summary><p class="st">На полке по возрастанию стоят все разные перестановки цифр 1, 1, 3, 5. Найди восьмое число, по очереди выбирая блоки. Как меняется место внутри блока?</p></details>
+<details class="card spoiler st"><summary>Решение и ответ</summary><p class="st"><b>Дано:</b> <em>«перестановкой цифр числа 22479»</em> ⇒ в каждом номере стоят цифры 2, 2, 4, 7, 9: 2 встречается дважды, остальные цифры по одному разу.</p><div class="card priem st"><span class="tag">Приём</span><p class="hook">Спрашивают место числа в списке ⇒ блоки по первой цифре</p><p class="st"><em>«от меньшего номера к большему»</em> ⇒ номера с одной и той же первой цифрой стоят на полке подряд, одним блоком.</p><p class="st"><b>Вопрос: какие блоки стоят на полке и в каком порядке?</b></p><p class="st"><b>Выпишем по порядку:</b> первая цифра 2, потом 4, 7, 9, у каждого блока только начало.</p><div class="st"><div class="tw"><table>
 <tr><th>блок</th><th>номера от меньшего к большему</th></tr>
 <tr><td>начало 2</td><td>22479, 22497, 22749, 22794, 22947, 22974, 24279, …</td></tr>
 <tr><td>начало 4</td><td>42279, 42297, 42729, …</td></tr>
 <tr><td>начало 7</td><td>72249, 72294, 72429, …</td></tr>
 <tr><td>начало 9</td><td>92247, 92274, 92427, …</td></tr>
-</table></div></div><p class="st"><b>Как устроен список:</b> блоки стоят друг за другом по возрастанию первой цифры: 2, 4, 7, 9 ⇒ чтобы найти место на полке, нужно знать, сколько номеров в каждом блоке.</p><p class="st">а) Четыре блока вместе составляют всю полку:</p><div class="frm st">N = <span class="pen2">N(начало 2)</span> + <span class="pen3">N(начало 4)</span> + <span class="pen4">N(начало 7)</span> + <span class="pen5">N(начало 9)</span></div><p class="st">б) Место 40 лежит в одном из блоков, и первая цифра блока станет первой цифрой номера:</p><div class="frm st">Место внутри блока = 40 − N(номеров в блоках перед ним)</div><p class="st">в) 49227 начинается с 4 ⇒ перед ним стоит весь блок «начало 2»:</p><p class="st">Место(49227) = <span class="pen2">N(начало 2)</span> + Место(49227 внутри блока «начало 4»)</p><p class="st">В каждом блоке известна первая цифра ⇒ каждый блок считается гораздо проще, чем задача в целом.</p><p class="st">Цель приёма: разбить одну сложную задачу на несколько простых.</p></div><p class="sec st"><b>1. N(начало 2).</b></p><p class="st">После первой 2 остаются четыре разные цифры: 2, 4, 7, 9.</p><div class="st"><div class="tw"><table>
+</table></div></div><p class="st"><b>Как устроен список:</b> блоки стоят друг за другом по возрастанию первой цифры: 2, 4, 7, 9 ⇒ чтобы найти место на полке, нужно знать, сколько номеров в каждом блоке.</p><p class="st">а) Четыре блока вместе составляют всю полку:</p><div class="frm st">N = <span class="pen2">N(начало 2)</span> + <span class="pen3">N(начало 4)</span> + <span class="pen4">N(начало 7)</span> + <span class="pen5">N(начало 9)</span></div><p class="st">б) Вычитаем только полные блоки до нужного. Счёт внутри каждого блока начинается с 1.</p><div class="frm st">Место внутри блока = 40 − N(номеров в блоках перед ним)</div><p class="st">в) 49227 начинается с 4 ⇒ перед ним стоит весь блок «начало 2»:</p><p class="st">Место(49227) = <span class="pen2">N(начало 2)</span> + Место(49227 внутри блока «начало 4»)</p></div><p class="sec st"><b>1. N(начало 2).</b></p><p class="st">После первой 2 остаются четыре разные цифры: 2, 4, 7, 9.</p><div class="st"><div class="tw"><table>
 <tr><th>какую цифру ставим</th><th>что годится</th><th>сколько цифр годится</th></tr>
 <tr><td>вторую</td><td>2, 4, 7, 9</td><td>4</td></tr>
 <tr><td>третью</td><td>например, после 22 годятся 4, 7, 9</td><td>3</td></tr>
 <tr><td>четвёртую</td><td>например, после 224 годятся 7, 9</td><td>2</td></tr>
 <tr><td>пятую</td><td>например, после 2247 годится 9</td><td>1</td></tr>
-</table></div></div><p class="st">Какую бы цифру ни поставили, для следующей остаётся на одну цифру меньше ⇒ умножение:</p><div class="frm st"><span class="pen2">N(начало 2)</span> = 4 · 3 · 2 · 1 = <span class="pen2">24</span></div><p class="sec st"><b>2. N(начало 4), N(начало 7) и N(начало 9).</b></p><p class="st">После 4 остаются 2, 2, 7, 9.</p><p class="st">Если поменять местами две одинаковые 2, номер останется тем же ⇒ выбираем, где стоят 7 и 9, а 2 встанут на два свободных места сами.</p><p class="st"><b>Выпишем по порядку:</b> 7 стоит второй цифрой, потом третьей, четвёртой, пятой.</p><div class="st"><div class="tw"><table>
+</table></div></div><p class="st">Какую бы цифру ни поставили, для следующей остаётся на одну цифру меньше ⇒ умножение:</p><div class="frm st"><span class="pen2">N(начало 2)</span> = 4 · 3 · 2 · 1 = <span class="pen2">24</span></div><p class="sec st"><b>2. N(начало 4), N(начало 7) и N(начало 9).</b></p><p class="st">После 4 остаются 2, 2, 7, 9.</p><p class="st">Если поменять местами две одинаковые 2, номер останется тем же ⇒ выбираем, где стоят 7 и 9, а 2 встанут на два свободных места сами.</p><p class="st"><b>Выпишем по порядку</b> места для 7, затем для 9. Сейчас считаем номера, поэтому в таблице они могут идти не по возрастанию.</p><div class="st"><div class="tw"><table>
 <tr><th>7 стоит</th><th>9 стоит</th><th>номера</th><th>строк</th></tr>
 <tr><td>второй</td><td>третьей, четвёртой, пятой</td><td>47922, 47292, 47229</td><td>3</td></tr>
 <tr><td>третьей</td><td>второй, четвёртой, пятой</td><td>49722, 42792, 42729</td><td>3</td></tr>
 <tr><td>четвёртой</td><td>второй, третьей, пятой</td><td>49272, 42972, 42279</td><td>3</td></tr>
 <tr><td>пятой</td><td>второй, третьей, четвёртой</td><td>49227, 42927, 42297</td><td>3</td></tr>
-</table></div></div><p class="st"><b>Как устроен список:</b> групп четыре, в каждой три строки ⇒ умножение.</p><div class="frm st"><span class="pen3">N(начало 4)</span> = 4 · 3 = <span class="pen3">12</span></div><p class="st">После 7 остаются 2, 2, 4, 9, а после 9 остаются 2, 2, 4, 7.</p><p class="st">В обоих блоках снова две одинаковые 2 и две разные цифры ⇒ номеров столько же:</p><div class="frm st"><span class="pen4">N(начало 7)</span> = <span class="pen5">N(начало 9)</span> = 4 · 3 = 12</div><p class="sec st"><b>3. Номер на месте 40.</b></p><p class="st"><b>Первая цифра.</b></p><p class="st">Складываем блоки с начала полки, пока сумма не дойдёт до 40:</p><div class="frm st"><span class="pen2">N(начало 2)</span> + <span class="pen3">N(начало 4)</span> = 24 + 12 = 36</div><div class="frm st"><span class="pen2">N(начало 2)</span> + <span class="pen3">N(начало 4)</span> + <span class="pen4">N(начало 7)</span> = 36 + 12 = 48</div><p class="st">36 &lt; 40 ≤ 48 ⇒ место 40 лежит в блоке «начало 7».</p><figure class='st'><svg viewBox='0 0 200 58' role='img' aria-label='Полка из четырёх блоков по первой цифре' style='max-width:640px'><rect x='10' y='26' width='72' height='18' fill='#16202b' stroke='#5aa0e6' stroke-width='0.9'/><text x='46.0' y='37.5' fill='#5aa0e6' font-size='7' text-anchor='middle' font-weight='700'>начало 2</text><text x='46.0' y='53' fill='#93a1b1' font-size='5' text-anchor='middle'>места 1–24</text><rect x='82' y='26' width='36' height='18' fill='#16202b' stroke='#f0a83c' stroke-width='0.9'/><text x='100.0' y='37.5' fill='#f0a83c' font-size='7' text-anchor='middle' font-weight='700'>начало 4</text><text x='100.0' y='53' fill='#93a1b1' font-size='5' text-anchor='middle'>места 25–36</text><rect x='118' y='26' width='36' height='18' fill='#16202b' stroke='#5fd38d' stroke-width='0.9'/><text x='136.0' y='37.5' fill='#5fd38d' font-size='7' text-anchor='middle' font-weight='700'>начало 7</text><text x='136.0' y='53' fill='#93a1b1' font-size='5' text-anchor='middle'>места 37–48</text><rect x='154' y='26' width='36' height='18' fill='#16202b' stroke='#b48ce6' stroke-width='0.9'/><text x='172.0' y='37.5' fill='#b48ce6' font-size='7' text-anchor='middle' font-weight='700'>начало 9</text><text x='172.0' y='53' fill='#93a1b1' font-size='5' text-anchor='middle'>места 49–60</text><line x1='128.5' y1='14' x2='128.5' y2='26' stroke='#cfdae6' stroke-width='0.9'/><circle cx='128.5' cy='26' r='1.5' fill='#cfdae6'/><text x='132.5' y='10' fill='#cfdae6' font-size='6.5' text-anchor='middle' font-weight='700'>место 40</text></svg><figcaption>Полка: четыре блока и место 40.</figcaption></figure><p class="st">Место внутри блока «начало 7» = 40 − 36 = 4</p><p class="st"><b>Вторая цифра.</b></p><p class="st">После 7 остаются 2, 2, 4, 9 ⇒ внутри блока по порядку идут блоки «начало 72», «начало 74», «начало 79».</p><p class="st">После 72 остаются три разные цифры 2, 4, 9:</p><div class="frm st">N(начало 72) = 3 · 2 · 1 = 6</div><p class="st">4 ≤ 6 ⇒ место 4 лежит в первом из трёх блоков, «начало 72».</p><p class="st"><b>Третья цифра.</b></p><p class="st">После 72 остаются 2, 4, 9 ⇒ внутри блока по порядку идут блоки «начало 722», «начало 724», «начало 729».</p><p class="st">После 722 остаются 4 и 9, после 724 остаются 2 и 9, по две разные цифры:</p><div class="frm st">N(начало 722) = N(начало 724) = 2 · 1 = 2</div><p class="st">2 &lt; 4 ≤ 2 + 2 ⇒ место 4 лежит в блоке «начало 724».</p><p class="st">Место внутри блока «начало 724» = 4 − 2 = 2</p><p class="st"><b>Последние две цифры.</b></p><p class="st"><b>Выпишем по порядку</b> блок «начало 724»: 72429, 72492.</p><p class="st">Второй номер блока и есть номер на месте 40:</p><div class="frm st">Номер на месте 40 = 72492</div><p class="sec st"><b>4. Место(49227).</b></p><p class="st">Вторая цифра номера 49227 равна 9 ⇒ разделим блок «начало 4» по второй цифре.</p><p class="st">После 4 остаются 2, 2, 7, 9 ⇒ по порядку идут блоки «начало 42», «начало 47», «начало 49».</p><p class="st">49227 лежит в последнем из трёх блоков ⇒ блоки «начало 42» и «начало 47» целиком стоят перед ним:</p><p class="st">Место(49227) = <span class="pen2">N(начало 2)</span> + N(начало 42) + N(начало 47) + Место(49227 внутри блока «начало 49»)</p><p class="subsec st"><b>4.1. N(начало 42).</b></p><p class="st">После 42 остаются три разные цифры 2, 7, 9:</p><div class="frm st">N(начало 42) = 3 · 2 · 1 = 6</div><p class="subsec st"><b>4.2. N(начало 47).</b></p><p class="st">После 47 остаются 2, 2, 9 ⇒ номер задаёт только место цифры 9.</p><p class="st"><b>Выпишем по порядку:</b> 47229, 47292, 47922.</p><div class="frm st">N(начало 47) = 3</div><p class="subsec st"><b>4.3. Место(49227 внутри блока «начало 49»).</b></p><p class="st">После 49 остаются 2, 2, 7.</p><p class="st"><b>Выпишем по порядку:</b> 49227, 49272, 49722.</p><p class="st">Место(49227 внутри блока «начало 49») = 1</p><p class="sec st"><b>Сборка.</b></p><div class="frm st">а) N = <span class="pen2">24</span> + <span class="pen3">12</span> + <span class="pen4">12</span> + <span class="pen5">12</span> = 60</div><div class="frm st">б) Номер на месте 40 = 72492</div><div class="frm st">в) Место(49227) = <span class="pen2">24</span> + 6 + 3 + 1 = 34</div><p class="st"><b>Ответ на задачу:</b></p><p class="st">а) на полке стоит <b>60 папок</b>;</p><p class="st">б) на месте 40 стоит папка с номером <b>72492</b>;</p><p class="st">в) папка с номером 49227 стоит на месте <b>34</b>.</p><p class="st"><b>⚠ Ловушки.</b></p><ul class="st"><li>Переставлять две 2 как разные цифры, 5 · 4 · 3 · 2 · 1: в а) выйдет 120.</li><li>Считать, что в блоке «начало 2» тоже 12 номеров: в б) выйдет 92472.</li><li>Сосчитать только номера перед 49227 и не прибавить 1 за саму папку: в в) выйдет 33.</li></ul></details>
+</table></div></div><p class="st"><b>Как устроен список:</b> групп четыре, в каждой три строки ⇒ умножение.</p><div class="frm st"><span class="pen3">N(начало 4)</span> = 4 · 3 = <span class="pen3">12</span></div><p class="st">После 7 остаются 2, 2, 4, 9, а после 9 остаются 2, 2, 4, 7.</p><p class="st">В обоих блоках снова две одинаковые 2 и две разные цифры ⇒ номеров столько же:</p><div class="frm st"><span class="pen4">N(начало 7)</span> = <span class="pen5">N(начало 9)</span> = 4 · 3 = 12</div><p class="sec st"><b>3. Номер на месте 40.</b></p><p class="st"><b>Первая цифра.</b></p><p class="st">Складываем длины блоков до первой суммы, которая не меньше 40.</p><div class="frm st"><span class="pen2">N(начало 2)</span> + <span class="pen3">N(начало 4)</span> = 24 + 12 = 36</div><div class="frm st"><span class="pen2">N(начало 2)</span> + <span class="pen3">N(начало 4)</span> + <span class="pen4">N(начало 7)</span> = 36 + 12 = 48</div><p class="st">36 &lt; 40 ≤ 48 ⇒ место 40 лежит в блоке «начало 7».</p><figure class='st'><svg viewBox='0 0 200 58' role='img' aria-label='Полка из четырёх блоков по первой цифре' style='max-width:640px'><rect x='10' y='26' width='72' height='18' fill='#16202b' stroke='#5aa0e6' stroke-width='0.9'/><text x='46.0' y='37.5' fill='#5aa0e6' font-size='7' text-anchor='middle' font-weight='700'>начало 2</text><text x='46.0' y='53' fill='#93a1b1' font-size='5' text-anchor='middle'>места 1–24</text><rect x='82' y='26' width='36' height='18' fill='#16202b' stroke='#f0a83c' stroke-width='0.9'/><text x='100.0' y='37.5' fill='#f0a83c' font-size='7' text-anchor='middle' font-weight='700'>начало 4</text><text x='100.0' y='53' fill='#93a1b1' font-size='5' text-anchor='middle'>места 25–36</text><rect x='118' y='26' width='36' height='18' fill='#16202b' stroke='#5fd38d' stroke-width='0.9'/><text x='136.0' y='37.5' fill='#5fd38d' font-size='7' text-anchor='middle' font-weight='700'>начало 7</text><text x='136.0' y='53' fill='#93a1b1' font-size='5' text-anchor='middle'>места 37–48</text><rect x='154' y='26' width='36' height='18' fill='#16202b' stroke='#b48ce6' stroke-width='0.9'/><text x='172.0' y='37.5' fill='#b48ce6' font-size='7' text-anchor='middle' font-weight='700'>начало 9</text><text x='172.0' y='53' fill='#93a1b1' font-size='5' text-anchor='middle'>места 49–60</text><line x1='128.5' y1='14' x2='128.5' y2='26' stroke='#cfdae6' stroke-width='0.9'/><circle cx='128.5' cy='26' r='1.5' fill='#cfdae6'/><text x='128.5' y='10' fill='#cfdae6' font-size='6.5' text-anchor='middle' font-weight='700'>место 40</text></svg><figcaption>Перед зелёным блоком 36 папок. Место 40 в нём четвёртое.</figcaption></figure><p class="st">Место внутри блока «начало 7» = 40 − 36 = 4</p><p class="st"><b>Вторая цифра.</b></p><p class="st">После 7 остаются 2, 2, 4, 9 ⇒ внутри блока по порядку идут блоки «начало 72», «начало 74», «начало 79».</p><p class="st">После 72 остаются три разные цифры 2, 4, 9:</p><div class="frm st">N(начало 72) = 3 · 2 · 1 = 6</div><p class="st">4 ≤ 6 ⇒ место 4 лежит в первом из трёх блоков, «начало 72».</p><p class="st"><b>Третья цифра.</b></p><p class="st">После 72 остаются 2, 4, 9 ⇒ внутри блока по порядку идут блоки «начало 722», «начало 724», «начало 729».</p><p class="st">После 722 остаются 4 и 9, после 724 остаются 2 и 9, по две разные цифры:</p><div class="frm st">N(начало 722) = N(начало 724) = 2 · 1 = 2</div><p class="st">2 &lt; 4 ≤ 2 + 2 ⇒ место 4 лежит в блоке «начало 724».</p><p class="st">Место внутри блока «начало 724» = 4 − 2 = 2</p><p class="st"><b>Последние две цифры.</b></p><p class="st"><b>Выпишем по порядку</b> блок «начало 724»: 72429, 72492.</p><p class="st">Второй номер блока и есть номер на месте 40:</p><div class="frm st">Номер на месте 40 = 72492</div><p class="sec st"><b>4. Место(49227).</b></p><p class="st">Вторая цифра номера 49227 равна 9 ⇒ разделим блок «начало 4» по второй цифре.</p><p class="st">После 4 остаются 2, 2, 7, 9 ⇒ по порядку идут блоки «начало 42», «начало 47», «начало 49».</p><p class="st">49227 лежит в последнем из трёх блоков ⇒ блоки «начало 42» и «начало 47» целиком стоят перед ним:</p><div class="frm st">Место(49227) = <span class="pen2">N(начало 2)</span> + N(начало 42) + N(начало 47) + Место в блоке 49</div><p class="subsec st"><b>4.1. N(начало 42).</b></p><p class="st">После 42 остаются три разные цифры 2, 7, 9:</p><div class="frm st">N(начало 42) = 3 · 2 · 1 = 6</div><p class="subsec st"><b>4.2. N(начало 47).</b></p><p class="st">После 47 остаются 2, 2, 9 ⇒ номер задаёт только место цифры 9.</p><p class="st"><b>Выпишем по порядку:</b> 47229, 47292, 47922.</p><div class="frm st">N(начало 47) = 3</div><p class="subsec st"><b>4.3. Место(49227 внутри блока «начало 49»).</b></p><p class="st">После 49 остаются 2, 2, 7.</p><p class="st"><b>Выпишем по порядку:</b> 49227, 49272, 49722.</p><p class="st">49227 открывает блок ⇒ к числу предшественников прибавим 1 за саму папку.</p><p class="st">Место(49227 внутри блока «начало 49») = 1</p><p class="sec st"><b>Сборка.</b></p><div class="frm st">а) N = <span class="pen2">24</span> + <span class="pen3">12</span> + <span class="pen4">12</span> + <span class="pen5">12</span> = 60</div><div class="frm st">б) Номер на месте 40 = 72492</div><div class="frm st">в) Место(49227) = <span class="pen2">24</span> + 6 + 3 + 1 = 34</div><p class="st"><b>Ответ на задачу:</b></p><p class="st">а) на полке стоит <b>60 папок</b>;</p><p class="st">б) на месте 40 стоит папка с номером <b>72492</b>;</p><p class="st">в) папка с номером 49227 стоит на месте <b>34</b>.</p><p class="st"><b>⚠ Ловушки.</b></p><ul class="st"><li>Переставлять две 2 как разные цифры, 5 · 4 · 3 · 2 · 1: в а) выйдет 120.</li><li>Считать, что в блоке «начало 2» тоже 12 номеров: в б) выйдет 92472.</li><li>Сосчитать только номера перед 49227 и не прибавить 1 за саму папку: в в) выйдет 33.</li></ul></details>
 <p class="st"><a href="glava-02.html">← 2. Числа разной длины ⇒ миры по длине числа (новый)</a></p>
 <p class="st"><a href="glava-04.html">4. Данная цифра встречается ровно один раз ⇒ миры по её месту (новый) →</a></p>
 <div class="pager"></div>
@@ -408,6 +435,117 @@
     root.classList.remove('anim');       // JS сломался — текст всё равно виден
     console.error(err);
   }
+})();
+</script>
+<script>
+(function () {
+'use strict';
+// Все опыты работают локально и не зависят от порядка других подсказок.
+const tab = Array.from(document.querySelectorAll('details > summary'))
+  .find(el => el.textContent.startsWith('Опыт · '));
+const panel = tab.parentElement;
+panel.classList.add('opyt');
+const lab = document.createElement('div');
+lab.className = 'lab';
+panel.append(lab);
+
+function setup(markup, reset) {
+  lab.innerHTML = markup + '<div class="foot"><output aria-live="polite" aria-atomic="true"></output>' +
+    '<button type="button" class="reset">Сначала</button></div>';
+  lab.querySelector('.reset').onclick = reset;
+  reset();
+}
+const get = selector => lab.querySelector(selector);
+const all = selector => Array.from(lab.querySelectorAll(selector));
+function say(message, correct = false) {
+  const out = get('output');
+  out.textContent = message;
+  out.classList.toggle('ok', correct);
+}
+function buttons(values, label, click) {
+  const row = document.createElement('div');
+  row.className = 'row';
+  row.setAttribute('role', 'group');
+  row.setAttribute('aria-label', label);
+  values.forEach((value, i) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.textContent = value;
+    b.onclick = () => click(i, b);
+    row.append(b);
+  });
+  return row;
+}
+function slider(label, min, max, update) {
+  const wrap = document.createElement('div');
+  wrap.className = 'row';
+  wrap.innerHTML = '<b></b><button type="button" aria-label="Уменьшить">−</button>' +
+    '<input type="range"><button type="button" aria-label="Увеличить">+</button>';
+  const bar = wrap.querySelector('input');
+  bar.setAttribute('aria-label', label);
+  bar.min = min;
+  bar.max = max;
+  function set(n) {
+    bar.value = n;
+    const value = bar.valueAsNumber;
+    wrap.querySelector('b').textContent = label + ' = ' + value;
+    wrap.querySelector('button').disabled = value === min;
+    wrap.lastChild.disabled = value === max;
+    update(value);
+  }
+  bar.oninput = () => set(bar.value);
+  wrap.querySelector('button').onclick = () => set(bar.valueAsNumber - 1);
+  wrap.lastChild.onclick = () => set(bar.valueAsNumber + 1);
+  lab.prepend(wrap);
+  return set;
+}
+function mark(b, active) {
+  b.setAttribute('aria-pressed', String(active));
+}
+
+function words(pool) {
+  return pool ? [...new Set(pool)].flatMap(d =>
+    words(pool.replace(d,'')).map(w=>d+w)) : [''];
+}
+const shelf=words('1135');
+let prefix;
+setup('<div class="math head"></div><div class="row bar" aria-label="Места на полке"></div><div class="notelet">Золотая метка — восьмое место. Выбери блок с этой меткой.</div><div class="blocks"></div><div class="math path"></div><div class="row"><button type="button" class="back">На шаг назад</button></div>',()=>{
+  prefix='';
+  draw();
+});
+function draw() {
+  const inside=shelf.filter(w=>w.startsWith(prefix));
+  const skip=shelf.indexOf(inside[0]), local=8-skip;
+  const done=inside.length===1;
+  get('.notelet').textContent=done ? 'Осталось дописать единственную свободную цифру.' : 'Золотая метка — восьмое место. Выбери блок с этой меткой.';
+  get('.head').textContent=prefix ? 'Начало '+prefix+' · место '+local+' из '+inside.length : 'Место 8 на полке';
+  get('.back').disabled=!prefix;
+  get('.back').onclick=()=>{prefix=prefix.slice(0,-1);draw();};
+  get('.bar').style.gap='4px';
+  get('.bar').innerHTML=shelf.map((w,i)=>'<span class="tile '+(i===7?'gold':w.startsWith(prefix)?'blue':'')+'" style="min-width:35px;padding:6px;font-size:16px;opacity:'+(w.startsWith(prefix)?1:0.4)+'">'+(i+1)+'</span>').join('');
+  get('.path').textContent=done ? 'Место 8 → '+inside[0] : '8 − '+skip+' = '+local;
+  if (done) {
+    get('.blocks').replaceChildren();
+    return say('В блоке остался один номер. Его соседи на полке — '+shelf[6]+' и '+shelf[8]+'.',true);
+  }
+  let n=0;
+  const groups=[...new Set(inside.map(w=>w.slice(0,prefix.length+1)))].map(p=>{
+    const start=n+1;
+    n+=inside.filter(w=>w.startsWith(p)).length;
+    return {p,start,end:n};
+  });
+  const row=buttons(groups.map(g=>g.p+'… · '+g.start+(g.start===g.end?'':'–'+g.end)), 'Начало номера и места в текущем блоке',i=>{
+    const g=groups[i];
+    if (g.start>local) return say('Этот блок начинается с места '+g.start+'. Место '+local+' раньше.');
+    if (g.end<local) return say('Этот блок заканчивается на месте '+g.end+'. Место '+local+' дальше.');
+    prefix=g.p;
+    draw();
+  });
+  get('.blocks').replaceChildren(row);
+  say(!prefix ? 'После первой единицы остаются три разные цифры. Почему блок с началом 1 длиннее остальных?' :
+    'До блока уже пропущено '+skip+' номеров. Найди место '+local+' внутри него. Счёт снова идёт с 1.');
+}
+
 })();
 </script>
 </body>

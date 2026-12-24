@@ -47,7 +47,8 @@ V['9 → 6 → 3'] = fig(
 s = strip(row, [[GOLD, BLUE, GREEN][(n - 1) % M] for n in range(1, N + 1)])
 for i in range(0, N - M + 1, M):
     s += brace(i * CW + 0.6, (i + M) * CW - 0.6, CH + 1.2, 'период', MUT, up=False)
+s += brace(9 * CW + 0.6, W - 0.6, CH + 1.2, 'ещё 2', GOLD, up=False)
 V['Лестница: ' + ', '.join(map(str, row))] = fig(
-    svg(s, W, CH + 8, 'Заполненная лестница'), 'Заполненная лестница.')
+    svg(s, W, CH + 8, 'Заполненная лестница'), 'После трёх целых троек поместились только 7 и 5.')
 
 save(V, 'T4p_glava_04', 'T4p_stranica.md')

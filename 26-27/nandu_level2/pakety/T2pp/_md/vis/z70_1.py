@@ -27,15 +27,15 @@ def vysota(v, a, b, dx, dy, k=.5):                      # перпендикул
 
 V = {}
 V['г) Чему равна площадь PQRT?'] = f.uslovie()
-V['на пять треугольников PQE, QER, PEF, EFT и ERT.'] = f.risunok(''.join(p(t) + vnutri(t, t, size=2.8) for t in C))
+V['на пять треугольников PQE, QER, PEF, EFT и ERT.'] = f.risunok(''.join(p(t) for t in C) + ''.join(vnutri(t, t, dy=.65 if t == 'EFT' else 1.1, size=2.8) for t in C))
 for k, q, ts in (('а', 'QRTE', ('QER', 'ERT')), ('б', 'EFTR', ('EFT', 'ERT')), ('в', 'PQEF', ('PQE', 'PEF')), ('г', 'PQRT', tuple(C))):
     s = ', '.join(ts[:-1]) + ' и ' + ts[-1]
     V['PQRT — все пять треугольников.' if k == 'г' else f'{q} состоит из {s}.'] = f.risunok(''.join(p(t, .5) for t in ts), f"{k}) площадь {q}: " + ', '.join(map(n, ts[:-1])) + ' и ' + n(ts[-1]))
 
 s = p('PQE') + ''.join(p(t, .22) for t in C if t != 'PQE') + f.line('P', 'R', LAB, 1.2) + vnutri('PQE', '56') + vnutri('QER', '? ①', size=3)
-s += vnutri('PEF', '? ④') + vnutri('EFT', '? ④', size=3) + vnutri('ERT', '? ③', size=3)
-V['S(PQE) = 56 → S(QER) → S(PRT) → S(PET) и S(ERT) → S(PEF) и S(EFT)'] = f.risunok(
-    s, f"площадь {n('PQE')} известна; номера разделов: ① — {n('QER')}; ② — весь PRT справа от PR; ③ — PET ({n('PEF')} вместе с {n('EFT')}) и {n('ERT')}; ④ — {n('PEF')} и {n('EFT')}")
+s += vnutri('PEF', '? ④') + vnutri('EFT', '? ④', dy=.65, size=3) + vnutri('ERT', '? ③', size=3)
+V['S(PQE) = 56 → S(QER) → S(PQR) → S(PRT)'] = f.risunok(
+    s, f"площадь {n('PQE')} известна; на шаге ① добавим {n('QER')} и получим весь PQR. На шаге ② перейдём к PRT, на шагах ③ и ④ разделим его на части.")
 
 osn = f.line('P', 'E', INK, 1.5) + f.line('E', 'R', INK, 1.5)
 s = p('PQE') + p('QER') + osn + vysota('Q', 'P', 'R', 1.8, 2.4, .45)
@@ -49,6 +49,7 @@ PQR = f.poly('PQR', BLUE, .4)
 PRT = f.poly('PRT', RED, .3)
 s = PQR + PRT + f.line((0, 0), 'Q', LAB, .5, True) + f.line('P', (0, 0), LAB, .7, True) + f.pryamoy((0, 0), 'P', 'Q', LAB)
 s += f.txt((0, H / 2), 'h', -2.2, 1, LAB)
+s += f.line('R', (5.4, H), LAB, .7, True) + f.pryamoy((5.4, H), 'R', 'T', LAB) + f.txt((5.4, H / 2), 'h', 2.2, 1, LAB)
 V['S(PRT) : S(PQR) = PT : QR'] = f.risunok(s, f"{cv(BLUE, 'PQR')} и {cv(RED, 'PRT')}: пунктир h — расстояние между параллельными PT и QR")
 s = p('PEF') + p('EFT') + f.line('P', 'T', INK, 1.4) + chasti('P', 'T', 7) + vysota('E', 'P', 'T', 1.8, 1)
 s += f.txt((2.5, H), '5', 0, -2.4, GOLD) + f.txt((6, H), '2', 0, -2.4, VIO)

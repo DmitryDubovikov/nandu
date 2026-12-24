@@ -310,6 +310,32 @@
     body{background:#fff;color:#000} .st{opacity:1;transform:none}
     p,li,td,th{color:#000} b{color:#000}
   }
+  /* Необязательный опыт перед решением */
+  details.spoiler.opyt{border-left-color:var(--blue)}
+  details.opyt>summary{color:#8fc5ff}
+  .lab{font:16px/1.5 var(--sans);color:var(--ink);margin:15px auto 0;max-width:830px}
+  .lab .row,.lab .foot{display:flex;align-items:center;justify-content:center;gap:9px;flex-wrap:wrap;margin-top:12px}
+  .lab button,.lab input{accent-color:var(--blue);font:inherit;cursor:pointer}
+  .lab button{border-radius:8px;background:#1a2738;color:var(--ink);border:1px solid #405672;min-width:42px;min-height:39px;padding:6px 12px}
+  .lab button:not(:disabled):hover{border-color:#9fcfff;background:#243a56}
+  .lab button[aria-pressed=true],.lab .blue{background:#183856;border-color:var(--blue);color:#a6d6ff}
+  .lab button:disabled{opacity:.5;cursor:default}
+  .lab :focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+  .lab .row>b{min-width:78px}
+  .lab input[type=range]{width:min(350px,50%)}
+  .lab .foot{border-top:1px solid #304053;padding-top:12px;margin-top:17px;justify-content:space-between}
+  .lab output{flex:1;color:#cddcec;font-size:16px}
+  .lab .ok,.lab .foot .ok{color:var(--green)}
+  .lab .gold,.lab button.gold[aria-pressed=true]{background:#372a15;border-color:var(--gold);color:#ffc367}
+  .lab .reset{color:#c0cfde;background:none;font-size:14px;min-height:34px}
+  .lab .notelet{font-size:14px;color:#b6c6d6;text-align:center;margin-top:8px}
+  .lab .math{text-align:center;margin-top:12px;font:19px/1.55 var(--mono);font-variant-numeric:tabular-nums}
+  .lab .tile{display:inline-grid;place-items:center;border:1px solid #59728a;border-radius:7px;min-width:46px;padding:7px 12px;font:20px var(--mono)}
+  .lab svg{display:block;margin:12px auto 0;width:100%;max-width:570px}
+  .lab svg text{font-family:var(--sans);fill:var(--ink)}
+  @media (prefers-reduced-motion:no-preference){
+    .lab button,.lab rect,.lab g{transition:background-color .16s,transform .32s,opacity .25s,height .32s,width .32s,y .32s,x .32s}
+  }
 </style>
 </head>
 <body>
@@ -324,23 +350,24 @@
   <h1>1. В двух уравнениях одна и та же группа букв ⇒ вычти или сложи уравнения</h1>
   <p class="sub">Учебник Т1</p>
 <p class="st"><a href="index.html">← оглавление учебника</a></p>
-<p class="st">Если в системе в двух уравнениях стоит одна и та же буква или группа букв с одинаковыми множителями, вычти одно уравнение из другого: группа исчезнет. Если множители при одной и той же букве или группе отличаются только знаком, сложи уравнения: группа исчезнет.</p>
+<p class="st">Одинаковые слагаемые исчезнут при вычитании, противоположные — при сложении.</p>
 <p class="st"><small><b>Боевые задачи (16):</b> инт 2025 №1 · зон 2021 №1 · пров 2013 №1 · рег 2014 №1 · рег 2016 №1 · рег 2019 №1 · рег 2021 №1 · рег 2023 №1 · рег 2024 №1 · нац 2018 I №1 · нац 2019 I №1 · нац 2021 I №1 · нац 2022 I №1 · нац 2022 II №4 · нац 2023 II №4 · нац 2025 I №1</small></p>
 <div class="card task st"><span class="tag">Условие</span><p>В цветочном киоске собирают букеты из роз, тюльпанов и ромашек. Известно:</p><ul class="st"><li>букет из 2 роз, 3 тюльпанов и 1 ромашки стоит 165 песо;</li><li>букет из 2 роз, 3 тюльпанов и 4 ромашек стоит 210 песо;</li><li>2 розы стоят на 30 песо дороже, чем 3 тюльпана.</li></ul><p>Сколько стоит по отдельности роза, тюльпан и ромашка?</p></div>
-<details class="card spoiler st"><summary>Решение и ответ</summary><p class="st"><b>Часть 1. Запись системы.</b></p><p class="st">r, t, d — сколько песо стоит одна роза, один тюльпан, одна ромашка.</p><p class="st"><em>«Букет из 2 роз, 3 тюльпанов и 1 ромашки стоит 165 песо»</em> ⇒</p><div class="frm st">(1) 2r + 3t + d = 165</div><p class="st"><em>«Букет из 2 роз, 3 тюльпанов и 4 ромашек стоит 210 песо»</em> ⇒</p><div class="frm st">(2) 2r + 3t + 4d = 210</div><p class="st"><em>«2 розы стоят на 30 песо дороже, чем 3 тюльпана»</em> ⇒ розы дороже, поэтому из цены 2 роз вычитаем цену 3 тюльпанов и получаем 30:</p><div class="frm st">(3) 2r − 3t = 30</div><p class="st"><b>Часть 2. Решение системы.</b></p><p class="st"><b>Система:</b></p><pre class="sys st">(1) <span class="pen2">2r + 3t</span> + d = 165
+<details class="card spoiler st"><summary>Опыт · Что останется в букетах?</summary><p class="st">Цены розы, тюльпана и ромашки обозначены буквами r, t и d. За ход убирай из обоих букетов по цветку одного вида. Предскажи, как изменится разница в цене. Добейся, чтобы один букет опустел.</p></details>
+<details class="card spoiler st"><summary>Решение и ответ</summary><p class="st"><b>Часть 1. Запись системы.</b></p><p class="st">r, t, d — цены одной розы, одного тюльпана и одной ромашки в песо. Тогда 2r — цена двух роз, 3t — цена трёх тюльпанов.</p><p class="st">В первом букете одна ромашка, во втором их четыре.</p><div class="frm st">(1) 2r + 3t + d = 165</div><div class="frm st">(2) 2r + 3t + 4d = 210</div><p class="st">Две розы дороже трёх тюльпанов на 30 песо ⇒ из большей суммы вычтем меньшую.</p><div class="frm st">(3) 2r − 3t = 30</div><p class="st"><b>Часть 2. Решение системы.</b></p><p class="st"><b>Система:</b></p><pre class="sys st">(1) <span class="pen2">2r + 3t</span> + d = 165
 (2) <span class="pen2">2r + 3t</span> + 4d = 210
-(3) 2r − 3t = 30</pre><div class="card priem st"><span class="tag">Приём</span><p class="hook">В двух уравнениях одна и та же группа букв ⇒ вычти уравнения</p><p class="st"><b>Заметим:</b> в (1) и (2) стоит одна и та же группа 2r + 3t с одинаковыми множителями ⇒ вычитаем (1) из (2), группа исчезает.</p><p class="st"><b>Ходы:</b></p><pre class="sys st"><span class="pen2">(2) − (1)</span>   3d = 45    | : 3
-            d = 15</pre></div><p class="st"><b>Система:</b> d найдено, подставляется в (1).</p><pre class="sys st">(1) 2r + 3t + <span class="pen1">15</span> = 165
+(3) 2r − 3t = 30</pre><div class="card priem st"><span class="tag">Приём</span><p class="hook">В двух уравнениях одна и та же группа букв ⇒ вычти уравнения</p><p class="st">Уберём из обоих букетов по 2 розы и 3 тюльпана. Обе цены уменьшатся на одну и ту же сумму, так что разница сохранится.</p><p class="st">Из равных величин можно вычесть равные, и результаты тоже будут равны. Поэтому из левой части (2) вычтем левую часть (1), а из правой — правую. Слева останется 4d − d, справа 210 − 165. За чертой | записываем действие с обеими частями равенства.</p><pre class="sys st"><span class="pen2">(2) − (1)</span>   3d = 45    | : 3
+            d = 15</pre></div><p class="st">Одно равенство d = 15 не заменяет оба уравнения о букетах. Оставим (1) и подставим в него найденное значение d. Вторую цену всегда можно восстановить, прибавив к первой 3d.</p><pre class="sys st">(1) 2r + 3t + <span class="pen1">15</span> = 165
 (3) 2r − 3t = 30
-d = 15</pre><p class="st"><b>Система:</b></p><pre class="sys st">(4) 2r <span class="pen3">+ 3t</span> = 150
+d = 15</pre><p class="st"><b>Вычтем 15 из обеих частей (1).</b> Полученную строку назовём (4).</p><pre class="sys st">(4) 2r <span class="pen3">+ 3t</span> = 150
 (3) 2r <span class="pen3">− 3t</span> = 30
-d = 15</pre><div class="card priem st"><span class="tag">Приём</span><p class="hook">Множители при одной букве отличаются только знаком ⇒ сложи уравнения</p><p class="st"><b>Заметим:</b> в (4) стоит + 3t, а в (3) стоит − 3t ⇒ складываем (4) и (3), буква t исчезает.</p><p class="st"><b>Ходы:</b></p><pre class="sys st"><span class="pen3">(4) + (3)</span>   4r = 180    | : 4
-            r = 45</pre></div><p class="st"><b>Система:</b> r найдено, подставляется в (4).</p><pre class="sys st">(4) 2 · <span class="pen1">45</span> + 3t = 150
+d = 15</pre><div class="card priem st"><span class="tag">Приём</span><p class="hook">Множители при одной букве отличаются только знаком ⇒ сложи уравнения</p><p class="st">Слева при сложении +3t и −3t дадут ноль, а 2r + 2r дадут 4r. Справа тоже складываем, получим 150 + 30.</p><pre class="sys st"><span class="pen3">(4) + (3)</span>   4r = 180    | : 4
+            r = 45</pre></div><p class="st"><b>Подставим</b> найденное значение r в (4).</p><pre class="sys st">(4) 2 · <span class="pen1">45</span> + 3t = 150
 r = 45
 d = 15</pre><p class="st"><b>Ходы:</b></p><pre class="sys st">(4)   3t = 150 − 90 = 60    | : 3
-      t = 20</pre><p class="st"><b>Система решена:</b></p><pre class="sys st">r = 45
-t = 20
-d = 15</pre><p class="st"><b>Проверка</b> — подстановка в (1), (2) и (3):</p><ul class="st"><li>(1): 90 + 60 + 15 = 165 ✓</li><li>(2): 90 + 60 + 60 = 210 ✓</li><li>(3): 90 − 60 = 30 ✓</li></ul><p class="st"><b>Ответ на задачу:</b> роза стоит 45 песо, тюльпан 20 песо, ромашка 15 песо.</p></details>
+      t = 20</pre><p class="st"><b>Проверка</b> — подстановка в (1), (2) и (3):</p><ul class="st"><li>(1): 90 + 60 + 15 = 165 ✓</li><li>(2): 90 + 60 + 60 = 210 ✓</li><li>(3): 90 − 60 = 30 ✓</li></ul><p class="st"><b>Ответ на задачу:</b> роза стоит 45 песо, тюльпан 20 песо, ромашка 15 песо.</p></details>
+<p class="st"><b>★</b> Что удастся узнать по двум букетам, если забыть сравнение роз и тюльпанов?</p>
+<details class="card spoiler st"><summary>Ответ к ★</summary><p class="st">Цена ромашки по-прежнему равна 15 песо, а 2r + 3t = 150. Разделить эти 150 песо однозначно уже нельзя. Подходят и r = 45, t = 20, и r = 30, t = 30.</p></details>
 <p class="st"><a href="glava-02.html">2. В уравнении скобки, дроби или общий множитель ⇒ сначала причеши его →</a></p>
 <div class="pager"></div>
 </main>
@@ -402,6 +429,121 @@ d = 15</pre><p class="st"><b>Проверка</b> — подстановка в 
     root.classList.remove('anim');       // JS сломался — текст всё равно виден
     console.error(err);
   }
+})();
+</script>
+<script>
+(function () {
+'use strict';
+// Все опыты работают локально и не зависят от порядка других подсказок.
+const tab = Array.from(document.querySelectorAll('details > summary'))
+  .find(el => el.textContent.startsWith('Опыт · '));
+const panel = tab.parentElement;
+panel.classList.add('opyt');
+const lab = document.createElement('div');
+lab.className = 'lab';
+panel.append(lab);
+
+function setup(markup, reset) {
+  lab.innerHTML = markup + '<div class="foot"><output aria-live="polite" aria-atomic="true"></output>' +
+    '<button type="button" class="reset">Сначала</button></div>';
+  lab.querySelector('.reset').onclick = reset;
+  reset();
+}
+const get = selector => lab.querySelector(selector);
+const all = selector => Array.from(lab.querySelectorAll(selector));
+function say(message, correct = false) {
+  const out = get('output');
+  out.textContent = message;
+  out.classList.toggle('ok', correct);
+}
+function buttons(values, label, click) {
+  const row = document.createElement('div');
+  row.className = 'row';
+  row.setAttribute('role', 'group');
+  row.setAttribute('aria-label', label);
+  values.forEach((value, i) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.textContent = value;
+    b.onclick = () => click(i, b);
+    row.append(b);
+  });
+  return row;
+}
+function slider(label, min, max, update) {
+  const wrap = document.createElement('div');
+  wrap.className = 'row';
+  wrap.innerHTML = '<b></b><button type="button" aria-label="Уменьшить">−</button>' +
+    '<input type="range"><button type="button" aria-label="Увеличить">+</button>';
+  const bar = wrap.querySelector('input');
+  bar.setAttribute('aria-label', label);
+  bar.min = min;
+  bar.max = max;
+  function set(n) {
+    bar.value = n;
+    const value = bar.valueAsNumber;
+    wrap.querySelector('b').textContent = label + ' = ' + value;
+    wrap.querySelector('button').disabled = value === min;
+    wrap.lastChild.disabled = value === max;
+    update(value);
+  }
+  bar.oninput = () => set(bar.value);
+  wrap.querySelector('button').onclick = () => set(bar.valueAsNumber - 1);
+  wrap.lastChild.onclick = () => set(bar.valueAsNumber + 1);
+  lab.prepend(wrap);
+  return set;
+}
+function mark(b, active) {
+  b.setAttribute('aria-pressed', String(active));
+}
+
+// Один ход уменьшает стоимость каждого букета на одну и ту же цену.
+let removed;
+const flowers = [
+  '<circle r="10" fill="#ff8b92"/><path d="M-5 3C-8 -6 6 -9 5 0S-5 0 1 -2" fill="none" stroke="#933d56" stroke-width="2"/>',
+  '<path d="M-10 -9L-4 -4L0 -11L4 -4L10 -9V0Q9 10 0 10Q-9 10 -10 0Z" fill="#ffbf67"/>',
+  Array.from({length:8},(_,i)=>`<ellipse cy="-7" rx="3" ry="5" fill="#ecf4fd" transform="rotate(${i*45})"/>`).join('') +
+  '<circle r="5" fill="#f5b536"/>'
+];
+const controls = buttons(['Снять по розе','Снять по тюльпану','Снять по ромашке'],'Убрать из обоих букетов',i=>{
+  ++removed[i];
+  draw();
+});
+setup(`<svg viewBox="0 0 500 145" role="img" aria-label="Цветы в двух букетах">
+  <text x="6" y="38">Букет 1</text><text x="6" y="110">Букет 2</text>
+  <g class="buds"></g></svg><div class="math"></div>`,()=>{
+  get('.math').before(controls);
+  removed=[0,0,0];
+  draw();
+});
+function draw(){
+  const initial=[2,3,1];
+  let markup='';
+  initial.forEach((n,i)=>{
+    controls.children[i].disabled=removed[i]===n;
+    for(let row=0;row<2;row++){
+      const count=n+(i===2 && row ? 3 : 0);
+      for(let j=0;j<count;j++){
+        const active=j>=removed[i];
+        markup+=`<g transform="translate(${[104,199,335][i]+j*40},${row*72+26})" opacity="${active?1:.15}">
+          <path d="M0 7V29M0 23Q-10 22 -10 15Q0 15 0 23" stroke="#60c696" fill="#60c696" stroke-width="2"/>
+          ${flowers[i]}</g>`;
+      }
+    }
+  });
+  get('.buds').innerHTML=markup;
+  const first=initial.map((n,i)=>n-removed[i]);
+  const count=first.reduce((a,b)=>a+b);
+  const formula=extra=>first.map((n,i)=>{
+    const k=n+(i===2?extra:0);
+    return k ? (k===1?'':k)+['r','t','d'][i] : '';
+  }).filter(Boolean).join(' + ')||'0';
+  get('.math').textContent=`(${formula(3)}) − (${formula(0)}) = 210 − 165`;
+  say(count===6?'Букет 2 дороже. Выбери цветок, который есть в обоих букетах.':
+    count?'Обе цены уменьшились поровну. Разница по-прежнему равна 45 песо.':
+    'В первом букете ничего не осталось. Во втором три ромашки. Значит, 3d = 45.', !count);
+}
+
 })();
 </script>
 </body>

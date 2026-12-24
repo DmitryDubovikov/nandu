@@ -21,7 +21,7 @@ def ryad(n1, n2, vsego=70):
             s += cell(x, 0, z, FON[z], 1, BG, 0.8, INKC[z], w=W)
         else:
             s += rect(x + 0.4, 0.4, W - 0.8, CH - 0.8, dash=True, stroke=MUT)
-        s += txt(x + W / 2, -2, n, MUT, 3.2, '400')
+        s += txt(x + W / 2, -2, n, MUT, 4.3, '500')
     return s
 
 

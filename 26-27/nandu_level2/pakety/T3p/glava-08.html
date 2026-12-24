@@ -310,6 +310,32 @@
     body{background:#fff;color:#000} .st{opacity:1;transform:none}
     p,li,td,th{color:#000} b{color:#000}
   }
+  /* Необязательный опыт перед решением */
+  details.spoiler.opyt{border-left-color:var(--blue)}
+  details.opyt>summary{color:#8fc5ff}
+  .lab{font:16px/1.5 var(--sans);color:var(--ink);margin:15px auto 0;max-width:830px}
+  .lab .row,.lab .foot{display:flex;align-items:center;justify-content:center;gap:9px;flex-wrap:wrap;margin-top:12px}
+  .lab button,.lab input{accent-color:var(--blue);font:inherit;cursor:pointer}
+  .lab button{border-radius:8px;background:#1a2738;color:var(--ink);border:1px solid #405672;min-width:42px;min-height:39px;padding:6px 12px}
+  .lab button:not(:disabled):hover{border-color:#9fcfff;background:#243a56}
+  .lab button[aria-pressed=true],.lab .blue{background:#183856;border-color:var(--blue);color:#a6d6ff}
+  .lab button:disabled{opacity:.5;cursor:default}
+  .lab :focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+  .lab .row>b{min-width:78px}
+  .lab input[type=range]{width:min(350px,50%)}
+  .lab .foot{border-top:1px solid #304053;padding-top:12px;margin-top:17px;justify-content:space-between}
+  .lab output{flex:1;color:#cddcec;font-size:16px}
+  .lab .ok,.lab .foot .ok{color:var(--green)}
+  .lab .gold,.lab button.gold[aria-pressed=true]{background:#372a15;border-color:var(--gold);color:#ffc367}
+  .lab .reset{color:#c0cfde;background:none;font-size:14px;min-height:34px}
+  .lab .notelet{font-size:14px;color:#b6c6d6;text-align:center;margin-top:8px}
+  .lab .math{text-align:center;margin-top:12px;font:19px/1.55 var(--mono);font-variant-numeric:tabular-nums}
+  .lab .tile{display:inline-grid;place-items:center;border:1px solid #59728a;border-radius:7px;min-width:46px;padding:7px 12px;font:20px var(--mono)}
+  .lab svg{display:block;margin:12px auto 0;width:100%;max-width:570px}
+  .lab svg text{font-family:var(--sans);fill:var(--ink)}
+  @media (prefers-reduced-motion:no-preference){
+    .lab button,.lab rect,.lab g{transition:background-color .16s,transform .32s,opacity .25s,height .32s,width .32s,y .32s,x .32s}
+  }
 </style>
 </head>
 <body>
@@ -324,18 +350,19 @@
   <h1>8. Запрет стоять рядом ⇒ найди места, которые закрывает один предмет (новый)</h1>
   <p class="sub">Учебник Т3′</p>
 <p class="st"><a href="index.html">← оглавление учебника</a></p>
-<p class="st">Если в задаче предметы не должны стоять рядом, найди, какие места закрывает один предмет: на них другой предмет не встанет. Если в ряду между предметами должно быть не меньше k свободных мест, номера их мест отличаются хотя бы на k + 1 (просто не стоят рядом ⇒ хотя бы на 2). Если на доске предметы не касаются ни стороной, ни углом, раздели доску на части, в каждой из которых помещается только один предмет (например, на столбцы из двух клеток или на квадраты 2×2).</p>
+<p class="st">Поставь один предмет и отметь все места, куда теперь нельзя поставить другой. Проверь и сторону, и угол, если условие запрещает оба вида соседства.</p>
+<p class="st">В ряду между предметами должно быть хотя бы k свободных мест ⇒ номера их мест отличаются хотя бы на k + 1. Например, между местами 3 и 6 ровно два места.</p>
 <p class="st"><small><b>Боевые задачи (4):</b> зон 2017 №3 · зон 2025 №3 · пров 2014 №3 · нац 2019 I №3</small></p>
 <div class="taskfig"><div class="card task st"><span class="tag">Условие</span><p>Пасечник ставит 3 одинаковых улья на луг, разбитый на участки, как на рисунке, так, чтобы:</p><ul class="st"><li>на каждом участке стояло не больше одного улья;</li><li>ульи не стояли на участках, у которых есть общая сторона или общая вершина.</li></ul><p>Сколькими различными способами пасечник может поставить 3 улья? Объясни, как ты их считал.</p></div><div class="tf-fig"><figure class='st'><svg viewBox='-1 -1 86 30' role='img' aria-label='Луг 2×6' style='max-width:460px'><rect x='0' y='0' width='14' height='14' fill='none' stroke='#cfdae6' stroke-width='0.5'/><rect x='14' y='0' width='14' height='14' fill='none' stroke='#cfdae6' stroke-width='0.5'/><rect x='28' y='0' width='14' height='14' fill='none' stroke='#cfdae6' stroke-width='0.5'/><rect x='42' y='0' width='14' height='14' fill='none' stroke='#cfdae6' stroke-width='0.5'/><rect x='56' y='0' width='14' height='14' fill='none' stroke='#cfdae6' stroke-width='0.5'/><rect x='70' y='0' width='14' height='14' fill='none' stroke='#cfdae6' stroke-width='0.5'/><rect x='0' y='14' width='14' height='14' fill='none' stroke='#cfdae6' stroke-width='0.5'/><rect x='14' y='14' width='14' height='14' fill='none' stroke='#cfdae6' stroke-width='0.5'/><rect x='28' y='14' width='14' height='14' fill='none' stroke='#cfdae6' stroke-width='0.5'/><rect x='42' y='14' width='14' height='14' fill='none' stroke='#cfdae6' stroke-width='0.5'/><rect x='56' y='14' width='14' height='14' fill='none' stroke='#cfdae6' stroke-width='0.5'/><rect x='70' y='14' width='14' height='14' fill='none' stroke='#cfdae6' stroke-width='0.5'/><rect x='0' y='0' width='84' height='28' fill='none' stroke='#e8eef6' stroke-width='1.2'/></svg><figcaption>Луг пасечника.</figcaption></figure></div></div>
-<details class="card spoiler st"><summary>Решение и ответ</summary><p class="st"><b>Способ</b> — набор из трёх участков, на которых стоят ульи.</p><div class="card priem split st"><span class="tag">Приём</span><p class="hook">Запрет стоять рядом ⇒ найди места, которые закрывает один предмет</p><p class="st"><em>«ульи не стояли на участках, у которых есть общая сторона или общая вершина»</em>, а луг — два ряда по шесть участков.</p><p class="st"><b>Вопрос: какие участки закрывает один улей?</b></p><p class="st">Второй участок своего столбца и оба участка каждого соседнего столбца — все, что лежат с ним в одном квадрате 2×2.</p><p class="st">Три улья стоят в трёх разных столбцах, и среди этих столбцов нет соседних.</p><div class="frm st">N = N(троек столбцов) · N(мест ульев в столбцах тройки)</div><p class="st">Первый множитель считает только тройки столбцов, второй считает только места ульев в столбцах тройки ⇒ каждый множитель считается гораздо проще, чем задача в целом.</p><p class="st">Цель приёма: разбить одну сложную задачу на несколько простых.</p></div><p class="sec st"><b>1. N(троек столбцов).</b></p><p class="st"><b>Выпишем по порядку:</b> столбцы пронумеруем слева направо от 1 до 6; столбец левого улья по возрастанию, для него столбец среднего улья, потом столбец правого; каждый следующий столбец правее предыдущего хотя бы на 2.</p><div class="st"><div class="tw"><table>
+<details class="card spoiler st"><summary>Опыт · Куда можно поставить улей?</summary><p class="st">Поставь улей сверху, затем переставь вниз в том же столбце. Что изменилось на лугу? Попробуй поставить все три улья. Нажатие на улей снимает его.</p></details>
+<details class="card spoiler st"><summary>Решение и ответ</summary><p class="st"><b>Способ</b> — набор из трёх участков, на которых стоят ульи.</p><div class="card priem st"><span class="tag">Приём</span><p class="hook">Запрет стоять рядом ⇒ найди места, которые закрывает один предмет</p><p class="st"><em>«ульи не стояли на участках, у которых есть общая сторона или общая вершина»</em>, а луг — два ряда по шесть участков.</p><p class="st"><b>Вопрос: какие участки закрывает один улей?</b></p><p class="st">Второй участок своего столбца и оба участка каждого соседнего столбца. В соседнем столбце один участок касается занятого стороной, другой — углом.</p><p class="st">В любом квадрате 2×2 может стоять не больше одного улья. Значит, три улья стоят в трёх разных столбцах, и среди этих столбцов нет соседних.</p><div class="frm st">N = N(троек столбцов) · N(мест ульев в столбцах тройки)</div><p class="st">В обратную сторону тоже верно. Если между двумя столбцами есть пустой столбец, участки не соприкоснутся даже углом. Поэтому число выборов внутри столбцов одно и то же для любой тройки.</p></div><p class="sec st"><b>1. N(троек столбцов).</b></p><p class="st">Пронумеруем столбцы слева направо. Следующий номер больше предыдущего хотя бы на 2.</p><p class="st"><b>Вопрос: может ли левый улей стоять в столбце 3?</b></p><p class="st">Тогда средний встанет не раньше столбца 5, а правый — не раньше 7. Столбцов всего шесть ⇒ левый улей в столбце 1 или 2, средний не дальше столбца 4.</p><div class="st"><div class="tw"><table>
 <tr><th>столбец левого улья</th><th>столбец среднего улья</th><th>столбец правого улья</th><th>строк</th></tr>
 <tr><td>1</td><td>3</td><td>5, 6</td><td>2</td></tr>
 <tr><td>1</td><td>4</td><td>6</td><td>1</td></tr>
-<tr><td>1</td><td>5 или 6</td><td>нужен столбец 7 или 8, их нет</td><td>0</td></tr>
 <tr><td>2</td><td>4</td><td>6</td><td>1</td></tr>
-<tr><td>2</td><td>5 или 6</td><td>нужен столбец 7 или 8, их нет</td><td>0</td></tr>
-<tr><td>3 или 4</td><td>5 или 6</td><td>нужен столбец 7 или 8, их нет</td><td>0</td></tr>
-</table></div></div><p class="st"><b>Как устроен список:</b> непустых групп три, в них 2, 1 и 1 тройка: 1, 3, 5; потом 1, 3, 6; потом 1, 4, 6; потом 2, 4, 6.</p><div class="frm st">N(троек столбцов) = 2 + 1 + 1 = 4</div><p class="sec st"><b>2. N(мест ульев в столбцах тройки).</b></p><p class="st">В своём столбце улей стоит сверху или снизу.</p><p class="st">Между любыми двумя столбцами тройки лежит хотя бы один столбец ⇒ ульи друг друга не касаются, где бы они ни стояли в своих столбцах ⇒ в каждом из трёх столбцов выбор свой:</p><div class="frm st">N(мест ульев в столбцах тройки) = 2 · 2 · 2 = 8</div><p class="sec st"><b>Сборка.</b></p><div class="frm st">N = 4 · 8 = 32</div><p class="st"><b>Ответ на задачу:</b> пасечник может поставить ульи <b>32 способами</b>.</p><p class="st"><b>⚠ Ловушки.</b></p><ul class="st"><li>Считать ульи разными и учитывать, какой улей куда встал, — выйдет 192.</li><li>Запретить только общую сторону и забыть общую вершину — выйдет 88.</li><li>Взять любые три разных столбца и не проверить, что среди них нет соседних, — выйдет 160.</li></ul></details>
+</table></div></div><div class="frm st">N(троек столбцов) = 2 + 1 + 1 = 4</div><p class="sec st"><b>2. N(мест ульев в столбцах тройки).</b></p><p class="st">В каждом из трёх столбцов улей стоит сверху или снизу. Где бы мы ни поставили первый, у остальных по-прежнему по два места.</p><div class="frm st">N(мест ульев в столбцах тройки) = 2 · 2 · 2 = 8</div><p class="sec st"><b>Сборка.</b></p><div class="frm st">N = 4 · 8 = 32</div><p class="st"><b>Ответ на задачу:</b> пасечник может поставить ульи <b>32 способами</b>.</p><p class="st"><b>⚠ Ловушки.</b></p><ul class="st"><li>Считать ульи разными и учитывать, какой улей куда встал, — выйдет 192.</li><li>Запретить только общую сторону и забыть общую вершину — выйдет 88.</li><li>Взять любые три разных столбца и не проверить, что среди них нет соседних, — выйдет 160.</li></ul></details>
+<p class="st"><b>★</b> Луг стал шире на один ряд. Могут ли два улья теперь стоять в одном столбце?</p>
+<details class="card spoiler st"><summary>Ответ к ★</summary><p class="st">Да. Поставь их в верхнем и нижнем рядах одного столбца. Между ульями целый участок. Третий улей можно поставить через столбец.</p></details>
 <p class="st"><a href="glava-07.html">← 7. Предметы, стоящие подряд, склей в блок (новый)</a></p>
 <p class="st"><a href="glava-09.html">9. Посчитай, сколько полосок помещается сразу в одной строке или столбце (новый) →</a></p>
 <div class="pager"></div>
@@ -398,6 +425,114 @@
     root.classList.remove('anim');       // JS сломался — текст всё равно виден
     console.error(err);
   }
+})();
+</script>
+<script>
+(function () {
+'use strict';
+// Все опыты работают локально и не зависят от порядка других подсказок.
+const tab = Array.from(document.querySelectorAll('details > summary'))
+  .find(el => el.textContent.startsWith('Опыт · '));
+const panel = tab.parentElement;
+panel.classList.add('opyt');
+const lab = document.createElement('div');
+lab.className = 'lab';
+panel.append(lab);
+
+function setup(markup, reset) {
+  lab.innerHTML = markup + '<div class="foot"><output aria-live="polite" aria-atomic="true"></output>' +
+    '<button type="button" class="reset">Сначала</button></div>';
+  lab.querySelector('.reset').onclick = reset;
+  reset();
+}
+const get = selector => lab.querySelector(selector);
+const all = selector => Array.from(lab.querySelectorAll(selector));
+function say(message, correct = false) {
+  const out = get('output');
+  out.textContent = message;
+  out.classList.toggle('ok', correct);
+}
+function buttons(values, label, click) {
+  const row = document.createElement('div');
+  row.className = 'row';
+  row.setAttribute('role', 'group');
+  row.setAttribute('aria-label', label);
+  values.forEach((value, i) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.textContent = value;
+    b.onclick = () => click(i, b);
+    row.append(b);
+  });
+  return row;
+}
+function slider(label, min, max, update) {
+  const wrap = document.createElement('div');
+  wrap.className = 'row';
+  wrap.innerHTML = '<b></b><button type="button" aria-label="Уменьшить">−</button>' +
+    '<input type="range"><button type="button" aria-label="Увеличить">+</button>';
+  const bar = wrap.querySelector('input');
+  bar.setAttribute('aria-label', label);
+  bar.min = min;
+  bar.max = max;
+  function set(n) {
+    bar.value = n;
+    const value = bar.valueAsNumber;
+    wrap.querySelector('b').textContent = label + ' = ' + value;
+    wrap.querySelector('button').disabled = value === min;
+    wrap.lastChild.disabled = value === max;
+    update(value);
+  }
+  bar.oninput = () => set(bar.value);
+  wrap.querySelector('button').onclick = () => set(bar.valueAsNumber - 1);
+  wrap.lastChild.onclick = () => set(bar.valueAsNumber + 1);
+  lab.prepend(wrap);
+  return set;
+}
+function mark(b, active) {
+  b.setAttribute('aria-pressed', String(active));
+}
+
+const hives = new Set();
+const column = i=>i%6+1;
+const closedBy = i=>[...hives].find(h=>Math.abs(column(h)-column(i))<2);
+function drawMeadow() {
+  const columns=[...hives].map(column).sort();
+  all('.field button').forEach((b,i)=>{
+    const busy=hives.has(i), closed=closedBy(i)!==undefined;
+    b.textContent=busy ? 'У' : closed ? '×' : column(i);
+    mark(b,busy);
+    b.classList.toggle('gold',busy);
+    b.style.color=closed&&!busy ? '#fc9195' : '';
+    b.setAttribute('aria-label',(i<6?'Верхний':'Нижний')+' ряд, столбец '+column(i)+
+      (busy?', улей':closed?', закрыт':', свободен'));
+  });
+  get('.math').textContent='Столбцы с ульями — ' + (columns.join(', ')||'пока нет');
+  if (!columns.length) return say('Выбери участок. Крестики покажут, куда нельзя поставить следующий улей.');
+  if (columns.length===3) return say('Три улья на месте. Измени ряд одного улья, сохранив столбец. Помешает ли он соседям?',true);
+  if (Array.from({length:6},(_,i)=>i).every(i=>closedBy(i)!==undefined))
+    return say('Третий улей поставить некуда. Сними один улей и попробуй сдвинуть его к краю.');
+  say('Один улей закрывает и верх, и низ соседних столбцов. Поставь следующий улей или сними этот.');
+}
+function place(i) {
+  if (hives.has(i)) hives.delete(i);
+  else {
+    const h=closedBy(i);
+    if(h!==undefined) return say('Участки касаются ' + (column(h)===column(i)||Math.floor(h/6)===Math.floor(i/6) ? 'стороной' : 'углом') +
+      '. Мешает улей в столбце ' + column(h) + '.');
+    if(hives.size===3) return say('Все три улья уже стоят. Сначала сними один.');
+    hives.add(i);
+  }
+  drawMeadow();
+}
+setup('<div class="field"></div><div class="math"></div><div class="notelet">У — улей, × — закрытый участок. Цифры показывают номера свободных столбцов.</div>',()=>{
+  hives.clear();
+  const field=get('.field');
+  field.replaceChildren(...['Верхний ряд','Нижний ряд'].map((name,row)=>
+    buttons([1,2,3,4,5,6],name,i=>place(6*row+i))));
+  drawMeadow();
+});
+
 })();
 </script>
 </body>

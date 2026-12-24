@@ -310,6 +310,32 @@
     body{background:#fff;color:#000} .st{opacity:1;transform:none}
     p,li,td,th{color:#000} b{color:#000}
   }
+  /* Необязательный опыт перед решением */
+  details.spoiler.opyt{border-left-color:var(--blue)}
+  details.opyt>summary{color:#8fc5ff}
+  .lab{font:16px/1.5 var(--sans);color:var(--ink);margin:15px auto 0;max-width:830px}
+  .lab .row,.lab .foot{display:flex;align-items:center;justify-content:center;gap:9px;flex-wrap:wrap;margin-top:12px}
+  .lab button,.lab input{accent-color:var(--blue);font:inherit;cursor:pointer}
+  .lab button{border-radius:8px;background:#1a2738;color:var(--ink);border:1px solid #405672;min-width:42px;min-height:39px;padding:6px 12px}
+  .lab button:not(:disabled):hover{border-color:#9fcfff;background:#243a56}
+  .lab button[aria-pressed=true],.lab .blue{background:#183856;border-color:var(--blue);color:#a6d6ff}
+  .lab button:disabled{opacity:.5;cursor:default}
+  .lab :focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+  .lab .row>b{min-width:78px}
+  .lab input[type=range]{width:min(350px,50%)}
+  .lab .foot{border-top:1px solid #304053;padding-top:12px;margin-top:17px;justify-content:space-between}
+  .lab output{flex:1;color:#cddcec;font-size:16px}
+  .lab .ok,.lab .foot .ok{color:var(--green)}
+  .lab .gold,.lab button.gold[aria-pressed=true]{background:#372a15;border-color:var(--gold);color:#ffc367}
+  .lab .reset{color:#c0cfde;background:none;font-size:14px;min-height:34px}
+  .lab .notelet{font-size:14px;color:#b6c6d6;text-align:center;margin-top:8px}
+  .lab .math{text-align:center;margin-top:12px;font:19px/1.55 var(--mono);font-variant-numeric:tabular-nums}
+  .lab .tile{display:inline-grid;place-items:center;border:1px solid #59728a;border-radius:7px;min-width:46px;padding:7px 12px;font:20px var(--mono)}
+  .lab svg{display:block;margin:12px auto 0;width:100%;max-width:570px}
+  .lab svg text{font-family:var(--sans);fill:var(--ink)}
+  @media (prefers-reduced-motion:no-preference){
+    .lab button,.lab rect,.lab g{transition:background-color .16s,transform .32s,opacity .25s,height .32s,width .32s,y .32s,x .32s}
+  }
 </style>
 </head>
 <body>
@@ -324,26 +350,27 @@
   <h1>2. Переложили, и стало поровну ⇒ найди, сколько стало в каждой коробке (новый)</h1>
   <p class="sub">Учебник Т1‴</p>
 <p class="st"><a href="index.html">← оглавление учебника</a></p>
-<p class="st">Если в задаче известно, сколько всего предметов, их переложили из коробки в коробку и после этого во всех коробках (кучках, копилках) стало поровну, раздели общее число предметов на число коробок: получится число предметов в каждой коробке в конце. Начальное число предметов в коробке — это конечное число минус то, что в неё положили, плюс то, что из неё взяли.</p>
+<p class="st">Если предметы только перекладывали, их общее число не изменилось. Раздели его на число коробок и от конца вернись к началу.</p>
 <p class="st"><small><b>Боевые задачи (1):</b> пров 2023 №1</small></p>
 <div class="card task st"><span class="tag">Условие</span><p>У Томаса три аквариума с рыбками — большой, красный и синий:</p><ul class="st"><li>всего в трёх аквариумах 81 рыбка;</li><li>сначала в красном аквариуме было больше рыбок, чем в синем;</li><li>сначала в синем аквариуме было нечётное число рыбок;</li><li>Томас взял из большого аквариума 10 рыбок и пересадил их в красный и синий, в каждый хотя бы одну;</li><li>после этого во всех трёх аквариумах стало поровну рыбок.</li></ul><p>Сколько рыбок было в каждом аквариуме сначала? Найди все возможности.</p></div>
-<details class="card spoiler st"><summary>Решение и ответ</summary><p class="st"><b>Обозначим:</b> N₁, N₂, N₃ — сколько рыбок было сначала в большом, красном и синем аквариумах.</p><p class="st"><b>Уравнение.</b></p><div class="card priem st"><span class="tag">Приём</span><p class="hook">Переложили, и стало поровну ⇒ найди, сколько стало в каждой коробке</p><p class="st"><b>Дано:</b> <em>«во всех трёх аквариумах стало поровну рыбок»</em> и <em>«всего в трёх аквариумах 81 рыбка»</em>, а Томас рыбок только пересадил ⇒ в конце их тоже 81, поровну в трёх аквариумах.</p><p class="st"><b>Вопрос: сколько рыбок стало в каждом аквариуме?</b></p><div class="frm st">81 : 3 = 27</div><p class="st">Теперь от конца вернёмся к началу.</p><p class="st">Из большого аквариума взяли 10 рыбок, и осталось 27 ⇒ сначала было на 10 больше:</p><div class="res st"><div class="frm st">N₁ = 27 + 10 = 37</div></div><p class="st">Сколько рыбок попало в красный и сколько в синий, не сказано ⇒ обозначим эти числа x₂ и x₃.</p><p class="st">В красный пересадили x₂ рыбок, в синий x₃, и в каждом стало 27 ⇒ сначала было меньше на x₂ и на x₃:</p><div class="res st"><p class="st">N₂ = 27 − x₂; N₃ = 27 − x₃</p></div></div><p class="st"><b>Дано:</b> <em>«взял из большого аквариума 10 рыбок и пересадил их в красный и синий»</em> ⇒</p><div class="res st"><div class="frm st">x₂ + x₃ = 10   (*)</div></div><p class="st"><b>Ограничения на x₂ и x₃.</b></p><p class="st">Остальные условия задачи говорят о N₂ и N₃ или прямо о пересаженных рыбках.</p><p class="st">Переведём каждое в ограничение на x₂ и x₃:</p><div class="st"><div class="tw"><table>
+<details class="card spoiler st"><summary>Опыт · Верни рыбок</summary><p class="st">Мысленно отмотай пересадку назад. Из красного и синего аквариумов надо вернуть в большой всего 10 рыбок. Из какого вернуть меньше, чтобы в красном осталось больше? Проверь и нечётность.</p></details>
+<details class="card spoiler st"><summary>Решение и ответ</summary><p class="st"><b>Обозначим:</b> N₁, N₂, N₃ — сколько рыбок было сначала в большом, красном и синем аквариумах.</p><p class="st"><b>Уравнение.</b></p><div class="card priem st"><span class="tag">Приём</span><p class="hook">Переложили, и стало поровну ⇒ найди, сколько стало в каждой коробке</p><p class="st">Томас только пересадил рыбок ⇒ всего их по-прежнему 81.</p><p class="st"><b>Вопрос: сколько рыбок стало в каждом аквариуме?</b></p><div class="frm st">81 : 3 = 27</div><p class="st">Чтобы вернуться к началу, обрати каждое действие. Взятых рыбок верни, добавленных убери.</p><p class="st">Из большого аквариума взяли 10 рыбок, и осталось 27 ⇒ сначала было на 10 больше:</p><div class="res st"><div class="frm st">N₁ = 27 + 10 = 37</div></div><p class="st">Сколько рыбок попало в красный и сколько в синий, не сказано ⇒ обозначим эти числа x₂ и x₃.</p><p class="st">В красный пересадили x₂ рыбок, в синий x₃, и в каждом стало 27 ⇒ сначала было меньше на x₂ и на x₃:</p><div class="res st"><p class="st">N₂ = 27 − x₂; N₃ = 27 − x₃</p></div></div><p class="st"><b>Дано:</b> <em>«взял из большого аквариума 10 рыбок и пересадил их в красный и синий»</em> ⇒</p><div class="res st"><div class="frm st">x₂ + x₃ = 10   (*)</div></div><p class="st"><b>Ограничения на x₂ и x₃.</b></p><p class="st">Кому вначале не хватало до 27 большего числа рыбок, тому и добавили больше.</p><div class="st"><div class="tw"><table>
 <tr><th>условие</th><th>что это значит</th><th>ограничение</th></tr>
 <tr><td><em>«в каждый хотя бы одну»</em></td><td>пересадили не 0 рыбок</td><td>x₂ ≥ 1, x₃ ≥ 1</td></tr>
-<tr><td><em>«сначала в красном аквариуме было больше рыбок, чем в синем»</em></td><td>27 − x₂ больше, чем 27 − x₃ ⇒ в красном из 27 вычли меньше</td><td>x₂ &lt; x₃</td></tr>
-<tr><td><em>«сначала в синем аквариуме было нечётное число рыбок»</em></td><td>27 − x₃ нечётное, и 27 нечётное: 27 − 3 = 24 не подходит, 27 − 4 = 23 подходит</td><td>x₃ чётное</td></tr>
-</table></div></div><p class="st"><b>Все возможные значения x₂: по порядку от 1, пока x₂ &lt; x₃.</b></p><p class="st">Выразим из (*) x₃:</p><pre class="sys st">x₂ + x₃ = 10   | − x₂</pre><div class="res st"><div class="frm st">x₃ = 10 − x₂</div></div><p class="st"><b>Выпишем по порядку:</b> x₂ = 1, потом 2, 3, 4, 5.</p><div class="st"><div class="tw"><table>
+<tr><td><em>«сначала в красном аквариуме было больше рыбок, чем в синем»</em></td><td>в красный пришлось добавить меньше, чтобы сравнять числа рыбок</td><td>x₂ &lt; x₃</td></tr>
+<tr><td><em>«сначала в синем аквариуме было нечётное число рыбок»</em></td><td>x₃ = 27 − N₃. У обоих нечётных чисел после разбивки на пары остаётся по одной рыбке. Эти единицы при вычитании исчезают</td><td>x₃ чётное</td></tr>
+</table></div></div><p class="st"><b>Все возможные значения x₂: по порядку от 1, пока x₂ &lt; x₃.</b></p><p class="st">Выразим из (*) x₃:</p><pre class="sys st">x₂ + x₃ = 10   | − x₂</pre><div class="res st"><div class="frm st">x₃ = 10 − x₂</div></div><p class="st"><b>Выпишем по порядку</b> пары (x₂, x₃).</p><div class="st"><div class="tw"><table>
 <tr><th>x₂</th><th>x₃ = 10 − x₂</th><th>x₂ &lt; x₃?</th><th>x₃ чётное?</th></tr>
 <tr><td>1</td><td>9</td><td>да</td><td>нет</td></tr>
 <tr><td>2</td><td>8</td><td>да</td><td>да</td></tr>
 <tr><td>3</td><td>7</td><td>да</td><td>нет</td></tr>
 <tr><td>4</td><td>6</td><td>да</td><td>да</td></tr>
 <tr><td>5</td><td>5</td><td>нет</td><td>—</td></tr>
-</table></div></div><p class="st"><b>Как устроен список:</b> x₂ больше на 1 ⇒ x₃ меньше на 1 ⇒ при x₂ = 5 и больше x₂ уже не меньше x₃.</p><p class="st">x₃ больше x₂, а x₂ не меньше 1 ⇒ в синий тоже пересадили хотя бы одну рыбку.</p><p class="st">Оба ответа «да» только в строках x₂ = 2 и x₂ = 4.</p><div class="res st"><div class="frm st">x₂ = 2 или 4</div></div><p class="sec st"><b>Сборка.</b></p><p class="st">Подставим x₂ и x₃ в формулы для N₂ и N₃:</p><div class="st"><div class="tw"><table>
+</table></div></div><p class="st"><b>Как устроен список:</b> x₂ больше на 1 ⇒ x₃ меньше на 1 ⇒ при x₂ = 5 и больше x₂ уже не меньше x₃.</p><p class="st">Оба ответа «да» только в строках x₂ = 2 и x₂ = 4.</p><div class="res st"><div class="frm st">x₂ = 2 или 4</div></div><p class="sec st"><b>Сборка.</b></p><p class="st">Подставим x₂ и x₃ в формулы для N₂ и N₃:</p><div class="st"><div class="tw"><table>
 <tr><th>x₂</th><th>x₃</th><th>N₂ = 27 − x₂</th><th>N₃ = 27 − x₃</th></tr>
 <tr><td>2</td><td>8</td><td>25</td><td>19</td></tr>
 <tr><td>4</td><td>6</td><td>23</td><td>21</td></tr>
-</table></div></div><p class="st"><b>Ответ на задачу:</b> возможностей две.</p><p class="st">Других возможностей нет: x₂ меньше x₃ только при x₂ от 1 до 4, а x₃ чётное из них только при x₂ = 2 и 4.</p><div class="st"><div class="tw"><table>
+</table></div></div><p class="st"><b>Ответ на задачу:</b> возможностей две.</p><p class="st">Других возможностей нет. При x₂ от 1 до 4 только дважды получается чётное x₃, а дальше нарушается x₂ &lt; x₃.</p><div class="st"><div class="tw"><table>
 <tr><th></th><th>большой аквариум</th><th>красный аквариум</th><th>синий аквариум</th></tr>
 <tr><td>1</td><td>37</td><td>25</td><td>19</td></tr>
 <tr><td>2</td><td>37</td><td>23</td><td>21</td></tr>
@@ -410,6 +437,104 @@
     root.classList.remove('anim');       // JS сломался — текст всё равно виден
     console.error(err);
   }
+})();
+</script>
+<script>
+(function () {
+'use strict';
+// Все опыты работают локально и не зависят от порядка других подсказок.
+const tab = Array.from(document.querySelectorAll('details > summary'))
+  .find(el => el.textContent.startsWith('Опыт · '));
+const panel = tab.parentElement;
+panel.classList.add('opyt');
+const lab = document.createElement('div');
+lab.className = 'lab';
+panel.append(lab);
+
+function setup(markup, reset) {
+  lab.innerHTML = markup + '<div class="foot"><output aria-live="polite" aria-atomic="true"></output>' +
+    '<button type="button" class="reset">Сначала</button></div>';
+  lab.querySelector('.reset').onclick = reset;
+  reset();
+}
+const get = selector => lab.querySelector(selector);
+const all = selector => Array.from(lab.querySelectorAll(selector));
+function say(message, correct = false) {
+  const out = get('output');
+  out.textContent = message;
+  out.classList.toggle('ok', correct);
+}
+function buttons(values, label, click) {
+  const row = document.createElement('div');
+  row.className = 'row';
+  row.setAttribute('role', 'group');
+  row.setAttribute('aria-label', label);
+  values.forEach((value, i) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.textContent = value;
+    b.onclick = () => click(i, b);
+    row.append(b);
+  });
+  return row;
+}
+function slider(label, min, max, update) {
+  const wrap = document.createElement('div');
+  wrap.className = 'row';
+  wrap.innerHTML = '<b></b><button type="button" aria-label="Уменьшить">−</button>' +
+    '<input type="range"><button type="button" aria-label="Увеличить">+</button>';
+  const bar = wrap.querySelector('input');
+  bar.setAttribute('aria-label', label);
+  bar.min = min;
+  bar.max = max;
+  function set(n) {
+    bar.value = n;
+    const value = bar.valueAsNumber;
+    wrap.querySelector('b').textContent = label + ' = ' + value;
+    wrap.querySelector('button').disabled = value === min;
+    wrap.lastChild.disabled = value === max;
+    update(value);
+  }
+  bar.oninput = () => set(bar.value);
+  wrap.querySelector('button').onclick = () => set(bar.valueAsNumber - 1);
+  wrap.lastChild.onclick = () => set(bar.valueAsNumber + 1);
+  lab.prepend(wrap);
+  return set;
+}
+function mark(b, active) {
+  b.setAttribute('aria-pressed', String(active));
+}
+
+let change;
+setup(`<svg viewBox="0 0 550 186" role="img" aria-label="Сколько рыбок было в каждом аквариуме сначала"></svg>
+  <div class="notelet">Светлые кружки показывают рыбок, которых Томас потом пересадил из большого аквариума.</div>
+  <div class="math"></div>`, () => {
+  if (!change) change = slider('Вернуть из красного',1,9,draw);
+  change(5);
+});
+
+function draw(red) {
+  const blue = 10-red;
+  const counts = [37,27-red,27-blue];
+  const names = ['Большой','Красный','Синий'];
+  const ink = ['#67d3ac','#ff928d','#67b8f8'];
+  get('svg').innerHTML = counts.map((n,i) => {
+    const y = 35+i*59;
+    const dots = Array.from({length: i===0 ? 37 : 27},(_,k) => {
+      const fill = k>=n ? 'none' : k>=27 ? '#fff2b0' : ink[i];
+      return '<circle cx="'+(101+11*k)+'" cy="'+y+'" r="4.15" stroke="'+ink[i]+'" fill="'+fill+'"/>';
+    }).join('');
+    return '<text x="4" y="'+(y+5)+'" font-size="16">'+names[i]+'</text>'+
+      '<rect x="93" y="'+(y-13)+'" width="'+(i?302:412)+'" height="26" rx="7" stroke="'+ink[i]+'" fill="none"/>'+
+      dots+'<text x="525" text-anchor="middle" y="'+(y+6)+'" font-size="18">'+n+'</text>';
+  }).join('');
+  get('.math').textContent = 'Вернули '+red+' + '+blue+' = 10. Было '+counts.join(' + ')+' = 81';
+  if (red===blue) say('В красном и синем поровну, по '+counts[1]+'. Верни из одного меньше, из другого больше.');
+  else if (red>blue) say('В красном осталось меньше рыбок, чем в синем. Из какого аквариума ты вернул больше?');
+  else if (counts[2]%2===0) say('В красном больше, но в синем рыбок чётное число. Все разбиваются на пары. Измени число на один.');
+  else say('В красном больше, а в синем нечётное число рыбок. Попробуй сдвинуть ползунок на два деления.',true);
+}
+
 })();
 </script>
 </body>

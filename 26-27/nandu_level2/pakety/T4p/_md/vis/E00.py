@@ -54,10 +54,11 @@ def shkaf(r, c):
 V['В какой строке и в каком столбце наклеена марка 94'] = fig(
     svg(table(3, 4, shkaf, dots=True), 4 * CW + 7, 3 * CH, 'Первые четыре столбца альбома', mw=300))
 par = lambda r, c: BLUE if c <= 2 else GREEN
-s = table(3, 4, shkaf, fill=par, dots=True)
+s = table(3, 4, shkaf, fill=par, hi=lambda r, c: r == 3 and c in (2, 4), dots=True)
 s += brace(0.6, 2 * CW - 0.6, 3 * CH + 1.5, 'период', BLUE, up=False) \
-    + brace(2 * CW + 0.6, 4 * CW - 0.6, 3 * CH + 1.5, 'каждый +6', GREEN, up=False)
-V['За период номера вырастают на 6'] = fig(svg(s, 4 * CW + 7, 3 * CH + 8, 'Рост за период', mw=300))
+    + brace(2 * CW + 0.6, 4 * CW - 0.6, 3 * CH + 1.5, 'рост +6', GREEN, up=False)
+V['За период номера вырастают на 6'] = fig(svg(s, 4 * CW + 7, 3 * CH + 8, 'Рост за период', mw=320),
+                                       'Марки 4 и 10 в одной строке, между их номерами разница 6.')
 
 
 # пример 5: бусы, куски 1, 2, 3, 4

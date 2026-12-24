@@ -18,7 +18,7 @@ V['прямоугольник со сторонами AB = 2x и BC = 5.'] = f.r
 
 s = f.line('B', 'C', GREEN) + f.met('B', 'C', '5', 'p', GREEN) + f.line('D', 'E', GREEN) + f.met('D', 'E', '6', 'p', GREEN)
 s += f.line('F', 'G', RED, 1.5) + f.met('F', 'G', '?', 'l', RED)
-V['FG — это сумма BC + DE + FG без BC и DE.'] = f.risunok(s, f"б) длина отрезка {cv(RED, 'FG')}")
+V['Вверх идут BC, DE и FG.'] = f.risunok(s, f"б) длина отрезка {cv(RED, 'FG')}")
 
 
 # ——— рамка: копии сторон ступенек переезжают на стороны HM и BM, на старом месте остаётся пунктир ———

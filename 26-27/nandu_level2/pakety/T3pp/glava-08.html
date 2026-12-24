@@ -310,6 +310,32 @@
     body{background:#fff;color:#000} .st{opacity:1;transform:none}
     p,li,td,th{color:#000} b{color:#000}
   }
+  /* Необязательный опыт перед решением */
+  details.spoiler.opyt{border-left-color:var(--blue)}
+  details.opyt>summary{color:#8fc5ff}
+  .lab{font:16px/1.5 var(--sans);color:var(--ink);margin:15px auto 0;max-width:830px}
+  .lab .row,.lab .foot{display:flex;align-items:center;justify-content:center;gap:9px;flex-wrap:wrap;margin-top:12px}
+  .lab button,.lab input{accent-color:var(--blue);font:inherit;cursor:pointer}
+  .lab button{border-radius:8px;background:#1a2738;color:var(--ink);border:1px solid #405672;min-width:42px;min-height:39px;padding:6px 12px}
+  .lab button:not(:disabled):hover{border-color:#9fcfff;background:#243a56}
+  .lab button[aria-pressed=true],.lab .blue{background:#183856;border-color:var(--blue);color:#a6d6ff}
+  .lab button:disabled{opacity:.5;cursor:default}
+  .lab :focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+  .lab .row>b{min-width:78px}
+  .lab input[type=range]{width:min(350px,50%)}
+  .lab .foot{border-top:1px solid #304053;padding-top:12px;margin-top:17px;justify-content:space-between}
+  .lab output{flex:1;color:#cddcec;font-size:16px}
+  .lab .ok,.lab .foot .ok{color:var(--green)}
+  .lab .gold,.lab button.gold[aria-pressed=true]{background:#372a15;border-color:var(--gold);color:#ffc367}
+  .lab .reset{color:#c0cfde;background:none;font-size:14px;min-height:34px}
+  .lab .notelet{font-size:14px;color:#b6c6d6;text-align:center;margin-top:8px}
+  .lab .math{text-align:center;margin-top:12px;font:19px/1.55 var(--mono);font-variant-numeric:tabular-nums}
+  .lab .tile{display:inline-grid;place-items:center;border:1px solid #59728a;border-radius:7px;min-width:46px;padding:7px 12px;font:20px var(--mono)}
+  .lab svg{display:block;margin:12px auto 0;width:100%;max-width:570px}
+  .lab svg text{font-family:var(--sans);fill:var(--ink)}
+  @media (prefers-reduced-motion:no-preference){
+    .lab button,.lab rect,.lab g{transition:background-color .16s,transform .32s,opacity .25s,height .32s,width .32s,y .32s,x .32s}
+  }
 </style>
 </head>
 <body>
@@ -324,23 +350,24 @@
   <h1>8. Число делится на 3 ⇒ замени цифры их остатками (новый)</h1>
   <p class="sub">Учебник Т3″</p>
 <p class="st"><a href="index.html">← оглавление учебника</a></p>
-<p class="st">Если в задаче число составляют из цифр и оно должно делиться на 3, замени каждую цифру её остатком от деления на 3: число делится на 3, когда на 3 делится сумма остатков его цифр. Выпиши по порядку, какие остатки могут стоять на местах, где цифра ещё не известна: каждая запись остатков задаёт свой мир.</p>
-<p class="st"><small>Число делится на 6 ⇒ оно чётное и делится на 3.</small></p>
+<p class="st">Чтобы проверить делимость числа на 3, сложи остатки его цифр от деления на 3. Сумма тоже должна делиться на 3. Каждая подходящая запись остатков задаёт свой мир.</p>
+<p class="st"><small>Число делится на 6 ровно тогда, когда оно чётное и делится на 3. Тройка нечётна, поэтому для чётной суммы нужно чётное число троек. Каждая пара троек даёт шестёрку.</small></p>
 <p class="st"><small><b>Боевые задачи (2):</b> зон 2015 №3 · рег 2018 №3</small></p>
 <div class="card task st"><span class="tag">Условие</span><p>Волчок разделён на пять секторов с цифрами 2, 3, 5, 7, 8:</p><ul class="st"><li>волчок запускают три раза;</li><li>выпавшие цифры записывают подряд, слева направо, и получают трёхзначное число.</li></ul><p>Сколько разных чисел, которые делятся на 3, может получиться? Объясни, как ты их считал.</p></div>
-<details class="card spoiler st"><summary>Решение и ответ</summary><p class="st"><b>Способ</b> — трёхзначное число из цифр 2, 3, 5, 7, 8: 237 и 732 — разные числа, и цифры могут повторяться, как в числе 225.</p><p class="st"><b>Дано:</b> <em>«которые делятся на 3»</em> ⇒ на 3 делится сумма цифр числа.</p><p class="st"><b>Выпишем по порядку</b> числа, у которых на местах 1 и 2 стоит 2.</p><div class="st"><div class="tw"><table>
+<details class="card spoiler st"><summary>Опыт · Какая цифра завершит число?</summary><p class="st">Выбери первые две цифры. Предскажи, какие последние цифры подойдут. Попробуй заменить 2 на 5 в начале. Что сохранится?</p></details>
+<details class="card spoiler st"><summary>Решение и ответ</summary><p class="st"><b>Способ</b> — трёхзначное число из цифр 2, 3, 5, 7, 8: 237 и 732 — разные числа, и цифры могут повторяться, как в числе 225.</p><p class="st"><b>Почему можно сложить цифры?</b> В сотне 99 + 1, в десятке 9 + 1. Из каждой сотни уберём 99, из каждого десятка 9. Делимость на 3 сохранится, а от числа останется сумма цифр. Например, от 225 останется 2 + 2 + 5 = 9.</p><p class="st"><b>Выпишем по порядку</b> числа, у которых на местах 1 и 2 стоит 2.</p><div class="st"><div class="tw"><table>
 <tr><th>число</th><th>сумма цифр</th><th>делится на 3?</th></tr>
 <tr><td>222</td><td>6</td><td>да</td></tr>
 <tr><td>223</td><td>7</td><td>нет</td></tr>
 <tr><td>225</td><td>9</td><td>да</td></tr>
 <tr><td>227</td><td>11</td><td>нет</td></tr>
 <tr><td>228</td><td>12</td><td>да</td></tr>
-</table></div></div><p class="st"><b>Вопрос: чем последние цифры 2, 5 и 8 отличаются от 3 и 7?</b></p><p class="st">У 2, 5 и 8 один и тот же остаток от деления на 3, он равен 2, а у 3 и 7 остатки другие.</p><p class="st">У числа 225 остатки цифр 2 + 2 + 2 = 6, сумма делится на 3; у числа 223 остатки цифр 2 + 2 + 0 = 4, сумма не делится на 3.</p><div class="card box st"><span class="tag">Общий факт — делимость любой суммы на 3</span><p class="st">res(x, 3) — это остаток от деления x на 3; знак ⋮ читается «делится на».</p><p class="st">Делимость любой суммы на 3 решают остатки слагаемых:</p><div class="frm st">(x + y) ⋮ 3 ⇔ (res(x, 3) + res(y, 3)) ⋮ 3</div><p class="st">Каждое слагаемое — это несколько троек и остаток.</p><p class="st">Тройки на делимость не влияют, поэтому сумма делится на 3 ровно тогда, когда на 3 делится сумма остатков.</p><p class="st">Для трёх слагаемых и больше верно то же самое.</p></div><div class="card priem split st"><span class="tag">Приём</span><p class="hook">Число делится на 3 ⇒ замени цифры их остатками</p><p class="st">На 3 должна делиться сумма трёх цифр числа ⇒ на 3 должна делиться сумма остатков этих цифр ⇒ заменим каждую цифру волчка 2, 3, 5, 7, 8 её остатком от деления на 3.</p><div class="st"><div class="tw"><table>
-<tr><th>res(цифры, 3)</th><th>цифры волчка</th><th>сколько цифр</th></tr>
+</table></div></div><p class="st"><b>Вопрос: чем последние цифры 2, 5 и 8 отличаются от 3 и 7?</b></p><p class="st">У 2, 5 и 8 один и тот же остаток от деления на 3, он равен 2, а у 3 и 7 остатки другие.</p><p class="st">Сложим остатки. Для 225 получим 2 + 2 + 2 = 6, для 223 получим 2 + 2 + 0 = 4. Только первая сумма делится на 3.</p><div class="card box st"><span class="tag">Общий факт — делимость любой суммы на 3</span><p class="st">res(x : 3) — это остаток от деления x на 3; знак ⋮ читается «делится на».</p><p class="st">Делимость любой суммы на 3 решают остатки слагаемых:</p><div class="frm st">(x + y) ⋮ 3 ⇔ (res(x : 3) + res(y : 3)) ⋮ 3</div><p class="st">Каждое слагаемое — это несколько троек и остаток.</p><p class="st">Тройки на делимость не влияют, поэтому сумма делится на 3 ровно тогда, когда на 3 делится сумма остатков.</p><p class="st">Для трёх слагаемых и больше верно то же самое.</p></div><div class="card priem st"><span class="tag">Приём</span><p class="hook">Число делится на 3 ⇒ замени цифры их остатками</p><p class="st">Сгруппируем цифры волчка по остаткам. Остаток 0 здесь означает цифру 3.</p><div class="st"><div class="tw"><table>
+<tr><th>res(цифры : 3)</th><th>цифры волчка</th><th>сколько цифр</th></tr>
 <tr><td>0</td><td>3</td><td>1</td></tr>
 <tr><td>1</td><td>7</td><td>1</td></tr>
 <tr><td>2</td><td>2, 5, 8</td><td>3</td></tr>
-</table></div></div><p class="st"><b>Вопрос: какие остатки могут быть у цифр на местах 1, 2 и 3?</b></p><p class="st"><b>Выпишем по порядку:</b> остаток на месте 1 равен 0, потом 1, потом 2, и при каждом из них остаток на месте 2 тоже равен 0, 1, 2.</p><p class="st">На месте 3 годится только тот остаток, с которым сумма трёх остатков делится на 3.</p><div class="st"><div class="tw"><table>
+</table></div></div><p class="st"><b>Вопрос: какие остатки могут быть у цифр на местах 1, 2 и 3?</b></p><p class="st"><b>Выпишем по порядку</b> все 3 · 3 = 9 пар первых остатков. Прибавляя к их сумме 0, 1 или 2, получим три соседних числа. Ровно одно из них делится на 3.</p><div class="st"><div class="tw"><table>
 <tr><th>остаток на месте 1</th><th>остаток на месте 2</th><th>остаток на месте 3</th><th>сумма остатков</th></tr>
 <tr><td>0</td><td>0</td><td>0</td><td>0</td></tr>
 <tr><td>0</td><td>1</td><td>2</td><td>3</td></tr>
@@ -351,10 +378,10 @@
 <tr><td>2</td><td>0</td><td>1</td><td>3</td></tr>
 <tr><td>2</td><td>1</td><td>0</td><td>3</td></tr>
 <tr><td>2</td><td>2</td><td>2</td><td>6</td></tr>
-</table></div></div><p class="st"><b>Как устроен список:</b> первые два остатка решают, каким будет третий ⇒ каждая пара первых двух остатков даёт ровно одну запись.</p><p class="st">В трёх записях все остатки одинаковые ⇒ три мира.</p><p class="st">В шести записях 0, 1 и 2 встречаются по одному разу ⇒ эти шесть миров запишем одним слагаемым:</p><pre class="sys st">N = <span class="pen2">N(остатки 0, 0, 0)</span>
+</table></div></div><p class="st"><b>Как устроен список:</b> у каждого числа одна запись остатков. Одной записи могут отвечать разные числа, например 222 и 225.</p><p class="st">В трёх записях все остатки одинаковые ⇒ три мира.</p><p class="st">В шести записях 0, 1 и 2 встречаются по одному разу ⇒ эти шесть миров запишем одним слагаемым:</p><pre class="sys st">N = <span class="pen2">N(остатки 0, 0, 0)</span>
   + <span class="pen3">N(остатки 1, 1, 1)</span>
   + <span class="pen4">N(остатки 2, 2, 2)</span>
-  + <span class="pen5">N(остатки 0, 1, 2 в любом порядке)</span></pre><p class="st">В каждом мире известно, какие остатки у трёх цифр числа ⇒ каждый мир считается гораздо проще, чем задача в целом.</p><p class="st">Цель приёма: разбить одну сложную задачу на несколько простых.</p></div><p class="sec st"><b>1. N(остатки 0, 0, 0).</b></p><p class="st">Остаток 0 только у цифры 3 ⇒ число одно: 333.</p><div class="frm st"><span class="pen2">N(остатки 0, 0, 0)</span> = <span class="pen2">1</span></div><p class="sec st"><b>2. N(остатки 1, 1, 1).</b></p><p class="st">Остаток 1 только у цифры 7 ⇒ число одно: 777.</p><div class="frm st"><span class="pen3">N(остатки 1, 1, 1)</span> = <span class="pen3">1</span></div><p class="sec st"><b>3. N(остатки 2, 2, 2).</b></p><p class="st">Остаток 2 у трёх цифр ⇒ на каждом из трёх мест стоит 2, 5 или 8.</p><p class="st"><b>Выпишем по порядку</b> числа, у которых на месте 1 стоит 2: на месте 2 стоит 2, потом 5, потом 8.</p><div class="st"><div class="tw"><table>
+  + <span class="pen5">N(остатки 0, 1, 2 в любом порядке)</span></pre></div><p class="sec st"><b>1. N(остатки 0, 0, 0).</b></p><p class="st">Остаток 0 только у цифры 3 ⇒ число одно: 333.</p><div class="frm st"><span class="pen2">N(остатки 0, 0, 0)</span> = <span class="pen2">1</span></div><p class="sec st"><b>2. N(остатки 1, 1, 1).</b></p><p class="st">Остаток 1 только у цифры 7 ⇒ число одно: 777.</p><div class="frm st"><span class="pen3">N(остатки 1, 1, 1)</span> = <span class="pen3">1</span></div><p class="sec st"><b>3. N(остатки 2, 2, 2).</b></p><p class="st">Остаток 2 у трёх цифр ⇒ на каждом из трёх мест стоит 2, 5 или 8.</p><p class="st"><b>Выпишем по порядку</b> числа, у которых на месте 1 стоит 2: на месте 2 стоит 2, потом 5, потом 8.</p><div class="st"><div class="tw"><table>
 <tr><th>место 1</th><th>место 2</th><th>числа</th><th>сколько чисел</th></tr>
 <tr><td>2</td><td>2</td><td>222, 225, 228</td><td>3</td></tr>
 <tr><td>2</td><td>5</td><td>252, 255, 258</td><td>3</td></tr>
@@ -430,6 +457,116 @@
     root.classList.remove('anim');       // JS сломался — текст всё равно виден
     console.error(err);
   }
+})();
+</script>
+<script>
+(function () {
+'use strict';
+// Все опыты работают локально и не зависят от порядка других подсказок.
+const tab = Array.from(document.querySelectorAll('details > summary'))
+  .find(el => el.textContent.startsWith('Опыт · '));
+const panel = tab.parentElement;
+panel.classList.add('opyt');
+const lab = document.createElement('div');
+lab.className = 'lab';
+panel.append(lab);
+
+function setup(markup, reset) {
+  lab.innerHTML = markup + '<div class="foot"><output aria-live="polite" aria-atomic="true"></output>' +
+    '<button type="button" class="reset">Сначала</button></div>';
+  lab.querySelector('.reset').onclick = reset;
+  reset();
+}
+const get = selector => lab.querySelector(selector);
+const all = selector => Array.from(lab.querySelectorAll(selector));
+function say(message, correct = false) {
+  const out = get('output');
+  out.textContent = message;
+  out.classList.toggle('ok', correct);
+}
+function buttons(values, label, click) {
+  const row = document.createElement('div');
+  row.className = 'row';
+  row.setAttribute('role', 'group');
+  row.setAttribute('aria-label', label);
+  values.forEach((value, i) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.textContent = value;
+    b.onclick = () => click(i, b);
+    row.append(b);
+  });
+  return row;
+}
+function slider(label, min, max, update) {
+  const wrap = document.createElement('div');
+  wrap.className = 'row';
+  wrap.innerHTML = '<b></b><button type="button" aria-label="Уменьшить">−</button>' +
+    '<input type="range"><button type="button" aria-label="Увеличить">+</button>';
+  const bar = wrap.querySelector('input');
+  bar.setAttribute('aria-label', label);
+  bar.min = min;
+  bar.max = max;
+  function set(n) {
+    bar.value = n;
+    const value = bar.valueAsNumber;
+    wrap.querySelector('b').textContent = label + ' = ' + value;
+    wrap.querySelector('button').disabled = value === min;
+    wrap.lastChild.disabled = value === max;
+    update(value);
+  }
+  bar.oninput = () => set(bar.value);
+  wrap.querySelector('button').onclick = () => set(bar.valueAsNumber - 1);
+  wrap.lastChild.onclick = () => set(bar.valueAsNumber + 1);
+  lab.prepend(wrap);
+  return set;
+}
+function mark(b, active) {
+  b.setAttribute('aria-pressed', String(active));
+}
+
+const faces=[2,3,5,7,8];
+let digits, found;
+setup('<div class="spin"></div><div class="math remainders"></div><div class="math result"></div><div class="row found"></div>',()=>{
+  if(!get('.spin button')) ['Первая','Вторая','Третья'].forEach((name,index)=>{
+    const row=buttons(faces,name+' цифра',i=>{
+      if(index<2 && digits[index]!==faces[i]){
+        found.clear();
+        digits[2]=null;
+      }
+      digits[index]=faces[i];
+      draw();
+    });
+    row.insertAdjacentHTML('afterbegin','<b>'+name+'</b>');
+    get('.spin').append(row);
+  });
+  digits=[null,null,null];found=new Set();
+  draw();
+});
+function draw(){
+  const [a,b,c]=digits;
+  const tile=d=>'<span class="tile '+(d===null?'':'blue')+'">'+(d===null?'·':d%3)+'</span>';
+  all('.spin .row').forEach((row,j)=>[...row.querySelectorAll('button')].forEach((button,i)=>{
+    mark(button,digits[j]===faces[i]);
+    button.disabled=j===2 && (a===null || b===null);
+  }));
+  get('.remainders').innerHTML='Остатки '+digits.map(tile).join(' + ');
+  get('.result').textContent='';
+  get('.found').replaceChildren();
+  if(a===null||b===null) return say('На волчке пять цифр. Первые два запуска выбери сам.');
+  if(c===null) return say('Пока сумма остатков '+(a%3+b%3)+'. Какой остаток нужен для делимости на 3?');
+  const sum=a%3+b%3+c%3;
+  const value=100*a+10*b+c;
+  get('.result').textContent=value+' → сумма цифр '+(a+b+c)+' → сумма остатков '+sum;
+  if (sum%3===0) found.add(value);
+  get('.found').innerHTML=[...found].sort().map(n=>'<span class="tile">'+n+'</span>').join('');
+  if (sum%3) return say('Остаток от деления '+sum+' на 3 равен '+sum%3+'. Число '+value+' не подходит. Измени третью цифру.');
+  const done=found.size===faces.filter(d=>(a+b+d)%3===0).length;
+  if(!done) return say('Число '+value+' делится на 3. Найди другие последние цифры с тем же остатком.');
+  const task = a%3===2 || b%3===2 ? 'Замени одну из первых цифр другой с тем же остатком и сравни результат.' : 'Теперь попробуй начать с 22, а затем с 52.';
+  say('Все подходящие окончания найдены. Нужен остаток '+c%3+'. '+task,true);
+}
+
 })();
 </script>
 </body>

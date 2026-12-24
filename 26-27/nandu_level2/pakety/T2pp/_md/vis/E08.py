@@ -31,17 +31,17 @@ V['AB = 8x, BC = 3x, EF = 4x, сетка с шагом x.'] = f.risunok(s, f"{cv
 
 KA = [('APQ', VIO), ('QBC', GREEN), ('PDC', RED)]
 s = ''.join(f.poly(p, c, .35, .7) for p, c in KA) + f.poly('PQC', BLUE, .45) + xk(f)
-V['лишних кусков три: прямоугольные треугольники APQ, QBC и PDC.'] = f.risunok(s,
+V['Лишних кусков три — прямоугольные треугольники APQ, QBC и PDC.'] = f.risunok(s,
     f"а) {cv(BLUE, 'PQC')} — это ABCD без {cv(VIO, 'APQ')}, {cv(GREEN, 'QBC')}, {cv(RED, 'PDC')}.", fon=G)
 
 s = g.poly('PQG', BLUE, .4) + xk(g)
 s += ''.join(g.line(a, b, MUT, .9, dash=True) for a, b in ('BK', 'FK', 'DT', 'HT'))
-V['стороны квадрата параллельны сторонам ABCD ⇒ AKGT — прямоугольник.'] = g.risunok(s,
+V['и AKGT — прямоугольник.'] = g.risunok(s,
     f"Пунктир — продолжения AB, GF, AD и GH; они встречаются в точках {cv(MUT, 'K')} и {cv(MUT, 'T')}.", fon=GB)
 
 KB = [('APQ', VIO), ('QKG', PINK), ('PTG', TEAL)]
 s = ''.join(g.poly(p, c, .3, .7) for p, c in KB) + g.poly('PQG', BLUE, .45) + xk(g)
-V['лишних кусков снова три: прямоугольные треугольники APQ, QKG и PTG.'] = g.risunok(s,
+V['Лишних кусков снова три — прямоугольные треугольники APQ, QKG и PTG.'] = g.risunok(s,
     f"б) {cv(BLUE, 'PQG')} — это AKGT без {cv(VIO, 'APQ')}, {cv(PINK, 'QKG')}, {cv(TEAL, 'PTG')}.", fon=GB)
 
 s = ''.join(f.poly(p, c, .35, .7) for p, c in KA) + f.poly('PQC', BLUE, .12) + xk(f)

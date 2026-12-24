@@ -310,6 +310,32 @@
     body{background:#fff;color:#000} .st{opacity:1;transform:none}
     p,li,td,th{color:#000} b{color:#000}
   }
+  /* Необязательный опыт перед решением */
+  details.spoiler.opyt{border-left-color:var(--blue)}
+  details.opyt>summary{color:#8fc5ff}
+  .lab{font:16px/1.5 var(--sans);color:var(--ink);margin:15px auto 0;max-width:830px}
+  .lab .row,.lab .foot{display:flex;align-items:center;justify-content:center;gap:9px;flex-wrap:wrap;margin-top:12px}
+  .lab button,.lab input{accent-color:var(--blue);font:inherit;cursor:pointer}
+  .lab button{border-radius:8px;background:#1a2738;color:var(--ink);border:1px solid #405672;min-width:42px;min-height:39px;padding:6px 12px}
+  .lab button:not(:disabled):hover{border-color:#9fcfff;background:#243a56}
+  .lab button[aria-pressed=true],.lab .blue{background:#183856;border-color:var(--blue);color:#a6d6ff}
+  .lab button:disabled{opacity:.5;cursor:default}
+  .lab :focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+  .lab .row>b{min-width:78px}
+  .lab input[type=range]{width:min(350px,50%)}
+  .lab .foot{border-top:1px solid #304053;padding-top:12px;margin-top:17px;justify-content:space-between}
+  .lab output{flex:1;color:#cddcec;font-size:16px}
+  .lab .ok,.lab .foot .ok{color:var(--green)}
+  .lab .gold,.lab button.gold[aria-pressed=true]{background:#372a15;border-color:var(--gold);color:#ffc367}
+  .lab .reset{color:#c0cfde;background:none;font-size:14px;min-height:34px}
+  .lab .notelet{font-size:14px;color:#b6c6d6;text-align:center;margin-top:8px}
+  .lab .math{text-align:center;margin-top:12px;font:19px/1.55 var(--mono);font-variant-numeric:tabular-nums}
+  .lab .tile{display:inline-grid;place-items:center;border:1px solid #59728a;border-radius:7px;min-width:46px;padding:7px 12px;font:20px var(--mono)}
+  .lab svg{display:block;margin:12px auto 0;width:100%;max-width:570px}
+  .lab svg text{font-family:var(--sans);fill:var(--ink)}
+  @media (prefers-reduced-motion:no-preference){
+    .lab button,.lab rect,.lab g{transition:background-color .16s,transform .32s,opacity .25s,height .32s,width .32s,y .32s,x .32s}
+  }
 </style>
 </head>
 <body>
@@ -324,10 +350,11 @@
   <h1>8. Число делится на 3 ⇒ замени цифры их остатками</h1>
   <p class="sub">Учебник Т5</p>
 <p class="st"><a href="index.html">← оглавление учебника</a></p>
-<p class="st">Если в задаче число составляют из цифр и оно должно делиться на 3, замени каждую цифру её остатком от деления на 3: число делится на 3, когда на 3 делится сумма остатков его цифр. Выпиши по порядку, какие остатки могут стоять на местах, где цифра ещё не известна: каждая запись остатков задаёт свой мир.</p>
+<p class="st">При делении на 3 число и сумма его цифр дают один остаток. Замени цифры их остатками и выпиши, какие сочетания остатков подойдут.</p>
 <p class="st"><small><b>Боевые задачи (1):</b> пров 2016 №3</small></p>
 <div class="card task st"><span class="tag">Условие</span><p>На каждую футболку команды наклеивают номер из четырёх цифр, места считают слева направо:</p><ul class="st"><li>на место 1 берут наклейку из красной коробки, в ней цифры 2, 5, 6, 8, 9;</li><li>на месте 2 у всех футболок стоит цифра 7;</li><li>на место 3 берут наклейку из синей коробки, в ней цифры 1, 3, 4, 7;</li><li>на место 4 берут наклейку из зелёной коробки, в ней цифры 0, 1, 2, 4, 5, 8;</li><li>в каждой коробке много наклеек с каждой её цифрой, и цифры в номере могут повторяться;</li><li>номер должен делиться на 3.</li></ul><p>Сколько разных номеров может получиться? Объясни, как ты их считал.</p></div>
-<details class="card spoiler st"><summary>Решение и ответ</summary><p class="st"><b>Дано:</b> <em>«номер должен делиться на 3»</em> ⇒ на 3 делится сумма цифр номера.</p><p class="st"><b>Выпишем по порядку</b> номера, у которых на местах 1, 2 и 3 стоят 2, 7 и 1: цифра на месте 4 идёт по возрастанию.</p><div class="st"><div class="tw"><table>
+<details class="card spoiler st"><summary>Опыт · Какие наклейки подойдут?</summary><p class="st">Выбери первую и третью цифры. Отметь все подходящие последние цифры и проверь себя. Что изменится, если заменить первую цифру на другую с тем же остатком?</p></details>
+<details class="card spoiler st"><summary>Решение и ответ</summary><div class="card idea st"><span class="tag">Идея</span><p>Почему можно проверять сумму цифр? Возьмём, например, номер 2715.</p></div><div class="frm st">2715 = 2 · 1000 + 7 · 100 + 1 · 10 + 5</div><p class="st">Уберём из каждой тысячи 999, из каждой сотни 99, из каждого десятка 9. Убрали целые тройки ⇒ остаток от деления на 3 тот же. От каждой тысячи, сотни и десятка осталось по единице.</p><div class="frm st">2715 = 2 · 999 + 7 · 99 + 1 · 9 + (2 + 7 + 1 + 5)</div><p class="st">В скобках сумма цифр. Так же можно поступить с любым номером, ведь число из одних девяток делится на 3.</p><p class="st"><b>Выпишем по порядку</b> номера, у которых на местах 1, 2 и 3 стоят 2, 7 и 1: цифра на месте 4 идёт по возрастанию.</p><div class="st"><div class="tw"><table>
 <tr><th>номер</th><th>сумма цифр</th><th>делится на 3?</th></tr>
 <tr><td>2710</td><td>10</td><td>нет</td></tr>
 <tr><td>2711</td><td>11</td><td>нет</td></tr>
@@ -335,13 +362,13 @@
 <tr><td>2714</td><td>14</td><td>нет</td></tr>
 <tr><td>2715</td><td>15</td><td>да</td></tr>
 <tr><td>2718</td><td>18</td><td>да</td></tr>
-</table></div></div><p class="st"><b>Вопрос: чем последние цифры 2, 5 и 8 отличаются от 0, 1 и 4?</b></p><p class="st">Отделим от каждой цифры все тройки:</p><div class="frm st">5 = 3 + 2</div><div class="frm st">8 = 3 + 3 + 2</div><p class="st">У 2, 5 и 8 после троек остаётся 2: остаток от деления на 3 равен 2.</p><p class="st">У 0 остаток равен 0, а у 1 и 4 остаток равен 1.</p><p class="st">Отделим тройки в сумме цифр номера 2715, помня, что 7 = 3 + 3 + 1:</p><div class="frm st">2 + 7 + 1 + 5 = (3 + 3 + 3) + (2 + 1 + 1 + 2) = 9 + 6</div><p class="st">В первой скобке одни тройки, она делится на 3 всегда ⇒ всё решает вторая скобка, сумма остатков.</p><p class="st">У номера 2715 сумма остатков 6 делится на 3 ⇒ номер подходит.</p><p class="st">У номера 2714 сумма остатков 2 + 1 + 1 + 1 = 5 не делится на 3 ⇒ номер не подходит.</p><div class="card box st"><span class="tag">Общий факт — делимость любой суммы на 3</span><p class="st">res(x, 3) — это остаток от деления x на 3; знак ⋮ читается «делится на»; знак ⇔ читается «ровно тогда, когда».</p><p class="st">Делимость любой суммы на 3 решают остатки слагаемых:</p><div class="frm st">(x + y) ⋮ 3 ⇔ (res(x, 3) + res(y, 3)) ⋮ 3</div><p class="st">Каждое слагаемое — это несколько троек и остаток.</p><p class="st">Тройки на делимость не влияют, поэтому сумма делится на 3 ровно тогда, когда на 3 делится сумма остатков.</p><p class="st">Для трёх слагаемых и больше верно то же самое.</p></div><div class="card priem split st"><span class="tag">Приём</span><p class="hook">Число делится на 3 ⇒ замени цифры их остатками</p><p class="st">На 3 должна делиться сумма остатков четырёх цифр номера ⇒ заменим каждую цифру её остатком от деления на 3.</p><div class="st"><div class="tw"><table>
+</table></div></div><p class="st"><b>Вопрос: чем последние цифры 2, 5 и 8 отличаются от 0, 1 и 4?</b></p><p class="st">У 2, 5 и 8 остаток один и тот же, ведь 5 = 3 + 2, а 8 = 3 · 2 + 2. У 0 остаток 0, а у 1 и 4 остаток 1.</p><p class="st">Отделим тройки в сумме цифр номера 2715, помня, что 7 = 3 + 3 + 1:</p><div class="frm st">2 + 7 + 1 + 5 = (3 + 3 + 3) + (2 + 1 + 1 + 2) = 9 + 6</div><p class="st">В первой скобке одни тройки, она делится на 3 всегда ⇒ всё решает вторая скобка, сумма остатков.</p><p class="st">У номера 2715 сумма остатков 6 делится на 3 ⇒ номер подходит.</p><p class="st">У номера 2714 сумма остатков 2 + 1 + 1 + 1 = 5 не делится на 3 ⇒ номер не подходит.</p><div class="card box st"><span class="tag">Общий факт — делимость любой суммы на 3</span><p class="st">Целые тройки можно убрать из каждого слагаемого. Поэтому для двух слагаемых</p><div class="frm st">(x + y) ⋮ 3 ⇔ (res(x : 3) + res(y : 3)) ⋮ 3</div><p class="st">То же верно для любого числа слагаемых. Сумма остатков сама может быть больше 2. Чтобы получить остаток всей суммы, убери из неё полные тройки ещё раз.</p></div><div class="card priem st"><span class="tag">Приём</span><p class="hook">Число делится на 3 ⇒ замени цифры их остатками</p><p class="st">На 3 должна делиться сумма остатков четырёх цифр номера ⇒ заменим каждую цифру её остатком от деления на 3.</p><div class="st"><div class="tw"><table>
 <tr><th>место</th><th>цифры с остатком 0</th><th>цифры с остатком 1</th><th>цифры с остатком 2</th></tr>
 <tr><td>1</td><td>6, 9</td><td>нет</td><td>2, 5, 8</td></tr>
 <tr><td>2</td><td>нет</td><td>7</td><td>нет</td></tr>
 <tr><td>3</td><td>3</td><td>1, 4, 7</td><td>нет</td></tr>
 <tr><td>4</td><td>0</td><td>1, 4</td><td>2, 5, 8</td></tr>
-</table></div></div><p class="st"><b>Вопрос: с какими остатками на местах 1, 3 и 4 сумма четырёх остатков делится на 3?</b></p><p class="st"><b>Выпишем по порядку:</b> остаток на месте 1 равен 0, потом 2, и при каждом из них остаток на месте 3 равен 0, потом 1.</p><p class="st">На месте 2 остаток всегда 1.</p><p class="st">На месте 4 годится только тот остаток, с которым сумма четырёх остатков делится на 3.</p><p class="st">При остатках 0, 1, 0 на местах 1, 2, 3: с остатком 0 на месте 4 сумма равна 1, с остатком 1 сумма равна 2, с остатком 2 сумма равна 3 ⇒ годится только остаток 2.</p><div class="st"><div class="tw"><table>
+</table></div></div><p class="st"><b>Вопрос: с какими остатками на местах 1, 3 и 4 сумма четырёх остатков делится на 3?</b></p><p class="st"><b>Выпишем по порядку</b> остатки на месте 1 (0 или 2), а для каждого из них на месте 3 (0 или 1). На месте 2 остаток всегда 1.</p><p class="st">Первой строке 0, 1, 0 до тройки не хватает 2. А если уже набрали 3, как в строке 2, 1, 0, нужен остаток 0.</p><div class="st"><div class="tw"><table>
 <tr><th>место 1</th><th>место 2</th><th>место 3</th><th>место 4</th><th>сумма остатков</th></tr>
 <tr><td>0</td><td>1</td><td>0</td><td>2</td><td>3</td></tr>
 <tr><td>0</td><td>1</td><td>1</td><td>1</td><td>3</td></tr>
@@ -350,7 +377,7 @@
 </table></div></div><p class="st"><b>Как устроен список:</b> остатки на местах 1, 2 и 3 решают, каким будет остаток на месте 4 ⇒ записей остатков четыре, каждая задаёт свой мир:</p><pre class="sys st">N = <span class="pen2">N(остатки 0, 1, 0, 2)</span>
   + <span class="pen3">N(остатки 0, 1, 1, 1)</span>
   + <span class="pen4">N(остатки 2, 1, 0, 0)</span>
-  + <span class="pen5">N(остатки 2, 1, 1, 2)</span></pre><p class="st">В каждом мире известно, какой остаток у цифры на каждом месте ⇒ каждый мир считается гораздо проще, чем задача в целом.</p><p class="st">Цель приёма: разбить одну сложную задачу на несколько простых.</p></div><p class="sec st"><b>1. N(остатки 0, 1, 0, 2).</b></p><p class="st">На месте 1 стоит 6 или 9, на месте 2 стоит 7, на месте 3 стоит 3, на месте 4 стоит 2, 5 или 8.</p><p class="st"><b>Выпишем по порядку:</b> на месте 1 стоит 6, потом 9.</p><div class="st"><div class="tw"><table>
+  + <span class="pen5">N(остатки 2, 1, 1, 2)</span></pre><p class="st">У каждого номера только одна запись остатков ⇒ миры не пересекаются. На каждом месте можно брать любую цифру из нужной клетки таблицы остатков.</p></div><p class="sec st"><b>1. N(остатки 0, 1, 0, 2).</b></p><p class="st">На месте 1 стоит 6 или 9, на месте 2 стоит 7, на месте 3 стоит 3, на месте 4 стоит 2, 5 или 8.</p><p class="st"><b>Выпишем по порядку:</b> на месте 1 стоит 6, потом 9.</p><div class="st"><div class="tw"><table>
 <tr><th>место 1</th><th>номера</th><th>сколько номеров</th></tr>
 <tr><td>6</td><td>6732, 6735, 6738</td><td>3</td></tr>
 <tr><td>9</td><td>9732, 9735, 9738</td><td>3</td></tr>
@@ -359,12 +386,7 @@
 <tr><td>6</td><td>1</td><td>6711, 6714</td><td>2</td></tr>
 <tr><td>6</td><td>4</td><td>6741, 6744</td><td>2</td></tr>
 <tr><td>6</td><td>7</td><td>6771, 6774</td><td>2</td></tr>
-</table></div></div><p class="st"><b>Как устроен список:</b> с 6 начинаются 3 · 2 = 6 номеров, а с 9 на месте 1 годятся те же цифры на местах 3 и 4 ⇒ с 9 начинается столько же номеров.</p><div class="frm st"><span class="pen3">N(остатки 0, 1, 1, 1)</span> = 2 · 1 · 3 · 2 = <span class="pen3">12</span></div><p class="sec st"><b>3. N(остатки 2, 1, 0, 0).</b></p><p class="st">На месте 1 стоит 2, 5 или 8, на месте 2 стоит 7, на месте 3 стоит 3, на месте 4 стоит 0 ⇒ номера 2730, 5730, 8730.</p><div class="frm st"><span class="pen4">N(остатки 2, 1, 0, 0)</span> = 3 · 1 · 1 · 1 = <span class="pen4">3</span></div><p class="sec st"><b>4. N(остатки 2, 1, 1, 2).</b></p><p class="st">На месте 1 стоит 2, 5 или 8, на месте 2 стоит 7, на месте 3 стоит 1, 4 или 7, на месте 4 стоит 2, 5 или 8.</p><p class="st"><b>Выпишем по порядку</b> номера, у которых на месте 1 стоит 2: на месте 3 стоит 1, потом 4, потом 7.</p><div class="st"><div class="tw"><table>
-<tr><th>место 1</th><th>место 3</th><th>номера</th><th>сколько номеров</th></tr>
-<tr><td>2</td><td>1</td><td>2712, 2715, 2718</td><td>3</td></tr>
-<tr><td>2</td><td>4</td><td>2742, 2745, 2748</td><td>3</td></tr>
-<tr><td>2</td><td>7</td><td>2772, 2775, 2778</td><td>3</td></tr>
-</table></div></div><p class="st"><b>Как устроен список:</b> с 2 начинаются 3 · 3 = 9 номеров, а с 5 и с 8 на месте 1 годятся те же цифры на местах 3 и 4 ⇒ с 5 и с 8 начинается по столько же номеров.</p><div class="frm st"><span class="pen5">N(остатки 2, 1, 1, 2)</span> = 3 · 1 · 3 · 3 = <span class="pen5">27</span></div><p class="sec st"><b>Сборка.</b></p><div class="frm st">N = <span class="pen2">6</span> + <span class="pen3">12</span> + <span class="pen4">3</span> + <span class="pen5">27</span> = 48</div><p class="st"><b>Ответ на задачу:</b> может получиться <b>48 разных номеров</b>.</p><p class="st"><b>⚠ Ловушки.</b></p><ul class="st"><li>Забыть про 7 на месте 2 и сложить остатки только трёх цифр из коробок: выйдет 35.</li><li>Решить, что на 3 делится ровно треть всех 5 · 1 · 4 · 6 = 120 номеров: выйдет 40, хотя цифр с остатками 0, 1 и 2 в коробках не поровну.</li><li>Проверять делимость на 3 по последней цифре и взять только номера с 0 на конце: выйдет 20.</li></ul></details>
+</table></div></div><p class="st"><b>Как устроен список:</b> с 6 начинаются 3 · 2 = 6 номеров, а с 9 на месте 1 годятся те же цифры на местах 3 и 4 ⇒ с 9 начинается столько же номеров.</p><div class="frm st"><span class="pen3">N(остатки 0, 1, 1, 1)</span> = 2 · 1 · 3 · 2 = <span class="pen3">12</span></div><p class="sec st"><b>3. N(остатки 2, 1, 0, 0).</b></p><p class="st">На месте 1 стоит 2, 5 или 8, на месте 2 стоит 7, на месте 3 стоит 3, на месте 4 стоит 0 ⇒ номера 2730, 5730, 8730.</p><div class="frm st"><span class="pen4">N(остатки 2, 1, 0, 0)</span> = 3 · 1 · 1 · 1 = <span class="pen4">3</span></div><p class="sec st"><b>4. N(остатки 2, 1, 1, 2).</b></p><p class="st">На месте 1 стоит 2, 5 или 8, на месте 2 стоит 7, на месте 3 стоит 1, 4 или 7, на месте 4 стоит 2, 5 или 8.</p><p class="st">У номеров, начинающихся с 27, есть три выбора на третье место и три на четвёртое. Например, подходят и 2772, и 2778, ведь повторять цифры можно. Для начал 57 и 87 выбор тот же.</p><div class="frm st"><span class="pen5">N(остатки 2, 1, 1, 2)</span> = 3 · 1 · 3 · 3 = <span class="pen5">27</span></div><p class="sec st"><b>Сборка.</b></p><div class="frm st">N = <span class="pen2">6</span> + <span class="pen3">12</span> + <span class="pen4">3</span> + <span class="pen5">27</span> = 48</div><p class="st"><b>Ответ на задачу:</b> может получиться <b>48 разных номеров</b>.</p><p class="st"><b>⚠ Ловушки.</b></p><ul class="st"><li>Забыть про 7 на месте 2 и сложить остатки только трёх цифр из коробок: выйдет 35.</li><li>Решить, что на 3 делится ровно треть всех 5 · 1 · 4 · 6 = 120 номеров: выйдет 40, хотя цифр с остатками 0, 1 и 2 в коробках не поровну.</li><li>Проверять делимость на 3 по последней цифре и взять только номера с 0 на конце: выйдет 20.</li></ul></details>
 <p class="st"><a href="glava-07.html">← 7. Число чётное, нечётное или делится на 5 ⇒ выпиши подходящие последние цифры</a></p>
 <p class="st"><a href="glava-09.html">9. Шагов больше, чем мест ⇒ повтор неизбежен: найди первый повтор →</a></p>
 <div class="pager"></div>
@@ -427,6 +449,127 @@
     root.classList.remove('anim');       // JS сломался — текст всё равно виден
     console.error(err);
   }
+})();
+</script>
+<script>
+(function () {
+'use strict';
+// Все опыты работают локально и не зависят от порядка других подсказок.
+const tab = Array.from(document.querySelectorAll('details > summary'))
+  .find(el => el.textContent.startsWith('Опыт · '));
+const panel = tab.parentElement;
+panel.classList.add('opyt');
+const lab = document.createElement('div');
+lab.className = 'lab';
+panel.append(lab);
+
+function setup(markup, reset) {
+  lab.innerHTML = markup + '<div class="foot"><output aria-live="polite" aria-atomic="true"></output>' +
+    '<button type="button" class="reset">Сначала</button></div>';
+  lab.querySelector('.reset').onclick = reset;
+  reset();
+}
+const get = selector => lab.querySelector(selector);
+const all = selector => Array.from(lab.querySelectorAll(selector));
+function say(message, correct = false) {
+  const out = get('output');
+  out.textContent = message;
+  out.classList.toggle('ok', correct);
+}
+function buttons(values, label, click) {
+  const row = document.createElement('div');
+  row.className = 'row';
+  row.setAttribute('role', 'group');
+  row.setAttribute('aria-label', label);
+  values.forEach((value, i) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.textContent = value;
+    b.onclick = () => click(i, b);
+    row.append(b);
+  });
+  return row;
+}
+function slider(label, min, max, update) {
+  const wrap = document.createElement('div');
+  wrap.className = 'row';
+  wrap.innerHTML = '<b></b><button type="button" aria-label="Уменьшить">−</button>' +
+    '<input type="range"><button type="button" aria-label="Увеличить">+</button>';
+  const bar = wrap.querySelector('input');
+  bar.setAttribute('aria-label', label);
+  bar.min = min;
+  bar.max = max;
+  function set(n) {
+    bar.value = n;
+    const value = bar.valueAsNumber;
+    wrap.querySelector('b').textContent = label + ' = ' + value;
+    wrap.querySelector('button').disabled = value === min;
+    wrap.lastChild.disabled = value === max;
+    update(value);
+  }
+  bar.oninput = () => set(bar.value);
+  wrap.querySelector('button').onclick = () => set(bar.valueAsNumber - 1);
+  wrap.lastChild.onclick = () => set(bar.valueAsNumber + 1);
+  lab.prepend(wrap);
+  return set;
+}
+function mark(b, active) {
+  b.setAttribute('aria-pressed', String(active));
+}
+
+const options = [[2,5,6,8,9],[1,3,4,7],[0,1,2,4,5,8]];
+let first, third, picked;
+function draw() {
+  const complete = first!==null && third!==null;
+  all('.boxes .row').forEach((row,i)=>{
+    Array.from(row.querySelectorAll('button')).forEach((b,j)=>{
+      const digit = options[i][j];
+      mark(b, i===2?picked.has(digit):digit===(i?third:first));
+      b.disabled = i===2 && !complete;
+    });
+  });
+  get('.check').disabled = !complete || !picked.size;
+  get('.prefix').innerHTML = [first,7,third,null].map(n=>'<div style="text-align:center">'+
+    '<span class="tile">'+(n??'□')+'</span><div class="notelet">'+(n===null?'?':n%3)+'</div></div>').join('');
+  get('.math').textContent = complete ? 'Сумма остатков первых трёх цифр равна '+(first%3+1+third%3) : '';
+  if (!complete) return say('Составь начало номера. Под каждой цифрой виден её остаток от деления на 3.');
+  say('Выбери все подходящие последние цифры. Повторное нажатие снимает выбор.');
+}
+function check() {
+  const sum = first+7+third;
+  const wrong = [...picked].find(n=>(sum+n)%3);
+  if (wrong!==undefined) return say('У номера '+first+'7'+third+wrong+' сумма цифр '+(sum+wrong)+', остаток '+(sum+wrong)%3+'. Проверь последнюю цифру.');
+  const good = options[2].filter(n=>(sum+n)%3===0);
+  if (good.length>picked.size) return say('Все выбранные цифры подходят. Есть ещё цифры с таким же остатком.');
+  say('Верно! '+good.map(d=>''+first+7+third+d).join(', ')+'. Нужен остаток '+good[0]%3+'. Замени первую цифру, сохранив её остаток.', true);
+}
+function reset() {
+  first = third = null;
+  picked = new Set();
+  draw();
+}
+setup('<div class="row prefix"></div><div class="math"></div><div class="boxes"></div>'+
+  '<div class="row"><button type="button" class="check">Проверить</button></div>',reset);
+options.forEach((values,i)=>{
+  const label = ['Первая','Третья','Последние'][i];
+  const row = buttons(values,label+' '+(i===2?'цифры':'цифра'),j=>{
+    const n = values[j];
+    if (i===2) {
+      if (picked.has(n)) picked.delete(n); else picked.add(n);
+    } else {
+      if (i===0) first=n; else third=n;
+      picked.clear();
+    }
+    draw();
+  });
+  const title = document.createElement('b');
+  title.textContent = label;
+  row.prepend(title);
+  get('.boxes').append(row);
+});
+get('.check').onclick=check;
+reset();
+
 })();
 </script>
 </body>

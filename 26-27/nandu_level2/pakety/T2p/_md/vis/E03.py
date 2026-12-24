@@ -31,7 +31,7 @@ s += g.met('1', '2', 'a', 'n', BLUE) + g.met('4', '3', 'b', 'v', GREEN) + g.line
 for v, n, r in (((3.7, 0), '3', '2'), ((0, 3), '1', '4')):
     s += g.line(v, n, RED, .7, True) + g.pryamoy(v, r, n, RED)
 s += g.txt((3.7, 1.3), 'h', -2.4, 0, RED) + g.txt((0, 1.5), 'h', -2.6, 1, RED)
-V['с основаниями a и b и общей высотой h.'] = figure(
+V['с основаниями a и b и высотами одной длины h.'] = figure(
     g.svg(s, 'Диагональ режет трапецию на два треугольника', mw=300), f"треугольники с основаниями {cv(BLUE, 'a')} и {cv(GREEN, 'b')}, высота у обоих {cv(RED, 'h')}")
 
 s = f.poly('BKLC', BLUE, .4) + f.met('B', 'C', '5x', 'l', BLUE, t=.4) + f.met('K', 'L', '3x', 'p', BLUE) + f.met('B', 'K', '2x', 'n', BLUE) + xm

@@ -43,7 +43,9 @@ V['лишних кусков четыре, прямоугольные треуг
 s = bolshaya(.12) + xm + f.met('A', 'B', '3x', 'n', GREEN) + f.met('B', P, '2x', 'n', GREEN) + f.met(P, 'F', 'h', 'p', GREEN)
 s += f.met('F', 'G', 'w', 'p', GREEN) + f.met(Q, 'H', '2x', 'v', GREEN) + f.met('D', Q, 'w − h', 'l', GREEN) + f.met('A', 'D', '2h', 'l', GREEN)
 s += f.met('H', 'G', '3x', 'v', GREEN)
-V['QH = DL = 2x, DQ = LH = EH − EL = w − h.'] = f.risunok(s, "Стороны APGQ: AP = 5x, PG = h + w.")
+f.pole = 14
+V['QH = DL = 2x, DQ = LH = EH − EL = w − h.'] = f.risunok(s, "Стороны APGQ: AP = 5x, PG = h + w.", mw=490)
+f.pole = 9
 
 def pr(t, niz, bok, col, key, imya):
     a, b, c, d = t

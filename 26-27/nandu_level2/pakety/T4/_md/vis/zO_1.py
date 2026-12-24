@@ -14,6 +14,12 @@ V['Сколькими способами Абриль может разложи�
     svg(schema(PT, ED, R=R), PT, label='Пятиугольная рамка: десять пустых лунок, пять в углах и пять на серединах сторон', mw=300, R=R),
     'Рамка.')
 
+V['Назовём углы v₁, …, v₅, середины сторон m₁, …, m₅.'] = fig(
+    svg(schema(PT, ED, R=R, labels={p: p[0] + '₁₂₃₄₅'[int(p[1]) - 1] for p in PT},
+               loops=[(('v5', 'm5', 'v1'), BLUE), (('v1', 'm1', 'v2'), GREEN)], hi=('v1',)),
+        PT, label='Первая и пятая стороны сходятся в верхнем углу v₁', mw=340, R=R, pad=6),
+    'Начнём с верхнего угла. Его номер встретится и в первой сумме, и в последней.')
+
 P = list(PT.values())
 dmin = min(math.dist(p, q) for i, p in enumerate(P) for q in P[:i])
 assert len(P) == 10 and len(ED) == 10 and dmin >= 2 * R + 4, dmin

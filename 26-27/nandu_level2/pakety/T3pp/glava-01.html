@@ -310,6 +310,32 @@
     body{background:#fff;color:#000} .st{opacity:1;transform:none}
     p,li,td,th{color:#000} b{color:#000}
   }
+  /* Необязательный опыт перед решением */
+  details.spoiler.opyt{border-left-color:var(--blue)}
+  details.opyt>summary{color:#8fc5ff}
+  .lab{font:16px/1.5 var(--sans);color:var(--ink);margin:15px auto 0;max-width:830px}
+  .lab .row,.lab .foot{display:flex;align-items:center;justify-content:center;gap:9px;flex-wrap:wrap;margin-top:12px}
+  .lab button,.lab input{accent-color:var(--blue);font:inherit;cursor:pointer}
+  .lab button{border-radius:8px;background:#1a2738;color:var(--ink);border:1px solid #405672;min-width:42px;min-height:39px;padding:6px 12px}
+  .lab button:not(:disabled):hover{border-color:#9fcfff;background:#243a56}
+  .lab button[aria-pressed=true],.lab .blue{background:#183856;border-color:var(--blue);color:#a6d6ff}
+  .lab button:disabled{opacity:.5;cursor:default}
+  .lab :focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+  .lab .row>b{min-width:78px}
+  .lab input[type=range]{width:min(350px,50%)}
+  .lab .foot{border-top:1px solid #304053;padding-top:12px;margin-top:17px;justify-content:space-between}
+  .lab output{flex:1;color:#cddcec;font-size:16px}
+  .lab .ok,.lab .foot .ok{color:var(--green)}
+  .lab .gold,.lab button.gold[aria-pressed=true]{background:#372a15;border-color:var(--gold);color:#ffc367}
+  .lab .reset{color:#c0cfde;background:none;font-size:14px;min-height:34px}
+  .lab .notelet{font-size:14px;color:#b6c6d6;text-align:center;margin-top:8px}
+  .lab .math{text-align:center;margin-top:12px;font:19px/1.55 var(--mono);font-variant-numeric:tabular-nums}
+  .lab .tile{display:inline-grid;place-items:center;border:1px solid #59728a;border-radius:7px;min-width:46px;padding:7px 12px;font:20px var(--mono)}
+  .lab svg{display:block;margin:12px auto 0;width:100%;max-width:570px}
+  .lab svg text{font-family:var(--sans);fill:var(--ink)}
+  @media (prefers-reduced-motion:no-preference){
+    .lab button,.lab rect,.lab g{transition:background-color .16s,transform .32s,opacity .25s,height .32s,width .32s,y .32s,x .32s}
+  }
 </style>
 </head>
 <body>
@@ -324,11 +350,12 @@
   <h1>1. Числа больше или меньше данного ⇒ сравнивай цифры слева направо (новый)</h1>
   <p class="sub">Учебник Т3″</p>
 <p class="st"><a href="index.html">← оглавление учебника</a></p>
-<p class="st">Если в задаче числа должны быть больше или меньше данного числа и цифр в них столько же, сравни первую цифру с первой цифрой данного числа. Первые цифры разные ⇒ остальные цифры данное число не ограничивает; первые цифры одинаковые ⇒ так же сравни вторые цифры, потом третьи.</p>
+<p class="st">У чисел одной длины найди первое слева место, где цифры различаются. Оно решает, какое число меньше. Совпали все цифры ⇒ числа равны.</p>
 <p class="st"><small>Например, «трёхзначные числа меньше 352» ⇒ миры: первая цифра 1 или 2; первая цифра 3, вторая меньше 5; первые цифры 3 и 5, третья меньше 2.</small></p>
 <p class="st"><small><b>Боевые задачи (8):</b> инт 2013 №3 · инт 2026 №3 · пров 2019 №3 · рег 2018 №3 · рег 2020 №3 · рег 2021 №3 · нац 2015 №3 · нац 2026 I №1</small></p>
 <div class="card task st"><span class="tag">Условие</span><p>Для велогонки печатают номера участников:</p><ul class="st"><li>каждый номер — трёхзначное число меньше 463;</li><li>все цифры номера разные.</li></ul><p>Сколько разных номеров можно напечатать? Объясни, как ты их считал.</p></div>
-<details class="card spoiler st"><summary>Решение и ответ</summary><p class="st"><b>Способ</b> — трёхзначное число с разными цифрами: 123 и 321 — разные номера.</p><div class="card priem split st"><span class="tag">Приём</span><p class="hook">Числа больше или меньше данного ⇒ сравнивай цифры слева направо</p><p class="st"><em>«трёхзначное число меньше 463»</em> ⇒ в номере столько же цифр, сколько в числе 463, и первая цифра номера не 0.</p><p class="st"><b>Вопрос: по каким цифрам слева уже видно, что номер меньше 463?</b></p><p class="st"><b>Выпишем по порядку:</b> первая цифра меньше 4, равна 4, больше 4; при одинаковых первых цифрах так же сравним вторые, потом третьи.</p><div class="st"><div class="tw"><table>
+<details class="card spoiler st"><summary>Опыт · Когда можно остановиться?</summary><p class="st">Собери номер меньше 463, у которого вторая цифра больше 6. Затем попробуй начать с 4. На каком шаге решается сравнение?</p></details>
+<details class="card spoiler st"><summary>Решение и ответ</summary><p class="st"><b>Способ</b> — трёхзначное число с разными цифрами: 123 и 321 — разные номера.</p><div class="card priem st"><span class="tag">Приём</span><p class="hook">Числа больше или меньше данного ⇒ сравнивай цифры слева направо</p><p class="st"><em>«трёхзначное число меньше 463»</em> ⇒ в номере столько же цифр, сколько в числе 463, и первая цифра номера не 0.</p><p class="st"><b>Вопрос: по каким цифрам слева уже видно, что номер меньше 463?</b></p><p class="st"><b>Выпишем по порядку.</b> Пока проверяем только границу. Запрет повторов учтём при подсчёте.</p><div class="st"><div class="tw"><table>
 <tr><th>первая цифра</th><th>вторая цифра</th><th>третья цифра</th><th>номер меньше 463?</th></tr>
 <tr><td>1, 2 или 3</td><td>любая</td><td>любая</td><td>да: первая цифра меньше 4</td></tr>
 <tr><td>4</td><td>меньше 6</td><td>любая</td><td>да: первые цифры одинаковые, вторая меньше 6</td></tr>
@@ -336,14 +363,14 @@
 <tr><td>4</td><td>6</td><td>3 или больше</td><td>нет: номер равен 463 или больше</td></tr>
 <tr><td>4</td><td>больше 6</td><td>любая</td><td>нет: вторая цифра больше 6</td></tr>
 <tr><td>больше 4</td><td>любая</td><td>любая</td><td>нет: первая цифра больше 4</td></tr>
-</table></div></div><p class="st"><b>Как устроен список:</b> сравнение решает самая левая цифра, которая отличается от цифры числа 463 на том же месте ⇒ «да» стоит ровно в трёх строках.</p><p class="st">N = <span class="pen2">N(первая 1, 2 или 3)</span> + <span class="pen3">N(первая 4, вторая меньше 6)</span> + <span class="pen4">N(первые 4 и 6, третья меньше 3)</span></p><p class="st">В каждом мире известно, что номер меньше 463, какими бы ни были остальные цифры ⇒ каждый мир считается гораздо проще, чем задача в целом.</p><p class="st">Цель приёма: разбить одну сложную задачу на несколько простых.</p></div><p class="sec st"><b>1. N(первая 1, 2 или 3).</b></p><p class="st"><b>Дано:</b> <em>«все цифры номера разные»</em> ⇒ цифра, которая уже стоит в номере, второй раз не годится.</p><p class="st"><b>Выпишем по порядку</b> номера с первой цифрой 1: вторая цифра 0, потом 2, 3 и так до 9.</p><div class="st"><div class="tw"><table>
+</table></div></div><p class="st"><b>Как устроен список:</b> три строки «да» отличаются местом, где впервые видна меньшая цифра. Например, 398 — уже на первом, 459 — на втором, 462 — на третьем. У каждого подходящего номера такое место одно.</p><p class="st">N = <span class="pen2">N(первая 1, 2 или 3)</span> + <span class="pen3">N(первая 4, вторая меньше 6)</span> + <span class="pen4">N(первые 4 и 6, третья меньше 3)</span></p></div><p class="sec st"><b>1. N(первая 1, 2 или 3).</b></p><p class="st"><b>Дано:</b> <em>«все цифры номера разные»</em> ⇒ цифра, которая уже стоит в номере, второй раз не годится.</p><p class="st"><b>Выпишем по порядку</b> номера с первой цифрой 1: вторая цифра 0, потом 2, 3 и так до 9.</p><div class="st"><div class="tw"><table>
 <tr><th>первые две цифры</th><th>номера</th><th>строк</th></tr>
 <tr><td>1 и 0</td><td>102, 103, 104, 105, 106, 107, 108, 109</td><td>8</td></tr>
 <tr><td>1 и 2</td><td>120, 123, 124, 125, 126, 127, 128, 129</td><td>8</td></tr>
 <tr><td>1 и 3</td><td>130, 132, 134, 135, 136, 137, 138, 139</td><td>8</td></tr>
 <tr><td>…</td><td>…</td><td>…</td></tr>
 <tr><td>1 и 9</td><td>190, 192, 193, 194, 195, 196, 197, 198</td><td>8</td></tr>
-</table></div></div><p class="st"><b>Как устроен список:</b> групп девять, и в каждой восемь номеров.</p><p class="st">На первое место годятся 1, 2, 3 — три цифры.</p><p class="st">На второе место годится любая из десяти цифр, кроме первой цифры номера, — девять цифр.</p><p class="st">На третье место годится любая из десяти цифр, кроме первой и второй цифры номера, — восемь цифр.</p><p class="st">Какие бы цифры ни стояли на предыдущих местах, для следующего места подходящих цифр всегда одно и то же количество ⇒ умножение:</p><div class="frm st"><span class="pen2">N(первая 1, 2 или 3)</span> = 3 · 9 · 8 = <span class="pen2">216</span></div><p class="sec st"><b>2. N(первая 4, вторая меньше 6).</b></p><p class="st">Цифр меньше 6 шесть: 0, 1, 2, 3, 4, 5.</p><p class="st">Цифра 4 уже стоит первой ⇒ на второе место годятся 0, 1, 2, 3, 5 — пять цифр.</p><p class="st">На третье место годится любая из десяти цифр, кроме 4 и второй цифры номера, — восемь цифр.</p><p class="st">Для каждой из пяти вторых цифр третьих цифр восемь ⇒ умножение:</p><div class="frm st"><span class="pen3">N(первая 4, вторая меньше 6)</span> = 5 · 8 = <span class="pen3">40</span></div><p class="sec st"><b>3. N(первые 4 и 6, третья меньше 3).</b></p><p class="st">На третье место годятся 0, 1, 2, и ни одна из них не равна 4 или 6.</p><p class="st"><b>Выпишем по порядку:</b> 460, 461, 462.</p><div class="frm st"><span class="pen4">N(первые 4 и 6, третья меньше 3)</span> = <span class="pen4">3</span></div><p class="sec st"><b>Сборка.</b></p><div class="frm st">N = <span class="pen2">216</span> + <span class="pen3">40</span> + <span class="pen4">3</span> = 259</div><p class="st"><b>Ответ на задачу:</b> можно напечатать <b>259 разных номеров</b>.</p><p class="st"><b>⚠ Ловушки.</b></p><ul class="st"><li>Сравнивать каждую цифру отдельно (первая не больше 4, вторая не больше 6, третья меньше 3), хотя 199 тоже меньше 463: выйдет 50.</li><li>Забыть во втором мире, что 4 уже стоит первой, и взять на второе место шесть цифр: выйдет 267.</li><li>Посчитать и само число 463, хотя оно не меньше 463: выйдет 260.</li></ul></details>
+</table></div></div><p class="st"><b>Как устроен список:</b> после 1 годятся девять вторых цифр, включая 0. Две разные цифры заняты ⇒ для третьей остаются 10 − 2 = 8.</p><p class="st">С первой цифрой 2 или 3 выборов столько же ⇒ умножение.</p><div class="frm st"><span class="pen2">N(первая 1, 2 или 3)</span> = 3 · 9 · 8 = <span class="pen2">216</span></div><p class="sec st"><b>2. N(первая 4, вторая меньше 6).</b></p><p class="st">Цифр меньше 6 шесть: 0, 1, 2, 3, 4, 5.</p><p class="st">Цифра 4 уже стоит первой ⇒ на второе место годятся 0, 1, 2, 3, 5 — пять цифр.</p><p class="st">На третье место годится любая из десяти цифр, кроме 4 и второй цифры номера, — восемь цифр.</p><p class="st">Для каждой из пяти вторых цифр третьих цифр восемь ⇒ умножение:</p><div class="frm st"><span class="pen3">N(первая 4, вторая меньше 6)</span> = 5 · 8 = <span class="pen3">40</span></div><p class="sec st"><b>3. N(первые 4 и 6, третья меньше 3).</b></p><p class="st">На третье место годятся 0, 1, 2, и ни одна из них не равна 4 или 6.</p><p class="st"><b>Выпишем по порядку:</b> 460, 461, 462.</p><div class="frm st"><span class="pen4">N(первые 4 и 6, третья меньше 3)</span> = <span class="pen4">3</span></div><p class="sec st"><b>Сборка.</b></p><div class="frm st">N = <span class="pen2">216</span> + <span class="pen3">40</span> + <span class="pen4">3</span> = 259</div><p class="st"><b>Ответ на задачу:</b> можно напечатать <b>259 разных номеров</b>.</p><p class="st"><b>⚠ Ловушки.</b></p><ul class="st"><li>Ограничить сразу все цифры (первая не больше 4, вторая не больше 6, третья меньше 3). Потеряется даже 398, выйдет 50.</li><li>Во втором мире написать 6 · 8 вместо 5 · 8. Уже первая цифра 4 запрещает начало 44, а с ним в счёте выйдет 267.</li><li>Посчитать и само число 463, хотя оно не меньше 463: выйдет 260.</li></ul></details>
 <p class="st"><a href="glava-00.html">← 0. Ритуал: выпиши способы по порядку</a></p>
 <p class="st"><a href="glava-02.html">2. Числа разной длины ⇒ миры по длине числа (новый) →</a></p>
 <div class="pager"></div>
@@ -406,6 +433,107 @@
     root.classList.remove('anim');       // JS сломался — текст всё равно виден
     console.error(err);
   }
+})();
+</script>
+<script>
+(function () {
+'use strict';
+// Все опыты работают локально и не зависят от порядка других подсказок.
+const tab = Array.from(document.querySelectorAll('details > summary'))
+  .find(el => el.textContent.startsWith('Опыт · '));
+const panel = tab.parentElement;
+panel.classList.add('opyt');
+const lab = document.createElement('div');
+lab.className = 'lab';
+panel.append(lab);
+
+function setup(markup, reset) {
+  lab.innerHTML = markup + '<div class="foot"><output aria-live="polite" aria-atomic="true"></output>' +
+    '<button type="button" class="reset">Сначала</button></div>';
+  lab.querySelector('.reset').onclick = reset;
+  reset();
+}
+const get = selector => lab.querySelector(selector);
+const all = selector => Array.from(lab.querySelectorAll(selector));
+function say(message, correct = false) {
+  const out = get('output');
+  out.textContent = message;
+  out.classList.toggle('ok', correct);
+}
+function buttons(values, label, click) {
+  const row = document.createElement('div');
+  row.className = 'row';
+  row.setAttribute('role', 'group');
+  row.setAttribute('aria-label', label);
+  values.forEach((value, i) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.textContent = value;
+    b.onclick = () => click(i, b);
+    row.append(b);
+  });
+  return row;
+}
+function slider(label, min, max, update) {
+  const wrap = document.createElement('div');
+  wrap.className = 'row';
+  wrap.innerHTML = '<b></b><button type="button" aria-label="Уменьшить">−</button>' +
+    '<input type="range"><button type="button" aria-label="Увеличить">+</button>';
+  const bar = wrap.querySelector('input');
+  bar.setAttribute('aria-label', label);
+  bar.min = min;
+  bar.max = max;
+  function set(n) {
+    bar.value = n;
+    const value = bar.valueAsNumber;
+    wrap.querySelector('b').textContent = label + ' = ' + value;
+    wrap.querySelector('button').disabled = value === min;
+    wrap.lastChild.disabled = value === max;
+    update(value);
+  }
+  bar.oninput = () => set(bar.value);
+  wrap.querySelector('button').onclick = () => set(bar.valueAsNumber - 1);
+  wrap.lastChild.onclick = () => set(bar.valueAsNumber + 1);
+  lab.prepend(wrap);
+  return set;
+}
+function mark(b, active) {
+  b.setAttribute('aria-pressed', String(active));
+}
+
+const edge = '463';
+let digits;
+setup('<div class="row ref" aria-label="Граница"></div><div class="row trial" aria-label="Твой номер"></div><div class="pick"></div><div class="row"><button type="button" class="undo">Стереть цифру</button></div>', () => {
+  digits = '';
+  if (!get('.pick button')) {
+    get('.pick').append(buttons([... '0123456789'], 'Добавь цифру справа', i => {
+      if (!digits && i === 0) return say('С нуля трёхзначное число не начинается.');
+      if (digits.includes(String(i))) return say('Цифра '+i+' уже занята. Выбери другую.');
+      digits += i;
+      draw();
+    }));
+    get('.undo').onclick = () => { digits = digits.slice(0,-1); draw(); };
+  }
+  draw();
+});
+function draw() {
+  const pos = [...digits].findIndex((d,i) => d !== edge[i]);
+  const row = value => [...value.padEnd(3,'·')].map((d,i) =>
+    '<span class="tile '+(i === pos ? 'gold' : i < digits.length && (pos<0 || pos>i) ? 'blue' : '')+'">'+d+'</span>').join('');
+  get('.ref').innerHTML = row(edge);
+  get('.trial').innerHTML = row(digits);
+  get('.undo').disabled = !digits;
+  all('.pick button').forEach(b => b.disabled = digits.length === 3);
+  if (!digits) return say('Сверху граница 463. Внизу собери свой номер слева направо.');
+  if (pos === -1) return say(digits.length === 3 ? 'Получилось ровно 463. Нужно строго меньше.' : 'Пока цифры совпадают. Сравни следующую пару.');
+  const less = digits[pos] < edge[pos];
+  const reason = 'На месте '+(pos+1)+' имеем '+digits[pos]+(less?' < ':' > ')+edge[pos]+'. ';
+  if (!less) return say(reason+'Номер уже больше 463. Попробуй стереть цифру.');
+  if (digits.length < 3) return say(reason+'Номер точно меньше 463. Дополни его без повторов.');
+  if (+digits[1] <= 6) return say(reason+'Граница соблюдена. А получится ли поставить в середину 7, 8 или 9?');
+  say(reason+'Даже с '+digits[1]+' в середине '+digits+' меньше 463. Всё решила первая цифра.',true);
+}
+
 })();
 </script>
 </body>

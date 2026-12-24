@@ -310,6 +310,32 @@
     body{background:#fff;color:#000} .st{opacity:1;transform:none}
     p,li,td,th{color:#000} b{color:#000}
   }
+  /* Необязательный опыт перед решением */
+  details.spoiler.opyt{border-left-color:var(--blue)}
+  details.opyt>summary{color:#8fc5ff}
+  .lab{font:16px/1.5 var(--sans);color:var(--ink);margin:15px auto 0;max-width:830px}
+  .lab .row,.lab .foot{display:flex;align-items:center;justify-content:center;gap:9px;flex-wrap:wrap;margin-top:12px}
+  .lab button,.lab input{accent-color:var(--blue);font:inherit;cursor:pointer}
+  .lab button{border-radius:8px;background:#1a2738;color:var(--ink);border:1px solid #405672;min-width:42px;min-height:39px;padding:6px 12px}
+  .lab button:not(:disabled):hover{border-color:#9fcfff;background:#243a56}
+  .lab button[aria-pressed=true],.lab .blue{background:#183856;border-color:var(--blue);color:#a6d6ff}
+  .lab button:disabled{opacity:.5;cursor:default}
+  .lab :focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+  .lab .row>b{min-width:78px}
+  .lab input[type=range]{width:min(350px,50%)}
+  .lab .foot{border-top:1px solid #304053;padding-top:12px;margin-top:17px;justify-content:space-between}
+  .lab output{flex:1;color:#cddcec;font-size:16px}
+  .lab .ok,.lab .foot .ok{color:var(--green)}
+  .lab .gold,.lab button.gold[aria-pressed=true]{background:#372a15;border-color:var(--gold);color:#ffc367}
+  .lab .reset{color:#c0cfde;background:none;font-size:14px;min-height:34px}
+  .lab .notelet{font-size:14px;color:#b6c6d6;text-align:center;margin-top:8px}
+  .lab .math{text-align:center;margin-top:12px;font:19px/1.55 var(--mono);font-variant-numeric:tabular-nums}
+  .lab .tile{display:inline-grid;place-items:center;border:1px solid #59728a;border-radius:7px;min-width:46px;padding:7px 12px;font:20px var(--mono)}
+  .lab svg{display:block;margin:12px auto 0;width:100%;max-width:570px}
+  .lab svg text{font-family:var(--sans);fill:var(--ink)}
+  @media (prefers-reduced-motion:no-preference){
+    .lab button,.lab rect,.lab g{transition:background-color .16s,transform .32s,opacity .25s,height .32s,width .32s,y .32s,x .32s}
+  }
 </style>
 </head>
 <body>
@@ -324,20 +350,21 @@
   <h1>13. Числа записаны слитно ⇒ полоску обрывают последние цифры чисел (новый)</h1>
   <p class="sub">Учебник Т3″</p>
 <p class="st"><a href="index.html">← оглавление учебника</a></p>
-<p class="st">Если в задаче числа записаны по порядку и слитно, без пробелов, и ищут самую длинную полоску (полоска — это цифры одного вида, которые стоят рядом), выпиши последние цифры чисел: они повторяются по кругу. Последняя цифра другого вида обрывает полоску ⇒ полоска не длиннее куска между двумя соседними такими цифрами.</p>
+<p class="st">В слитной записи подряд идущих чисел полоска может перескочить с числа на число. Найди цифры, которые наверняка её оборвут. Проверь и концы ленты.</p>
 <p class="st"><small><b>Боевые задачи (1):</b> пров 2019 №3</small></p>
 <div class="card task st"><span class="tag">Условие</span><p>Тим работает с бумажной лентой:</p><ul class="st"><li>он выписал на ней подряд, без пробелов, все натуральные числа от 1 до 300;</li><li>он закрасил все чётные цифры: 0, 2, 4, 6 и 8;</li><li>закрашенные цифры, которые идут подряд, составляют полоску;</li><li>полоска кончается там, где стоит незакрашенная цифра или кончается лента.</li></ul><p>Вопросы:</p><ul class="st"><li>а) Сколько цифр в самой длинной полоске?</li><li>б) Сколько на ленте полосок такой длины?</li></ul></div>
+<details class="card spoiler st"><summary>Опыт · Где обрывается полоска?</summary><p class="st">Выбери чётное число. На ленте отметь все цифры самой длинной полоски в показанном куске. Сравни 198, 200, 210 и конец ленты.</p></details>
 <details class="card spoiler st"><summary>Решение и ответ</summary><div class="card priem st"><span class="tag">Приём</span><p class="hook">Числа записаны слитно ⇒ полоску обрывают последние цифры чисел</p><p class="st"><em>«подряд, без пробелов, все натуральные числа от 1 до 300»</em> ⇒ полоска может начаться в одном числе и продолжиться в следующем.</p><p class="st"><b>Вопрос: на каких цифрах полоска обязательно обрывается?</b></p><p class="st"><b>Выпишем по порядку</b> числа с начала ленты и последнюю цифру каждого числа.</p><div class="st"><div class="tw"><table>
 <tr><th>число</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th><th>10</th><th>11</th><th>12</th></tr>
 <tr><td>последняя цифра</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td><td>9</td><td>0</td><td>1</td><td>2</td></tr>
 <tr><td>последняя цифра закрашена?</td><td>нет</td><td>да</td><td>нет</td><td>да</td><td>нет</td><td>да</td><td>нет</td><td>да</td><td>нет</td><td>да</td><td>нет</td><td>да</td></tr>
-</table></div></div><p class="st"><b>Как устроен список:</b> последние цифры повторяются по кругу, и у каждого нечётного числа последняя цифра не закрашена ⇒ на ней полоска обрывается.</p><p class="st">Между последними цифрами двух соседних нечётных чисел лежит кусок ленты: чётное число целиком и следующее за ним нечётное число без последней цифры.</p><p class="st">Каждая полоска лежит внутри одного куска:</p><pre class="sys st">N(цифр полоски) ≤ <span class="pen2">N(цифр чётного числа)</span>
-                + <span class="pen3">N(цифр следующего числа без последней)</span></pre></div><p class="sec st"><b>1. а) N(цифр самой длинной полоски).</b></p><p class="st">Чётное число кончается на 0, 2, 4, 6 или 8 ⇒ у следующего числа другая только последняя цифра, а цифр в нём столько же.</p><p class="st"><small>Например, за 200 идёт 201, за 238 идёт 239.</small></p><p class="st"><b>Выпишем по порядку</b> длину куска: в чётном числе одна цифра, потом две, потом три.</p><div class="st"><div class="tw"><table>
+</table></div></div><p class="st"><b>Как устроен список:</b> последние цифры повторяются по кругу, и у каждого нечётного числа последняя цифра не закрашена ⇒ на ней полоска обрывается.</p><p class="st">Лента начинается с незакрашенной единицы. Между последними цифрами соседних нечётных чисел помещаются чётное число целиком и следующее нечётное без последней цифры.</p><p class="st">После последней девятки числа 299 остался только кусок 300 с полоской 00. Все остальные полоски ограничены так.</p><pre class="sys st">N(цифр полоски) ≤ <span class="pen2">N(цифр чётного числа)</span>
+                + <span class="pen3">N(цифр следующего числа без последней)</span></pre></div><p class="sec st"><b>1. а) N(цифр самой длинной полоски).</b></p><p class="st">Чётное число не кончается на 9. Прибавляем 1 без переноса ⇒ меняется только последняя цифра, длина остаётся прежней.</p><p class="st"><small>Например, за 200 идёт 201, за 238 идёт 239.</small></p><p class="st"><b>Выпишем по порядку</b> длину куска: в чётном числе одна цифра, потом две, потом три.</p><div class="st"><div class="tw"><table>
 <tr><th>цифр в чётном числе</th><th>цифр в следующем числе без последней</th><th>цифр в куске</th><th>пример куска</th></tr>
 <tr><td>1</td><td>0</td><td>1 + 0 = 1</td><td>8 из чисел 8 и 9</td></tr>
 <tr><td>2</td><td>1</td><td>2 + 1 = 3</td><td>24 2 из чисел 24 и 25</td></tr>
 <tr><td>3</td><td>2</td><td>3 + 2 = 5</td><td>200 20 из чисел 200 и 201</td></tr>
-</table></div></div><p class="st"><small>После числа 300 лента кончается ⇒ последний кусок состоит из одного числа 300, и в нём только три цифры.</small></p><p class="st"><b>Значит:</b> ни в одной полоске нет больше пяти цифр.</p><p class="st"><b>Вопрос: есть ли на ленте полоска ровно из пяти цифр?</b></p><p class="st">В куске из чисел 200 и 201 все пять цифр 2, 0, 0, 2, 0 чётные ⇒ весь кусок закрашен.</p><figure class='st'><svg viewBox='0 0 128 33' role='img' aria-label='Отрезок ленты с числами от 199 до 203' style='max-width:640px'><rect x='4' y='12' width='8' height='10' fill='#16202b' fill-opacity='1' stroke='#93a1b1' stroke-width='0.4'/><text x='8.0' y='19.2' fill='#cfdae6' font-size='6' text-anchor='middle' font-weight='700'>1</text><rect x='12' y='12' width='8' height='10' fill='#16202b' fill-opacity='1' stroke='#93a1b1' stroke-width='0.4'/><text x='16.0' y='19.2' fill='#cfdae6' font-size='6' text-anchor='middle' font-weight='700'>9</text><rect x='20' y='12' width='8' height='10' fill='#16202b' fill-opacity='1' stroke='#e5534b' stroke-width='0.9'/><text x='24.0' y='19.2' fill='#e5534b' font-size='6' text-anchor='middle' font-weight='700'>9</text><path d='M5 24.5 V26 H27 V24.5' fill='none' stroke='#93a1b1' stroke-width='0.4'/><text x='16.0' y='31' fill='#93a1b1' font-size='4.2' text-anchor='middle'>199</text><rect x='28' y='12' width='8' height='10' fill='#4a90d9' fill-opacity='0.35' stroke='#4a90d9' stroke-width='0.4'/><text x='32.0' y='19.2' fill='#cfdae6' font-size='6' text-anchor='middle' font-weight='700'>2</text><rect x='36' y='12' width='8' height='10' fill='#4a90d9' fill-opacity='0.35' stroke='#4a90d9' stroke-width='0.4'/><text x='40.0' y='19.2' fill='#cfdae6' font-size='6' text-anchor='middle' font-weight='700'>0</text><rect x='44' y='12' width='8' height='10' fill='#4a90d9' fill-opacity='0.35' stroke='#4a90d9' stroke-width='0.4'/><text x='48.0' y='19.2' fill='#cfdae6' font-size='6' text-anchor='middle' font-weight='700'>0</text><path d='M29 24.5 V26 H51 V24.5' fill='none' stroke='#93a1b1' stroke-width='0.4'/><text x='40.0' y='31' fill='#93a1b1' font-size='4.2' text-anchor='middle'>200</text><rect x='52' y='12' width='8' height='10' fill='#4a90d9' fill-opacity='0.35' stroke='#4a90d9' stroke-width='0.4'/><text x='56.0' y='19.2' fill='#cfdae6' font-size='6' text-anchor='middle' font-weight='700'>2</text><rect x='60' y='12' width='8' height='10' fill='#4a90d9' fill-opacity='0.35' stroke='#4a90d9' stroke-width='0.4'/><text x='64.0' y='19.2' fill='#cfdae6' font-size='6' text-anchor='middle' font-weight='700'>0</text><rect x='68' y='12' width='8' height='10' fill='#16202b' fill-opacity='1' stroke='#e5534b' stroke-width='0.9'/><text x='72.0' y='19.2' fill='#e5534b' font-size='6' text-anchor='middle' font-weight='700'>1</text><path d='M53 24.5 V26 H75 V24.5' fill='none' stroke='#93a1b1' stroke-width='0.4'/><text x='64.0' y='31' fill='#93a1b1' font-size='4.2' text-anchor='middle'>201</text><rect x='76' y='12' width='8' height='10' fill='#4a90d9' fill-opacity='0.35' stroke='#4a90d9' stroke-width='0.4'/><text x='80.0' y='19.2' fill='#cfdae6' font-size='6' text-anchor='middle' font-weight='700'>2</text><rect x='84' y='12' width='8' height='10' fill='#4a90d9' fill-opacity='0.35' stroke='#4a90d9' stroke-width='0.4'/><text x='88.0' y='19.2' fill='#cfdae6' font-size='6' text-anchor='middle' font-weight='700'>0</text><rect x='92' y='12' width='8' height='10' fill='#4a90d9' fill-opacity='0.35' stroke='#4a90d9' stroke-width='0.4'/><text x='96.0' y='19.2' fill='#cfdae6' font-size='6' text-anchor='middle' font-weight='700'>2</text><path d='M77 24.5 V26 H99 V24.5' fill='none' stroke='#93a1b1' stroke-width='0.4'/><text x='88.0' y='31' fill='#93a1b1' font-size='4.2' text-anchor='middle'>202</text><rect x='100' y='12' width='8' height='10' fill='#4a90d9' fill-opacity='0.35' stroke='#4a90d9' stroke-width='0.4'/><text x='104.0' y='19.2' fill='#cfdae6' font-size='6' text-anchor='middle' font-weight='700'>2</text><rect x='108' y='12' width='8' height='10' fill='#4a90d9' fill-opacity='0.35' stroke='#4a90d9' stroke-width='0.4'/><text x='112.0' y='19.2' fill='#cfdae6' font-size='6' text-anchor='middle' font-weight='700'>0</text><rect x='116' y='12' width='8' height='10' fill='#16202b' fill-opacity='1' stroke='#e5534b' stroke-width='0.9'/><text x='120.0' y='19.2' fill='#e5534b' font-size='6' text-anchor='middle' font-weight='700'>3</text><path d='M101 24.5 V26 H123 V24.5' fill='none' stroke='#93a1b1' stroke-width='0.4'/><text x='112.0' y='31' fill='#93a1b1' font-size='4.2' text-anchor='middle'>203</text><path d='M28.6 10 V7.5 H67.4 V10' fill='none' stroke='#f0a83c' stroke-width='0.7'/><text x='48.0' y='5.2' fill='#f0a83c' font-size='4.4' text-anchor='middle'>полоска из пяти цифр</text><path d='M76.6 10 V7.5 H115.4 V10' fill='none' stroke='#f0a83c' stroke-width='0.7'/><text x='96.0' y='5.2' fill='#f0a83c' font-size='4.4' text-anchor='middle'>полоска из пяти цифр</text></svg><figcaption>Отрезок ленты с числами от 199 до 203: чётные цифры закрашены, на красных цифрах полоска обрывается.</figcaption></figure><div class="frm st">N(цифр самой длинной полоски) = <span class="pen2">3</span> + <span class="pen3">2</span> = 5</div><p class="sec st"><b>2. б) N(полосок из пяти цифр).</b></p><p class="st">Полоска из пяти цифр занимает весь кусок ⇒ в куске чётное число из трёх цифр, и все три его цифры закрашены.</p><p class="st">Первые две цифры следующего числа те же, что у чётного числа ⇒ они тоже закрашены.</p><p class="st"><b>Значит:</b> полосок из пяти цифр столько же, сколько трёхзначных чисел до 299, у которых все цифры чётные.</p><p class="st"><em>«от 1 до 300»</em> ⇒ у трёхзначных чисел до 299 первая цифра 1 или 2, а чётная из них только 2.</p><p class="st"><b>Выпишем по порядку</b> числа с первой цифрой 2, у которых все цифры чётные: вторая цифра 0, потом 2, 4, 6, 8.</p><div class="st"><div class="tw"><table>
+</table></div></div><p class="st"><b>Значит:</b> ни в одной полоске нет больше пяти цифр.</p><p class="st"><b>Вопрос: есть ли на ленте полоска ровно из пяти цифр?</b></p><p class="st">В куске из чисел 200 и 201 все пять цифр 2, 0, 0, 2, 0 чётные ⇒ весь кусок закрашен.</p><figure class='st'><svg viewBox='0 0 128 33' role='img' aria-label='Отрезок ленты с числами от 199 до 203' style='max-width:640px'><rect x='4' y='12' width='8' height='10' fill='#16202b' fill-opacity='1' stroke='#93a1b1' stroke-width='0.4'/><text x='8.0' y='19.2' fill='#cfdae6' font-size='6' text-anchor='middle' font-weight='700'>1</text><rect x='12' y='12' width='8' height='10' fill='#16202b' fill-opacity='1' stroke='#93a1b1' stroke-width='0.4'/><text x='16.0' y='19.2' fill='#cfdae6' font-size='6' text-anchor='middle' font-weight='700'>9</text><rect x='20' y='12' width='8' height='10' fill='#16202b' fill-opacity='1' stroke='#e5534b' stroke-width='0.9'/><text x='24.0' y='19.2' fill='#e5534b' font-size='6' text-anchor='middle' font-weight='700'>9</text><path d='M5 24.5 V26 H27 V24.5' fill='none' stroke='#93a1b1' stroke-width='0.4'/><text x='16.0' y='31' fill='#93a1b1' font-size='4.2' text-anchor='middle'>199</text><rect x='28' y='12' width='8' height='10' fill='#4a90d9' fill-opacity='0.35' stroke='#4a90d9' stroke-width='0.4'/><text x='32.0' y='19.2' fill='#cfdae6' font-size='6' text-anchor='middle' font-weight='700'>2</text><rect x='36' y='12' width='8' height='10' fill='#4a90d9' fill-opacity='0.35' stroke='#4a90d9' stroke-width='0.4'/><text x='40.0' y='19.2' fill='#cfdae6' font-size='6' text-anchor='middle' font-weight='700'>0</text><rect x='44' y='12' width='8' height='10' fill='#4a90d9' fill-opacity='0.35' stroke='#4a90d9' stroke-width='0.4'/><text x='48.0' y='19.2' fill='#cfdae6' font-size='6' text-anchor='middle' font-weight='700'>0</text><path d='M29 24.5 V26 H51 V24.5' fill='none' stroke='#93a1b1' stroke-width='0.4'/><text x='40.0' y='31' fill='#93a1b1' font-size='4.2' text-anchor='middle'>200</text><rect x='52' y='12' width='8' height='10' fill='#4a90d9' fill-opacity='0.35' stroke='#4a90d9' stroke-width='0.4'/><text x='56.0' y='19.2' fill='#cfdae6' font-size='6' text-anchor='middle' font-weight='700'>2</text><rect x='60' y='12' width='8' height='10' fill='#4a90d9' fill-opacity='0.35' stroke='#4a90d9' stroke-width='0.4'/><text x='64.0' y='19.2' fill='#cfdae6' font-size='6' text-anchor='middle' font-weight='700'>0</text><rect x='68' y='12' width='8' height='10' fill='#16202b' fill-opacity='1' stroke='#e5534b' stroke-width='0.9'/><text x='72.0' y='19.2' fill='#e5534b' font-size='6' text-anchor='middle' font-weight='700'>1</text><path d='M53 24.5 V26 H75 V24.5' fill='none' stroke='#93a1b1' stroke-width='0.4'/><text x='64.0' y='31' fill='#93a1b1' font-size='4.2' text-anchor='middle'>201</text><rect x='76' y='12' width='8' height='10' fill='#4a90d9' fill-opacity='0.35' stroke='#4a90d9' stroke-width='0.4'/><text x='80.0' y='19.2' fill='#cfdae6' font-size='6' text-anchor='middle' font-weight='700'>2</text><rect x='84' y='12' width='8' height='10' fill='#4a90d9' fill-opacity='0.35' stroke='#4a90d9' stroke-width='0.4'/><text x='88.0' y='19.2' fill='#cfdae6' font-size='6' text-anchor='middle' font-weight='700'>0</text><rect x='92' y='12' width='8' height='10' fill='#4a90d9' fill-opacity='0.35' stroke='#4a90d9' stroke-width='0.4'/><text x='96.0' y='19.2' fill='#cfdae6' font-size='6' text-anchor='middle' font-weight='700'>2</text><path d='M77 24.5 V26 H99 V24.5' fill='none' stroke='#93a1b1' stroke-width='0.4'/><text x='88.0' y='31' fill='#93a1b1' font-size='4.2' text-anchor='middle'>202</text><rect x='100' y='12' width='8' height='10' fill='#4a90d9' fill-opacity='0.35' stroke='#4a90d9' stroke-width='0.4'/><text x='104.0' y='19.2' fill='#cfdae6' font-size='6' text-anchor='middle' font-weight='700'>2</text><rect x='108' y='12' width='8' height='10' fill='#4a90d9' fill-opacity='0.35' stroke='#4a90d9' stroke-width='0.4'/><text x='112.0' y='19.2' fill='#cfdae6' font-size='6' text-anchor='middle' font-weight='700'>0</text><rect x='116' y='12' width='8' height='10' fill='#16202b' fill-opacity='1' stroke='#e5534b' stroke-width='0.9'/><text x='120.0' y='19.2' fill='#e5534b' font-size='6' text-anchor='middle' font-weight='700'>3</text><path d='M101 24.5 V26 H123 V24.5' fill='none' stroke='#93a1b1' stroke-width='0.4'/><text x='112.0' y='31' fill='#93a1b1' font-size='4.2' text-anchor='middle'>203</text><path d='M28.6 10 V7.5 H67.4 V10' fill='none' stroke='#f0a83c' stroke-width='0.7'/><text x='48.0' y='5.2' fill='#f0a83c' font-size='4.4' text-anchor='middle'>полоска из пяти цифр</text><path d='M76.6 10 V7.5 H115.4 V10' fill='none' stroke='#f0a83c' stroke-width='0.7'/><text x='96.0' y='5.2' fill='#f0a83c' font-size='4.4' text-anchor='middle'>полоска из пяти цифр</text></svg><figcaption>Цифра 1 в конце числа 201 разделяет две полоски. Каждая пересекает границу двух чисел.</figcaption></figure><div class="frm st">N(цифр самой длинной полоски) = <span class="pen2">3</span> + <span class="pen3">2</span> = 5</div><p class="sec st"><b>2. б) N(полосок из пяти цифр).</b></p><p class="st">Полоска из пяти цифр занимает весь кусок ⇒ он начинается с трёхзначного числа, у которого все цифры чётные.</p><p class="st">И обратно, каждое такое число даёт целую полоску. У следующего числа первые две цифры те же, а последняя обрывает полоску. Разные куски не склеятся.</p><p class="st"><b>Значит:</b> полосок из пяти цифр столько же, сколько трёхзначных чисел до 299, у которых все цифры чётные.</p><p class="st"><em>«от 1 до 300»</em> ⇒ у трёхзначных чисел до 299 первая цифра 1 или 2, а чётная из них только 2.</p><p class="st"><b>Выпишем по порядку</b> числа с первой цифрой 2, у которых все цифры чётные: вторая цифра 0, потом 2, 4, 6, 8.</p><div class="st"><div class="tw"><table>
 <tr><th>вторая цифра</th><th>числа</th><th>сколько чисел</th></tr>
 <tr><td>0</td><td>200, 202, 204, 206, 208</td><td>5</td></tr>
 <tr><td>2</td><td>220, 222, 224, 226, 228</td><td>5</td></tr>
@@ -407,6 +434,118 @@
     root.classList.remove('anim');       // JS сломался — текст всё равно виден
     console.error(err);
   }
+})();
+</script>
+<script>
+(function () {
+'use strict';
+// Все опыты работают локально и не зависят от порядка других подсказок.
+const tab = Array.from(document.querySelectorAll('details > summary'))
+  .find(el => el.textContent.startsWith('Опыт · '));
+const panel = tab.parentElement;
+panel.classList.add('opyt');
+const lab = document.createElement('div');
+lab.className = 'lab';
+panel.append(lab);
+
+function setup(markup, reset) {
+  lab.innerHTML = markup + '<div class="foot"><output aria-live="polite" aria-atomic="true"></output>' +
+    '<button type="button" class="reset">Сначала</button></div>';
+  lab.querySelector('.reset').onclick = reset;
+  reset();
+}
+const get = selector => lab.querySelector(selector);
+const all = selector => Array.from(lab.querySelectorAll(selector));
+function say(message, correct = false) {
+  const out = get('output');
+  out.textContent = message;
+  out.classList.toggle('ok', correct);
+}
+function buttons(values, label, click) {
+  const row = document.createElement('div');
+  row.className = 'row';
+  row.setAttribute('role', 'group');
+  row.setAttribute('aria-label', label);
+  values.forEach((value, i) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.textContent = value;
+    b.onclick = () => click(i, b);
+    row.append(b);
+  });
+  return row;
+}
+function slider(label, min, max, update) {
+  const wrap = document.createElement('div');
+  wrap.className = 'row';
+  wrap.innerHTML = '<b></b><button type="button" aria-label="Уменьшить">−</button>' +
+    '<input type="range"><button type="button" aria-label="Увеличить">+</button>';
+  const bar = wrap.querySelector('input');
+  bar.setAttribute('aria-label', label);
+  bar.min = min;
+  bar.max = max;
+  function set(n) {
+    bar.value = n;
+    const value = bar.valueAsNumber;
+    wrap.querySelector('b').textContent = label + ' = ' + value;
+    wrap.querySelector('button').disabled = value === min;
+    wrap.lastChild.disabled = value === max;
+    update(value);
+  }
+  bar.oninput = () => set(bar.value);
+  wrap.querySelector('button').onclick = () => set(bar.valueAsNumber - 1);
+  wrap.lastChild.onclick = () => set(bar.valueAsNumber + 1);
+  lab.prepend(wrap);
+  return set;
+}
+function mark(b, active) {
+  b.setAttribute('aria-pressed', String(active));
+}
+
+const values=[8,24,98,198,200,210,288,300];
+let chosen, segment, longest;
+setup('<div class="pick"></div><div class="row strip"></div><div class="notelet">Под лентой подписаны числа. Золотым отмечены выбранные цифры.</div><div class="math length"></div>',()=>{
+  if(!get('.pick button')) get('.pick').append(buttons(values,'Чётное число',i=>show(i)));
+  show(null);
+});
+function show(i) {
+  all('.pick button').forEach((b,j)=>mark(b,i===j));
+  chosen=new Set();
+  const n=values[i];
+  get('.strip').replaceChildren();
+  get('.length').textContent='';
+  if(!n) return say('Начни с 198. Какие чётные цифры идут без перерыва?');
+  const nums=n===300?[299,300]:[n-1,n,n+1];
+  segment=nums.join('');
+  longest=Math.max(...segment.split(/[13579]/).map(run=>run.length));
+  let offset=0;
+  for (const num of nums) {
+    const start=offset;
+    const block=document.createElement('div');
+    const row=buttons([...String(num)],'Цифры числа '+num,j=>{
+      const pos=start+j;
+      if (Number(segment[pos])%2) return say('Цифра '+segment[pos]+' нечётная. На ней полоска обрывается.');
+      if(chosen.has(pos)) chosen.delete(pos);else chosen.add(pos);
+      draw(n);
+    });
+    row.style.gap='3px';
+    block.append(row);
+    block.insertAdjacentHTML('beforeend','<div class="notelet">'+num+'</div>');
+    get('.strip').append(block);
+    offset+=String(num).length;
+  }
+  draw(n);
+}
+function draw(n){
+  all('.strip button').forEach((b,i)=>{mark(b,chosen.has(i));b.classList.toggle('gold',chosen.has(i));});
+  get('.length').textContent='Отмечено цифр — '+chosen.size;
+  if (!chosen.size) return say('Нажимай на цифры одной полоски. Повторное нажатие снимает метку.');
+  if (Math.max(...chosen)-Math.min(...chosen)+1!==chosen.size) return say('Внутри полоски пропуск. Оставь только цифры, которые идут подряд.');
+  if (chosen.size<longest) return say('Эти цифры идут подряд. Поищи полоску подлиннее в том же куске.');
+  const tail=n===300?'Лента кончается, дописывать 301 нельзя.':n===98||n===198||n===210?'Нечётная цифра внутри числа тоже обрывает полоску.':'Последняя цифра следующего нечётного числа остановила полоску.';
+  say('Нашлась самая длинная полоска в этом куске. '+tail,true);
+}
+
 })();
 </script>
 </body>

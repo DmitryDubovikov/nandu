@@ -310,6 +310,32 @@
     body{background:#fff;color:#000} .st{opacity:1;transform:none}
     p,li,td,th{color:#000} b{color:#000}
   }
+  /* Необязательный опыт перед решением */
+  details.spoiler.opyt{border-left-color:var(--blue)}
+  details.opyt>summary{color:#8fc5ff}
+  .lab{font:16px/1.5 var(--sans);color:var(--ink);margin:15px auto 0;max-width:830px}
+  .lab .row,.lab .foot{display:flex;align-items:center;justify-content:center;gap:9px;flex-wrap:wrap;margin-top:12px}
+  .lab button,.lab input{accent-color:var(--blue);font:inherit;cursor:pointer}
+  .lab button{border-radius:8px;background:#1a2738;color:var(--ink);border:1px solid #405672;min-width:42px;min-height:39px;padding:6px 12px}
+  .lab button:not(:disabled):hover{border-color:#9fcfff;background:#243a56}
+  .lab button[aria-pressed=true],.lab .blue{background:#183856;border-color:var(--blue);color:#a6d6ff}
+  .lab button:disabled{opacity:.5;cursor:default}
+  .lab :focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+  .lab .row>b{min-width:78px}
+  .lab input[type=range]{width:min(350px,50%)}
+  .lab .foot{border-top:1px solid #304053;padding-top:12px;margin-top:17px;justify-content:space-between}
+  .lab output{flex:1;color:#cddcec;font-size:16px}
+  .lab .ok,.lab .foot .ok{color:var(--green)}
+  .lab .gold,.lab button.gold[aria-pressed=true]{background:#372a15;border-color:var(--gold);color:#ffc367}
+  .lab .reset{color:#c0cfde;background:none;font-size:14px;min-height:34px}
+  .lab .notelet{font-size:14px;color:#b6c6d6;text-align:center;margin-top:8px}
+  .lab .math{text-align:center;margin-top:12px;font:19px/1.55 var(--mono);font-variant-numeric:tabular-nums}
+  .lab .tile{display:inline-grid;place-items:center;border:1px solid #59728a;border-radius:7px;min-width:46px;padding:7px 12px;font:20px var(--mono)}
+  .lab svg{display:block;margin:12px auto 0;width:100%;max-width:570px}
+  .lab svg text{font-family:var(--sans);fill:var(--ink)}
+  @media (prefers-reduced-motion:no-preference){
+    .lab button,.lab rect,.lab g{transition:background-color .16s,transform .32s,opacity .25s,height .32s,width .32s,y .32s,x .32s}
+  }
 </style>
 </head>
 <body>
@@ -324,21 +350,22 @@
   <h1>6. Стороны — целые числа, дана площадь ⇒ выпиши все пары сторон</h1>
   <p class="sub">Учебник Т1‴</p>
 <p class="st"><a href="index.html">← оглавление учебника</a></p>
-<p class="st">Если в задаче стороны прямоугольника — целые числа и дана его площадь, выпиши все пары чисел с таким произведением.</p>
+<p class="st">Если длины сторон прямоугольника выражены целыми числами, найди все пары положительных целых чисел, произведение которых равно площади.</p>
 <p class="st"><small><b>Боевые задачи (1):</b> нац 2026 I №2</small></p>
 <div class="card task st"><span class="tag">Условие</span><p>В саду у Марты есть грядка и отдельно от неё клумба:</p><ul class="st"><li>грядка — прямоугольник площадью 80 м², длина грядки больше ширины;</li><li>клумба — квадрат;</li><li>длина и ширина грядки и сторона клумбы — целые числа метров;</li><li>по всей границе грядки стоит забор, по всей границе клумбы стоит другой забор;</li><li>длина двух заборов вместе равна 52 м.</li></ul><p>Какими могут быть длина грядки, ширина грядки и сторона клумбы? Найди все возможности и объясни, почему других нет.</p></div>
-<details class="card spoiler st"><summary>Решение и ответ</summary><p class="st"><b>Обозначим:</b> l, w — длина и ширина грядки в метрах.</p><p class="st">x — сторона клумбы в метрах.</p><div class="card idea st"><span class="tag">Идея</span><p>Про x говорит только длина заборов, а про l и w — ещё и площадь грядки ⇒ начнём с l и w.</p></div><div class="card priem st"><span class="tag">Приём</span><p class="hook">Стороны — целые числа, дана площадь ⇒ выпиши все пары сторон</p><p class="st"><em>«прямоугольник площадью 80 м²»</em>, <em>«целые числа метров»</em> ⇒ l и w — целые числа с произведением 80:</p><div class="frm st">l · w = 80</div><p class="st"><b>Вопрос: какие пары целых чисел дают произведение 80?</b></p><p class="st"><em>«длина грядки больше ширины»</em> ⇒</p><div class="frm st">w · w &lt; l · w = 80</div><p class="st">8 · 8 = 64, а 9 · 9 = 81 ⇒ w не больше 8.</p><p class="st"><b>Выпишем по порядку:</b> w от 1 до 8, и для каждой ширины — длина.</p><div class="st"><div class="tw"><table>
+<details class="card spoiler st"><summary>Опыт · Одна площадь, разные заборы</summary><p class="st">Выложи грядку из 80 квадратов со стороной 1 м. Меняй ширину и следи, сколько метров забора остаётся на квадратную клумбу. Всегда ли этого хватает?</p></details>
+<details class="card spoiler st"><summary>Решение и ответ</summary><p class="st"><b>Обозначим:</b> l, w — длина и ширина грядки в метрах.</p><p class="st">x — сторона клумбы в метрах.</p><div class="card idea st"><span class="tag">Идея</span><p>Про x говорит только длина заборов, а про l и w — ещё и площадь грядки ⇒ начнём с l и w.</p></div><div class="card priem st"><span class="tag">Приём</span><p class="hook">Стороны — целые числа, дана площадь ⇒ выпиши все пары сторон</p><p class="st">Вдоль грядки уложим l квадратов со стороной 1 м, а по ширине поместится w таких рядов. Каждый квадрат занимает 1 м², а вся грядка 80 м² ⇒</p><div class="frm st">l · w = 80</div><p class="st"><b>Вопрос: какие пары целых чисел дают произведение 80?</b></p><p class="st"><em>«длина грядки больше ширины»</em> ⇒ даже квадрат со стороной w займёт меньше места, чем грядка. Умножим w &lt; l на положительное число w.</p><div class="frm st">w · w &lt; l · w = 80</div><p class="st">8 · 8 = 64, а 9 · 9 = 81 ⇒ w не больше 8.</p><p class="st"><b>Выпишем по порядку:</b> w от 1 до 8, и для каждой ширины — длина.</p><div class="st"><div class="tw"><table>
 <tr><th>w</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th></tr>
 <tr><td>l = 80 : w</td><td>80</td><td>40</td><td>нет</td><td>20</td><td>16</td><td>нет</td><td>нет</td><td>10</td></tr>
-</table></div></div><p class="st"><small>«нет»: 80 не делится на w.</small></p><p class="st"><b>Как устроен список:</b> w растёт ⇒ l убывает; 80 делится на пять значений w из восьми ⇒ пар пять.</p><div class="frm st">(l, w) = (80, 1), (40, 2), (20, 4), (16, 5) или (10, 8)</div></div><div class="plan st"><p class="st">Все возможности = те из пяти пар (l, w), для которых x — целое число больше 0</p></div><p class="sec st"><b>1. Найдём x для каждой пары.</b></p><p class="st"><em>«длина двух заборов вместе равна 52 м»</em>, а каждый забор — это периметр своей фигуры ⇒</p><pre class="sys st">2 · (l + w) + 4 · x = 52      | : 2
-l + w + 2 · x = 26            | − (l + w)</pre><div class="res st"><div class="frm st">2 · x = 26 − (l + w)</div></div><p class="st">Подставим каждую пару:</p><div class="st"><div class="tw"><table>
+</table></div></div><p class="st"><small>«нет»: 80 не делится на w.</small></p><p class="st"><b>Как устроен список.</b> При большей ширине длина меньше. Только в пяти столбцах длина целая.</p><div class="frm st">(l, w) = (80, 1), (40, 2), (20, 4), (16, 5) или (10, 8)</div></div><div class="plan st"><p class="st">Все возможности = те из пяти пар (l, w), для которых x — целое число больше 0</p></div><p class="st"><b>Найдём x для каждой пары.</b></p><p class="st"><em>«длина двух заборов вместе равна 52 м»</em>, а каждый забор — это периметр своей фигуры ⇒</p><pre class="sys st">2 · (l + w) + 4 · x = 52      | : 2
+l + w + 2 · x = 26            | − (l + w)</pre><div class="res st"><div class="frm st">2 · x = 26 − (l + w)</div></div><p class="st">Справа должно получиться положительное чётное число. Ноль означал бы, что забора для клумбы не осталось.</p><div class="st"><div class="tw"><table>
 <tr><th>l</th><th>w</th><th>l + w</th><th>2 · x = 26 − (l + w)</th><th>x</th></tr>
 <tr><td>80</td><td>1</td><td>81</td><td>−55</td><td>нет: меньше 0</td></tr>
 <tr><td>40</td><td>2</td><td>42</td><td>−16</td><td>нет: меньше 0</td></tr>
 <tr><td>20</td><td>4</td><td>24</td><td>2</td><td>1</td></tr>
 <tr><td>16</td><td>5</td><td>21</td><td>5</td><td>нет: не целое</td></tr>
 <tr><td>10</td><td>8</td><td>18</td><td>8</td><td>4</td></tr>
-</table></div></div><div class="res st"><div class="frm st">Подходят две пары: (20, 4) с x = 1 и (10, 8) с x = 4</div></div><p class="sec st"><b>Сборка.</b></p><p class="st">Все возможности = две пары из пяти: (20, 4) с x = 1 и (10, 8) с x = 4.</p><p class="st"><b>Ответ на задачу:</b> возможностей две.</p><p class="st">Других возможностей нет: пар целых чисел (l, w) с произведением 80, где l больше w, всего пять; у каждой пары x один, и у трёх пар x не получается целым числом больше 0.</p><div class="st"><div class="tw"><table>
+</table></div></div><p class="st"><b>Сборка.</b> Проверим заборы в метрах.</p><ul class="st"><li>Грядка 20 на 4 и клумба 1 на 1 дают 2 · 24 + 4 = 52.</li><li>Грядка 10 на 8 и клумба 4 на 4 дают 2 · 18 + 16 = 52.</li></ul><p class="st"><b>Ответ на задачу:</b> возможностей две.</p><p class="st">У каждой из пяти пар (l, w) значение x одно. Дважды оно отрицательное и ещё один раз дробное ⇒ других возможностей нет.</p><div class="st"><div class="tw"><table>
 <tr><th></th><th>длина грядки</th><th>ширина грядки</th><th>сторона клумбы</th></tr>
 <tr><td>1</td><td>20 м</td><td>4 м</td><td>1 м</td></tr>
 <tr><td>2</td><td>10 м</td><td>8 м</td><td>4 м</td></tr>
@@ -405,6 +432,107 @@ l + w + 2 · x = 26            | − (l + w)</pre><div class="res st"><div class
     root.classList.remove('anim');       // JS сломался — текст всё равно виден
     console.error(err);
   }
+})();
+</script>
+<script>
+(function () {
+'use strict';
+// Все опыты работают локально и не зависят от порядка других подсказок.
+const tab = Array.from(document.querySelectorAll('details > summary'))
+  .find(el => el.textContent.startsWith('Опыт · '));
+const panel = tab.parentElement;
+panel.classList.add('opyt');
+const lab = document.createElement('div');
+lab.className = 'lab';
+panel.append(lab);
+
+function setup(markup, reset) {
+  lab.innerHTML = markup + '<div class="foot"><output aria-live="polite" aria-atomic="true"></output>' +
+    '<button type="button" class="reset">Сначала</button></div>';
+  lab.querySelector('.reset').onclick = reset;
+  reset();
+}
+const get = selector => lab.querySelector(selector);
+const all = selector => Array.from(lab.querySelectorAll(selector));
+function say(message, correct = false) {
+  const out = get('output');
+  out.textContent = message;
+  out.classList.toggle('ok', correct);
+}
+function buttons(values, label, click) {
+  const row = document.createElement('div');
+  row.className = 'row';
+  row.setAttribute('role', 'group');
+  row.setAttribute('aria-label', label);
+  values.forEach((value, i) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.textContent = value;
+    b.onclick = () => click(i, b);
+    row.append(b);
+  });
+  return row;
+}
+function slider(label, min, max, update) {
+  const wrap = document.createElement('div');
+  wrap.className = 'row';
+  wrap.innerHTML = '<b></b><button type="button" aria-label="Уменьшить">−</button>' +
+    '<input type="range"><button type="button" aria-label="Увеличить">+</button>';
+  const bar = wrap.querySelector('input');
+  bar.setAttribute('aria-label', label);
+  bar.min = min;
+  bar.max = max;
+  function set(n) {
+    bar.value = n;
+    const value = bar.valueAsNumber;
+    wrap.querySelector('b').textContent = label + ' = ' + value;
+    wrap.querySelector('button').disabled = value === min;
+    wrap.lastChild.disabled = value === max;
+    update(value);
+  }
+  bar.oninput = () => set(bar.value);
+  wrap.querySelector('button').onclick = () => set(bar.valueAsNumber - 1);
+  wrap.lastChild.onclick = () => set(bar.valueAsNumber + 1);
+  lab.prepend(wrap);
+  return set;
+}
+function mark(b, active) {
+  b.setAttribute('aria-pressed', String(active));
+}
+
+let change;
+setup(`<svg viewBox="0 0 550 233" role="img" aria-label="Площадь грядки в квадратах по одному квадратному метру"></svg>
+  <div class="math"></div>`,() => {
+  if (!change) change = slider('Ширина, м',1,10,draw);
+  change(3);
+});
+
+function draw(w) {
+  const length = Math.floor(80/w);
+  const rest = 80-length*w;
+  const step = Math.min(495/Math.ceil(80/w),155/w,25);
+  const x = (550-step*Math.ceil(80/w))/2, y = 112-step*w/2;
+  const tiles = Array.from({length:80},(_,k) => {
+    const col = Math.floor(k/w), row = k%w;
+    return '<rect x="'+(x+step*col)+'" y="'+(y+step*row)+'" width="'+step+'" height="'+step+
+      '" stroke="#101d29" stroke-width=".85" fill="'+(col===length?'#f5b451':'#5db99b')+'"/>';
+  });
+  get('svg').innerHTML = tiles.join('')+
+    '<rect x="'+x+'" y="'+y+'" width="'+step*length+'" height="'+step*w+'" fill="none" stroke="#aaf8d5"/>'+
+    '<g font-size="17" text-anchor="middle">'+
+    '<text x="275" y="22">Полных столбцов по '+w+' кв. м — '+length+'</text>'+
+    '<text x="275" y="218">'+(rest?'За прямоугольником осталось '+rest+' кв. м':'Все 80 кв. м внутри прямоугольника')+'</text></g>';
+  const fence = 2*(length+w), left = 52-fence;
+  get('.math').textContent = rest || length<=w
+    ? w+' · '+length+(rest?' + '+rest:'')+' = 80'
+    : 'На грядку 2 · ('+length+' + '+w+') = '+fence+' м';
+  if (rest) say('Высота столбца в клетках равна '+w+', а осталось '+rest+'. Попробуй другую ширину.');
+  else if (length<=w) say('Длина получилась меньше ширины. Поверни грядку, выбрав ширину '+length+' м.');
+  else if (left<=0) say('Одной грядке нужно больше 52 м забора. Сделай её шире.');
+  else if (left%4) say('Осталось '+left+' м забора. Если разделить на четыре стороны, получится '+String(left/4).replace('.',',')+' м. Нужны целые метры.');
+  else say('Осталось '+left+' м забора. Квадрат со стороной '+left/4+' м подходит. Сравни с другими значениями ширины.',true);
+}
+
 })();
 </script>
 </body>

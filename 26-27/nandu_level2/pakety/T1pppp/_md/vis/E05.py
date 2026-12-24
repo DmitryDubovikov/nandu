@@ -4,7 +4,7 @@ def polosa(vals, cols, top, bottom, cap):
     """Кирпичик — 5 % всех читателей; название узкой группы «только фантастика» вынесено под полосу."""
     names = ['только детективы', 'оба', None, 'ни одного']
     zones = [(n, v, w, c) if n else (v, None, w, c) for n, v, w, c in zip(names, vals, (8, 4, 3, 5), cols)]
-    return fig(gruppy(zones, top=top, bottom=bottom, label=cap, grid=True), cap + '.')
+    return fig(gruppy(zones, top=top, bottom=bottom, label=cap, grid=True), cap if cap.endswith('?') else cap + '.')
 
 V = {}
 V['группа «оба» — это 1/3 от 60 % всех читателей'] = fig(bars([dict(parts=[
@@ -16,7 +16,7 @@ V['фантастику берут 35 % всех читателей'] = polosa(
     [(2, 2, 'только фантастика', GREEN), (1, 2, 'фантастика: 35 %, это 84 читателя', GREEN, 1)],
     'Четыре группы читателей: в каждом кирпичике 5 %')
 V['всех читателей 240, в группе «оба» 20 %'] = polosa(
-    ['40 %', '20 % = ?', '15 %', '25 %'], [DIM, GOLD, DIM, DIM], [],
+    ['40 %', '20 %', '15 %', '25 %'], [DIM, GOLD, DIM, DIM], [],
     [(2, 2, 'только фантастика', MUT), (0, 3, 'все читатели: 240', INK, 1)],
-    'Группа «оба» как доля всех читателей')
+    'Сколько читателей приходится на четыре золотых кирпичика из двадцати?')
 save(V, 'T1pppp_glava_05')

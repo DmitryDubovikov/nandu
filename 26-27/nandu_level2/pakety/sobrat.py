@@ -109,7 +109,8 @@ def hide_solutions(t, lv):
     Раздел задачи «## <номер> — <сюжет>»: всё от первого «### …» (у опознания — от «**Дано:**», «**Выпиши по порядку:**» или «**Приём:**») до конца
     раздела уходит в <details>, который md2html рисует свёрнутым.
     """
-    start = r'^\*\*(?:Выпиши(?: по порядку)?|Приём|Дано):\*\*' if lv == 'O' else r'^### '
+    # В опознании первая команда может продолжаться в той же строке без двоеточия.
+    start = r'^\*\*(?:Выпиши(?: по порядку)?|Приём|Дано)[.:]?\*\*' if lv == 'O' else r'^### '
     summary = 'Решение и ответ' if lv != 'O' else 'Список, приём и формула' if '**Выпиши' in t else 'Приём и формула'
     parts = re.split(r'(?m)^(?=## )', t)
     out = []
@@ -215,8 +216,14 @@ def with_experiment(html, tag):
         return html
     if count != 1:
         raise ValueError(f'{tag}: нужен один блок опыта в исходнике')
-    css = open(os.path.join(directory, 'opyty.css')).read()
-    common = open(os.path.join(directory, 'common.js')).read()
+    # Для пакетов без собственных элементов управления берём общие.
+    def asset(filename):
+        local = os.path.join(directory, filename)
+        path = local if os.path.isfile(local) else os.path.join(K, 'opyty', filename)
+        with open(path, encoding='utf-8') as source:
+            return source.read()
+    css = asset('opyty.css')
+    common = asset('common.js')
     js = '(function () {\n' + common + '\n' + open(script).read() + '\n})();'
     html = html.replace('</style>', css + '</style>', 1)
     return html.replace('</body>', '<script>\n' + js + '\n</script>\n</body>')
