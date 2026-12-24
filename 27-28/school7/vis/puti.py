@@ -2,7 +2,7 @@
 """Иллюстрации учебника «Кратчайшие пути и сети дорог» (7 класс, 3) → math7_3_puti_uchebnik.vis.json (пишется целиком).
 
 Дороги и длины читаются из MD, расстояния и сеть считаются здесь: рисунок не может разойтись с текстом.
-Движение — в трёх рисунках: волна от старта, муравьи по дорогам, рост сети кабелей.
+Анимации — волна, муравьи, подсчёт путей, рост сети кабелей и росчерк с кольцом.
 
 Запуск: python3 27-28/school7/vis/puti.py
 """
@@ -71,10 +71,10 @@ def graph(P, E, hi=None, nodes=None, weights=True, dim=False, wk=None):
 
 def dists(E, s='А'):
     D = {s: 0}
-    for _ in range(12):
+    for _ in range(len({v for e in E for v in e}) - 1):
         for e, w in E.items():
             for a, b in (e, e[::-1]):
-                if a in D and D[a] + w < D.get(b, 999):
+                if a in D and D[a] + w < D.get(b, math.inf):
                     D[b] = D[a] + w
     return D
 
@@ -116,16 +116,24 @@ def v_volny():
     need('| 2 | Д, Е | Д из Б, Е из Г |')
     D = dists(AIR)
     cols = [GOLD, BLUE, CYAN, VIOLET, GREEN]
-    b = [graph(AP, AIR, weights=False)]
-    for k in range(5):
-        s = ''
-        if k:
-            s += ''.join(edge(AP, e, cols[k], 4) for e in AIR if sorted((D[e[0]], D[e[1]])) == [k - 1, k])
-            s += ''.join(solid(AP[v], v, cols[k - 1]) for v in AP if D[v] == k - 1)
-        s += ''.join(solid(AP[v], v, cols[k]) + t(AP[v][0], AP[v][1] + (36 if v in 'ГЕЗ' else 38 if v == 'В' else -24), k, cols[k], 18, weight=700) for v in AP if D[v] == k)
-        b.append(g('fi', 0.3 + k * 1.0, s))
-    return fig(svg(460, 240, ''.join(b), maxw=460),
-               'Цвет — номер волны. Серые линии соединяют аэропорты одной волны.', fx=True)
+    b = [edge(AP, e) for e in AIR]
+    for e in AIR:
+        lo, hi = sorted(D[v] for v in e)
+        if lo != hi:
+            assert hi == lo + 1
+            b.append(g('fi', 0.3 + hi, edge(AP, e, cols[hi], 4)))
+    for v, (x, y) in AP.items():
+        k = D[v]
+        dy = 36 if v in 'ГЕЗ' else 38 if v == 'В' else -24
+        b.append(circle(x, y, 16, MUTED, 2.2, BG))
+        b.append(g('fi', 0.3 + k, circle(x, y, 16, cols[k], 3, '#213244')
+                   + t(x, y + dy, k, cols[k], 18, weight=700)))
+        assert 18 <= y + dy <= 248
+        b.append(t(x, y + 6, v, INK, 17, weight=700))
+
+
+    return fig(svg(460, 256, ''.join(b), maxw=460),
+               'Цвет — номер волны. Серые линии соединяют аэропорты одной волны. Перелёт по такой линии не увеличивает номер волны.', fx=True)
 
 
 def v_kalk():
@@ -145,11 +153,11 @@ def v_kalk():
         up = uy <= 0.05
         b.append(t((x1 + x2) / 2 - (8 if abs(uy) > 0.05 else 2), (y1 + y2) / 2 + (-11 if up else 24), '× 2' if o == 'x' else '− 3', GREEN if on else MUTED, 14))
     for v, p in P.items():
-        b.append(solid(p, v, GREEN if v in (2, 4, 8, 5, 10) else GREY))
+        b.append(solid(p, v, GREEN if v in (2, 4, 8, 5, 10) else MUTED))
     for k, x in enumerate((30, 118, 208, 300, 400)):
         b.append(t(x, 212, k, MUTED, 15))
     b.append(t(214, 234, 'нажатий', MUTED, 14))
-    return fig(svg(440, 242, ''.join(b), maxw=460))
+    return fig(svg(440, 242, ''.join(b), maxw=460), 'Показаны только переходы к новым числам. Зелёные стрелки ведут от 2 до 10.')
 
 
 # ——— глава 2 ———
@@ -172,12 +180,13 @@ def v_muravi():
             (x1, y1), (x2, y2) = VP[a], VP[c]
             k = ln / w
             b.append(f"<line x1='{x1}' y1='{y1}' x2='{x1 + (x2 - x1) * k:.1f}' y2='{y1 + (y2 - y1) * k:.1f}' stroke='{GOLD}' "
-                     f"stroke-width='4' pathLength='100' class='dr' style='--d:{d0 * q:.2f}s;--dur:{ln * q:.2f}s'/>")
+                     f"stroke-width='4' pathLength='100' class='dr' style='--d:{d0 * q:.2f}s;--dur:{ln * q:.2f}s;animation-timing-function:linear!important'/>")
     b += [wlab(VP, e, w) for e, w in VAL.items()]
     for v, p in VP.items():
-        b.append(node(p, v))
+        b.append(circle(*p, 16, MUTED, 2.2, BG))
         if VD[v] <= T:
-            b.append(g('fi', round(VD[v] * q, 2), solid(p, v, GREEN) + key(VP, v, VD[v], GREEN)))
+            b.append(g('fi', round(VD[v] * q, 2), circle(*p, 16, GREEN, 3, '#18372f') + key(VP, v, VD[v], GREEN)))
+        b.append(t(p[0], p[1] + 6, v, INK, 17, weight=700))
     return fig(svg(456, 270, ''.join(b), maxw=460),
                'Первые 9 минут. Зелёное число — минута, когда прибежал первый муравей.', fx=True)
 
@@ -185,12 +194,17 @@ def v_muravi():
 def v_granica():
     need('когда закрыты А, Б и Г, а открыты В 9, Д 10, Е 15, Ж 21')
     cl, op = {'А': 0, 'Б': 6, 'Г': 7}, {'В': 9, 'Д': 10, 'Е': 15, 'Ж': 21}
-    b = [graph(VP, VAL, nodes={**{v: GREEN for v in cl}, **{v: BLUE for v in op}, 'В': GOLD}, dim=True)]
+    exits = {e: (BLUE, 3) for e in VAL if (e[0] in cl) != (e[1] in cl)}
+    assert len(exits) == 7 and all(VD[v] == d for v, d in cl.items())
+    assert all(d == min(cl[u] + VAL[e] for e in exits if v in e for u in e if u in cl)
+               for v, d in op.items())
+    exits['ВГ'] = (GOLD, 4)
+    b = [graph(VP, VAL, hi=exits, nodes={**{v: GREEN for v in cl}, **{v: BLUE for v in op}, 'В': GOLD}, dim=True)]
     for v, s in {**cl, **op}.items():
         col = GREEN if v in cl else GOLD if v == 'В' else BLUE
         b.append(key(VP, v, s, col))
     return fig(svg(456, 270, ''.join(b), maxw=460),
-               'Зелёные сёла закрыты, синие и жёлтое открыты. Жёлтое — наименьшая открытая пометка.')
+               'Зелёные сёла закрыты. Цветом выделены все семь выходов из них. Жёлтый выход даёт наименьшую сумму.')
 
 
 # ——— глава 3 ———
@@ -224,23 +238,34 @@ def v_skolko():
     for v in sorted(D, key=D.get)[1:]:
         cnt[v] = sum(cnt[u] for u in fit[v])
     assert [cnt[v] for v in 'БВГДЕ'] == [1, 2, 3, 2, 5]
+    order = sorted(D, key=D.get)
     b = [arrow_defs_p('p3s', [GREEN])]
     for e in BUH:
         a, c = (e if e[0] in fit.get(e[1], []) else e[::-1])
         if a not in fit.get(c, []):
-            b.append(edge(BP, e, '#4a5a70', 2.2, " stroke-dasharray='5 6'"))
+            b.append(edge(BP, e, '#708399', 2.2, " stroke-dasharray='5 6'"))
             continue
+        b.append(edge(BP, e, '#415164'))
         (x1, y1), (x2, y2) = BP[a], BP[c]
         L = math.hypot(x2 - x1, y2 - y1)
-        b.append(line(x1, y1, round(x2 - (x2 - x1) / L * 25, 1), round(y2 - (y2 - y1) / L * 25, 1), GREEN, 2.8, " marker-end='url(#p3s0)'"))
+        arr = line(x1, y1, round(x2 - (x2 - x1) / L * 25, 1), round(y2 - (y2 - y1) / L * 25, 1),
+                   GREEN, 2.8, " marker-end='url(#p3s0)'")
+        b.append(g('fi', order.index(c) - 0.5, arr))
     b += [wlab(BP, e, w, k=0.47) for e, w in BUH.items()]
     for v, p in BP.items():
         b.append(node(p, v, GREEN))
-        if v != 'А':
-            n = cnt[v]
-            s = f'{n} путь' if n == 1 else f'{n} пути' if n < 5 else f'{n} путей'
-            b.append(t(p[0] + (22 if v == 'Е' else 0), p[1] - 26 if v in 'БГ' else p[1] + 38, s, GOLD, 16, weight=700))
-    return fig(svg(462, 270, ''.join(b), maxw=460), 'Стрелки — тропы, где сложение сходится. По пунктиру самые короткие пути не идут.')
+        x, y = p
+        y += -28 if v in 'БГ' else 40
+        n = cnt[v]
+        label = f'{n} путь' if n == 1 else f'{n} пути' if n < 5 else f'{n} путей'
+        if v in 'АЕ':
+            y += 14
+            b.append(t(x, p[1] - 40, f'{D[v]} км', BLUE, 16, weight=700))
+        else:
+            b.append(t(x - 36, y, f'{D[v]} км', BLUE, 16, weight=700))
+            x += 28
+        b.append(g('fi', order.index(v), t(x, y, label, GOLD, 16, weight=700)))
+    return fig(svg(440, 276, ''.join(b), maxw=460), 'Синим показаны расстояния, жёлтым — числа путей. Стрелка разрешает прибавить все пути из той бухты, откуда она вышла.', fx=True)
 
 
 # ——— глава 4 ———
@@ -257,7 +282,7 @@ def v_set():
     for k, e in enumerate(seq):
         ok_ = e in NET
         b.append(g('fi', round(0.3 + 0.65 * k, 2), edge(VP, e, GREEN if ok_ else RED, 5 if ok_ else 2.6, '' if ok_ else " stroke-dasharray='6 6'")))
-    b += [wlab(VP, e, w, GREEN if e in NET else RED if e in seq else MUTED) for e, w in VAL.items()]
+    b += [wlab(VP, e, w) for e, w in VAL.items()]
     b += [node(p, v) for v, p in VP.items()]
     return fig(svg(456, 262, ''.join(b), maxw=460), 'Зелёные дороги взяты, красные замкнули бы цикл.', fx=True)
 
@@ -303,19 +328,23 @@ def v_figura():
 def v_kolco():
     need('Б–А–В–**Г–Д–Е–Г**–Б–В')
     walk = 'БАВГДЕГБВ'
-    seen, b, lab = set(), [arrow_defs_p('p5k', [BLUE, GOLD])], []
+    seen, b = set(), [arrow_defs_p('p5k', [BLUE, GOLD])]
+    b += [edge(FP, e, '#495a70') for e in FE]
     for k in range(8):
         a, c = walk[k], walk[k + 1]
         seen.add(frozenset(a + c))
         ring = 3 <= k <= 5
         (x1, y1), (x2, y2) = FP[a], FP[c]
         L = math.hypot(x2 - x1, y2 - y1)
-        b.append(line(x1, y1, round(x2 - (x2 - x1) / L * 25, 1), round(y2 - (y2 - y1) / L * 25, 1), GOLD if ring else BLUE, 2.2,
-                      f" marker-end='url(#p5k{int(ring)})'"))
-        lab.append(wlab({'0': (x1, y1), '1': (x2, y2)}, '01', k + 1, GOLD if ring else BLUE, 0.44))
-    assert len(seen) == 8
-    b += lab + [solid(p, v, GREEN) if v in 'БВ' else node(p, v) for v, p in FP.items()]
-    return fig(svg(340, 220, ''.join(b), maxw=340), 'Номера — порядок линий. Жёлтое кольцо вставлено в синий путь у точки Г. Зелёные точки — начало и конец.')
+        col = GOLD if ring else BLUE
+        arrow = line(x1, y1, round(x2 - (x2 - x1) / L * 25, 1), round(y2 - (y2 - y1) / L * 25, 1),
+                     col, 2.8, f" marker-end='url(#p5k{int(ring)})'")
+        label = wlab(FP, a + c, k + 1, col, 0.44)
+        b.append(g('fi', round(0.25 + k * 0.70, 2), arrow + label))
+    assert seen == {frozenset(e) for e in FE} and len(seen) == len(walk) - 1
+    b += [solid(p, v, GREEN) if v in 'БВ' else node(p, v) for v, p in FP.items()]
+    return fig(svg(340, 220, ''.join(b), maxw=340),
+               'Номера — порядок линий. На шаге 3 мы пришли в Г, на шаге 6 вернулись в Г и можем продолжить синий путь.', fx=True)
 
 
 # ——— глава 6 ———
@@ -352,6 +381,17 @@ def v_sneg():
     b += [wlab(VP, e, w, GREEN if e in ('ГД', 'ЕЖ') else INK) for e, w in VAL.items()]
     b += [solid(p, v, GOLD) if v in 'ГДЕЖ' else node(p, v) for v, p in VP.items()]
     return fig(svg(456, 262, ''.join(b), maxw=460), 'Жёлтые сёла — с нечётной степенью. Зелёным показан самый дешёвый повтор.')
+
+
+def v_obezd():
+    need('Длины участков в километрах — К–Л 3, Л–М 2, М–Н 3', 'объезд через Р длиной `5 + 5 = 10` км')
+    E = roads('К–Л 3, Л–М 2, М–Н 3')
+    E.update({'ЛР': 5, 'РМ': 5})
+    P = {'К': (32, 130), 'Л': (151, 130), 'М': (269, 130), 'Н': (388, 130), 'Р': (210, 29)}
+    odd = {v: GOLD for v in P if sum(v in e for e in E) % 2}
+    assert set(odd) == set('КЛМН') and dists(E, 'К')['Н'] == 8
+    return fig(svg(420, 170, graph(P, E, {e: (BLUE, 3) for e in ('КЛ','ЛМ','МН')}, odd), maxw=420),
+               'Жёлтым отмечены четыре нечётные вершины. Объезд добавил по одному ребру у Л и М и сразу два у Р.')
 
 
 # ——— глава 7 ———
@@ -397,11 +437,22 @@ FIGS = {
     'Какой наименьшей длины маршрут?': v_pochta,
     'Повторяем улицы А–Б и Б–В': v_povtor,
     'Путь между Г и Ж идёт через Д': v_sneg,
+    'Объезд сделал Л и М нечётными': v_obezd,
     'Где ошиблась жадность?': v_moroz,
 }
 
 
 if __name__ == '__main__':
+    # Опыты используют те же карты и веса, что в учебнике.
+    for number, edges in enumerate((AIR, VAL, BUH, VAL, PE), 1):
+        path = os.path.join(HERE, 'opyty', 'puti', f'{number:02}.js')
+        code = open(path).read()
+        if edges is AIR:
+            pairs = re.findall(r"'([А-Я]{2})'", re.search(r'const flights = (.*)', code).group(1))
+            assert pairs == list(AIR)
+        else:
+            weights = {pair: int(n) for pair, n in re.findall(r'([А-Я]{2}):(\d+)', code)}
+            assert weights == edges, (path, weights)
     import importlib.util
     spec = importlib.util.spec_from_file_location('m2h', os.path.join(ROOT, 'tools', 'md2html.py'))
     m2h = importlib.util.module_from_spec(spec)
@@ -415,5 +466,7 @@ if __name__ == '__main__':
         hits = [b for b in blocks if anchor in b]
         assert len(hits) == 1, f'якорь «{anchor}» встречается в {len(hits)} блоках'
         out[anchor] = f()
+    from opyty7 import dobavit
+    dobavit(out, MD, 'puti')
     json.dump(out, open(VIS, 'w'), ensure_ascii=False, indent=2)
-    print(len(out), 'рисунков,', sum('class="fx' in v for v in out.values()), 'анимаций →', os.path.relpath(VIS))
+    print(len(FIGS), 'рисунков,', len(out) - len(FIGS), 'опытов,', sum('class="fx' in v for v in out.values()), 'анимаций →', os.path.relpath(VIS))

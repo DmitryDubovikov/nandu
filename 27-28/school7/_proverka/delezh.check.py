@@ -1,6 +1,6 @@
 """Проверка пары «Справедливый делёж и голосование»: учебник и решебник против прямого разыгрывания правил.
 Модели не знают формул текста: разрезы ищутся перебором позиций ножа, места и бюллетени пересчитываются с нуля,
-обещания («не меньше доли», «касса не пуста») проверяются по всем маленьким оценкам, ставкам и бюллетеням.
+обещания («не меньше доли», «касса не в минусе») проверяются по всем маленьким оценкам, ставкам и бюллетеням.
 Таблицы оценок и бюллетеней берутся прямо из MD. Запуск: python3 delezh.check.py
 """
 import os, re
@@ -361,5 +361,75 @@ ok(borda(h2) == {'грибы': 5, 'каша': 7, 'мухи': 9}, '6.3 обе х�
 for s in ('`14 + 18 + 19 = 51 = 17 · 3`', '`12 + 16 + 5 = 33 = 11 · 3`', 'семьи получат 6, 3 и 3, при 13 — 7, 4 и 2', 'хотя у неё 22 очка, а у него 5', 'Северная 6, Южная 5, Западная 3, Восточная 1',
           'Ковёр получает Ахмед и платит 70 монет. Бахтияр получает 40, Вахид 30', 'грибы 8, каша 7, мухи 6'):
     ok(s in R, 'ответ в тексте: ' + s)
+
+# Новые примеры, вопросы и все состояния опытов. Варианты жребия проверяются отдельно.
+ok(8 + 2 == 1 + 9 == 10 and '8 из своих 10' in U and '9 из своих 10' in U, 'вишни и шоколад')
+enot = [3,5,2,2]
+ok([(sum(enot[:i]),sum(enot[i:])) for i in (1,2,3)] == [(3,9),(8,4),(10,2)], 'гл.1 границы')
+ok([i for i in range(1,6) if min(sum(L[:i]),sum(L[i:])) >= 6] == [4], 'гл.1 выбор Барсука')
+names = ('Заяц','Крот','Ёж')
+happy, enough = [], []
+for j in range(3,9):
+    spans = [(0,2),(2,j),(j,9)]
+    rows = [[val(P[p], *s) for s in spans] for p in names]
+    ok(all(sum(row) == 18 for row in rows), 'гл.2 весь пирог')
+    if all(row[i] >= 6 for i,row in enumerate(rows)):
+        enough.append(j)
+    if all(row[i] == max(row) for i,row in enumerate(rows)):
+        happy.append(j)
+        ok(rows == [[6,6,6],[5,8,5],[4,4,10]], 'гл.2 без зависти')
+ok(happy == [4] and enough == [4,5,6], 'гл.2 двигаем второй разрез')
+for parts in range(2,101):
+    ok((1 - F(1,parts))/(parts-1) == F(1,parts), 'гл.2 доля от остатка')
+ok([z for z in range(101) if z >= 60/2 and 100-z >= 100/2] == list(range(30,51)), 'гл.3 допустимые доплаты')
+ok([z for z in range(30,51) if z-30 == (100-z)-50] == [40], 'гл.3 равный выигрыш')
+for bid in range(141):
+    for owner in ([0] if bid < 60 else [1] if bid > 60 else [0,1]):
+        if owner == 0:
+            w, m, k = sealed([[60],[bid]])
+            ok(w == [0], 'гл.3 телескоп у Ани')
+            value = m[1]
+        else:
+            w, m, k = sealed([[bid],[60]])
+            ok(w == [0], 'гл.3 телескоп у Бори')
+            value = 100 + m[0]
+        ok(k == F(abs(60-bid),2) and sum(m) == 0, 'гл.3 остаток и выплаты')
+        ok((value > 60) == (owner == 1 and bid < 100), 'гл.3 выгодная ставка')
+        ok((value >= 50) == (owner == 1), 'гл.3 настоящая доля')
+ok(seats([13,9,2],8) == [4,3,1], 'гл.4 восьмая труба')
+for h in range(1,25):
+    q = [F(p*h,24) for p in (13,9,2)]
+    possible = []
+    for a in range(h+1):
+        for b in range(h+1-a):
+            got = [a,b,h-a-b]
+            if all(int(x) <= g <= int(x)+1 for x,g in zip(q,got)):
+                plus = [x-int(x) for x,g in zip(q,got) if g>int(x)]
+                rest = [x-int(x) for x,g in zip(q,got) if g==int(x)]
+                if not plus or min(plus) >= max(rest):
+                    possible.append(got)
+    ok(possible == ([[6,5,1],[7,4,1]] if h == 12 else [seats([13,9,2],h)]), 'гл.4 все варианты жребия')
+ok(dhondt(ex,10) == [7,1,1,1,0,0,0,0,0], 'гл.4 все девять групп')
+for nums in ((3,2,1),(3,1,0)):
+    score = [sum(nums[v.index(x)] for v in D) for x in ('каток','кино','зоопарк')]
+    ok(score == ([17,17,20] if nums[1] == 2 else [12,11,13]), 'гл.5 другие баллы')
+same = []
+for swap in product([False,True],repeat=3):
+    new = [((a,c,b) if swap[('каток','кино','зоопарк').index(a)] else (a,b,c)) for a,b,c in D]
+    ok(firsts(new) == firsts(D), 'гл.5 первые места прежние')
+    ok(rounds(new) == ('каток' if swap[-1] else 'кино'), 'гл.5 второй тур')
+    scores = borda(new)
+    ok(sum(scores.values()) == 27, 'гл.5 баллы')
+    if top(firsts(new)) == rounds(new) == top(scores):
+        same.append(swap)
+    for x in new[0]:
+        ok(sum(duel(new,x,y) for y in new[0] if x != y) == scores[x], 'гл.6 баллы Борда из пар')
+ok(same == [(False,True,True),(True,True,True)], 'гл.5 одно решение по всем правилам')
+for size in (2,4,6):
+    for pair in combinations_with_replacement([('A','B'),('B','A')], size):
+        ok(top(firsts(pair)) == rounds(pair) == top(borda(pair)), 'гл.5 ничьи у двоих')
+for file, book in (('учебник', U), ('решебник', R)):
+    ok(all(book[m.start()-2:m.start()] == '\n\n' for m in re.finditer(r'^[абв12]\) ',book,re.M)), file + ' подпункты')
+ok(U.count('**★**') == U.count('<summary>Ответ к ★</summary>') == 7, 'вопросы со звездой')
 
 print('все проверки сошлись:', n)

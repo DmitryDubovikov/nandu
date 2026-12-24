@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Иллюстрации учебника «Двоичные числа и коды» (7 класс, пара 2) → math7_2_kody_uchebnik.vis.json (пишется целиком).
 
-Числа на рисунках вычисляются здесь и сверяются через need с текстом MD. Все рисунки статичны:
-ни одну мысль этой пары движение не показывает лучше, чем два состояния рядом.
+Числа на рисунках сверяются с текстом MD. Переходы показывают добавление гири,
+поиск испорченной клетки и последовательное заполнение контрольных мест.
+
 
 Запуск: python3 27-28/school7/vis/kody.py
 """
@@ -11,7 +12,7 @@ import json, math, os, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, '..', '..', '..', '26-27', 'school6', 'vis'))
 import common
-from common import (svg, fig, rect, line, dot, circle, arrow_defs_p,
+from common import (svg, fig, g, rect, line, dot, circle, arrow_defs_p,
                     GOLD, BLUE, GREEN, RED, VIOLET, GREY, INK, MUTED, DARK)
 
 MDP = os.path.join(HERE, '..', 'math7_2_kody_uchebnik.md')
@@ -85,7 +86,7 @@ def v_derevo():
                 nx = (X(a) + X(a + size // 2 - 1)) / 2
                 b.append(ln(cx, Y[lev] + 12, nx, Y[lev + 1] - 16, col, 2))
                 if lev < 2:
-                    b.append(t((cx + nx) / 2 + (-20 if half == 0 else 16), (Y[lev] + Y[lev + 1]) / 2 - 2, s, col, 15))
+                    b.append(t((cx + nx) / 2 + (-24 if half == 0 else 21), (Y[lev] + Y[lev + 1]) / 2 - 5, s, col, 15))
     for lev in range(3):
         size = 8 >> lev
         for k in range(1 << lev):
@@ -98,7 +99,9 @@ def v_derevo():
 
 
 def v_sto():
-    row_ = [100, 50, 25, 13, 7, 4, 2, 1]
+    row_ = [100]
+    while row_[-1] > 1:
+        row_.append((row_[-1] + 1) // 2)
     need('| ' + ' | '.join(map(str, row_)) + ' |')
     b = []
     for k, m in enumerate(row_):
@@ -106,24 +109,33 @@ def v_sto():
         b += [t(36, y + 16, k, MUTED, 16), box(66, y, 3.2 * m, 20, GREEN if m == 1 else BLUE, 0.5),
               t(66 + 3.2 * m + 10, y + 16, m, GREEN if m == 1 else INK, 16, anchor='start', weight=700)]
     b.append(t(66, 246, 'слева — сколько вопросов задано', MUTED, 15, anchor='start'))
-    return fig(svg(440, 256, ''.join(b), maxw=440), 'Каждый вопрос укорачивает полосу примерно вдвое.')
+    return fig(svg(440, 256, ''.join(b), maxw=440), 'Длина полосы показывает, сколько вариантов останется при самом неудачном для нас ответе.')
 
 
 # ——— глава 2 ———
 
 def v_giri():
+    need('Гиря 16 так же продолжит ряд до 31')
     c, x0, b = 24, 66, []
-    for v in range(16):
-        x = x0 + v * c
-        b.append(t(x + c / 2, 24, v, GOLD if v >= 8 else MUTED, 15))
-        for r, w in enumerate((8, 4, 2, 1)):
-            on = v & w
-            b.append(box(x + 1, 34 + r * 27, c - 2, 25, (GOLD if w == 8 else BLUE) if on else GREY, 0.6 if on else 0.08))
     for r, w in enumerate((8, 4, 2, 1)):
         b.append(t(54, 52 + r * 27, f'гиря {w}', MUTED, 15, anchor='end'))
     b.append(ln(x0 + 8 * c, 10, x0 + 8 * c, 146, INK, 2, " stroke-dasharray='5 4'"))
-    b += [t(x0 + 4 * c, 168, 'без гири 8', BLUE, 16), t(x0 + 12 * c, 168, 'то же самое и ещё 8', GOLD, 16)]
-    return fig(svg(460, 178, ''.join(b), maxw=460), 'Синий узор справа такой же, как слева. Одинаковых столбцов нет.')
+    left, right, top = [], [], []
+    for v in range(16):
+        x = x0 + v * c
+        (top if v >= 8 else left).append(t(x + c / 2, 24, v, GOLD if v >= 8 else MUTED, 15))
+        for r, w in enumerate((8, 4, 2, 1)):
+            on = bool(v & w)
+            col = (GOLD if w == 8 else BLUE) if on else GREY
+            cell = box(x + 1, 34 + r * 27, c - 2, 25, col, 0.53 if on else 0.08)
+            cell += t(x + c / 2, 52 + r * 27, int(on), INK if on else MUTED, 15)
+            (left if v < 8 else top if w == 8 else right).append(cell)
+    left += [t(x0 + 4 * c, 168, 'без гири 8', BLUE, 16)]
+    top += [t(x0 + 12 * c, 168, 'то же самое и ещё 8', GOLD, 16)]
+    b += left + [g('fi', .5, ''.join(right)), g('fi', 1.8, ''.join(top))]
+    return fig(svg(460, 182, ''.join(b), maxw=460),
+               'Сначала повторяем все наборы лёгких гирь. Теперь в новом списке включаем восьмёрку. '
+               'Например, под 5 и 13 различается только верхний знак.', fx=True)
 
 
 def v_45():
@@ -132,20 +144,20 @@ def v_45():
     assert sum(w for w, c in zip(W, s) if c == '1') == 45
     b = []
     for k, (w, c) in enumerate(zip(W, s)):
-        r = 14 + 4 * (5 - k)
+        r = 16 + 3.6 * (5 - k)
         x = 42 + 74 * k
         col = GOLD if c == '1' else GREY
         b += [box(x - r, 84 - 2 * r + 10, 2 * r, 2 * r - 10, col, 0.45 if c == '1' else 0.1, rx=5),
               box(x - 6, 84 - 2 * r + 1, 12, 9, col, 0.45 if c == '1' else 0.1, rx=2),
-              t(x, 84 - r + 11, w, INK if c == '1' else MUTED, 17, weight=700), t(x, 120, c, GOLD if c == '1' else MUTED, 26, weight=700)]
+              t(x, 84 - r + 10, w, INK if c == '1' else MUTED, 17, weight=700), t(x, 120, c, GOLD if c == '1' else MUTED, 26, weight=700)]
     b.append(ln(6, 86, 448, 86, MUTED, 1.5))
-    return fig(svg(456, 132, ''.join(b), maxw=456), 'Серые гири остались на столе, но место под нулём они держат.')
+    return fig(svg(456, 132, ''.join(b), maxw=456), 'Выбор каждой гири читается по знаку под ней. У пропущенных гирь 16 и 2 внизу стоят нули.')
 
 
 # ——— глава 3 ———
 
 def v_kartochki():
-    need('`8 + 4 + 1 = 13`')
+    need('`8 + 4 + 1 = 13`', '`1101₂`')
     b, c, h = [], 48, 30
     for k, w in enumerate((1, 2, 4, 8)):
         x, y = 12 + (k % 2) * 220, 10 + (k // 2) * 98
@@ -204,7 +216,7 @@ def v_bit():
 
 # ——— глава 6 ———
 
-def md_table(part, k):
+def md_table(k):
     """k-я таблица главы 6 из самого MD, без подписей."""
     ch = MD.split('## Глава 6')[1].split('## Глава 7')[0]
     rows = [[c.strip(' *') for c in l.strip('|').split('|')][1:] for l in ch.split('\n')
@@ -233,16 +245,29 @@ def odd(T):
 
 
 def v_tab2():
-    T = md_table(6, 1)
+    T = md_table(1)
     assert odd(T) == ([3], [5])
-    b = table(20, 16, T, bad={(3, 5)}, rows=[3], cols=[5]) + t(226, 112, 'строка 3 нечётна', RED, 16, anchor='start') \
-        + t(226, 194, 'столбец 5 нечётен', RED, 16, anchor='start')
-    return fig(svg(384, 210, b, maxw=400), 'Только клетка на перекрёстке лежит в обеих красных полосах.')
+    need('2, 4, 1, 2, 0', '2, 2, 2, 2, 1')
+    x, y, c = 22, 22, 36
+    rows = box(x - 4, y + 2*c, c*5 + 8, c, RED, .23, 0)
+    cols = box(x + 4*c, y - 4, c, c*5 + 8, RED, .23, 0)
+    for i, (r, q) in enumerate(zip(T, zip(*T))):
+        rows += t(x + c*5 + 16, y + c*(i+.5) + 6, sum(r), RED if sum(r)%2 else MUTED, 17, weight=700)
+        cols += t(x + c*(i+.5), y + c*5 + 24, sum(q), RED if sum(q)%2 else MUTED, 17, weight=700)
+    rows += t(241, 70, 'Нечётная строка 3', RED, 16, anchor='start')
+    cols += t(241, 103, 'Нечётный столбец 5', RED, 16, anchor='start')
+    hot = box(x + 4*c + 1, y + 2*c + 1, c-2, c-2, RED, .07, 3, 5)
+    hot += t(241, 157, 'Восстановим знак', GREEN, 16, anchor='start')
+    hot += t(241, 190, '0 → 1', GREEN, 23, anchor='start', weight=700)
+    b = g('fi', .45, rows) + g('fi', 1.7, cols) + table(x, y, T, c) + g('fi', 3.1, hot)
+    return fig(svg(420, 240, b, maxw=420),
+               'Справа считаем единицы в строках, снизу — в столбцах. '
+               'На пересечении двух красных полос попалась контрольная клетка.', fx=True)
 
 
 def v_tab3():
     """Одна и та же пришедшая таблица дважды; красным — две пары клеток, каждая из которых объясняет её."""
-    T = md_table(6, 0)
+    T = md_table(0)
     one, two = {(1, 2), (3, 4)}, {(1, 4), (3, 2)}
     flip = lambda M, p: [[v ^ ((i + 1, j + 1) in p) for j, v in enumerate(r)] for i, r in enumerate(M)]
     F = flip(T, one)
@@ -294,7 +319,9 @@ def v_shagi():
               t(x0 + m * st / 2, y - 18, m, GOLD, 17, weight=700), t(x0 + (m + d) * st / 2, y - 18, d - m, BLUE, 17, weight=700),
               t(x0, y + 30, 'послали', GOLD, 15), t(x0 + d * st, y + 30, 'чужое', BLUE, 15),
               t(360, y + 6, res, col, 16, anchor='start', weight=700)]
-    return fig(svg(446, 312, ''.join(b), maxw=450), 'Кружком обведено пришедшее слово. Чужое слово нарисовано так близко, как только позволяет d.')
+    return fig(svg(446, 312, ''.join(b), maxw=450),
+               'Слева посланное слово, справа другое слово кода. Каждый шаг приближает нас к правому слову. '
+               'Кружком отмечено то, что пришло. Сравни расстояния до обоих концов.')
 
 
 # ——— глава 8 ———
@@ -337,11 +364,21 @@ def v_kod():
     need('`1011 → 1011001`')
     w = '1011001'
     assert all(sum(w[p - 1] == '1' for p in IN if c in IN[p]) % 2 == 0 for c in 'ABC')
-    b = krugi(text=lambda p: w[p - 1])
-    for p in (5, 6, 7):
+    b = krugi(text=lambda p: w[p - 1] if p <= 4 else '')
+    for i, p in enumerate((5, 6, 7)):
         x, y = POS[p]
-        b += box(x - 15, y - 16, 30, 32, GREEN, 0.15, 2, 5)
-    return fig(svg(390, 270, b, maxw=400), 'Зелёные знаки поставлены последними. В каждом круге единиц чётно: 2, 2 и 4.')
+        name = IN[p]
+        count = sum(w[q-1] == '1' for q in range(1, 5) if name in IN[q])
+        assert str(count % 2) == w[p-1]
+        step = box(x - 15, y - 16, 30, 32, GREEN, 0.15, 2, 5)
+        step += t(x, y + 6, w[p-1], GREEN, 20, weight=700)
+        step += t(342, 102 + i*38, name, COL[name], 19, weight=700)
+        step += t(358, 102 + i*38, f'{count} + {w[p-1]} = {count+int(w[p-1])}',
+                  INK, 17, anchor='start')
+        b += g('fi', .6 + 1.25*i, step)
+    return fig(svg(454, 270, b, maxw=454),
+               'Сперва поставим четыре знака сообщения. Затем в каждом круге посчитаем единицы '
+               'и добавим свой контрольный знак. Получится 2, 2 и 4 единицы.', fx=True)
 
 
 def v_oshibka():
@@ -367,21 +404,21 @@ def v_semerki():
 
 FIGS = {
     'Рисовать лампочки долго': v_lampy,
-    'За k вопросов «да или нет» можно найти': v_derevo,
-    'После седьмого вопроса осталось одно число': v_sto,
+    'За k вопросов «да или нет» можно найти загаданное': v_derevo,
+    'Самое позднее после седьмого вопроса': v_sto,
     'Вместе выходят все числа от 0 до 15': v_giri,
     '=45 = 32 + 8 + 4 + 1 = 101101₂': v_45,
-    'На карточке с гирей 4 написаны': v_kartochki,
+    '=8 + 4 + 1 = 13': v_kartochki,
     'Читаем знаки слева направо и останавливаемся': v_derevo_koda,
     'Выходит 111, 001, 010': v_bit,
     'Перекрёсток — строка 3, столбец 5': v_tab2,
     'Пусть испорчены клетки «строка 1, столбец 2»': v_tab3,
     'Каждое из восьми слов ближе либо': v_kub,
-    'Значит, для двух ошибок нужно d = 5': v_shagi,
+    'Чтобы исправлять до двух ошибок, хватит d = 5': v_shagi,
     'Внутри кругов получается 7 частей': v_krugi,
     '=1011 → 1011001': v_kod,
     'Ошибка лежит в A и в C, но не в B': v_oshibka,
-    'А из 6 знаков их всего': v_semerki,
+    '=2⁶ = 64': v_semerki,
 }
 
 
@@ -401,5 +438,7 @@ if __name__ == '__main__':
         hits = [b for b in blocks if (b == a if anchor[0] == '=' else a in b)]
         assert len(hits) == 1, f'якорь «{anchor}» встречается в {len(hits)} блоках'
         out[anchor] = f()
+    from opyty7 import dobavit
+    dobavit(out, MD, 'kody')
     json.dump(out, open(VIS, 'w'), ensure_ascii=False, indent=2)
-    print(len(out), 'рисунков →', os.path.relpath(VIS))
+    print(len(FIGS), 'рисунков и', len(out) - len(FIGS), 'опытов →', os.path.relpath(VIS))

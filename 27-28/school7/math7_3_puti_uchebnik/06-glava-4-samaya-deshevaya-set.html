@@ -329,12 +329,15 @@
   <h1>Глава 4. Самая дешёвая сеть</h1>
   <p class="sub">Кратчайшие пути и сети дорог — Учебник</p>
 <p class="st"><b>Идея главы.</b> Чтобы соединить всех самым коротким кабелем, бери дороги от короткой к длинной и пропускай те, что замыкают цикл.</p>
-<div class="card task st"><span class="tag">Задача</span><p>В той же долине проводят интернет. Кабель можно класть только вдоль дорог, длины в километрах:</p><ul class="st"><li>А–Б 6, А–В 11, Б–В 4, Б–Г 1, Б–Д 13, В–Г 2, В–Е 7, Г–Д 3, Г–Е 8, Г–Ж 14, Д–Ж 10, Е–Ж 9.</li><li>От любого села до любого другого должен идти кабель, можно через другие сёла.</li></ul><p>Какой наименьшей длины кабеля хватит?</p></div>
-<p class="st"><b>Положим кабель вдоль всех дорог.</b> Это 88 км, и среди них много лишнего. Посмотрим на цикл Б–В–Г. Уберём из него кабель Б–В: связь между Б и В сохранится через Г. Так с любым циклом: одно ребро в нём лишнее. Значит, в самой дешёвой сети <b>циклов нет</b>.</p>
+<div class="card task st"><span class="tag">Задача</span><p>В той же долине проводят интернет. Чем меньше километров кабеля уйдёт, тем дешевле. Кабель можно класть только вдоль дорог, длины в километрах:</p><ul class="st"><li>А–Б 6, А–В 11, Б–В 4, Б–Г 1, Б–Д 13, В–Г 2, В–Е 7, Г–Д 3, Г–Е 8, Г–Ж 14, Д–Ж 10, Е–Ж 9.</li><li>От любого села до любого другого должен идти кабель, можно через другие сёла.</li></ul><p>Какой наименьшей длины кабеля хватит?</p></div>
+<p class="st"><b>Положим кабель вдоль всех дорог.</b> Это 88 км, и среди них много лишнего. Посмотрим на цикл Б–В–Г–Б. Уберём из него кабель Б–В: связь между Б и В сохранится через Г. Так можно снять любое одно ребро цикла — его концы всё ещё соединены по остальным рёбрам. У нас каждый километр стоит денег, поэтому в самой дешёвой сети <b>циклов нет</b>.</p>
 <p class="st">Связный граф без циклов называется <b>деревом</b>. Если дерево соединяет все вершины графа, его называют <b>остовным</b>. Нам нужно остовное дерево наименьшей длины.</p>
 <p class="st"><b>Сколько в нём рёбер?</b> Пока кабеля нет, у нас 7 отдельных кусков, в каждом по одному селу. Кабель, который не замыкает цикл, соединяет два куска в один, и кусков становится на 1 меньше. Чтобы из 7 кусков сделать один, нужно 6 кабелей.</p>
+<div id="a0" data-art="0"><div class="card key st"><span class="tag">Заметь главное</span><p>Если концы новой дороги уже в одном куске, то вдоль старого кабеля можно доехать от одного конца до другого. Новая дорога замкнёт цикл. Если концы в разных кусках, никакого обхода пока нет — цикла не получится. Так можно проверить каждую дорогу, даже когда на рисунке всё перепуталось.</p></div></div>
+<p class="st">Тот же счёт работает при любом числе вершин. Начинаем с <code>n</code> кусков, заканчиваем одним и каждый раз уменьшаем их число ровно на 1.</p>
 <div class="note st"><p class="st">В дереве из <code>n</code> вершин ровно <code>n − 1</code> рёбер.</p></div>
-<p class="st"><b>Какие 6 дорог взять?</b> Начнём с самых коротких:</p>
+<p class="st"><b>Какие 6 дорог взять?</b> Начнём с самых коротких. На какой дороге впервые придётся остановиться и сказать «эту пропускаем»?</p>
+<details class="card spoiler st"><summary>Подсказка</summary><p class="st">После дорог длиной 1, 2 и 3 км выпиши все сёла, которые уже связаны через Г.</p></details>
 <div class="st"><div class="tw"><table>
 <tr><th>дорога</th><th>длина</th><th>берём?</th></tr>
 <tr><td>Б–Г</td><td>1</td><td>да</td></tr>
@@ -347,28 +350,181 @@
 <tr><td>Е–Ж</td><td>9</td><td>да, это шестая</td></tr>
 </table></div></div>
 <p class="st">Шесть дорог взяты, все сёла соединены:</p>
-<figure class="fx"><svg viewBox='0 0 456 262' width='456' height='262' font-family='inherit' font-size='15' style='max-width:460px'><line x1='34' y1='134' x2='128' y2='44' stroke='#33404f' stroke-width='2.4'/><line x1='34' y1='134' x2='128' y2='224' stroke='#33404f' stroke-width='2.4'/><line x1='128' y1='44' x2='128' y2='224' stroke='#33404f' stroke-width='2.4'/><line x1='128' y1='44' x2='226' y2='134' stroke='#33404f' stroke-width='2.4'/><line x1='128' y1='44' x2='330' y2='44' stroke='#33404f' stroke-width='2.4'/><line x1='128' y1='224' x2='226' y2='134' stroke='#33404f' stroke-width='2.4'/><line x1='128' y1='224' x2='330' y2='224' stroke='#33404f' stroke-width='2.4'/><line x1='226' y1='134' x2='330' y2='44' stroke='#33404f' stroke-width='2.4'/><line x1='226' y1='134' x2='330' y2='224' stroke='#33404f' stroke-width='2.4'/><line x1='226' y1='134' x2='424' y2='134' stroke='#33404f' stroke-width='2.4'/><line x1='330' y1='44' x2='424' y2='134' stroke='#33404f' stroke-width='2.4'/><line x1='330' y1='224' x2='424' y2='134' stroke='#33404f' stroke-width='2.4'/><g class='fi' style='--d:0.3s'><line x1='128' y1='44' x2='226' y2='134' stroke='#5fd38d' stroke-width='5'/></g><g class='fi' style='--d:0.95s'><line x1='128' y1='224' x2='226' y2='134' stroke='#5fd38d' stroke-width='5'/></g><g class='fi' style='--d:1.6s'><line x1='226' y1='134' x2='330' y2='44' stroke='#5fd38d' stroke-width='5'/></g><g class='fi' style='--d:2.25s'><line x1='128' y1='44' x2='128' y2='224' stroke='#f2686c' stroke-width='2.6' stroke-dasharray='6 6'/></g><g class='fi' style='--d:2.9s'><line x1='34' y1='134' x2='128' y2='44' stroke='#5fd38d' stroke-width='5'/></g><g class='fi' style='--d:3.55s'><line x1='128' y1='224' x2='330' y2='224' stroke='#5fd38d' stroke-width='5'/></g><g class='fi' style='--d:4.2s'><line x1='226' y1='134' x2='330' y2='224' stroke='#f2686c' stroke-width='2.6' stroke-dasharray='6 6'/></g><g class='fi' style='--d:4.85s'><line x1='330' y1='224' x2='424' y2='134' stroke='#5fd38d' stroke-width='5'/></g><rect x='70.4' y='78.0' width='21.2' height='22' rx='5' fill='#131923' stroke='none' stroke-width='0'/><text x='81.0' y='95.0' text-anchor='middle' fill='#5fd38d' font-size='16' font-weight='600'>6</text><rect x='65.8' y='168.0' width='30.4' height='22' rx='5' fill='#131923' stroke='none' stroke-width='0'/><text x='81.0' y='185.0' text-anchor='middle' fill='var(--muted)' font-size='16' font-weight='600'>11</text><rect x='117.4' y='123.0' width='21.2' height='22' rx='5' fill='#131923' stroke='none' stroke-width='0'/><text x='128.0' y='140.0' text-anchor='middle' fill='#f2686c' font-size='16' font-weight='600'>4</text><rect x='166.4' y='78.0' width='21.2' height='22' rx='5' fill='#131923' stroke='none' stroke-width='0'/><text x='177.0' y='95.0' text-anchor='middle' fill='#5fd38d' font-size='16' font-weight='600'>1</text><rect x='213.8' y='33.0' width='30.4' height='22' rx='5' fill='#131923' stroke='none' stroke-width='0'/><text x='229.0' y='50.0' text-anchor='middle' fill='var(--muted)' font-size='16' font-weight='600'>13</text><rect x='166.4' y='168.0' width='21.2' height='22' rx='5' fill='#131923' stroke='none' stroke-width='0'/><text x='177.0' y='185.0' text-anchor='middle' fill='#5fd38d' font-size='16' font-weight='600'>2</text><rect x='218.4' y='213.0' width='21.2' height='22' rx='5' fill='#131923' stroke='none' stroke-width='0'/><text x='229.0' y='230.0' text-anchor='middle' fill='#5fd38d' font-size='16' font-weight='600'>7</text><rect x='267.4' y='78.0' width='21.2' height='22' rx='5' fill='#131923' stroke='none' stroke-width='0'/><text x='278.0' y='95.0' text-anchor='middle' fill='#5fd38d' font-size='16' font-weight='600'>3</text><rect x='267.4' y='168.0' width='21.2' height='22' rx='5' fill='#131923' stroke='none' stroke-width='0'/><text x='278.0' y='185.0' text-anchor='middle' fill='#f2686c' font-size='16' font-weight='600'>8</text><rect x='309.8' y='123.0' width='30.4' height='22' rx='5' fill='#131923' stroke='none' stroke-width='0'/><text x='325.0' y='140.0' text-anchor='middle' fill='var(--muted)' font-size='16' font-weight='600'>14</text><rect x='361.8' y='78.0' width='30.4' height='22' rx='5' fill='#131923' stroke='none' stroke-width='0'/><text x='377.0' y='95.0' text-anchor='middle' fill='var(--muted)' font-size='16' font-weight='600'>10</text><rect x='366.4' y='168.0' width='21.2' height='22' rx='5' fill='#131923' stroke='none' stroke-width='0'/><text x='377.0' y='185.0' text-anchor='middle' fill='#5fd38d' font-size='16' font-weight='600'>9</text><circle cx='34.0' cy='134.0' r='16.0' fill='#131923' stroke='var(--muted)' stroke-width='2.2'/><text x='34' y='140' text-anchor='middle' fill='var(--ink)' font-size='17' font-weight='700'>А</text><circle cx='128.0' cy='44.0' r='16.0' fill='#131923' stroke='var(--muted)' stroke-width='2.2'/><text x='128' y='50' text-anchor='middle' fill='var(--ink)' font-size='17' font-weight='700'>Б</text><circle cx='128.0' cy='224.0' r='16.0' fill='#131923' stroke='var(--muted)' stroke-width='2.2'/><text x='128' y='230' text-anchor='middle' fill='var(--ink)' font-size='17' font-weight='700'>В</text><circle cx='226.0' cy='134.0' r='16.0' fill='#131923' stroke='var(--muted)' stroke-width='2.2'/><text x='226' y='140' text-anchor='middle' fill='var(--ink)' font-size='17' font-weight='700'>Г</text><circle cx='330.0' cy='44.0' r='16.0' fill='#131923' stroke='var(--muted)' stroke-width='2.2'/><text x='330' y='50' text-anchor='middle' fill='var(--ink)' font-size='17' font-weight='700'>Д</text><circle cx='330.0' cy='224.0' r='16.0' fill='#131923' stroke='var(--muted)' stroke-width='2.2'/><text x='330' y='230' text-anchor='middle' fill='var(--ink)' font-size='17' font-weight='700'>Е</text><circle cx='424.0' cy='134.0' r='16.0' fill='#131923' stroke='var(--muted)' stroke-width='2.2'/><text x='424' y='140' text-anchor='middle' fill='var(--ink)' font-size='17' font-weight='700'>Ж</text></svg><figcaption>Зелёные дороги взяты, красные замкнули бы цикл.</figcaption></figure>
-<div id="a0" data-art="0"><div class="frm st">1 + 2 + 3 + 6 + 7 + 9 = 28</div></div>
+<figure class="fx"><svg viewBox='0 0 456 262' width='456' height='262' font-family='inherit' font-size='15' style='max-width:460px'><line x1='34' y1='134' x2='128' y2='44' stroke='#33404f' stroke-width='2.4'/><line x1='34' y1='134' x2='128' y2='224' stroke='#33404f' stroke-width='2.4'/><line x1='128' y1='44' x2='128' y2='224' stroke='#33404f' stroke-width='2.4'/><line x1='128' y1='44' x2='226' y2='134' stroke='#33404f' stroke-width='2.4'/><line x1='128' y1='44' x2='330' y2='44' stroke='#33404f' stroke-width='2.4'/><line x1='128' y1='224' x2='226' y2='134' stroke='#33404f' stroke-width='2.4'/><line x1='128' y1='224' x2='330' y2='224' stroke='#33404f' stroke-width='2.4'/><line x1='226' y1='134' x2='330' y2='44' stroke='#33404f' stroke-width='2.4'/><line x1='226' y1='134' x2='330' y2='224' stroke='#33404f' stroke-width='2.4'/><line x1='226' y1='134' x2='424' y2='134' stroke='#33404f' stroke-width='2.4'/><line x1='330' y1='44' x2='424' y2='134' stroke='#33404f' stroke-width='2.4'/><line x1='330' y1='224' x2='424' y2='134' stroke='#33404f' stroke-width='2.4'/><g class='fi' style='--d:0.3s'><line x1='128' y1='44' x2='226' y2='134' stroke='#5fd38d' stroke-width='5'/></g><g class='fi' style='--d:0.95s'><line x1='128' y1='224' x2='226' y2='134' stroke='#5fd38d' stroke-width='5'/></g><g class='fi' style='--d:1.6s'><line x1='226' y1='134' x2='330' y2='44' stroke='#5fd38d' stroke-width='5'/></g><g class='fi' style='--d:2.25s'><line x1='128' y1='44' x2='128' y2='224' stroke='#f2686c' stroke-width='2.6' stroke-dasharray='6 6'/></g><g class='fi' style='--d:2.9s'><line x1='34' y1='134' x2='128' y2='44' stroke='#5fd38d' stroke-width='5'/></g><g class='fi' style='--d:3.55s'><line x1='128' y1='224' x2='330' y2='224' stroke='#5fd38d' stroke-width='5'/></g><g class='fi' style='--d:4.2s'><line x1='226' y1='134' x2='330' y2='224' stroke='#f2686c' stroke-width='2.6' stroke-dasharray='6 6'/></g><g class='fi' style='--d:4.85s'><line x1='330' y1='224' x2='424' y2='134' stroke='#5fd38d' stroke-width='5'/></g><rect x='70.4' y='78.0' width='21.2' height='22' rx='5' fill='#131923' stroke='none' stroke-width='0'/><text x='81.0' y='95.0' text-anchor='middle' fill='var(--ink)' font-size='16' font-weight='600'>6</text><rect x='65.8' y='168.0' width='30.4' height='22' rx='5' fill='#131923' stroke='none' stroke-width='0'/><text x='81.0' y='185.0' text-anchor='middle' fill='var(--ink)' font-size='16' font-weight='600'>11</text><rect x='117.4' y='123.0' width='21.2' height='22' rx='5' fill='#131923' stroke='none' stroke-width='0'/><text x='128.0' y='140.0' text-anchor='middle' fill='var(--ink)' font-size='16' font-weight='600'>4</text><rect x='166.4' y='78.0' width='21.2' height='22' rx='5' fill='#131923' stroke='none' stroke-width='0'/><text x='177.0' y='95.0' text-anchor='middle' fill='var(--ink)' font-size='16' font-weight='600'>1</text><rect x='213.8' y='33.0' width='30.4' height='22' rx='5' fill='#131923' stroke='none' stroke-width='0'/><text x='229.0' y='50.0' text-anchor='middle' fill='var(--ink)' font-size='16' font-weight='600'>13</text><rect x='166.4' y='168.0' width='21.2' height='22' rx='5' fill='#131923' stroke='none' stroke-width='0'/><text x='177.0' y='185.0' text-anchor='middle' fill='var(--ink)' font-size='16' font-weight='600'>2</text><rect x='218.4' y='213.0' width='21.2' height='22' rx='5' fill='#131923' stroke='none' stroke-width='0'/><text x='229.0' y='230.0' text-anchor='middle' fill='var(--ink)' font-size='16' font-weight='600'>7</text><rect x='267.4' y='78.0' width='21.2' height='22' rx='5' fill='#131923' stroke='none' stroke-width='0'/><text x='278.0' y='95.0' text-anchor='middle' fill='var(--ink)' font-size='16' font-weight='600'>3</text><rect x='267.4' y='168.0' width='21.2' height='22' rx='5' fill='#131923' stroke='none' stroke-width='0'/><text x='278.0' y='185.0' text-anchor='middle' fill='var(--ink)' font-size='16' font-weight='600'>8</text><rect x='309.8' y='123.0' width='30.4' height='22' rx='5' fill='#131923' stroke='none' stroke-width='0'/><text x='325.0' y='140.0' text-anchor='middle' fill='var(--ink)' font-size='16' font-weight='600'>14</text><rect x='361.8' y='78.0' width='30.4' height='22' rx='5' fill='#131923' stroke='none' stroke-width='0'/><text x='377.0' y='95.0' text-anchor='middle' fill='var(--ink)' font-size='16' font-weight='600'>10</text><rect x='366.4' y='168.0' width='21.2' height='22' rx='5' fill='#131923' stroke='none' stroke-width='0'/><text x='377.0' y='185.0' text-anchor='middle' fill='var(--ink)' font-size='16' font-weight='600'>9</text><circle cx='34.0' cy='134.0' r='16.0' fill='#131923' stroke='var(--muted)' stroke-width='2.2'/><text x='34' y='140' text-anchor='middle' fill='var(--ink)' font-size='17' font-weight='700'>А</text><circle cx='128.0' cy='44.0' r='16.0' fill='#131923' stroke='var(--muted)' stroke-width='2.2'/><text x='128' y='50' text-anchor='middle' fill='var(--ink)' font-size='17' font-weight='700'>Б</text><circle cx='128.0' cy='224.0' r='16.0' fill='#131923' stroke='var(--muted)' stroke-width='2.2'/><text x='128' y='230' text-anchor='middle' fill='var(--ink)' font-size='17' font-weight='700'>В</text><circle cx='226.0' cy='134.0' r='16.0' fill='#131923' stroke='var(--muted)' stroke-width='2.2'/><text x='226' y='140' text-anchor='middle' fill='var(--ink)' font-size='17' font-weight='700'>Г</text><circle cx='330.0' cy='44.0' r='16.0' fill='#131923' stroke='var(--muted)' stroke-width='2.2'/><text x='330' y='50' text-anchor='middle' fill='var(--ink)' font-size='17' font-weight='700'>Д</text><circle cx='330.0' cy='224.0' r='16.0' fill='#131923' stroke='var(--muted)' stroke-width='2.2'/><text x='330' y='230' text-anchor='middle' fill='var(--ink)' font-size='17' font-weight='700'>Е</text><circle cx='424.0' cy='134.0' r='16.0' fill='#131923' stroke='var(--muted)' stroke-width='2.2'/><text x='424' y='140' text-anchor='middle' fill='var(--ink)' font-size='17' font-weight='700'>Ж</text></svg><figcaption>Зелёные дороги взяты, красные замкнули бы цикл.</figcaption></figure>
+<div id="a1" data-art="1"><div class="frm st">1 + 2 + 3 + 6 + 7 + 9 = 28</div></div>
 <p class="st"><b>Ответ на задачу:</b> 28 км.</p>
-<div class="note st"><p class="st"><b>Алгоритм Краскала.</b> Выпиши дороги от короткой к длинной. Бери очередную дорогу, если она соединяет два ещё не связанных куска. Если её концы уже связаны — пропускай. Остановись, когда взято <code>n − 1</code> дорог.</p></div>
+<div class="note st"><p class="st"><b>Алгоритм Краскала.</b> Для связного графа выпиши дороги от короткой к длинной. Бери очередную дорогу, если она соединяет два ещё не связанных куска. Если её концы уже связаны — пропускай. Остановись, когда взято <code>n − 1</code> дорог.</p></div>
+<p class="st">Если список кончился, а кусков по-прежнему несколько, соединить все сёла по этим дорогам невозможно. Ни одна дорога между оставшимися кусками не могла быть пропущена.</p>
 <p class="st">Если есть дороги одинаковой длины, порядок между ними любой. Сети могут получиться разные, но их общая длина будет одинаковой. Джозеф Краскал опубликовал этот способ в 1956 году. А тридцатью годами раньше другим способом ту же задачу решил чех Отакар Борувка: он искал, как дешевле провести электричество в Моравии.</p>
 <h3 class="st">Почему жадность здесь не подводит</h3>
 <p class="st">Мы каждый раз хватали самое дешёвое и не думали о будущем. Такой способ называют <b>жадным</b>. Почему он не ошибся?</p>
 <p class="st">Пусть кто-то построил сеть без самой короткой дороги Б–Г. Добавим её. Б и Г в его сети уже были связаны, поэтому получится цикл. Уберём из цикла любую другую дорогу. Сеть останется связной, а длиннее не станет: убрали не меньше километра, добавили ровно 1. Значит, дорогу Б–Г можно брать смело.</p>
-<p class="st"><b>Следующие дороги.</b> Возьмём, например, В–Е. К этому времени сёла А, Б, В, Г, Д уже связаны в один кусок, а Е и Ж стоят отдельно. Пусть в чужой сети первые четыре наши дороги есть, а В–Е нет. Как в ней добраться из В в Е?</p>
+<p class="st"><b>Следующие дороги.</b> Возьмём, например, В–Е. К этому времени сёла А, Б, В, Г, Д уже связаны в один кусок, а Е и Ж стоят отдельно. Пусть в чужой сети первые четыре наши дороги есть, а В–Е нет. Как в ней добраться из В в Е? Выберем любой путь без повторов.</p>
 <p class="st">Где-то по пути надо выйти из большого куска: по Г–Е (8), Д–Ж (10) или Г–Ж (14). Все они не короче 7 км: более короткую мы встретили бы в списке раньше и взяли.</p>
-<p class="st">Добавим В–Е. Вместе с этим путём она образует цикл. Уберём из него ту дорогу, по которой путь выходил из куска. Связь сохранится, а длиннее сеть не станет. Прежние наши дороги целы: они лежат внутри куска, а убрали мы выход из него.</p>
+<p class="st">Добавим В–Е. Вместе с этим путём она образует цикл. Уберём из него ту дорогу, по которой путь впервые выходил из куска. Связь сохранится, а длиннее сеть не станет. Прежние наши дороги целы: они лежат внутри куска, а убрали мы выход из него.</p>
+<p class="st"><b>Так можно на каждом шаге.</b> Пусть очередная наша дорога идёт из одного куска в другой. Если в чужой сети она уже есть, прекрасно. Если нет, пройдём в чужой сети между её концами и найдём первый выход из исходного куска. Любой такой выход стоит не дешевле нашей дороги. Ведь если бы он стоил дешевле, мы рассмотрели бы его раньше. В тот момент концы этой дороги тоже были в разных кусках — куски ведь только сливаются. Значит, мы бы её взяли, и сейчас оба её конца уже были бы в одном куске. Получилось противоречие. Поэтому можно смело менять найденный выход на нашу дорогу.</p>
 <p class="st"><b>Итог.</b> Шаг за шагом в чужой сети появятся все шесть наших дорог. Они уже соединяют все сёла, поэтому остальные можно выбросить. Чужая сеть превратилась в нашу и ни разу не стала длиннее. Значит, короче нашей сети нет.</p>
+<details class="card spoiler st"><summary>Опыт · Проведи интернет в долине</summary><p class="st">Выбирай дороги для кабеля. Попробуй связать все сёла, уложившись в 28 км. Проверь, что получится, если взять шесть самых коротких дорог подряд.</p><figure class="experiment" data-lab="puti-04"><style>
+  /* Необязательный опыт */
+  details.spoiler.opyt{border-left-color:var(--blue)}
+  details.opyt>summary{color:#8fc5ff}
+  figure.experiment{margin:0;padding:0;background:transparent}
+  .lab{font:16px/1.5 var(--sans);color:var(--ink);margin:15px auto 0;max-width:830px}
+  .lab .row,.lab .foot{display:flex;align-items:center;justify-content:center;gap:9px;flex-wrap:wrap;margin-top:12px}
+  .lab button,.lab input{accent-color:var(--blue);font:inherit;cursor:pointer}
+  .lab button{border-radius:8px;background:#1a2738;color:var(--ink);border:1px solid #405672;min-width:42px;min-height:39px;padding:6px 12px}
+  .lab button:not(:disabled):hover{border-color:#9fcfff;background:#243a56}
+  .lab button[aria-pressed=true],.lab .blue{background:#183856;border-color:var(--blue);color:#a6d6ff}
+  .lab button:disabled{opacity:.5;cursor:default}
+  .lab :focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+  .lab .row>b{min-width:78px}
+  .lab input[type=range]{width:min(350px,50%)}
+  .lab .foot{border-top:1px solid #304053;padding-top:12px;margin-top:17px;justify-content:space-between}
+  .lab output{flex:1;color:#cddcec;font-size:16px}
+  .lab .ok,.lab .foot .ok{color:var(--green)}
+  .lab .gold,.lab button.gold[aria-pressed=true]{background:#372a15;border-color:var(--gold);color:#ffc367}
+  .lab .reset{color:#c0cfde;background:none;font-size:14px;min-height:34px}
+  .lab .notelet{font-size:14px;color:#b6c6d6;text-align:center;margin-top:8px}
+  .lab .math{text-align:center;margin-top:12px;font:19px/1.55 var(--mono);font-variant-numeric:tabular-nums}
+  .lab .tile{display:inline-grid;place-items:center;border:1px solid #59728a;border-radius:7px;min-width:46px;padding:7px 12px;font:20px var(--mono)}
+  .lab svg{display:block;margin:12px auto 0;width:100%;max-width:570px}
+  .lab svg text:not([fill]){fill:var(--ink)}
+  @media (prefers-reduced-motion:no-preference){
+    .lab button,.lab rect,.lab g{transition:background-color .16s,transform .32s,opacity .25s,height .32s,width .32s,y .32s,x .32s}
+  }
+
+</style><div class="lab"></div><script>
+(() => {
+'use strict';
+const figure = document.currentScript.closest('figure');
+const panel = figure.closest('details');
+panel.classList.add('opyt');
+const lab = figure.querySelector('.lab');
+
+function setup(markup, reset) {
+  lab.innerHTML = markup + '<div class="foot"><output aria-live="polite" aria-atomic="true"></output>' +
+    '<button type="button" class="reset">Сначала</button></div>';
+  lab.querySelector('.reset').onclick = reset;
+  reset();
+}
+const get = selector => lab.querySelector(selector);
+const all = selector => Array.from(lab.querySelectorAll(selector));
+function say(message, correct = false) {
+  const out = get('output');
+  out.textContent = message;
+  out.classList.toggle('ok', correct);
+}
+function buttons(values, label, click) {
+  const row = document.createElement('div');
+  row.className = 'row';
+  row.setAttribute('role', 'group');
+  row.setAttribute('aria-label', label);
+  values.forEach((value, i) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.textContent = value;
+    b.onclick = () => click(i, b);
+    row.append(b);
+  });
+  return row;
+}
+function slider(label, min, max, update) {
+  const wrap = document.createElement('div');
+  wrap.className = 'row';
+  wrap.innerHTML = '<b></b><button type="button" aria-label="Уменьшить">−</button>' +
+    '<input type="range"><button type="button" aria-label="Увеличить">+</button>';
+  const bar = wrap.querySelector('input');
+  bar.setAttribute('aria-label', label);
+  bar.min = min;
+  bar.max = max;
+  function set(n) {
+    bar.value = n;
+    const value = bar.valueAsNumber;
+    wrap.querySelector('b').textContent = label + ' = ' + value;
+    wrap.querySelector('button').disabled = value === min;
+    wrap.lastChild.disabled = value === max;
+    update(value);
+  }
+  bar.oninput = () => set(bar.value);
+  wrap.querySelector('button').onclick = () => set(bar.valueAsNumber - 1);
+  wrap.lastChild.onclick = () => set(bar.valueAsNumber + 1);
+  lab.prepend(wrap);
+  return set;
+}
+function mark(b, active) {
+  b.setAttribute('aria-pressed', String(active));
+}
+
+const points = {А:[38,123],Б:[145,37],В:[145,209],Г:[259,123],Д:[373,37],Е:[373,209],Ж:[480,123]};
+const roads = {АБ:6,АВ:11,БВ:4,БГ:1,БД:13,ВГ:2,ВЕ:7,ГД:3,ГЕ:8,ГЖ:14,ДЖ:10,ЕЖ:9};
+const order=Object.keys(roads).sort((a,b)=>roads[a]-roads[b]);
+const chosen=new Set();
+function parts(ignore){
+  const groups=Object.keys(points).map(a=>[a]);
+  for(const e of chosen){
+    if(e===ignore) continue;
+    const left=groups.find(g=>g.includes(e[0])),right=groups.find(g=>g.includes(e[1]));
+    if(left!==right){
+      left.push(...right);
+      groups.splice(groups.indexOf(right),1);
+    }
+  }
+  return groups.map(group=>group.sort().join(''));
+}
+function draw(){
+  const groups=parts(),total=[...chosen].reduce((s,e)=>s+roads[e],0);
+  const cycle=new Set([...chosen].filter(e=>parts(e).length===groups.length));
+  let body='';
+  for(const e of order){
+    const [a,b]=e,[x,y]=points[a],[u,v]=points[b],xm=(x+u)/2,ym=(y+v)/2;
+    const c=cycle.has(e)?'#ff8581':chosen.has(e)?'#6fe0a6':'#65748a';
+    body+=`<line x1="${x}" y1="${y}" x2="${u}" y2="${v}" stroke="${c}" stroke-width="${chosen.has(e)?5:2}"/>
+      <rect x="${xm-16}" y="${ym-11}" width="32" height="22" rx="5" fill="#131923"/>
+      <text x="${xm}" y="${ym+6}" fill="${chosen.has(e)?c:'#c3d2e6'}">${roads[e]}</text>`;
+  }
+  for(const [v,[x,y]] of Object.entries(points)) {
+    body+=`<circle cx="${x}" cy="${y}" r="19" stroke="#96abc3" stroke-width="2" fill="#131923"/>
+      <text x="${x}" y="${y+6}">${v}</text>`;
+  }
+  get('svg').innerHTML=body;
+  all('.row[role] button').forEach((b,i)=>mark(b,chosen.has(order[i])));
+  get('.math').textContent=`Кабель — ${total} км. Дорог — ${chosen.size}.`;
+  get('.groups').textContent=`Отдельных частей — ${groups.length}. ${groups.map(g=>g.split('').join(', ')).join('  /  ')}`;
+  if(cycle.size){
+    const e=[...cycle][0];
+    say(`Красным отмечены дороги в циклах. Сними кабель с одной из них, например ${e[0]}–${e[1]}. Число частей останется прежним.`);
+  } else if(groups.length>1){
+    say('Соедини два разных куска. Какая из оставшихся дорог позволит сделать это дешевле всего?');
+  } else if(total===28){
+    say('Все сёла связаны. Хватило 28 км кабеля, и каждое из шести соединений необходимо.',true);
+  } else {
+    say(`Все сёла связаны. Попробуй сэкономить ещё ${total-28} км. Добавь короткую дорогу и поищи в новом цикле дорогу подлиннее.`);
+  }
+}
+setup(`<div class="notelet">Нажимай на дороги, чтобы проложить кабель или снять его. Длины даны в километрах.</div>
+  <svg viewBox="0 0 520 246" font-size="18" font-weight="600" text-anchor="middle" role="img" aria-label="Дороги долины. Толстыми линиями показан проложенный кабель."></svg>
+  <div class="math"></div><div class="notelet groups"></div>`,()=>{chosen.clear();draw();});
+get('.foot').before(buttons(order.map(e=>e[0]+'–'+e[1]+' · '+roads[e]),'Дороги с кабелем',i=>{
+  const e=order[i];
+  if(chosen.has(e)) chosen.delete(e); else chosen.add(e);
+  draw();
+}));
+draw();
+
+})();
+</script></figure></details>
 <h3 class="st">Дешёвая сеть и короткие пути — разные вещи</h3>
 <p class="st">Проедем вдоль кабеля от А до Ж: А–Б–Г–В–Е–Ж.</p>
-<div id="a1" data-art="1"><div class="frm st">6 + 1 + 2 + 7 + 9 = 25</div></div>
+<div id="a2" data-art="2"><div class="frm st">6 + 1 + 2 + 7 + 9 = 25</div></div>
 <p class="st">А самый короткий путь — 20 км. Сеть экономит кабель, а не длину поездки.</p>
 <p class="st">Наоборот тоже не выйдет. Возьмём только те дороги, по которым идут самые короткие пути из А: А–Б, Б–Г, В–Г, Г–Д, Г–Е, Д–Ж.</p>
-<div id="a2" data-art="2"><div class="frm st">6 + 1 + 2 + 3 + 8 + 10 = 30</div></div>
+<div id="a3" data-art="3"><div class="frm st">6 + 1 + 2 + 3 + 8 + 10 = 30</div></div>
 <p class="st">Это на 2 км больше, чем 28.</p>
 <figure><div style='display:flex;flex-wrap:wrap;gap:14px;align-items:flex-end'><div style='flex:1 1 200px;min-width:0'><svg viewBox='0 0 280 222' width='280' height='222' font-family='inherit' font-size='15' style='max-width:300px'><line x1='18.0' y1='96.0' x2='76.3' y2='168.0' stroke='#2b3644' stroke-width='1.6'/><line x1='76.3' y1='24.0' x2='76.3' y2='168.0' stroke='#2b3644' stroke-width='1.6'/><line x1='76.3' y1='24.0' x2='201.5' y2='24.0' stroke='#2b3644' stroke-width='1.6'/><line x1='137.0' y1='96.0' x2='201.5' y2='168.0' stroke='#2b3644' stroke-width='1.6'/><line x1='137.0' y1='96.0' x2='259.8' y2='96.0' stroke='#2b3644' stroke-width='1.6'/><line x1='201.5' y1='24.0' x2='259.8' y2='96.0' stroke='#2b3644' stroke-width='1.6'/><line x1='76.3' y1='24.0' x2='137.0' y2='96.0' stroke='#5fd38d' stroke-width='4'/><line x1='76.3' y1='168.0' x2='137.0' y2='96.0' stroke='#5fd38d' stroke-width='4'/><line x1='137.0' y1='96.0' x2='201.5' y2='24.0' stroke='#5fd38d' stroke-width='4'/><line x1='18.0' y1='96.0' x2='76.3' y2='24.0' stroke='#5fd38d' stroke-width='4'/><line x1='76.3' y1='168.0' x2='201.5' y2='168.0' stroke='#5fd38d' stroke-width='4'/><line x1='201.5' y1='168.0' x2='259.8' y2='96.0' stroke='#5fd38d' stroke-width='4'/><rect x='96.1' y='49.0' width='21.2' height='22' rx='5' fill='#131923' stroke='none' stroke-width='0'/><text x='106.7' y='66.0' text-anchor='middle' fill='#5fd38d' font-size='15' font-weight='600'>1</text><rect x='96.1' y='121.0' width='21.2' height='22' rx='5' fill='#131923' stroke='none' stroke-width='0'/><text x='106.7' y='138.0' text-anchor='middle' fill='#5fd38d' font-size='15' font-weight='600'>2</text><rect x='158.7' y='49.0' width='21.2' height='22' rx='5' fill='#131923' stroke='none' stroke-width='0'/><text x='169.3' y='66.0' text-anchor='middle' fill='#5fd38d' font-size='15' font-weight='600'>3</text><rect x='36.5' y='49.0' width='21.2' height='22' rx='5' fill='#131923' stroke='none' stroke-width='0'/><text x='47.1' y='66.0' text-anchor='middle' fill='#5fd38d' font-size='15' font-weight='600'>6</text><rect x='128.3' y='157.0' width='21.2' height='22' rx='5' fill='#131923' stroke='none' stroke-width='0'/><text x='138.9' y='174.0' text-anchor='middle' fill='#5fd38d' font-size='15' font-weight='600'>7</text><rect x='220.1' y='121.0' width='21.2' height='22' rx='5' fill='#131923' stroke='none' stroke-width='0'/><text x='230.7' y='138.0' text-anchor='middle' fill='#5fd38d' font-size='15' font-weight='600'>9</text><circle cx='18.0' cy='96.0' r='14.0' fill='#131923' stroke='var(--muted)' stroke-width='2.2'/><text x='18.0' y='102.0' text-anchor='middle' fill='var(--ink)' font-size='17' font-weight='700'>А</text><circle cx='76.3' cy='24.0' r='14.0' fill='#131923' stroke='var(--muted)' stroke-width='2.2'/><text x='76.3' y='30.0' text-anchor='middle' fill='var(--ink)' font-size='17' font-weight='700'>Б</text><circle cx='76.3' cy='168.0' r='14.0' fill='#131923' stroke='var(--muted)' stroke-width='2.2'/><text x='76.3' y='174.0' text-anchor='middle' fill='var(--ink)' font-size='17' font-weight='700'>В</text><circle cx='137.0' cy='96.0' r='14.0' fill='#131923' stroke='var(--muted)' stroke-width='2.2'/><text x='137.0' y='102.0' text-anchor='middle' fill='var(--ink)' font-size='17' font-weight='700'>Г</text><circle cx='201.5' cy='24.0' r='14.0' fill='#131923' stroke='var(--muted)' stroke-width='2.2'/><text x='201.5' y='30.0' text-anchor='middle' fill='var(--ink)' font-size='17' font-weight='700'>Д</text><circle cx='201.5' cy='168.0' r='14.0' fill='#131923' stroke='var(--muted)' stroke-width='2.2'/><text x='201.5' y='174.0' text-anchor='middle' fill='var(--ink)' font-size='17' font-weight='700'>Е</text><circle cx='259.8' cy='96.0' r='14.0' fill='#131923' stroke='var(--muted)' stroke-width='2.2'/><text x='259.8' y='102.0' text-anchor='middle' fill='var(--ink)' font-size='17' font-weight='700'>Ж</text><text x='138' y='212' text-anchor='middle' fill='#5fd38d' font-size='16' font-weight='600'>самая дешёвая сеть: 28 км</text></svg></div><div style='flex:1 1 200px;min-width:0'><svg viewBox='0 0 280 222' width='280' height='222' font-family='inherit' font-size='15' style='max-width:300px'><line x1='18.0' y1='96.0' x2='76.3' y2='168.0' stroke='#2b3644' stroke-width='1.6'/><line x1='76.3' y1='24.0' x2='76.3' y2='168.0' stroke='#2b3644' stroke-width='1.6'/><line x1='76.3' y1='24.0' x2='201.5' y2='24.0' stroke='#2b3644' stroke-width='1.6'/><line x1='76.3' y1='168.0' x2='201.5' y2='168.0' stroke='#2b3644' stroke-width='1.6'/><line x1='137.0' y1='96.0' x2='259.8' y2='96.0' stroke='#2b3644' stroke-width='1.6'/><line x1='201.5' y1='168.0' x2='259.8' y2='96.0' stroke='#2b3644' stroke-width='1.6'/><line x1='18.0' y1='96.0' x2='76.3' y2='24.0' stroke='#f0a83c' stroke-width='4'/><line x1='76.3' y1='24.0' x2='137.0' y2='96.0' stroke='#f0a83c' stroke-width='4'/><line x1='76.3' y1='168.0' x2='137.0' y2='96.0' stroke='#f0a83c' stroke-width='4'/><line x1='137.0' y1='96.0' x2='201.5' y2='24.0' stroke='#f0a83c' stroke-width='4'/><line x1='137.0' y1='96.0' x2='201.5' y2='168.0' stroke='#f0a83c' stroke-width='4'/><line x1='201.5' y1='24.0' x2='259.8' y2='96.0' stroke='#f0a83c' stroke-width='4'/><rect x='36.5' y='49.0' width='21.2' height='22' rx='5' fill='#131923' stroke='none' stroke-width='0'/><text x='47.1' y='66.0' text-anchor='middle' fill='#f0a83c' font-size='15' font-weight='600'>6</text><rect x='96.1' y='49.0' width='21.2' height='22' rx='5' fill='#131923' stroke='none' stroke-width='0'/><text x='106.7' y='66.0' text-anchor='middle' fill='#f0a83c' font-size='15' font-weight='600'>1</text><rect x='96.1' y='121.0' width='21.2' height='22' rx='5' fill='#131923' stroke='none' stroke-width='0'/><text x='106.7' y='138.0' text-anchor='middle' fill='#f0a83c' font-size='15' font-weight='600'>2</text><rect x='158.7' y='49.0' width='21.2' height='22' rx='5' fill='#131923' stroke='none' stroke-width='0'/><text x='169.3' y='66.0' text-anchor='middle' fill='#f0a83c' font-size='15' font-weight='600'>3</text><rect x='158.7' y='121.0' width='21.2' height='22' rx='5' fill='#131923' stroke='none' stroke-width='0'/><text x='169.3' y='138.0' text-anchor='middle' fill='#f0a83c' font-size='15' font-weight='600'>8</text><rect x='215.5' y='49.0' width='30.4' height='22' rx='5' fill='#131923' stroke='none' stroke-width='0'/><text x='230.7' y='66.0' text-anchor='middle' fill='#f0a83c' font-size='15' font-weight='600'>10</text><circle cx='18.0' cy='96.0' r='14.0' fill='#131923' stroke='var(--muted)' stroke-width='2.2'/><text x='18.0' y='102.0' text-anchor='middle' fill='var(--ink)' font-size='17' font-weight='700'>А</text><circle cx='76.3' cy='24.0' r='14.0' fill='#131923' stroke='var(--muted)' stroke-width='2.2'/><text x='76.3' y='30.0' text-anchor='middle' fill='var(--ink)' font-size='17' font-weight='700'>Б</text><circle cx='76.3' cy='168.0' r='14.0' fill='#131923' stroke='var(--muted)' stroke-width='2.2'/><text x='76.3' y='174.0' text-anchor='middle' fill='var(--ink)' font-size='17' font-weight='700'>В</text><circle cx='137.0' cy='96.0' r='14.0' fill='#131923' stroke='var(--muted)' stroke-width='2.2'/><text x='137.0' y='102.0' text-anchor='middle' fill='var(--ink)' font-size='17' font-weight='700'>Г</text><circle cx='201.5' cy='24.0' r='14.0' fill='#131923' stroke='var(--muted)' stroke-width='2.2'/><text x='201.5' y='30.0' text-anchor='middle' fill='var(--ink)' font-size='17' font-weight='700'>Д</text><circle cx='201.5' cy='168.0' r='14.0' fill='#131923' stroke='var(--muted)' stroke-width='2.2'/><text x='201.5' y='174.0' text-anchor='middle' fill='var(--ink)' font-size='17' font-weight='700'>Е</text><circle cx='259.8' cy='96.0' r='14.0' fill='#131923' stroke='var(--muted)' stroke-width='2.2'/><text x='259.8' y='102.0' text-anchor='middle' fill='var(--ink)' font-size='17' font-weight='700'>Ж</text><text x='138' y='212' text-anchor='middle' fill='#f0a83c' font-size='16' font-weight='600'>пути из А: 30 км</text></svg></div></div></figure>
-<div id="a3" data-art="3"><div class="card wrong st"><span class="tag">Типичная ошибка №1</span><p>взять шесть самых коротких дорог подряд. Это 1, 2, 3, 4, 6, 7 — в сумме 23 км. Но дорога Б–В в них лишняя, а село Ж осталось без интернета.</p></div></div>
-<div id="a4" data-art="4"><div class="card wrong st"><span class="tag">Типичная ошибка №2</span><p>требовать, чтобы каждая новая дорога касалась уже построенных. Краскал этого не просит: куски могут расти в разных местах, а потом соединиться. Будь дорога Е–Ж длиной 5, мы взяли бы её раньше, чем А–Б и В–Е, и кусок Е–Ж какое-то время стоял бы отдельно.</p></div></div>
+<p class="st"><b>★</b> Если две дороги одной длины, обязательно ли найдутся две самые дешёвые сети?</p>
+<details class="card spoiler st"><summary>Ответ к ★</summary><p class="st">Нет. В треугольнике со сторонами 2, 2 и 3 км надо взять обе дороги по 2 км. Любой другой выбор стоит дороже. А в треугольнике со сторонами 2, 3 и 3 км есть два лучших решения — к дороге в 2 км можно добавить любую из двух остальных.</p></details>
+<div id="a4" data-art="4"><div class="card wrong st"><span class="tag">Типичная ошибка №1</span><p>взять шесть самых коротких дорог подряд. Это 1, 2, 3, 4, 6, 7 — в сумме 23 км. Но дорога Б–В в них лишняя, а село Ж осталось без интернета.</p></div></div>
+<div id="a5" data-art="5"><div class="card wrong st"><span class="tag">Типичная ошибка №2</span><p>требовать, чтобы каждая новая дорога касалась уже построенных. Краскал этого не просит: куски могут расти в разных местах, а потом соединиться. Будь дорога Е–Ж длиной 5, мы взяли бы её раньше, чем А–Б и В–Е, и кусок Е–Ж какое-то время стоял бы отдельно.</p></div></div>
 <hr>
 <div class="pager"><a href="05-glava-3-kakim-putem-ehat-i-skolko-takih-putey.html">← Глава 3. Каким путём ехать и сколько таких путей</a><a href="07-glava-5-proyti-po-kazhdoy-doroge-odin-raz.html">Глава 5. Пройти по каждой дороге один раз →</a></div>
 </main>

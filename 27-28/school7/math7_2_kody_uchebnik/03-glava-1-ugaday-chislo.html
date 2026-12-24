@@ -328,38 +328,174 @@
   <p class="chapnav"><a href="index.html">все главы</a> · 3 из 10</p>
   <h1>Глава 1. Угадай число</h1>
   <p class="sub">Двоичные числа и коды — Учебник</p>
-<p class="st"><b>Идея главы.</b> Хороший вопрос «да или нет» делит оставшиеся варианты пополам. А сколько вопросов нужно, видно из числа возможных строчек ответов.</p>
+<p class="st"><b>Идея главы.</b> Чтобы поскорее угадать число даже при невезении, удобно каждый раз делить оставшиеся варианты пополам. А сколько вопросов нужно, видно из числа возможных строчек ответов.</p>
 <p class="st">Друг загадал целое число от 1 до 100 и честно отвечает только «да» или «нет». За сколько вопросов ты узнаешь число <b>наверняка</b>, даже если не везёт?</p>
 <p class="st"><b>Начнём с маленьких случаев.</b> Если чисел всего два, хватит одного вопроса: «Это первое?» Если четыре — спроси: «Оно среди первых двух?» Останутся два числа, а на них хватит ещё одного вопроса.</p>
 <div class="st"><div class="tw"><table>
 <tr><th>вопросов</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th></tr>
 <tr><td>сколько чисел различим</td><td>1</td><td>2</td><td>4</td><td>8</td><td>16</td></tr>
 </table></div></div>
+<p class="st">Почему в начале стоит 1? Если вариант всего один, ты знаешь ответ и без вопросов.</p>
 <p class="st"><b>Как устроен список.</b> С каждым новым вопросом можно различить вдвое больше чисел. Первый вопрос делит их на две половины, а с любой из половин мы уже умеем справляться:</p>
 <ul class="st"><li>8 чисел: вопрос «Оно больше 4?» оставляет 4 числа, а на них хватает двух вопросов;</li><li>16 чисел: вопрос «Оно больше 8?» оставляет 8 чисел, а на них хватает трёх.</li></ul>
-<div class="note st"><p class="st"><b>Правило.</b> За <code>k</code> вопросов «да или нет» можно найти одно число среди <code>2<span style="font-size:1.5em;line-height:0">ᵏ</span></code> чисел.</p></div>
-<figure><svg viewBox='0 0 460 240' width='460' height='240' font-family='inherit' font-size='15' style='max-width:460px'><line x1='230.0' y1='42' x2='118.0' y2='76' stroke='#b48cf2' stroke-width='2'/><text x='154.0' y='59.0' text-anchor='middle' fill='#b48cf2' font-size='15'>нет</text><line x1='230.0' y1='42' x2='342.0' y2='76' stroke='#5ba8f5' stroke-width='2'/><text x='302.0' y='59.0' text-anchor='middle' fill='#5ba8f5' font-size='15'>да</text><line x1='118.0' y1='104' x2='62.0' y2='138' stroke='#b48cf2' stroke-width='2'/><text x='70.0' y='121.0' text-anchor='middle' fill='#b48cf2' font-size='15'>нет</text><line x1='118.0' y1='104' x2='174.0' y2='138' stroke='#5ba8f5' stroke-width='2'/><text x='162.0' y='121.0' text-anchor='middle' fill='#5ba8f5' font-size='15'>да</text><line x1='342.0' y1='104' x2='286.0' y2='138' stroke='#b48cf2' stroke-width='2'/><text x='294.0' y='121.0' text-anchor='middle' fill='#b48cf2' font-size='15'>нет</text><line x1='342.0' y1='104' x2='398.0' y2='138' stroke='#5ba8f5' stroke-width='2'/><text x='386.0' y='121.0' text-anchor='middle' fill='#5ba8f5' font-size='15'>да</text><line x1='62.0' y1='166' x2='34.0' y2='198' stroke='#b48cf2' stroke-width='2'/><line x1='62.0' y1='166' x2='90.0' y2='198' stroke='#5ba8f5' stroke-width='2'/><line x1='174.0' y1='166' x2='146.0' y2='198' stroke='#b48cf2' stroke-width='2'/><line x1='174.0' y1='166' x2='202.0' y2='198' stroke='#5ba8f5' stroke-width='2'/><line x1='286.0' y1='166' x2='258.0' y2='198' stroke='#b48cf2' stroke-width='2'/><line x1='286.0' y1='166' x2='314.0' y2='198' stroke='#5ba8f5' stroke-width='2'/><line x1='398.0' y1='166' x2='370.0' y2='198' stroke='#b48cf2' stroke-width='2'/><line x1='398.0' y1='166' x2='426.0' y2='198' stroke='#5ba8f5' stroke-width='2'/><rect x='206.0' y='14' width='48' height='30' rx='8' fill='#0d1117' stroke='#f0a83c' stroke-width='1.5' fill-opacity='1'/><text x='230.0' y='35' text-anchor='middle' fill='#f0a83c' font-size='16' font-weight='700'>> 4?</text><rect x='94.0' y='76' width='48' height='30' rx='8' fill='#0d1117' stroke='#f0a83c' stroke-width='1.5' fill-opacity='1'/><text x='118.0' y='97' text-anchor='middle' fill='#f0a83c' font-size='16' font-weight='700'>> 2?</text><rect x='318.0' y='76' width='48' height='30' rx='8' fill='#0d1117' stroke='#f0a83c' stroke-width='1.5' fill-opacity='1'/><text x='342.0' y='97' text-anchor='middle' fill='#f0a83c' font-size='16' font-weight='700'>> 6?</text><rect x='38.0' y='138' width='48' height='30' rx='8' fill='#0d1117' stroke='#f0a83c' stroke-width='1.5' fill-opacity='1'/><text x='62.0' y='159' text-anchor='middle' fill='#f0a83c' font-size='16' font-weight='700'>> 1?</text><rect x='150.0' y='138' width='48' height='30' rx='8' fill='#0d1117' stroke='#f0a83c' stroke-width='1.5' fill-opacity='1'/><text x='174.0' y='159' text-anchor='middle' fill='#f0a83c' font-size='16' font-weight='700'>> 3?</text><rect x='262.0' y='138' width='48' height='30' rx='8' fill='#0d1117' stroke='#f0a83c' stroke-width='1.5' fill-opacity='1'/><text x='286.0' y='159' text-anchor='middle' fill='#f0a83c' font-size='16' font-weight='700'>> 5?</text><rect x='374.0' y='138' width='48' height='30' rx='8' fill='#0d1117' stroke='#f0a83c' stroke-width='1.5' fill-opacity='1'/><text x='398.0' y='159' text-anchor='middle' fill='#f0a83c' font-size='16' font-weight='700'>> 7?</text><circle cx='34.0' cy='214.0' r='16.0' fill='#5fd38d' stroke='#5fd38d' stroke-width='2' fill-opacity='0.2'/><text x='34' y='220' text-anchor='middle' fill='var(--ink)' font-size='17' font-weight='700'>1</text><circle cx='90.0' cy='214.0' r='16.0' fill='#5fd38d' stroke='#5fd38d' stroke-width='2' fill-opacity='0.2'/><text x='90' y='220' text-anchor='middle' fill='var(--ink)' font-size='17' font-weight='700'>2</text><circle cx='146.0' cy='214.0' r='16.0' fill='#5fd38d' stroke='#5fd38d' stroke-width='2' fill-opacity='0.2'/><text x='146' y='220' text-anchor='middle' fill='var(--ink)' font-size='17' font-weight='700'>3</text><circle cx='202.0' cy='214.0' r='16.0' fill='#5fd38d' stroke='#5fd38d' stroke-width='2' fill-opacity='0.2'/><text x='202' y='220' text-anchor='middle' fill='var(--ink)' font-size='17' font-weight='700'>4</text><circle cx='258.0' cy='214.0' r='16.0' fill='#5fd38d' stroke='#5fd38d' stroke-width='2' fill-opacity='0.2'/><text x='258' y='220' text-anchor='middle' fill='var(--ink)' font-size='17' font-weight='700'>5</text><circle cx='314.0' cy='214.0' r='16.0' fill='#5fd38d' stroke='#5fd38d' stroke-width='2' fill-opacity='0.2'/><text x='314' y='220' text-anchor='middle' fill='var(--ink)' font-size='17' font-weight='700'>6</text><circle cx='370.0' cy='214.0' r='16.0' fill='#5fd38d' stroke='#5fd38d' stroke-width='2' fill-opacity='0.2'/><text x='370' y='220' text-anchor='middle' fill='var(--ink)' font-size='17' font-weight='700'>7</text><circle cx='426.0' cy='214.0' r='16.0' fill='#5fd38d' stroke='#5fd38d' stroke-width='2' fill-opacity='0.2'/><text x='426' y='220' text-anchor='middle' fill='var(--ink)' font-size='17' font-weight='700'>8</text></svg><figcaption>Восемь чисел внизу — восемь разных дорожек из трёх ответов. На нижнем этаже налево тоже «нет», направо — «да».</figcaption></figure>
+<div class="note st"><p class="st"><b>Правило.</b> За <code>k</code> вопросов «да или нет» можно найти загаданное число среди <code>2<span style="font-size:1.5em;line-height:0">ᵏ</span></code> чисел.</p></div>
+<figure><svg viewBox='0 0 460 240' width='460' height='240' font-family='inherit' font-size='15' style='max-width:460px'><line x1='230.0' y1='42' x2='118.0' y2='76' stroke='#b48cf2' stroke-width='2'/><text x='150.0' y='56.0' text-anchor='middle' fill='#b48cf2' font-size='15'>нет</text><line x1='230.0' y1='42' x2='342.0' y2='76' stroke='#5ba8f5' stroke-width='2'/><text x='307.0' y='56.0' text-anchor='middle' fill='#5ba8f5' font-size='15'>да</text><line x1='118.0' y1='104' x2='62.0' y2='138' stroke='#b48cf2' stroke-width='2'/><text x='66.0' y='118.0' text-anchor='middle' fill='#b48cf2' font-size='15'>нет</text><line x1='118.0' y1='104' x2='174.0' y2='138' stroke='#5ba8f5' stroke-width='2'/><text x='167.0' y='118.0' text-anchor='middle' fill='#5ba8f5' font-size='15'>да</text><line x1='342.0' y1='104' x2='286.0' y2='138' stroke='#b48cf2' stroke-width='2'/><text x='290.0' y='118.0' text-anchor='middle' fill='#b48cf2' font-size='15'>нет</text><line x1='342.0' y1='104' x2='398.0' y2='138' stroke='#5ba8f5' stroke-width='2'/><text x='391.0' y='118.0' text-anchor='middle' fill='#5ba8f5' font-size='15'>да</text><line x1='62.0' y1='166' x2='34.0' y2='198' stroke='#b48cf2' stroke-width='2'/><line x1='62.0' y1='166' x2='90.0' y2='198' stroke='#5ba8f5' stroke-width='2'/><line x1='174.0' y1='166' x2='146.0' y2='198' stroke='#b48cf2' stroke-width='2'/><line x1='174.0' y1='166' x2='202.0' y2='198' stroke='#5ba8f5' stroke-width='2'/><line x1='286.0' y1='166' x2='258.0' y2='198' stroke='#b48cf2' stroke-width='2'/><line x1='286.0' y1='166' x2='314.0' y2='198' stroke='#5ba8f5' stroke-width='2'/><line x1='398.0' y1='166' x2='370.0' y2='198' stroke='#b48cf2' stroke-width='2'/><line x1='398.0' y1='166' x2='426.0' y2='198' stroke='#5ba8f5' stroke-width='2'/><rect x='206.0' y='14' width='48' height='30' rx='8' fill='#0d1117' stroke='#f0a83c' stroke-width='1.5' fill-opacity='1'/><text x='230.0' y='35' text-anchor='middle' fill='#f0a83c' font-size='16' font-weight='700'>> 4?</text><rect x='94.0' y='76' width='48' height='30' rx='8' fill='#0d1117' stroke='#f0a83c' stroke-width='1.5' fill-opacity='1'/><text x='118.0' y='97' text-anchor='middle' fill='#f0a83c' font-size='16' font-weight='700'>> 2?</text><rect x='318.0' y='76' width='48' height='30' rx='8' fill='#0d1117' stroke='#f0a83c' stroke-width='1.5' fill-opacity='1'/><text x='342.0' y='97' text-anchor='middle' fill='#f0a83c' font-size='16' font-weight='700'>> 6?</text><rect x='38.0' y='138' width='48' height='30' rx='8' fill='#0d1117' stroke='#f0a83c' stroke-width='1.5' fill-opacity='1'/><text x='62.0' y='159' text-anchor='middle' fill='#f0a83c' font-size='16' font-weight='700'>> 1?</text><rect x='150.0' y='138' width='48' height='30' rx='8' fill='#0d1117' stroke='#f0a83c' stroke-width='1.5' fill-opacity='1'/><text x='174.0' y='159' text-anchor='middle' fill='#f0a83c' font-size='16' font-weight='700'>> 3?</text><rect x='262.0' y='138' width='48' height='30' rx='8' fill='#0d1117' stroke='#f0a83c' stroke-width='1.5' fill-opacity='1'/><text x='286.0' y='159' text-anchor='middle' fill='#f0a83c' font-size='16' font-weight='700'>> 5?</text><rect x='374.0' y='138' width='48' height='30' rx='8' fill='#0d1117' stroke='#f0a83c' stroke-width='1.5' fill-opacity='1'/><text x='398.0' y='159' text-anchor='middle' fill='#f0a83c' font-size='16' font-weight='700'>> 7?</text><circle cx='34.0' cy='214.0' r='16.0' fill='#5fd38d' stroke='#5fd38d' stroke-width='2' fill-opacity='0.2'/><text x='34' y='220' text-anchor='middle' fill='var(--ink)' font-size='17' font-weight='700'>1</text><circle cx='90.0' cy='214.0' r='16.0' fill='#5fd38d' stroke='#5fd38d' stroke-width='2' fill-opacity='0.2'/><text x='90' y='220' text-anchor='middle' fill='var(--ink)' font-size='17' font-weight='700'>2</text><circle cx='146.0' cy='214.0' r='16.0' fill='#5fd38d' stroke='#5fd38d' stroke-width='2' fill-opacity='0.2'/><text x='146' y='220' text-anchor='middle' fill='var(--ink)' font-size='17' font-weight='700'>3</text><circle cx='202.0' cy='214.0' r='16.0' fill='#5fd38d' stroke='#5fd38d' stroke-width='2' fill-opacity='0.2'/><text x='202' y='220' text-anchor='middle' fill='var(--ink)' font-size='17' font-weight='700'>4</text><circle cx='258.0' cy='214.0' r='16.0' fill='#5fd38d' stroke='#5fd38d' stroke-width='2' fill-opacity='0.2'/><text x='258' y='220' text-anchor='middle' fill='var(--ink)' font-size='17' font-weight='700'>5</text><circle cx='314.0' cy='214.0' r='16.0' fill='#5fd38d' stroke='#5fd38d' stroke-width='2' fill-opacity='0.2'/><text x='314' y='220' text-anchor='middle' fill='var(--ink)' font-size='17' font-weight='700'>6</text><circle cx='370.0' cy='214.0' r='16.0' fill='#5fd38d' stroke='#5fd38d' stroke-width='2' fill-opacity='0.2'/><text x='370' y='220' text-anchor='middle' fill='var(--ink)' font-size='17' font-weight='700'>7</text><circle cx='426.0' cy='214.0' r='16.0' fill='#5fd38d' stroke='#5fd38d' stroke-width='2' fill-opacity='0.2'/><text x='426' y='220' text-anchor='middle' fill='var(--ink)' font-size='17' font-weight='700'>8</text></svg><figcaption>Восемь чисел внизу — восемь разных дорожек из трёх ответов. На нижнем этаже налево тоже «нет», направо — «да».</figcaption></figure>
 <h3 class="st">Разбор. Число от 1 до 100</h3>
 <div class="card task st"><span class="tag">Задача</span><p>Загадано целое число от 1 до 100. На вопросы честно отвечают «да» или «нет»:</p><ul class="st"><li>а) Как узнать число наверняка за 7 вопросов?</li><li>б) Можно ли придумать способ, которому всегда хватает 6 вопросов?</li></ul></div>
-<p class="st"><b>а) Делим пополам.</b> Первый вопрос: «Число больше 50?» При любом ответе останется 50 чисел. Второй вопрос оставит 25.</p>
+<p class="st"><b>а) Делим пополам.</b> Первый вопрос: «Число больше 50?» После «нет» останутся числа от 1 до 50. Спросим «Больше 25?» А после «да» останутся числа от 51 до 100. Тогда спросим «Больше 75?» В обоих случаях второй ответ оставит 25 чисел.</p>
 <p class="st">25 чисел поровну не разделить, выйдет 12 и 13. Нам нужен способ, который работает и при невезении, поэтому считаем, что осталось больше — 13. Дальше так же:</p>
 <div class="st"><div class="tw"><table>
 <tr><th>вопросов задано</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th></tr>
 <tr><td>чисел осталось, самое большее</td><td>100</td><td>50</td><td>25</td><td>13</td><td>7</td><td>4</td><td>2</td><td>1</td></tr>
 </table></div></div>
-<p class="st">После седьмого вопроса осталось одно число — это оно.</p>
-<figure><svg viewBox='0 0 440 256' width='440' height='256' font-family='inherit' font-size='15' style='max-width:440px'><text x='36' y='26' text-anchor='middle' fill='var(--muted)' font-size='16'>0</text><rect x='66' y='10' width='320.0' height='20' rx='0' fill='#5ba8f5' stroke='#5ba8f5' stroke-width='1.5' fill-opacity='0.5'/><text x='396.0' y='26' text-anchor='start' fill='var(--ink)' font-size='16' font-weight='700'>100</text><text x='36' y='53' text-anchor='middle' fill='var(--muted)' font-size='16'>1</text><rect x='66' y='37' width='160.0' height='20' rx='0' fill='#5ba8f5' stroke='#5ba8f5' stroke-width='1.5' fill-opacity='0.5'/><text x='236.0' y='53' text-anchor='start' fill='var(--ink)' font-size='16' font-weight='700'>50</text><text x='36' y='80' text-anchor='middle' fill='var(--muted)' font-size='16'>2</text><rect x='66' y='64' width='80.0' height='20' rx='0' fill='#5ba8f5' stroke='#5ba8f5' stroke-width='1.5' fill-opacity='0.5'/><text x='156.0' y='80' text-anchor='start' fill='var(--ink)' font-size='16' font-weight='700'>25</text><text x='36' y='107' text-anchor='middle' fill='var(--muted)' font-size='16'>3</text><rect x='66' y='91' width='41.6' height='20' rx='0' fill='#5ba8f5' stroke='#5ba8f5' stroke-width='1.5' fill-opacity='0.5'/><text x='117.6' y='107' text-anchor='start' fill='var(--ink)' font-size='16' font-weight='700'>13</text><text x='36' y='134' text-anchor='middle' fill='var(--muted)' font-size='16'>4</text><rect x='66' y='118' width='22.4' height='20' rx='0' fill='#5ba8f5' stroke='#5ba8f5' stroke-width='1.5' fill-opacity='0.5'/><text x='98.4' y='134' text-anchor='start' fill='var(--ink)' font-size='16' font-weight='700'>7</text><text x='36' y='161' text-anchor='middle' fill='var(--muted)' font-size='16'>5</text><rect x='66' y='145' width='12.8' height='20' rx='0' fill='#5ba8f5' stroke='#5ba8f5' stroke-width='1.5' fill-opacity='0.5'/><text x='88.8' y='161' text-anchor='start' fill='var(--ink)' font-size='16' font-weight='700'>4</text><text x='36' y='188' text-anchor='middle' fill='var(--muted)' font-size='16'>6</text><rect x='66' y='172' width='6.4' height='20' rx='0' fill='#5ba8f5' stroke='#5ba8f5' stroke-width='1.5' fill-opacity='0.5'/><text x='82.4' y='188' text-anchor='start' fill='var(--ink)' font-size='16' font-weight='700'>2</text><text x='36' y='215' text-anchor='middle' fill='var(--muted)' font-size='16'>7</text><rect x='66' y='199' width='3.2' height='20' rx='0' fill='#5fd38d' stroke='#5fd38d' stroke-width='1.5' fill-opacity='0.5'/><text x='79.2' y='215' text-anchor='start' fill='#5fd38d' font-size='16' font-weight='700'>1</text><text x='66' y='246' text-anchor='start' fill='var(--muted)' font-size='15'>слева — сколько вопросов задано</text></svg><figcaption>Каждый вопрос укорачивает полосу примерно вдвое.</figcaption></figure>
+<p class="st">Самое позднее после седьмого вопроса останется одно число. Если оно осталось раньше, можно остановиться.</p>
+<figure><svg viewBox='0 0 440 256' width='440' height='256' font-family='inherit' font-size='15' style='max-width:440px'><text x='36' y='26' text-anchor='middle' fill='var(--muted)' font-size='16'>0</text><rect x='66' y='10' width='320.0' height='20' rx='0' fill='#5ba8f5' stroke='#5ba8f5' stroke-width='1.5' fill-opacity='0.5'/><text x='396.0' y='26' text-anchor='start' fill='var(--ink)' font-size='16' font-weight='700'>100</text><text x='36' y='53' text-anchor='middle' fill='var(--muted)' font-size='16'>1</text><rect x='66' y='37' width='160.0' height='20' rx='0' fill='#5ba8f5' stroke='#5ba8f5' stroke-width='1.5' fill-opacity='0.5'/><text x='236.0' y='53' text-anchor='start' fill='var(--ink)' font-size='16' font-weight='700'>50</text><text x='36' y='80' text-anchor='middle' fill='var(--muted)' font-size='16'>2</text><rect x='66' y='64' width='80.0' height='20' rx='0' fill='#5ba8f5' stroke='#5ba8f5' stroke-width='1.5' fill-opacity='0.5'/><text x='156.0' y='80' text-anchor='start' fill='var(--ink)' font-size='16' font-weight='700'>25</text><text x='36' y='107' text-anchor='middle' fill='var(--muted)' font-size='16'>3</text><rect x='66' y='91' width='41.6' height='20' rx='0' fill='#5ba8f5' stroke='#5ba8f5' stroke-width='1.5' fill-opacity='0.5'/><text x='117.6' y='107' text-anchor='start' fill='var(--ink)' font-size='16' font-weight='700'>13</text><text x='36' y='134' text-anchor='middle' fill='var(--muted)' font-size='16'>4</text><rect x='66' y='118' width='22.4' height='20' rx='0' fill='#5ba8f5' stroke='#5ba8f5' stroke-width='1.5' fill-opacity='0.5'/><text x='98.4' y='134' text-anchor='start' fill='var(--ink)' font-size='16' font-weight='700'>7</text><text x='36' y='161' text-anchor='middle' fill='var(--muted)' font-size='16'>5</text><rect x='66' y='145' width='12.8' height='20' rx='0' fill='#5ba8f5' stroke='#5ba8f5' stroke-width='1.5' fill-opacity='0.5'/><text x='88.8' y='161' text-anchor='start' fill='var(--ink)' font-size='16' font-weight='700'>4</text><text x='36' y='188' text-anchor='middle' fill='var(--muted)' font-size='16'>6</text><rect x='66' y='172' width='6.4' height='20' rx='0' fill='#5ba8f5' stroke='#5ba8f5' stroke-width='1.5' fill-opacity='0.5'/><text x='82.4' y='188' text-anchor='start' fill='var(--ink)' font-size='16' font-weight='700'>2</text><text x='36' y='215' text-anchor='middle' fill='var(--muted)' font-size='16'>7</text><rect x='66' y='199' width='3.2' height='20' rx='0' fill='#5fd38d' stroke='#5fd38d' stroke-width='1.5' fill-opacity='0.5'/><text x='79.2' y='215' text-anchor='start' fill='#5fd38d' font-size='16' font-weight='700'>1</text><text x='66' y='246' text-anchor='start' fill='var(--muted)' font-size='15'>слева — сколько вопросов задано</text></svg><figcaption>Длина полосы показывает, сколько вариантов останется при самом неудачном для нас ответе.</figcaption></figure>
 <p class="st"><b>б) Почему не хватит шести.</b> Может быть, есть вопросы похитрее, чем «больше или меньше»? Проверим сразу все способы.</p>
+<details class="card spoiler st"><summary>Подсказка</summary><p class="st">У двух разных чисел получились одинаковые ответы. Сумеешь ли ты отличить эти числа друг от друга?</p></details>
 <p class="st">Запишем ответы строчкой: «да» — это <code>1</code>, «нет» — это <code>0</code>. После 6 вопросов получится слово из 6 знаков. Сколько бывает таких слов? На каждом месте один из двух знаков:</p>
 <div id="a0" data-art="0"><div class="frm st">2 · 2 · 2 · 2 · 2 · 2 = 2⁶ = 64</div></div>
-<p class="st">Чисел 100, а строчек ответов только 64. Значит, какие-то два числа дадут <b>одну и ту же</b> строчку. Все ответы одинаковы, поэтому ты не поймёшь, какое из двух чисел загадано. Какие бы ни были вопросы, способа на 6 вопросов нет.</p>
+<p class="st">Что, если иногда число удаётся угадать раньше? Тогда доберём недостающие вопросы до шести, например, повторяя последний вопрос. Узнанное число при этом никуда не денется.</p>
+<p class="st">Чисел 100, а строчек ответов только 64. Значит, какие-то два числа дадут <b>одну и ту же</b> строчку. Даже если следующий вопрос зависит от предыдущих ответов, это не спасает. При одинаковых ответах ты пойдёшь по одной и той же дорожке и задашь одни и те же вопросы. Как тут отличить одно число от другого? Какие бы ни были вопросы, способа на 6 вопросов нет.</p>
 <p class="st"><b>Ответ на задачу:</b> а) каждый раз делить оставшиеся числа пополам, 7 вопросов хватит; б) нельзя: 6 ответов дают только 64 строчки, а чисел 100.</p>
 <h3 class="st">Заметь главное</h3>
 <p class="st">В пункте б) мы не перебирали способы, а посчитали строчки ответов. Этот довод работает для любых вопросов «да или нет»:</p>
 <div class="note st"><p class="st"><code>k</code> ответов различают не больше <code>2<span style="font-size:1.5em;line-height:0">ᵏ</span></code> случаев.</p></div>
-<p class="st">Вместе с делением пополам он даёт точный ответ. Для 100 чисел:</p>
+<p class="st">А если чисел меньше, чем <code>2<span style="font-size:1.5em;line-height:0">ᵏ</span></code>? Дополни список до <code>2<span style="font-size:1.5em;line-height:0">ᵏ</span></code> выдуманными числами и дели пополам. Загадано-то настоящее! Так что для 100 чисел достаточно найти две соседние степени двойки.</p>
 <div id="a1" data-art="1"><div class="frm st">2⁶ = 64 &lt; 100 ≤ 128 = 2⁷</div></div>
 <p class="st">Шести вопросов мало, семи достаточно.</p>
+<details class="card spoiler st"><summary>Опыт · Первый вопрос на свой вкус</summary><p class="st">Замени вопрос «Больше 50?» своим. Прикинь, сколько чисел останется в худшем случае и сколько ещё вопросов понадобится, если дальше делить пополам. Проверь себя.</p><figure class="experiment" data-lab="kody-01"><style>
+  /* Необязательный опыт */
+  details.spoiler.opyt{border-left-color:var(--blue)}
+  details.opyt>summary{color:#8fc5ff}
+  figure.experiment{margin:0;padding:0;background:transparent}
+  .lab{font:16px/1.5 var(--sans);color:var(--ink);margin:15px auto 0;max-width:830px}
+  .lab .row,.lab .foot{display:flex;align-items:center;justify-content:center;gap:9px;flex-wrap:wrap;margin-top:12px}
+  .lab button,.lab input{accent-color:var(--blue);font:inherit;cursor:pointer}
+  .lab button{border-radius:8px;background:#1a2738;color:var(--ink);border:1px solid #405672;min-width:42px;min-height:39px;padding:6px 12px}
+  .lab button:not(:disabled):hover{border-color:#9fcfff;background:#243a56}
+  .lab button[aria-pressed=true],.lab .blue{background:#183856;border-color:var(--blue);color:#a6d6ff}
+  .lab button:disabled{opacity:.5;cursor:default}
+  .lab :focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+  .lab .row>b{min-width:78px}
+  .lab input[type=range]{width:min(350px,50%)}
+  .lab .foot{border-top:1px solid #304053;padding-top:12px;margin-top:17px;justify-content:space-between}
+  .lab output{flex:1;color:#cddcec;font-size:16px}
+  .lab .ok,.lab .foot .ok{color:var(--green)}
+  .lab .gold,.lab button.gold[aria-pressed=true]{background:#372a15;border-color:var(--gold);color:#ffc367}
+  .lab .reset{color:#c0cfde;background:none;font-size:14px;min-height:34px}
+  .lab .notelet{font-size:14px;color:#b6c6d6;text-align:center;margin-top:8px}
+  .lab .math{text-align:center;margin-top:12px;font:19px/1.55 var(--mono);font-variant-numeric:tabular-nums}
+  .lab .tile{display:inline-grid;place-items:center;border:1px solid #59728a;border-radius:7px;min-width:46px;padding:7px 12px;font:20px var(--mono)}
+  .lab svg{display:block;margin:12px auto 0;width:100%;max-width:570px}
+  .lab svg text:not([fill]){fill:var(--ink)}
+  @media (prefers-reduced-motion:no-preference){
+    .lab button,.lab rect,.lab g{transition:background-color .16s,transform .32s,opacity .25s,height .32s,width .32s,y .32s,x .32s}
+  }
+
+</style><div class="lab"></div><script>
+(() => {
+'use strict';
+const figure = document.currentScript.closest('figure');
+const panel = figure.closest('details');
+panel.classList.add('opyt');
+const lab = figure.querySelector('.lab');
+
+function setup(markup, reset) {
+  lab.innerHTML = markup + '<div class="foot"><output aria-live="polite" aria-atomic="true"></output>' +
+    '<button type="button" class="reset">Сначала</button></div>';
+  lab.querySelector('.reset').onclick = reset;
+  reset();
+}
+const get = selector => lab.querySelector(selector);
+const all = selector => Array.from(lab.querySelectorAll(selector));
+function say(message, correct = false) {
+  const out = get('output');
+  out.textContent = message;
+  out.classList.toggle('ok', correct);
+}
+function buttons(values, label, click) {
+  const row = document.createElement('div');
+  row.className = 'row';
+  row.setAttribute('role', 'group');
+  row.setAttribute('aria-label', label);
+  values.forEach((value, i) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.textContent = value;
+    b.onclick = () => click(i, b);
+    row.append(b);
+  });
+  return row;
+}
+function slider(label, min, max, update) {
+  const wrap = document.createElement('div');
+  wrap.className = 'row';
+  wrap.innerHTML = '<b></b><button type="button" aria-label="Уменьшить">−</button>' +
+    '<input type="range"><button type="button" aria-label="Увеличить">+</button>';
+  const bar = wrap.querySelector('input');
+  bar.setAttribute('aria-label', label);
+  bar.min = min;
+  bar.max = max;
+  function set(n) {
+    bar.value = n;
+    const value = bar.valueAsNumber;
+    wrap.querySelector('b').textContent = label + ' = ' + value;
+    wrap.querySelector('button').disabled = value === min;
+    wrap.lastChild.disabled = value === max;
+    update(value);
+  }
+  bar.oninput = () => set(bar.value);
+  wrap.querySelector('button').onclick = () => set(bar.valueAsNumber - 1);
+  wrap.lastChild.onclick = () => set(bar.valueAsNumber + 1);
+  lab.prepend(wrap);
+  return set;
+}
+function mark(b, active) {
+  b.setAttribute('aria-pressed', String(active));
+}
+
+// Один вопрос разбивает весь список. Дальше выбираем худшую из двух ветвей.
+let cut, setCut;
+function draw(n) {
+  cut = n;
+  const yes = 100 - n;
+  get('.question').textContent = 'Число больше ' + n + '?';
+  get('.left').setAttribute('width', 5 * n);
+  get('.right').setAttribute('width', 5 * yes);
+  get('.right').setAttribute('x', 10 + 5 * n);
+  get('.no').textContent = '«Нет»  ·  ' + (n === 1 ? 'только 1' : 'от 1 до ' + n);
+  get('.yes').textContent = '«Да»  ·  ' + (n === 99 ? 'только 100' : 'от ' + (n + 1) + ' до 100');
+  get('.counts').textContent = n + ' + ' + yes + ' = 100';
+  get('.chain').textContent = '';
+  say('Удастся уложиться в семь вопросов при любом ответе?');
+}
+function check() {
+  const path = [Math.max(cut, 100 - cut)];
+  while (path[path.length - 1] > 1) path.push(Math.ceil(path[path.length - 1] / 2));
+  get('.chain').textContent = path.join(' → ');
+  const branch = cut === 50 ? 'Обе части равны.' : 'Больше чисел останется после «' + (cut > 50 ? 'нет' : 'да') + '».';
+  const total = path.length;
+  say(branch + ' Вместе с первым вопросом выйдет 1 + ' + (total - 1) + ' = ' + total +
+      '. ' + (total <= 7 ? 'Семи вопросов хватит.' : 'После первого вопроса осталось больше 64 чисел.'), total <= 7);
+}
+setup(`
+  <div class="math question"></div>
+  <svg viewBox="0 0 520 78" aria-hidden="true" font-size="17">
+    <rect class="left" x="10" y="10" width="250" height="20" fill="#b48cf2"/>
+    <rect class="right" x="260" y="10" width="250" height="20" fill="#5ba8f5"/>
+    <text class="no" x="10" y="60" fill="#c9acfb"/>
+    <text class="yes" x="510" y="60" text-anchor="end" fill="#9accff"/>
+  </svg>
+  <div class="math counts"></div>
+  <div class="row"><button type="button" class="test">Проверить худший случай</button></div>
+  <div class="math chain"></div>`, () => {
+    if (!setCut) setCut = slider('Граница', 1, 99, draw);
+    setCut(50);
+  });
+get('.test').onclick = check;
+
+})();
+</script></figure></details>
 <div id="a2" data-art="2"><div class="card wrong st"><span class="tag">Типичная ошибка №1</span><p>спрашивать «Это 37?» Если повезёт, угадаешь сразу. А если нет, вместо 100 чисел останется 99, и вопрос почти пропал.</p></div></div>
 <div id="a3" data-art="3"><div class="card wrong st"><span class="tag">Типичная ошибка №2</span><p>«Я вчера угадал за 4 вопроса, значит, четырёх хватает». Хватило один раз. Четыре ответа различают только 16 чисел из 100.</p></div></div>
 <hr>

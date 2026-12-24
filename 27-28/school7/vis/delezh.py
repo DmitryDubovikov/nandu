@@ -2,7 +2,8 @@
 """Иллюстрации учебника «Справедливый делёж и голосование» (7 класс, пара 5) → math7_5_delezh_uchebnik.vis.json (целиком).
 
 Числа на рисунках вычисляются здесь и сверяются через need с текстом MD.
-Движение одно: обрезок (ломтик 3) возвращается от куска в пирог (v_obrezok).
+В движении показаны возврат обрезка, остановка ножа, взносы в кассу и выплаты,
+сравнение остатков и поочерёдное появление стрелок в круге большинства.
 
 Запуск: python3 27-28/school7/vis/delezh.py
 """
@@ -77,7 +78,7 @@ def v_lisa():
     assert sum(LISA[3:]) == 9 and sum(BARS[:3]) == 6 and sum(LISA[:4]) == 6 and sum(BARS[:4]) == 8
     s = ("<div style='text-align:center;margin:2px 0'>Режет Барсук</div>" + v_rezhet('Барсук', 3, 1)
          + "<div style='text-align:center;margin:14px 0 2px'>Режет Лиса</div>" + v_rezhet('Лиса', 4, 0))
-    return fig(s, 'Зелёное — то, что участник унёс. У режущего части всегда равны, поэтому любая ему подойдёт.')
+    return fig(s, 'В каждой строке свой счёт. Зелёным отмечен кусок, который достался хозяину строки. В строке того, кто режет, суммы равны.')
 
 
 def v_polovina():
@@ -90,12 +91,13 @@ def v_polovina():
             b += [box(x0 + a * u, y, w * u, 30, GREEN if best else GREY, 0.35 if best else 0.2),
                   t(x0 + (a + w / 2) * u, y + 21, w, GREEN if best else MUTED, 18, weight=700)]
     b += [line(x0 + 6 * u, 18, x0 + 6 * u, 206, GOLD, 2.5, " stroke-dasharray='5 4'"), t(x0 + 6 * u, 228, 'половина: 6', GOLD, 17)]
-    return fig(svg(440, 240, ''.join(b), maxw=430), 'Где бы ни прошёл разрез, хотя бы одна часть дотягивается до середины.')
+    return fig(svg(440, 240, ''.join(b), maxw=430), 'Здесь длина полоски показывает очки. Из двух частей хотя бы одна дотягивается до середины. При равенстве дотягиваются обе.')
 
 
 def v_enot():
     need('на расстоянии `3/5` его ширины')
     v, x0, w = (3, 5, 2, 2), 30, 90
+    assert sum(v) == 12 and v[0] + v[1] * 3 / 5 == sum(v) / 2
     b = [tort(x0, 30, w, 62, ('', '', '', ''), [BLUE, GOLD, BLUE, BLUE])]
     for i, k in enumerate(v):
         if i != 1:
@@ -140,16 +142,17 @@ def v_obrezok():
     b.append(tort(x0 + 3 * w + gap, y, w, 56, ZAY[3:], [BLUE] * 6))
     b.append(rect(x0 + 2 * w, y, w, 56, 'none', GREY, 1.5, 0, " stroke-dasharray='4 4'"))
     b.append(g('sl', 1.6, tort(x0 + 2 * w, y, w, 56, ZAY[2:3], [GOLD]), f";--to:translate({gap}px,0px)"))
-    b += [nozh(x0 + 2 * w, y - 14, y + 70),
-          t(x0 + 1.5 * w, 30, 'кусок Ежа: 9', MUTED, 17), t(x0 + w, 166, '6 = треть', GREEN, 17, weight=700),
+    b += [g('fi', .6, nozh(x0 + 2 * w, y - 14, y + 70)),
+          t(x0 + 1.5 * w, 30, 'до обрезки: 9', MUTED, 17),
+          g('fi', 2.9, t(x0 + w, 166, '6 = треть', GREEN, 17, weight=700)),
           line(x0, 40, x0 + 3 * w, 40, MUTED, 1.5), line(x0, 40, x0, 50, MUTED, 1.5), line(x0 + 3 * w, 40, x0 + 3 * w, 50, MUTED, 1.5),
-          t(x0 + 6 * w + gap, 166, 'остаток для Ежа и Крота', BLUE, 17)]
+          g('fi', 2.9, t(x0 + 5.5 * w + gap, 166, 'остаток для Ежа и Крота', BLUE, 17))]
     return fig(svg(430, 182, ''.join(b), maxw=430),
-               'Очки Зайца. Он берёт себе ровно треть, а золотой обрезок едет обратно в пирог.', fx=True)
+               'Числа — очки Зайца. Он уменьшает кусок до своей трети. Третий ломтик возвращается в пирог, его снова можно делить.', fx=True)
 
 
 def v_nozh():
-    need('Заяц крикнет после ломтика 2, Ёж — после ломтика 3', 'четверть ломтика 3')
+    need('Заяц наберёт треть после ломтика 2, Ёж — после ломтика 3', 'четверть ломтика 3')
     x0, w, b = 24, 43, []
     b.append(tort(x0, 78, w, 46, range(1, 10), [GREEN] * 2 + [GREY] * 7, 16))
     marks = ((2, 'Заяц', GREEN, 62), (2.25, 'Крот', GOLD, 40), (3, 'Ёж', BLUE, 62))
@@ -158,8 +161,10 @@ def v_nozh():
         x = x0 + m * w
         b.append(line(round(x, 1), y + 4, round(x, 1), 134, col, 3))
         b.append(t(x - 4 if name == 'Заяц' else x, y - 4, name, col, 17, anchor='end' if name == 'Заяц' else 'start', weight=700))
-    b += [arrow_defs_p('dl2n', [MUTED]), arr(24, 152, 150, 152, MUTED, 'dl2n0'), t(160, 158, 'нож едет вправо', anchor='start')]
-    return fig(svg(432, 172, ''.join(b), maxw=430), 'Отметка — место, где слева ровно треть по оценке участника. Самая левая забирает кусок.')
+    knife = nozh(x0, 68, 150, RED) + t(x0, 168, '▲', RED, 17)
+    b += [g('sl', .8, knife, f';--to:translate({2*w}px,0px)'),
+          g('fi', 2.1, t(x0+2*w+16, 164, 'Стоп!', GREEN, 18, anchor='start', weight=700))]
+    return fig(svg(432, 182, ''.join(b), maxw=430), 'Цифры на пироге — номера ломтиков. Цветные отметки показывают, где у каждого наберётся треть. До отметки Крота нож уже не дойдёт.', fx=True)
 
 
 def v_zavist():
@@ -176,20 +181,22 @@ def v_zavist():
 
 def kassa(put, take, name1, name2):
     b = [arrow_defs_p('dl3k', [RED, GREEN])]
-    b += [box(8, 62, 104, 62, BLUE, 0.2, 2, 8), t(60, 88, name1, INK, 18, weight=700), t(60, 112, 'телескоп', BLUE, 16),
-          box(170, 50, 100, 86, GOLD, 0.15, 2, 8), t(220, 76, 'касса', GOLD, 18, weight=700), t(220, 104, f'{put} − {take}', INK, 18), t(220, 126, f'= {put - take}', INK, 18),
-          box(328, 62, 104, 62, VIOLET, 0.2, 2, 8), t(380, 99, name2, INK, 18, weight=700),
-          arr(112, 80, 166, 80, RED, 'dl3k0'), t(140, 70, put, RED, 18, weight=700),
-          arr(270, 80, 324, 80, GREEN, 'dl3k1'), t(297, 70, take, GREEN, 18, weight=700)]
+    b += [box(8, 42, 104, 62, BLUE, 0.2, 2, 8), t(60, 68, name1, INK, 18, weight=700), t(60, 92, 'телескоп', BLUE, 16),
+          box(170, 30, 100, 86, GOLD, 0.15, 2, 8), t(220, 56, 'касса', GOLD, 18, weight=700),
+          box(328, 42, 104, 62, VIOLET, 0.2, 2, 8), t(380, 79, name2, INK, 18, weight=700)]
+    b += [g('fi', .3, arr(112, 60, 166, 60, RED, 'dl3k0') + t(140, 50, put, RED, 18, weight=700)),
+          g('fi', 1.2, arr(270, 60, 324, 60, GREEN, 'dl3k1') + t(297, 50, take, GREEN, 18, weight=700)),
+          g('fi', 2.1, t(220, 84, f'{put} − {take}', INK, 18) + t(220, 106, f'= {put - take}', INK, 18))]
     r = (put - take) // 2
-    b += [arr(170, 112, 116, 112, GREEN, 'dl3k1'), t(142, 134, f'+{r}', GREEN, 18, weight=700),
-          arr(270, 112, 324, 112, GREEN, 'dl3k1'), t(297, 134, f'+{r}', GREEN, 18, weight=700)]
-    return svg(440, 160, ''.join(b), maxw=440)
+    b += [g('fi', 3, arr(170, 92, 116, 92, GREEN, 'dl3k1') + t(142, 114, f'+{r}', GREEN, 18, weight=700)
+                 + arr(270, 92, 324, 92, GREEN, 'dl3k1') + t(297, 114, f'+{r}', GREEN, 18, weight=700)),
+          g('fi', 3.9, t(88, 148, f'платит {put-r}', BLUE, 17, weight=600) + t(353, 148, f'получает {take+r}', VIOLET, 17, weight=600))]
+    return svg(440, 162, ''.join(b), maxw=440)
 
 
 def v_kassa():
-    need('`50 − 30 = 20` монет', 'поэтому делим их поровну, по 10')
-    return fig(kassa(50, 30, 'Боря', 'Аня'), 'Верхние стрелки — излишек Бори и доля Ани, нижние — остаток кассы пополам.')
+    need('`50 − 30 = 20` монет', 'остаток поделить поровну, по 10')
+    return fig(kassa(50, 30, 'Боря', 'Аня'), 'Верхние стрелки показывают первый расчёт. По нижним каждому возвращается половина остатка.', fx=True)
 
 
 def v_troe():
@@ -200,7 +207,7 @@ def v_troe():
         b += [t(66, y + 23, name, INK, 17, anchor='end', weight=600), box(x0, y, share * u, 34, BLUE, 0.35),
               box(x0 + share * u, y, 30 * u, 34, GREEN, 0.35), t(x0 + share * u / 2, y + 23, share, INK, 18, weight=700),
               t(x0 + (share + 15) * u, y + 23, '+30', GREEN, 18, weight=700)]
-    b += [dot(84, 180, 7, BLUE), t(98, 186, 'своя доля', BLUE, 17, anchor='start'), dot(210, 180, 7, GREEN), t(224, 186, 'остаток кассы', GREEN, 17, anchor='start')]
+    b += [dot(84, 180, 7, BLUE), t(98, 186, 'своя доля', BLUE, 17, anchor='start'), dot(210, 180, 7, GREEN), t(224, 186, 'треть остатка', GREEN, 17, anchor='start')]
     return fig(svg(420, 200, ''.join(b), maxw=420), 'Доли разные, потому что ставки разные, а прибавка у всех одна.')
 
 
@@ -214,7 +221,7 @@ def v_srednee():
     m = sum(v for _, v in bids) / 3
     assert m == 110
     b += [line(x0 + m * u, 6, x0 + m * u, 146, BLUE, 2.5, " stroke-dasharray='6 4'"), t(x0 + m * u, 168, 'среднее 110', BLUE, 17, weight=700)]
-    return fig(svg(420, 180, ''.join(b), maxw=420), 'Ставки на велосипед. Правее синей черты всегда кто-то есть: все сразу меньше среднего быть не могут.')
+    return fig(svg(420, 180, ''.join(b), maxw=420), 'Ставки на велосипед. Самая длинная полоска доходит как минимум до среднего. Если все ставки равны, каждая закончится точно на синей черте.')
 
 
 # ——— глава 4 ———
@@ -232,7 +239,7 @@ def v_kvoty():
               rect(x0 + whole * u, y, u - 5, 38, 'none', GOLD if k == 0 else GREY, 1.5, 0, " stroke-dasharray='4 4'"),
               t(x0 + (whole + 1) * u + 4, y + 25, f'0,{part}', GOLD if k == 0 else MUTED, 17, anchor='start', weight=700)]
     b.append(t(66, 190, '9 мест роздано, десятое — золотое', GOLD, 16, anchor='start'))
-    return fig(svg(430, 202, ''.join(b), maxw=430), 'Пунктир — место, на которое у отряда есть только часть права. У первого отряда эта часть самая большая.')
+    return fig(svg(430, 202, ''.join(b), maxw=430), 'Слева — число ребят в отряде. В пунктирной рамке видна дробная часть квоты. Отряду из 44 человек не хватает до квоты больше всего.')
 
 
 def v_ostatki():
@@ -244,11 +251,15 @@ def v_ostatki():
     for k, (n, s) in enumerate(zip(p, ('13 пиратов', '9 пиратов', '2 пирата'))):
         y = 14 + 52 * k
         b += [t(110, y + 24, s, INK, 17, anchor='end'), box(x0, y, r6[k] * u, 36, GOLD if k == 2 else GREY, 0.4),
-              box(x0 + r6[k] * u, y, n * u, 36, BLUE, 0.35), t(x0 + r6[k] * u / 2, y + 24, r6[k], INK, 18, weight=700),
-              t(x0 + (r6[k] + n / 2) * u, y + 24, f'+{n}' if n > 2 else '+2', BLUE, 17, weight=700),
-              t(x0 + r7[k] * u + 10, y + 25, r7[k], GREEN if k < 2 else RED, 19, anchor='start', weight=700)]
-    b += [t(120, 186, 'при 6 трубах первый — маленький экипаж,', anchor='start'), t(120, 206, 'при 7 он уже третий', anchor='start')]
-    return fig(svg(440, 218, ''.join(b), maxw=440), 'Седьмая труба прибавила каждому остатку столько, сколько в экипаже людей.')
+              t(x0 + r6[k] * u / 2, y + 24, r6[k], INK, 18, weight=700),
+              g('fi', .8 + k * .6, box(x0 + r6[k] * u, y, n * u, 36, BLUE, 0.35)
+                + t(x0 + (r6[k] + n / 2) * u, y + 24, f'+{n}', BLUE, 16, weight=700)),
+              g('fi', 2.8, t(x0 + r7[k] * u + 10, y + 25, r7[k], GREEN if k < 2 else RED, 19, anchor='start', weight=700))]
+    b += [t(220, 184, 'При 6 трубах впереди два пирата.', GOLD, 16),
+          g('fi', 3.3, t(220, 209, 'При 7 трубах их обогнали оба экипажа.', MUTED, 16))]
+    return fig(svg(440, 222, ''.join(b), maxw=440), 'Синим показано, на сколько вырос каждый остаток. На этот раз ни у кого не набралось полных 24.', fx=True)
+
+
 
 
 # ——— глава 5 ———
@@ -298,16 +309,19 @@ def v_krug():
     need('лапта и прятки: за лапту Тим и Юра', 'прятки и шашки: за прятки Тим и Ника', 'шашки и лапта: за шашки Ника и Юра')
     P = {'лапта': (220, 42), 'прятки': (360, 200), 'шашки': (80, 200)}
     b = [arrow_defs_p('dl6k', [GOLD])]
+    delay = .4
     for p, q, s, (lx, ly), an in (('лапта', 'прятки', 'Тим и Юра', (308, 112), 'start'), ('прятки', 'шашки', 'Тим и Ника', (220, 226), 'middle'),
                                   ('шашки', 'лапта', 'Ника и Юра', (132, 112), 'end')):
         (x1, y1), (x2, y2) = P[p], P[q]
         d = math.hypot(x2 - x1, y2 - y1)
         ux, uy = (x2 - x1) / d, (y2 - y1) / d
         r1, r2 = (62, 62) if y1 == y2 else (36, 40)
-        b += [arr(x1 + ux * r1, y1 + uy * r1, x2 - ux * r2, y2 - uy * r2, GOLD, 'dl6k0', 3), t(lx, ly, s, GOLD, 17, anchor=an)]
+        b.append(g('fi', delay, arr(x1 + ux * r1, y1 + uy * r1, x2 - ux * r2, y2 - uy * r2, GOLD, 'dl6k0', 3)
+                   + t(lx, ly, s, GOLD, 17, anchor=an)))
+        delay += 1.2
     for s, (x, y) in P.items():
         b += [box(x - 48, y - 22, 96, 40, BLUE, 0.2, 2, 10), t(x, y + 5, s, INK, 19, weight=700)]
-    return fig(svg(440, 240, ''.join(b), maxw=420), 'Стрелка идёт от победителя к побеждённому. На каждой стрелке другая пара друзей.')
+    return fig(svg(440, 240, ''.join(b), maxw=420), 'Стрелка идёт от победителя к побеждённому. Прочитай имена возле каждой стрелки. Большинство всякий раз другое.', fx=True)
 
 
 def v_poryadok():
@@ -331,9 +345,9 @@ FIGS = {
     'от второго ломтика осталось 2 очка': v_enot,
     'Крот выбирает первым и берёт часть 1–3': v_naive,
     'Ломтик 3 возвращается в пирог': v_obrezok,
-    'Заяц крикнет после ломтика 2': v_nozh,
+    'Заяц наберёт треть после ломтика 2': v_nozh,
     'У Зайца законная треть, 6 очков': v_zavist,
-    'Они ничьи, поэтому делим их поровну': v_kassa,
+    'Договоримся и остаток поделить поровну': v_kassa,
     'столько же получила Даша': v_troe,
     'Самое большое число не меньше среднего': v_srednee,
     'Почему хватит по одной добавке': v_kvoty,
@@ -359,5 +373,7 @@ if __name__ == '__main__':
         hits = [b for b in blocks if anchor in b]
         assert len(hits) == 1, f'якорь «{anchor}» встречается в {len(hits)} блоках'
         out[anchor] = f()
+    from opyty7 import dobavit
+    dobavit(out, MD, 'delezh')
     json.dump(out, open(VIS, 'w'), ensure_ascii=False, indent=2)
-    print(len(out), 'рисунков,', sum('class="fx' in v for v in out.values()), 'анимаций →', os.path.relpath(VIS))
+    print(len(FIGS), 'рисунков,', len(out)-len(FIGS), 'опытов,', sum('class="fx' in v for v in out.values()), 'анимаций →', os.path.relpath(VIS))

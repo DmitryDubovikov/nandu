@@ -330,7 +330,11 @@
   <p class="sub">Двоичные числа и коды — Учебник</p>
 <p class="st"><b>Идея главы.</b> Чтобы исправлять одну ошибку в сообщении из 4 знаков, хватает трёх контрольных знаков, и меньше нельзя.</p>
 <p class="st">Если повторить каждый знак трижды, сообщение из 4 знаков займёт 12 знаков. На один полезный знак — два лишних. Можно ли дешевле?</p>
-<p class="st"><b>Возьмём три проверки вместо одной.</b> Нарисуем три круга, A, B и C, которые пересекаются. Внутри кругов получается 7 частей. Пронумеруем их:</p>
+<p class="st"><b>Что нужно от проверок?</b> Если два места проверяют одни и те же круги, по нарушенным проверкам мы эти места не отличим. А если какое-то место не проверяется совсем, ошибка в нём пройдёт незамеченной.</p>
+<p class="st">Попробуй сосчитать, сколько разных мест могут различить три проверки.</p>
+<details class="card spoiler st"><summary>Подсказка</summary><p class="st">У каждой проверки два ответа — «в порядке» и «нарушена». Какой набор ответов надо оставить для случая без ошибок?</p></details>
+<p class="st"><b>Возьмём три проверки вместо одной.</b> У них <code>2³ = 8</code> наборов ответов. Один оставим для случая без ошибок, а семь других дадут нам семь мест.</p>
+<p class="st">Для каждой проверки нарисуем круг. Расположим круги A, B и C так, чтобы у них была общая часть, у каждой пары была ещё и своя часть вне третьего круга, а у каждого круга оставалось место вне двух других. Внутри кругов получается 7 частей. Пронумеруем их.</p>
 <figure><svg viewBox='0 0 390 270' width='390' height='270' font-family='inherit' font-size='15' style='max-width:400px'><circle cx='150.0' cy='100.0' r='78.0' fill='#f0a83c' stroke='#f0a83c' stroke-width='2.5' fill-opacity='0.1'/><circle cx='240.0' cy='100.0' r='78.0' fill='#5ba8f5' stroke='#5ba8f5' stroke-width='2.5' fill-opacity='0.1'/><circle cx='195.0' cy='178.0' r='78.0' fill='#b48cf2' stroke='#b48cf2' stroke-width='2.5' fill-opacity='0.1'/><text x='72' y='38' text-anchor='middle' fill='#f0a83c' font-size='22' font-weight='700'>A</text><text x='318' y='38' text-anchor='middle' fill='#5ba8f5' font-size='22' font-weight='700'>B</text><text x='284' y='236' text-anchor='middle' fill='#b48cf2' font-size='22' font-weight='700'>C</text><text x='195' y='132' text-anchor='middle' fill='var(--ink)' font-size='20' font-weight='700'>1</text><text x='195' y='82' text-anchor='middle' fill='var(--ink)' font-size='20' font-weight='700'>2</text><text x='147' y='160' text-anchor='middle' fill='var(--ink)' font-size='20' font-weight='700'>3</text><text x='243' y='160' text-anchor='middle' fill='var(--ink)' font-size='20' font-weight='700'>4</text><text x='108' y='88' text-anchor='middle' fill='var(--ink)' font-size='20' font-weight='700'>5</text><text x='282' y='88' text-anchor='middle' fill='var(--ink)' font-size='20' font-weight='700'>6</text><text x='195' y='228' text-anchor='middle' fill='var(--ink)' font-size='20' font-weight='700'>7</text></svg><figcaption>Номера мест. Сообщение живёт там, где круги накладываются, контроль — по краям.</figcaption></figure>
 <div class="st"><div class="tw"><table>
 <tr><th>место</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th></tr>
@@ -340,18 +344,18 @@
 <p class="st"><b>Закодируем сообщение <code>1011</code>.</b> На местах 1, 2, 3, 4 стоят <code>1</code>, <code>0</code>, <code>1</code>, <code>1</code>.</p>
 <ul class="st"><li>Круг A, места 1, 2, 3: единиц 2, чётно. На место 5 ставим <code>0</code>.</li><li>Круг B, места 1, 2, 4: единиц 2, чётно. На место 6 ставим <code>0</code>.</li><li>Круг C, места 1, 3, 4: единиц 3, нечётно. На место 7 ставим <code>1</code>.</li></ul>
 <div id="a0" data-art="0"><div class="frm st">1011 → 1011001</div></div>
-<figure><svg viewBox='0 0 390 270' width='390' height='270' font-family='inherit' font-size='15' style='max-width:400px'><circle cx='150.0' cy='100.0' r='78.0' fill='#f0a83c' stroke='#f0a83c' stroke-width='2.5' fill-opacity='0.1'/><circle cx='240.0' cy='100.0' r='78.0' fill='#5ba8f5' stroke='#5ba8f5' stroke-width='2.5' fill-opacity='0.1'/><circle cx='195.0' cy='178.0' r='78.0' fill='#b48cf2' stroke='#b48cf2' stroke-width='2.5' fill-opacity='0.1'/><text x='72' y='38' text-anchor='middle' fill='#f0a83c' font-size='22' font-weight='700'>A</text><text x='318' y='38' text-anchor='middle' fill='#5ba8f5' font-size='22' font-weight='700'>B</text><text x='284' y='236' text-anchor='middle' fill='#b48cf2' font-size='22' font-weight='700'>C</text><text x='195' y='132' text-anchor='middle' fill='var(--ink)' font-size='20' font-weight='700'>1</text><text x='195' y='82' text-anchor='middle' fill='var(--ink)' font-size='20' font-weight='700'>0</text><text x='147' y='160' text-anchor='middle' fill='var(--ink)' font-size='20' font-weight='700'>1</text><text x='243' y='160' text-anchor='middle' fill='var(--ink)' font-size='20' font-weight='700'>1</text><text x='108' y='88' text-anchor='middle' fill='var(--ink)' font-size='20' font-weight='700'>0</text><text x='282' y='88' text-anchor='middle' fill='var(--ink)' font-size='20' font-weight='700'>0</text><text x='195' y='228' text-anchor='middle' fill='var(--ink)' font-size='20' font-weight='700'>1</text><rect x='93' y='66' width='30' height='32' rx='5' fill='#5fd38d' stroke='#5fd38d' stroke-width='2' fill-opacity='0.15'/><rect x='267' y='66' width='30' height='32' rx='5' fill='#5fd38d' stroke='#5fd38d' stroke-width='2' fill-opacity='0.15'/><rect x='180' y='206' width='30' height='32' rx='5' fill='#5fd38d' stroke='#5fd38d' stroke-width='2' fill-opacity='0.15'/></svg><figcaption>Зелёные знаки поставлены последними. В каждом круге единиц чётно: 2, 2 и 4.</figcaption></figure>
+<figure class="fx"><svg viewBox='0 0 454 270' width='454' height='270' font-family='inherit' font-size='15' style='max-width:454px'><circle cx='150.0' cy='100.0' r='78.0' fill='#f0a83c' stroke='#f0a83c' stroke-width='2.5' fill-opacity='0.1'/><circle cx='240.0' cy='100.0' r='78.0' fill='#5ba8f5' stroke='#5ba8f5' stroke-width='2.5' fill-opacity='0.1'/><circle cx='195.0' cy='178.0' r='78.0' fill='#b48cf2' stroke='#b48cf2' stroke-width='2.5' fill-opacity='0.1'/><text x='72' y='38' text-anchor='middle' fill='#f0a83c' font-size='22' font-weight='700'>A</text><text x='318' y='38' text-anchor='middle' fill='#5ba8f5' font-size='22' font-weight='700'>B</text><text x='284' y='236' text-anchor='middle' fill='#b48cf2' font-size='22' font-weight='700'>C</text><text x='195' y='132' text-anchor='middle' fill='var(--ink)' font-size='20' font-weight='700'>1</text><text x='195' y='82' text-anchor='middle' fill='var(--ink)' font-size='20' font-weight='700'>0</text><text x='147' y='160' text-anchor='middle' fill='var(--ink)' font-size='20' font-weight='700'>1</text><text x='243' y='160' text-anchor='middle' fill='var(--ink)' font-size='20' font-weight='700'>1</text><text x='108' y='88' text-anchor='middle' fill='var(--ink)' font-size='20' font-weight='700'></text><text x='282' y='88' text-anchor='middle' fill='var(--ink)' font-size='20' font-weight='700'></text><text x='195' y='228' text-anchor='middle' fill='var(--ink)' font-size='20' font-weight='700'></text><g class='fi' style='--d:0.6s'><rect x='93' y='66' width='30' height='32' rx='5' fill='#5fd38d' stroke='#5fd38d' stroke-width='2' fill-opacity='0.15'/><text x='108' y='88' text-anchor='middle' fill='#5fd38d' font-size='20' font-weight='700'>0</text><text x='342' y='102' text-anchor='middle' fill='#f0a83c' font-size='19' font-weight='700'>A</text><text x='358' y='102' text-anchor='start' fill='var(--ink)' font-size='17'>2 + 0 = 2</text></g><g class='fi' style='--d:1.85s'><rect x='267' y='66' width='30' height='32' rx='5' fill='#5fd38d' stroke='#5fd38d' stroke-width='2' fill-opacity='0.15'/><text x='282' y='88' text-anchor='middle' fill='#5fd38d' font-size='20' font-weight='700'>0</text><text x='342' y='140' text-anchor='middle' fill='#5ba8f5' font-size='19' font-weight='700'>B</text><text x='358' y='140' text-anchor='start' fill='var(--ink)' font-size='17'>2 + 0 = 2</text></g><g class='fi' style='--d:3.1s'><rect x='180' y='206' width='30' height='32' rx='5' fill='#5fd38d' stroke='#5fd38d' stroke-width='2' fill-opacity='0.15'/><text x='195' y='228' text-anchor='middle' fill='#5fd38d' font-size='20' font-weight='700'>1</text><text x='342' y='178' text-anchor='middle' fill='#b48cf2' font-size='19' font-weight='700'>C</text><text x='358' y='178' text-anchor='start' fill='var(--ink)' font-size='17'>3 + 1 = 4</text></g></svg><figcaption>Сперва поставим четыре знака сообщения. Затем в каждом круге посчитаем единицы и добавим свой контрольный знак. Получится 2, 2 и 4 единицы.</figcaption></figure>
 <h3 class="st">Как круги находят ошибку</h3>
-<p class="st">Одна ошибка нарушает чётность ровно в тех кругах, где лежит испорченное место. Выпишем все случаи:</p>
+<p class="st">Одна ошибка нарушает чётность ровно в тех кругах, где лежит испорченное место. Пусть ошибок не больше одной. Выпишем все случаи.</p>
 <div class="st"><div class="tw"><table>
 <tr><th>нарушены круги</th><th>никакие</th><th>A, B, C</th><th>A, B</th><th>A, C</th><th>B, C</th><th>A</th><th>B</th><th>C</th></tr>
 <tr><td>ошибка на месте</td><td>нет</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td></tr>
 </table></div></div>
-<p class="st"><b>Наблюдение.</b> Все восемь случаев разные. По нарушенным кругам сразу видно место, и знак на нём остаётся перевернуть.</p>
+<div id="a1" data-art="1"><div class="card key st"><span class="tag">Заметь главное</span><p>У всех восьми случаев разные наборы ответов. По нарушенным кругам сразу видно место, и знак на нём остаётся перевернуть.</p></div></div>
 <p class="st">Это <b>код Хэмминга</b>. Его придумал американский математик Ричард Хэмминг, а напечатал в 1950 году. По выходным вычислительная машина работала без людей. Заметив ошибку, она бросала задачу и переходила к следующей. Хэмминг рассердился: если машина умеет заметить ошибку, почему бы ей не найти место и не исправить всё самой?</p>
 <h3 class="st">Разбор. Прочитай испорченное</h3>
 <div class="card task st"><span class="tag">Задача</span><p>Сообщение из 4 знаков закодировали на трёх кругах. Пришло <code>0100011</code>, ошибок не больше одной. Каким было сообщение?</p></div>
-<p class="st"><b>Проверим круги.</b> На местах с 1 по 7 стоят <code>0</code>, <code>1</code>, <code>0</code>, <code>0</code>, <code>0</code>, <code>1</code>, <code>1</code>.</p>
+<p class="st"><b>Проверим круги.</b> Сначала расставь знаки по номерам мест. На местах с 1 по 7 стоят <code>0</code>, <code>1</code>, <code>0</code>, <code>0</code>, <code>0</code>, <code>1</code>, <code>1</code>.</p>
 <div class="st"><div class="tw"><table>
 <tr><th>круг</th><th>места</th><th>знаки</th><th>единиц</th></tr>
 <tr><td>A</td><td>1, 2, 3, 5</td><td>0, 1, 0, 0</td><td>1, нарушен</td></tr>
@@ -360,26 +364,204 @@
 </table></div></div>
 <p class="st"><b>Найдём место.</b> Нарушены A и C, а B в порядке. Ошибка лежит в A и в C, но не в B: это место 3. Переворачиваем знак:</p>
 <figure><svg viewBox='0 0 390 270' width='390' height='270' font-family='inherit' font-size='15' style='max-width:400px'><circle cx='150.0' cy='100.0' r='78.0' fill='#f2686c' stroke='#f2686c' stroke-width='4' fill-opacity='0.16'/><circle cx='240.0' cy='100.0' r='78.0' fill='#5ba8f5' stroke='#5ba8f5' stroke-width='2.5' fill-opacity='0.1'/><circle cx='195.0' cy='178.0' r='78.0' fill='#f2686c' stroke='#f2686c' stroke-width='4' fill-opacity='0.16'/><text x='72' y='38' text-anchor='middle' fill='#f2686c' font-size='22' font-weight='700'>A</text><text x='318' y='38' text-anchor='middle' fill='#5ba8f5' font-size='22' font-weight='700'>B</text><text x='284' y='236' text-anchor='middle' fill='#f2686c' font-size='22' font-weight='700'>C</text><text x='195' y='132' text-anchor='middle' fill='var(--ink)' font-size='20' font-weight='700'>0</text><text x='195' y='82' text-anchor='middle' fill='var(--ink)' font-size='20' font-weight='700'>1</text><circle cx='147.0' cy='153.0' r='17.0' fill='none' stroke='#5fd38d' stroke-width='2.5'/><text x='147' y='160' text-anchor='middle' fill='var(--ink)' font-size='20' font-weight='700'>0</text><text x='243' y='160' text-anchor='middle' fill='var(--ink)' font-size='20' font-weight='700'>0</text><text x='108' y='88' text-anchor='middle' fill='var(--ink)' font-size='20' font-weight='700'>0</text><text x='282' y='88' text-anchor='middle' fill='var(--ink)' font-size='20' font-weight='700'>1</text><text x='195' y='228' text-anchor='middle' fill='var(--ink)' font-size='20' font-weight='700'>1</text></svg><figcaption>Красные круги нечётны. В обоих красных, но не в синем, лежит только обведённое место.</figcaption></figure>
-<div id="a1" data-art="1"><div class="frm st">0100011 → 0110011</div></div>
-<p class="st">Сообщение стоит на первых четырёх местах.</p>
+<div id="a2" data-art="2"><div class="frm st">0100011 → 0110011</div></div>
+<p class="st">Проверим себя. В кругах A и C стало по две единицы. В круге B так и осталось две. Сообщение стоит на первых четырёх местах.</p>
 <p class="st"><b>Ответ на задачу:</b> сообщение было <code>0110</code>.</p>
 <h3 class="st">Почему двух контрольных знаков мало</h3>
 <p class="st">Может быть, есть код похитрее, без всяких кругов, который обходится шестью знаками?</p>
-<p class="st">Посчитаем слова. Сообщений из 4 знаков <code>2⁴ = 16</code>, у каждого своё слово кода. Из слова в 6 знаков одной ошибкой можно сделать 6 испорченных. Вместе с ним самим — 7 слов, и все эти 7 получатель должен понять одинаково.</p>
+<p class="st">Посчитаем, сколько разных слов мог бы получить адресат. Сообщений из 4 знаков <code>2⁴ = 16</code>, у каждого своё слово кода. У слова из 6 знаков есть 6 мест для ошибки. Перевернём первый знак, затем вернём его на место и перевернём второй, и так далее. Получим 6 разных испорченных слов. Вместе с исходным — 7 слов, и все эти 7 получатель должен понять одинаково.</p>
 <p class="st">У разных сообщений такие семёрки не должны пересекаться: иначе пришедшее слово значило бы сразу два сообщения. Значит, разных слов понадобится столько:</p>
-<div id="a2" data-art="2"><div class="frm st">16 · 7 = 112</div></div>
+<div id="a3" data-art="3"><div class="frm st">16 · 7 = 112</div></div>
 <p class="st">А из 6 знаков их всего</p>
+<div id="a4" data-art="4"><div class="frm st">2⁶ = 64</div></div>
 <figure><svg viewBox='0 0 400 118' width='400' height='118' font-family='inherit' font-size='15' style='max-width:410px'><rect x='14' y='26' width='324.8' height='26' rx='0' fill='#f2686c' stroke='#f2686c' stroke-width='1.5' fill-opacity='0.35'/><rect x='14' y='82' width='185.6' height='26' rx='0' fill='#5fd38d' stroke='#5fd38d' stroke-width='1.5' fill-opacity='0.35'/><line x1='34.3' y1='26' x2='34.3' y2='52' stroke='#f2686c' stroke-width='1.2'/><line x1='54.6' y1='26' x2='54.6' y2='52' stroke='#f2686c' stroke-width='1.2'/><line x1='74.9' y1='26' x2='74.9' y2='52' stroke='#f2686c' stroke-width='1.2'/><line x1='95.2' y1='26' x2='95.2' y2='52' stroke='#f2686c' stroke-width='1.2'/><line x1='115.5' y1='26' x2='115.5' y2='52' stroke='#f2686c' stroke-width='1.2'/><line x1='135.8' y1='26' x2='135.8' y2='52' stroke='#f2686c' stroke-width='1.2'/><line x1='156.1' y1='26' x2='156.1' y2='52' stroke='#f2686c' stroke-width='1.2'/><line x1='176.4' y1='26' x2='176.4' y2='52' stroke='#f2686c' stroke-width='1.2'/><line x1='196.7' y1='26' x2='196.7' y2='52' stroke='#f2686c' stroke-width='1.2'/><line x1='217.0' y1='26' x2='217.0' y2='52' stroke='#f2686c' stroke-width='1.2'/><line x1='237.3' y1='26' x2='237.3' y2='52' stroke='#f2686c' stroke-width='1.2'/><line x1='257.6' y1='26' x2='257.6' y2='52' stroke='#f2686c' stroke-width='1.2'/><line x1='277.9' y1='26' x2='277.9' y2='52' stroke='#f2686c' stroke-width='1.2'/><line x1='298.2' y1='26' x2='298.2' y2='52' stroke='#f2686c' stroke-width='1.2'/><line x1='318.5' y1='26' x2='318.5' y2='52' stroke='#f2686c' stroke-width='1.2'/><text x='14' y='18' text-anchor='start' fill='#f2686c' font-size='16'>нужно 16 семёрок</text><text x='348.8' y='45' text-anchor='start' fill='#f2686c' font-size='18' font-weight='700'>112</text><text x='14' y='74' text-anchor='start' fill='#5fd38d' font-size='16'>есть слов из 6 знаков</text><text x='209.6' y='101' text-anchor='start' fill='#5fd38d' font-size='18' font-weight='700'>64</text></svg><figcaption>Одна клеточка верхней полосы — семь слов, занятых одним сообщением.</figcaption></figure>
-<div id="a3" data-art="3"><div class="frm st">2⁶ = 64</div></div>
-<p class="st">64 меньше 112, слов не хватает. Теперь проверим 7 знаков. Каждому сообщению нужно <code>1 + 7 = 8</code> слов:</p>
-<div id="a4" data-art="4"><div class="frm st">16 · 8 = 128 = 2⁷</div></div>
-<p class="st">Хватило точно, без единого лишнего слова.</p>
+<p class="st">64 меньше 112, слов не хватает. Тем более не хватит пяти знаков. Если бы хватило, можно было бы дописать шестым знаком ноль и при чтении просто его отбросить. Так же можно было бы дополнить нулями и более короткие слова.</p>
+<p class="st">Теперь проверим 7 знаков. Каждому сообщению нужно <code>1 + 7 = 8</code> слов.</p>
+<div id="a5" data-art="5"><div class="frm st">16 · 8 = 128 = 2⁷</div></div>
+<p class="st">Хватило точно, без единого лишнего слова. Само равенство ещё не строит код. А вот три круга уже показали, как разместить все слова без путаницы.</p>
 <h3 class="st">А если ошибок две</h3>
-<p class="st">Послали <code>1011001</code>, а испортились места 2 и 3. Место 2 лежит в A и B, место 3 — в A и C. В круге A испортились два знака, он молчит. Нарушены B и C, а по списку случаев это место 4. Получатель перевернёт верный знак, и ошибок станет три.</p>
-<p class="st">Две ошибки всегда хоть что-то нарушают: разные места лежат в разных наборах кругов, поэтому в каком-то круге окажется ровно одно из двух мест. Но выглядят две ошибки как одна, причём совсем на другом месте: испорчены 2 и 3, а подозрение падает на 4.</p>
+<p class="st">Послали <code>1011001</code>, а испортились места 2 и 3. Место 2 лежит в A и B, место 3 — в A и C. В круге A испортились два знака, он молчит. Нарушены B и C, а по списку случаев это место 4. Если получатель решит, что ошибка одна, он перевернёт верный знак, и ошибок станет три. Посмотри, что случится со словом.</p>
+<div id="a6" data-art="6"><div class="frm st">1011001 → 1101001 → 1100001</div></div>
+<p class="st">Теперь все круги в порядке, а вместо сообщения <code>1011</code> вышло <code>1100</code>.</p>
+<p class="st">Две ошибки всегда хоть что-то нарушают: разные места лежат в разных наборах кругов, поэтому в каком-то круге окажется ровно одно из двух мест. Любому непустому набору нарушенных кругов в таблице соответствует одиночная ошибка. Под подозрение всегда попадёт какое-то <b>другое</b> место. Ведь если исправить одно из двух действительно испорченных мест, останется одна ошибка, и круги по-прежнему будут сигналить.</p>
 <p class="st">Значит, кодом Хэмминга пользуются одним из двух способов: <b>либо исправляют одну</b> ошибку, <b>либо только замечают</b> до двух и просят повторить.</p>
-<div id="a5" data-art="5"><div class="card wrong st"><span class="tag">Типичная ошибка №1</span><p>нарушен один круг A — и ошибку ищут в середине. Место 1 нарушило бы все три круга. Если нарушен только A, ошибка на месте 5, а сообщение на местах 1, 2, 3, 4 цело.</p></div></div>
-<div id="a6" data-art="6"><div class="card wrong st"><span class="tag">Типичная ошибка №2</span><p>забыть условие «ошибок не больше одной». Без него ответ «ошибка на месте 4» ничего не стоит: такую же картину дают две ошибки на местах 2 и 3.</p></div></div>
+<details class="card spoiler st"><summary>Опыт · Две ошибки притворяются одной</summary><p class="st">Переверни любой один знак и предскажи, какие круги подадут сигнал. Проверь, куда укажут круги. Теперь испорти ещё один знак и узнай, что прочтёт получатель, который рассчитывает на одну ошибку.</p><figure class="experiment" data-lab="kody-05"><style>
+  /* Необязательный опыт */
+  details.spoiler.opyt{border-left-color:var(--blue)}
+  details.opyt>summary{color:#8fc5ff}
+  figure.experiment{margin:0;padding:0;background:transparent}
+  .lab{font:16px/1.5 var(--sans);color:var(--ink);margin:15px auto 0;max-width:830px}
+  .lab .row,.lab .foot{display:flex;align-items:center;justify-content:center;gap:9px;flex-wrap:wrap;margin-top:12px}
+  .lab button,.lab input{accent-color:var(--blue);font:inherit;cursor:pointer}
+  .lab button{border-radius:8px;background:#1a2738;color:var(--ink);border:1px solid #405672;min-width:42px;min-height:39px;padding:6px 12px}
+  .lab button:not(:disabled):hover{border-color:#9fcfff;background:#243a56}
+  .lab button[aria-pressed=true],.lab .blue{background:#183856;border-color:var(--blue);color:#a6d6ff}
+  .lab button:disabled{opacity:.5;cursor:default}
+  .lab :focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+  .lab .row>b{min-width:78px}
+  .lab input[type=range]{width:min(350px,50%)}
+  .lab .foot{border-top:1px solid #304053;padding-top:12px;margin-top:17px;justify-content:space-between}
+  .lab output{flex:1;color:#cddcec;font-size:16px}
+  .lab .ok,.lab .foot .ok{color:var(--green)}
+  .lab .gold,.lab button.gold[aria-pressed=true]{background:#372a15;border-color:var(--gold);color:#ffc367}
+  .lab .reset{color:#c0cfde;background:none;font-size:14px;min-height:34px}
+  .lab .notelet{font-size:14px;color:#b6c6d6;text-align:center;margin-top:8px}
+  .lab .math{text-align:center;margin-top:12px;font:19px/1.55 var(--mono);font-variant-numeric:tabular-nums}
+  .lab .tile{display:inline-grid;place-items:center;border:1px solid #59728a;border-radius:7px;min-width:46px;padding:7px 12px;font:20px var(--mono)}
+  .lab svg{display:block;margin:12px auto 0;width:100%;max-width:570px}
+  .lab svg text:not([fill]){fill:var(--ink)}
+  @media (prefers-reduced-motion:no-preference){
+    .lab button,.lab rect,.lab g{transition:background-color .16s,transform .32s,opacity .25s,height .32s,width .32s,y .32s,x .32s}
+  }
+
+</style><div class="lab"></div><script>
+(() => {
+'use strict';
+const figure = document.currentScript.closest('figure');
+const panel = figure.closest('details');
+panel.classList.add('opyt');
+const lab = figure.querySelector('.lab');
+
+function setup(markup, reset) {
+  lab.innerHTML = markup + '<div class="foot"><output aria-live="polite" aria-atomic="true"></output>' +
+    '<button type="button" class="reset">Сначала</button></div>';
+  lab.querySelector('.reset').onclick = reset;
+  reset();
+}
+const get = selector => lab.querySelector(selector);
+const all = selector => Array.from(lab.querySelectorAll(selector));
+function say(message, correct = false) {
+  const out = get('output');
+  out.textContent = message;
+  out.classList.toggle('ok', correct);
+}
+function buttons(values, label, click) {
+  const row = document.createElement('div');
+  row.className = 'row';
+  row.setAttribute('role', 'group');
+  row.setAttribute('aria-label', label);
+  values.forEach((value, i) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.textContent = value;
+    b.onclick = () => click(i, b);
+    row.append(b);
+  });
+  return row;
+}
+function slider(label, min, max, update) {
+  const wrap = document.createElement('div');
+  wrap.className = 'row';
+  wrap.innerHTML = '<b></b><button type="button" aria-label="Уменьшить">−</button>' +
+    '<input type="range"><button type="button" aria-label="Увеличить">+</button>';
+  const bar = wrap.querySelector('input');
+  bar.setAttribute('aria-label', label);
+  bar.min = min;
+  bar.max = max;
+  function set(n) {
+    bar.value = n;
+    const value = bar.valueAsNumber;
+    wrap.querySelector('b').textContent = label + ' = ' + value;
+    wrap.querySelector('button').disabled = value === min;
+    wrap.lastChild.disabled = value === max;
+    update(value);
+  }
+  bar.oninput = () => set(bar.value);
+  wrap.querySelector('button').onclick = () => set(bar.valueAsNumber - 1);
+  wrap.lastChild.onclick = () => set(bar.valueAsNumber + 1);
+  lab.prepend(wrap);
+  return set;
+}
+function mark(b, active) {
+  b.setAttribute('aria-pressed', String(active));
+}
+
+// Биты сообщения стоят на местах 1–4. Храним исходное слово, чтобы проверить работу получателя.
+const sent = '1011001';
+const sets = ['ABC', 'AB', 'AC', 'BC', 'A', 'B', 'C'];
+const groups = ['A', 'B', 'C'];
+const positions = [[150,126],[150,74],[102,154],[198,154],[63,82],[237,82],[150,222]];
+const centers = [[105,100],[195,100],[150,178]];
+const colors = ['var(--gold)', 'var(--blue)', '#b48cf2'];
+const invert = s => s === '0' ? '1' : '0';
+let word;
+function render(reveal) {
+  const errors = word.filter((v, i) => v !== sent[i]).length;
+  all('.places button').forEach((b, i) => {
+    const changed = word[i] !== sent[i];
+    b.disabled = !changed && errors === 2;
+    mark(b, changed);
+    b.classList.toggle('gold', changed);
+    b.querySelector('span').textContent = word[i];
+    b.setAttribute('aria-label', 'Место ' + (i + 1) + ', знак ' + word[i]);
+  });
+  const bad = groups.filter(c => {
+    const count = word.filter((v, i) => sets[i].includes(c) && v === '1').length;
+    const broken = count % 2;
+    const color = reveal && broken ? 'var(--red)' : colors[groups.indexOf(c)];
+    const shape = get('[data-circle="' + c + '"]');
+    shape.setAttribute('stroke', color);
+    shape.setAttribute('stroke-width', reveal && broken ? '4' : '2');
+    const label = get('[data-label="' + c + '"]');
+    label.textContent = c + '   ·   ' + (reveal ? 'единиц ' + count + (broken ? '  ×' : '  ✓') : 'единиц ?');
+    label.setAttribute('fill', color);
+    return broken;
+  }).join('');
+  const place = sets.indexOf(bad);
+  all('.sign').forEach((t, i) => {
+    t.textContent = word[i];
+    t.setAttribute('fill', word[i] === sent[i] ? 'var(--ink)' : 'var(--gold)');
+  });
+  get('.check').disabled = reveal || !errors;
+  const marker = get('.where');
+  marker.setAttribute('visibility', reveal && place >= 0 ? 'visible' : 'hidden');
+  get('.read').textContent = '';
+  if (!errors) {
+    say('Послали 1011001. Места пронумерованы слева направо. Нажми на знак, чтобы перевернуть его.');
+    return;
+  }
+  if (!reveal) {
+    say(errors === 1 ? 'Какой набор кругов отметит эту ошибку?' :
+      'Теперь ошибок две. На какое место укажут проверки? Чтобы вернуть знак, нажми на него ещё раз.');
+    return;
+  }
+  marker.setAttribute('cx', positions[place][0]);
+  marker.setAttribute('cy', positions[place][1]);
+  const fixed = word.slice();
+  fixed[place] = invert(fixed[place]);
+  get('.read').textContent = word.join('') + ' → ' + fixed.join('');
+  const result = 'Проверки указывают на место ' + (place + 1) + '. ';
+  say(result + (errors === 1 ?
+    'Восстановили сообщение 1011. А если перевернуть ещё один знак?' :
+    'Получатель перевернёт верный знак и прочтёт ' + fixed.slice(0, 4).join('') + ' вместо 1011.'), errors === 1);
+}
+setup(`
+  <div class="notelet">Послали 1011001. Измени один или два знака.</div>
+  <div class="row places">${sets.map((s, i) => '<button type="button"><small>№ ' + (i+1) +
+      '</small><span style="display:block;font:21px var(--mono)"></span></button>').join('')}</div>
+  <svg viewBox="0 0 490 266" style="max-width:490px" aria-hidden="true">
+    ${centers.map(([x, y], i) =>
+      `<circle data-circle="${groups[i]}" cx="${x}" cy="${y}" r="78" fill="${colors[i]}" fill-opacity=".09"/>` +
+      `<text data-label="${groups[i]}" x="304" y="${87 + i*46}" font-size="18" font-weight="600"></text>`
+    ).join('')}
+    <text x="28" y="36" fill="${colors[0]}" font-size="20">A</text>
+    <text x="264" y="36" fill="${colors[1]}" font-size="20">B</text>
+    <text x="235" y="236" fill="${colors[2]}" font-size="20">C</text>
+    <circle class="where" r="16" stroke="var(--green)" stroke-width="2.5" fill="none"/>
+    ${positions.map(([x,y]) => `<text class="sign" x="${x}" y="${y+6}" text-anchor="middle"
+      font-size="20" font-weight="700"></text>`).join('')}
+  </svg>
+  <div class="row"><button type="button" class="check">Проверить круги и прочитать</button></div>
+  <div class="math read"></div>`, () => { word = sent.split(''); render(false); });
+all('.places button').forEach((b, i) => b.onclick = () => { word[i] = invert(word[i]); render(false); });
+get('.check').onclick = () => render(true);
+
+})();
+</script></figure></details>
+<p class="st"><b>★</b> Каково расстояние у кода на трёх кругах? Найди два слова, между которыми оно достигается.</p>
+<details class="card spoiler st"><summary>Ответ к ★</summary><p class="st">Код исправляет одну ошибку, значит, по правилу из главы 7 расстояние не меньше трёх. А в примере выше оба слова <code>1011001</code> и <code>1100001</code> проходят все проверки и отличаются как раз на местах 2, 3 и 4. Расстояние равно трём.</p></details>
+<div id="a7" data-art="7"><div class="card wrong st"><span class="tag">Типичная ошибка №1</span><p>нарушен один круг A — и ошибку ищут в середине. Место 1 нарушило бы все три круга. Если нарушен только A и ошибка одна, она на месте 5, а сообщение на местах 1, 2, 3, 4 цело.</p></div></div>
+<div id="a8" data-art="8"><div class="card wrong st"><span class="tag">Типичная ошибка №2</span><p>забыть условие «ошибок не больше одной». Без него ответ «ошибка на месте 4» ничего не стоит: такую же картину дают две ошибки на местах 2 и 3.</p></div></div>
 <div class="pager"><a href="09-glava-7-rasstoyanie-mezhdu-slovami.html">← Глава 7. Расстояние между словами</a></div>
 </main>
 </div>

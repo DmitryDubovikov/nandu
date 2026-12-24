@@ -329,15 +329,18 @@
   <h1>Глава 4. Семь труб на три экипажа</h1>
   <p class="sub">Справедливый делёж и голосование — Учебник</p>
 <p class="st"><b>Идея главы.</b> Одинаковые вещи хочется раздать по числу людей: группа вдвое больше — и вещей вдвое больше. Но точная доля редко бывает целой. Правило округления решает, кому достанется последняя вещь, и умеет удивлять.</p>
+<p class="st">О вкусах на этот раз и спрашивать не будем. У каждого человека такое же право на место, как у любого другого.</p>
 <h3 class="st">Округлим как обычно?</h3>
 <p class="st">В лагере три отряда: 44, 33 и 23 человека, всего 100. На экскурсию есть 10 мест. Отряду из 44 человек полагается <code><span class="fr"><span class="fn">44</span><span class="fd">100</span></span></code> всех мест:</p>
 <div id="a0" data-art="0"><div class="frm st">10 · 44/100 = 4,4</div></div>
-<p class="st">Это его <b>точная доля</b>, или <b>квота</b>. У двух других отрядов квоты 3,3 и 2,3.</p>
+<p class="st">Это его <b>точная доля</b>, или <b>квота</b>. Чтобы найти квоту, умножь число мест на долю отряда в общей численности лагеря. У двух других отрядов квоты 3,3 и 2,3. Проверим, что ничего не потеряли. Доли людей в отрядах вместе дают целое, а квоты — все места, <code>4,4 + 3,3 + 2,3 = 10</code>.</p>
 <p class="st">Округлим до ближайшего целого: 4, 3 и 2. Вместе 9, а мест 10. Одно место осталось ничьим.</p>
 <p class="st">Теперь пусть в отрядах 37, 36 и 27 человек. Квоты 3,7, 3,6 и 2,7 округляются до 4, 4 и 3. Вместе 11, а мест только 10.</p>
-<p class="st">Обычное округление не следит за суммой. Нужно правило, которое следит.</p>
+<p class="st">Обычное округление не следит за суммой. Вернёмся в первый лагерь. Выдадим пока 4, 3 и 2 места. Кому предложишь отдать десятое?</p>
+<details class="card spoiler st"><summary>Подсказка</summary><p class="st">У первого отряда до квоты недостаёт 0,4 места. Сколько недостаёт остальным?</p></details>
+<p class="st">Первому не хватает 0,4 места, двум другим по 0,3. Отдадим место тому, у кого отбросили больше всего. Во втором лагере после раздачи 3, 3 и 2 мест останется целых два места. Сначала выбери для них отряды сам.</p>
 <div class="note st"><p class="st"><b>Метод наибольших остатков.</b></p>
-<ol class="st num"><li><span class="lin">1.</span> Посчитай квоту каждой группы и сразу дай группе целую часть квоты.</li><li><span class="lin">2.</span> Посчитай, сколько вещей осталось.</li><li><span class="lin">3.</span> Раздай их по одной тем группам, у которых дробная часть квоты больше. При равных дробных частях — жребий.</li></ol></div>
+<ol class="st num"><li><span class="lin">1.</span> Посчитай квоту каждой группы и сразу дай группе целую часть квоты.</li><li><span class="lin">2.</span> Посчитай, сколько вещей осталось.</li><li><span class="lin">3.</span> Расставь группы по убыванию дробной части квоты. Раздавай по одной вещи в этом порядке, пока они не кончатся. Если на всех с одинаковой дробной частью не хватает, брось между ними жребий.</li></ol></div>
 <p class="st"><b>Проверим на двух лагерях:</b></p>
 <div class="st"><div class="tw"><table>
 <tr><th>отряд</th><th>44</th><th>33</th><th>23</th><th>всего</th></tr>
@@ -354,15 +357,17 @@
 <tr><td>мест</td><td class="new"><b>4</b></td><td class="new"><b>3</b></td><td class="new"><b>3</b></td><td>10</td></tr>
 </table></div></div>
 <p class="st"><b>Почему хватит по одной добавке?</b> Все квоты вместе дают ровно 10. Целые части мы раздали, поэтому лишних мест столько, сколько дают вместе дробные части. Каждая из них меньше 1, и три вместе меньше 3. Значит, лишних мест не больше двух, а отрядов трое.</p>
-<figure><svg viewBox='0 0 430 202' width='430' height='202' font-family='inherit' font-size='15' style='max-width:430px'><text x='54' y='39' text-anchor='end' fill='var(--ink)' font-size='19' font-weight='700'>44</text><rect x='66' y='12' width='57' height='38' rx='0' fill='#5ba8f5' stroke='#5ba8f5' stroke-width='1.5' fill-opacity='0.35'/><rect x='128' y='12' width='57' height='38' rx='0' fill='#5ba8f5' stroke='#5ba8f5' stroke-width='1.5' fill-opacity='0.35'/><rect x='190' y='12' width='57' height='38' rx='0' fill='#5ba8f5' stroke='#5ba8f5' stroke-width='1.5' fill-opacity='0.35'/><rect x='252' y='12' width='57' height='38' rx='0' fill='#5ba8f5' stroke='#5ba8f5' stroke-width='1.5' fill-opacity='0.35'/><rect x='314' y='12' width='22.8' height='38' rx='0' fill='#f0a83c' stroke='#f0a83c' stroke-width='1.5' fill-opacity='0.6'/><rect x='314' y='12' width='57' height='38' rx='0' fill='none' stroke='#f0a83c' stroke-width='1.5' stroke-dasharray='4 4'/><text x='380' y='37' text-anchor='start' fill='#f0a83c' font-size='17' font-weight='700'>0,4</text><text x='54' y='93' text-anchor='end' fill='var(--ink)' font-size='19' font-weight='700'>33</text><rect x='66' y='66' width='57' height='38' rx='0' fill='#5ba8f5' stroke='#5ba8f5' stroke-width='1.5' fill-opacity='0.35'/><rect x='128' y='66' width='57' height='38' rx='0' fill='#5ba8f5' stroke='#5ba8f5' stroke-width='1.5' fill-opacity='0.35'/><rect x='190' y='66' width='57' height='38' rx='0' fill='#5ba8f5' stroke='#5ba8f5' stroke-width='1.5' fill-opacity='0.35'/><rect x='252' y='66' width='17.1' height='38' rx='0' fill='#5d6b7c' stroke='#5d6b7c' stroke-width='1.5' fill-opacity='0.6'/><rect x='252' y='66' width='57' height='38' rx='0' fill='none' stroke='#5d6b7c' stroke-width='1.5' stroke-dasharray='4 4'/><text x='318' y='91' text-anchor='start' fill='var(--muted)' font-size='17' font-weight='700'>0,3</text><text x='54' y='147' text-anchor='end' fill='var(--ink)' font-size='19' font-weight='700'>23</text><rect x='66' y='120' width='57' height='38' rx='0' fill='#5ba8f5' stroke='#5ba8f5' stroke-width='1.5' fill-opacity='0.35'/><rect x='128' y='120' width='57' height='38' rx='0' fill='#5ba8f5' stroke='#5ba8f5' stroke-width='1.5' fill-opacity='0.35'/><rect x='190' y='120' width='17.1' height='38' rx='0' fill='#5d6b7c' stroke='#5d6b7c' stroke-width='1.5' fill-opacity='0.6'/><rect x='190' y='120' width='57' height='38' rx='0' fill='none' stroke='#5d6b7c' stroke-width='1.5' stroke-dasharray='4 4'/><text x='256' y='145' text-anchor='start' fill='var(--muted)' font-size='17' font-weight='700'>0,3</text><text x='66' y='190' text-anchor='start' fill='#f0a83c' font-size='16'>9 мест роздано, десятое — золотое</text></svg><figcaption>Пунктир — место, на которое у отряда есть только часть права. У первого отряда эта часть самая большая.</figcaption></figure>
-<p class="st">Так же при любом числе групп: лишних вещей всегда меньше, чем групп. Каждый отряд получит либо целую часть своей квоты, либо на 1 больше.</p>
+<figure><svg viewBox='0 0 430 202' width='430' height='202' font-family='inherit' font-size='15' style='max-width:430px'><text x='54' y='39' text-anchor='end' fill='var(--ink)' font-size='19' font-weight='700'>44</text><rect x='66' y='12' width='57' height='38' rx='0' fill='#5ba8f5' stroke='#5ba8f5' stroke-width='1.5' fill-opacity='0.35'/><rect x='128' y='12' width='57' height='38' rx='0' fill='#5ba8f5' stroke='#5ba8f5' stroke-width='1.5' fill-opacity='0.35'/><rect x='190' y='12' width='57' height='38' rx='0' fill='#5ba8f5' stroke='#5ba8f5' stroke-width='1.5' fill-opacity='0.35'/><rect x='252' y='12' width='57' height='38' rx='0' fill='#5ba8f5' stroke='#5ba8f5' stroke-width='1.5' fill-opacity='0.35'/><rect x='314' y='12' width='22.8' height='38' rx='0' fill='#f0a83c' stroke='#f0a83c' stroke-width='1.5' fill-opacity='0.6'/><rect x='314' y='12' width='57' height='38' rx='0' fill='none' stroke='#f0a83c' stroke-width='1.5' stroke-dasharray='4 4'/><text x='380' y='37' text-anchor='start' fill='#f0a83c' font-size='17' font-weight='700'>0,4</text><text x='54' y='93' text-anchor='end' fill='var(--ink)' font-size='19' font-weight='700'>33</text><rect x='66' y='66' width='57' height='38' rx='0' fill='#5ba8f5' stroke='#5ba8f5' stroke-width='1.5' fill-opacity='0.35'/><rect x='128' y='66' width='57' height='38' rx='0' fill='#5ba8f5' stroke='#5ba8f5' stroke-width='1.5' fill-opacity='0.35'/><rect x='190' y='66' width='57' height='38' rx='0' fill='#5ba8f5' stroke='#5ba8f5' stroke-width='1.5' fill-opacity='0.35'/><rect x='252' y='66' width='17.1' height='38' rx='0' fill='#5d6b7c' stroke='#5d6b7c' stroke-width='1.5' fill-opacity='0.6'/><rect x='252' y='66' width='57' height='38' rx='0' fill='none' stroke='#5d6b7c' stroke-width='1.5' stroke-dasharray='4 4'/><text x='318' y='91' text-anchor='start' fill='var(--muted)' font-size='17' font-weight='700'>0,3</text><text x='54' y='147' text-anchor='end' fill='var(--ink)' font-size='19' font-weight='700'>23</text><rect x='66' y='120' width='57' height='38' rx='0' fill='#5ba8f5' stroke='#5ba8f5' stroke-width='1.5' fill-opacity='0.35'/><rect x='128' y='120' width='57' height='38' rx='0' fill='#5ba8f5' stroke='#5ba8f5' stroke-width='1.5' fill-opacity='0.35'/><rect x='190' y='120' width='17.1' height='38' rx='0' fill='#5d6b7c' stroke='#5d6b7c' stroke-width='1.5' fill-opacity='0.6'/><rect x='190' y='120' width='57' height='38' rx='0' fill='none' stroke='#5d6b7c' stroke-width='1.5' stroke-dasharray='4 4'/><text x='256' y='145' text-anchor='start' fill='var(--muted)' font-size='17' font-weight='700'>0,3</text><text x='66' y='190' text-anchor='start' fill='#f0a83c' font-size='16'>9 мест роздано, десятое — золотое</text></svg><figcaption>Слева — число ребят в отряде. В пунктирной рамке видна дробная часть квоты. Отряду из 44 человек не хватает до квоты больше всего.</figcaption></figure>
+<p class="st">Так же при любом числе групп. Если дробных частей, отличных от нуля, пять, то их сумма меньше 5. Значит, осталось самое большее четыре вещи. Вообще, пока есть что раздавать, групп с ненулевым остатком заведомо хватит. А если все квоты целые, то и раздавать уже нечего.</p>
+<div id="a1" data-art="1"><div class="card key st"><span class="tag">Заметь главное</span><p>Каждый получит свою квоту, округлённую вниз или вверх. У кого вышла целая квота, тот получит ровно её.</p></div></div>
 <h3 class="st">Разбор. Подзорные трубы</h3>
 <div class="card task st"><span class="tag">Задача</span><p>Три пиратских экипажа делят подзорные трубы методом наибольших остатков:</p><ul class="st"><li>В экипажах 13, 9 и 2 пирата, всего 24.</li><li>Сначала труб было 6.</li><li>Потом нашли седьмую и начали делёж заново.</li></ul><p>Сколько труб получит каждый экипаж в первый раз и сколько во второй?</p></div>
-<p class="st"><b>Как считать без длинных дробей.</b> Квота первого экипажа при 6 трубах — это <code>13 · 6 : 24</code>. Делим с остатком: частное — целая часть квоты. Дробная часть — остаток, делённый на 24. Делитель у всех один, поэтому дробные части можно сравнивать прямо по остаткам. Отсюда и название метода.</p>
+<p class="st"><b>Как считать без длинных дробей.</b> Квота первого экипажа при 6 трубах — это <code>13 · 6 : 24</code>. Делим с остатком: частное — целая часть квоты. Дробная часть — остаток, делённый на 24. Например, частное 3 и остаток 6 дадут квоту <code>3 + <span class="fr"><span class="fn">6</span><span class="fd">24</span></span></code>. Делитель у всех один, поэтому дробные части можно сравнивать прямо по остаткам. Отсюда и название метода.</p>
 <p class="st"><b>Шесть труб:</b></p>
 <ul class="st"><li><code>13 · 6 = 78 = 24 · 3 + 6</code>;</li><li><code>9 · 6 = 54 = 24 · 2 + 6</code>;</li><li><code>2 · 6 = 12 = 24 · 0 + 12</code>.</li></ul>
 <p class="st">Целые части дают <code>3 + 2 + 0 = 5</code> труб. Шестая достаётся экипажу с самым большим остатком, 12. Это экипаж из двух пиратов.</p>
 <p class="st">Вышло 3, 2 и 1.</p>
+<p class="st">Прежде чем считать для семи труб, сделай прогноз. У двух пиратов уже есть одна труба. Уж её-то они сохранят?</p>
 <p class="st"><b>Семь труб:</b></p>
 <ul class="st"><li><code>13 · 7 = 91 = 24 · 3 + 19</code>;</li><li><code>9 · 7 = 63 = 24 · 2 + 15</code>;</li><li><code>2 · 7 = 14 = 24 · 0 + 14</code>.</li></ul>
 <p class="st">Целые части снова дают 5 труб, остались две. Самые большие остатки 19 и 15 — у двух больших экипажей.</p>
@@ -370,19 +375,161 @@
 <p class="st"><b>Ответ на задачу:</b> сначала 3, 2 и 1 труба; после находки 4, 3 и 0.</p>
 <h3 class="st">Труб стало больше, а у маленьких отобрали</h3>
 <p class="st">Нашли <b>лишнюю</b> трубу, никто не ушёл и не пришёл, а маленький экипаж <b>потерял</b> свою единственную. Ошибки в счёте нет. Это <b>парадокс Алабамы</b>.</p>
-<p class="st"><b>Откуда он берётся?</b> Посмотрим, как меняются остатки, когда добавляют одну трубу. К произведению прибавляется число пиратов. Ни один остаток при этом не дошёл до 24, поэтому целые части не изменились, а остаток вырос на столько же:</p>
+<p class="st"><b>Откуда он берётся?</b> Посмотрим, как меняются остатки, когда добавляют одну трубу. Например, <code>13 · 7 = 13 · 6 + 13</code>. К каждому произведению прибавилось число пиратов в этом экипаже. Ни один остаток при этом не дошёл до 24, поэтому целые части не изменились, а остаток вырос на столько же:</p>
 <div class="st"><div class="tw"><table>
 <tr><th>экипаж</th><th>остаток при 6 трубах</th><th>прибавилось</th><th>остаток при 7 трубах</th></tr>
 <tr><td>13 пиратов</td><td>6</td><td>13</td><td>19</td></tr>
 <tr><td>9 пиратов</td><td>6</td><td>9</td><td>15</td></tr>
 <tr><td>2 пирата</td><td>12</td><td>2</td><td>14</td></tr>
 </table></div></div>
-<p class="st">У маленького экипажа остаток тоже вырос. Но у больших он растёт быстрее, и оба его обогнали. Седьмая труба ушла одному большому экипажу, а шестую перехватил другой.</p>
-<figure><svg viewBox='0 0 440 218' width='440' height='218' font-family='inherit' font-size='15' style='max-width:440px'><text x='110' y='38' text-anchor='end' fill='var(--ink)' font-size='17'>13 пиратов</text><rect x='120' y='14' width='78' height='36' rx='0' fill='#5d6b7c' stroke='#5d6b7c' stroke-width='1.5' fill-opacity='0.4'/><rect x='198' y='14' width='169' height='36' rx='0' fill='#5ba8f5' stroke='#5ba8f5' stroke-width='1.5' fill-opacity='0.35'/><text x='159.0' y='38' text-anchor='middle' fill='var(--ink)' font-size='18' font-weight='700'>6</text><text x='282.5' y='38' text-anchor='middle' fill='#5ba8f5' font-size='17' font-weight='700'>+13</text><text x='377' y='39' text-anchor='start' fill='#5fd38d' font-size='19' font-weight='700'>19</text><text x='110' y='90' text-anchor='end' fill='var(--ink)' font-size='17'>9 пиратов</text><rect x='120' y='66' width='78' height='36' rx='0' fill='#5d6b7c' stroke='#5d6b7c' stroke-width='1.5' fill-opacity='0.4'/><rect x='198' y='66' width='117' height='36' rx='0' fill='#5ba8f5' stroke='#5ba8f5' stroke-width='1.5' fill-opacity='0.35'/><text x='159.0' y='90' text-anchor='middle' fill='var(--ink)' font-size='18' font-weight='700'>6</text><text x='256.5' y='90' text-anchor='middle' fill='#5ba8f5' font-size='17' font-weight='700'>+9</text><text x='325' y='91' text-anchor='start' fill='#5fd38d' font-size='19' font-weight='700'>15</text><text x='110' y='142' text-anchor='end' fill='var(--ink)' font-size='17'>2 пирата</text><rect x='120' y='118' width='156' height='36' rx='0' fill='#f0a83c' stroke='#f0a83c' stroke-width='1.5' fill-opacity='0.4'/><rect x='276' y='118' width='26' height='36' rx='0' fill='#5ba8f5' stroke='#5ba8f5' stroke-width='1.5' fill-opacity='0.35'/><text x='198.0' y='142' text-anchor='middle' fill='var(--ink)' font-size='18' font-weight='700'>12</text><text x='289.0' y='142' text-anchor='middle' fill='#5ba8f5' font-size='17' font-weight='700'>+2</text><text x='312' y='143' text-anchor='start' fill='#f2686c' font-size='19' font-weight='700'>14</text><text x='120' y='186' text-anchor='start' fill='var(--muted)' font-size='16'>при 6 трубах первый — маленький экипаж,</text><text x='120' y='206' text-anchor='start' fill='var(--muted)' font-size='16'>при 7 он уже третий</text></svg><figcaption>Седьмая труба прибавила каждому остатку столько, сколько в экипаже людей.</figcaption></figure>
+<p class="st">У маленького экипажа остаток тоже вырос. Но у больших на этот раз он вырос быстрее, и оба обогнали маленький экипаж. Одному досталась новая труба, а второй перехватил ту, которая раньше была у двух пиратов.</p>
+<figure class="fx"><svg viewBox='0 0 440 222' width='440' height='222' font-family='inherit' font-size='15' style='max-width:440px'><text x='110' y='38' text-anchor='end' fill='var(--ink)' font-size='17'>13 пиратов</text><rect x='120' y='14' width='78' height='36' rx='0' fill='#5d6b7c' stroke='#5d6b7c' stroke-width='1.5' fill-opacity='0.4'/><text x='159.0' y='38' text-anchor='middle' fill='var(--ink)' font-size='18' font-weight='700'>6</text><g class='fi' style='--d:0.8s'><rect x='198' y='14' width='169' height='36' rx='0' fill='#5ba8f5' stroke='#5ba8f5' stroke-width='1.5' fill-opacity='0.35'/><text x='282.5' y='38' text-anchor='middle' fill='#5ba8f5' font-size='16' font-weight='700'>+13</text></g><g class='fi' style='--d:2.8s'><text x='377' y='39' text-anchor='start' fill='#5fd38d' font-size='19' font-weight='700'>19</text></g><text x='110' y='90' text-anchor='end' fill='var(--ink)' font-size='17'>9 пиратов</text><rect x='120' y='66' width='78' height='36' rx='0' fill='#5d6b7c' stroke='#5d6b7c' stroke-width='1.5' fill-opacity='0.4'/><text x='159.0' y='90' text-anchor='middle' fill='var(--ink)' font-size='18' font-weight='700'>6</text><g class='fi' style='--d:1.4s'><rect x='198' y='66' width='117' height='36' rx='0' fill='#5ba8f5' stroke='#5ba8f5' stroke-width='1.5' fill-opacity='0.35'/><text x='256.5' y='90' text-anchor='middle' fill='#5ba8f5' font-size='16' font-weight='700'>+9</text></g><g class='fi' style='--d:2.8s'><text x='325' y='91' text-anchor='start' fill='#5fd38d' font-size='19' font-weight='700'>15</text></g><text x='110' y='142' text-anchor='end' fill='var(--ink)' font-size='17'>2 пирата</text><rect x='120' y='118' width='156' height='36' rx='0' fill='#f0a83c' stroke='#f0a83c' stroke-width='1.5' fill-opacity='0.4'/><text x='198.0' y='142' text-anchor='middle' fill='var(--ink)' font-size='18' font-weight='700'>12</text><g class='fi' style='--d:2.0s'><rect x='276' y='118' width='26' height='36' rx='0' fill='#5ba8f5' stroke='#5ba8f5' stroke-width='1.5' fill-opacity='0.35'/><text x='289.0' y='142' text-anchor='middle' fill='#5ba8f5' font-size='16' font-weight='700'>+2</text></g><g class='fi' style='--d:2.8s'><text x='312' y='143' text-anchor='start' fill='#f2686c' font-size='19' font-weight='700'>14</text></g><text x='220' y='184' text-anchor='middle' fill='#f0a83c' font-size='16'>При 6 трубах впереди два пирата.</text><g class='fi' style='--d:3.3s'><text x='220' y='209' text-anchor='middle' fill='var(--muted)' font-size='16'>При 7 трубах их обогнали оба экипажа.</text></g></svg><figcaption>Синим показано, на сколько вырос каждый остаток. На этот раз ни у кого не набралось полных 24.</figcaption></figure>
+<p class="st">А если прибавить восьмую трубу? У первого экипажа <code>19 + 13 = 32</code>. Собрались полные 24, поэтому целая часть выросла с 3 до 4, а новый остаток всего <code>32 − 24 = 8</code>. Остатки не всегда растут.</p>
+<details class="card spoiler st"><summary>Опыт · Сколько труб у маленького экипажа</summary><p class="st">Сравни делёж шести, семи и восьми труб. Вернётся ли маленькому экипажу его труба? Доберись до двенадцати и выясни, зачем заранее договариваться о жребии.</p><figure class="experiment" data-lab="delezh-04"><style>
+  /* Необязательный опыт */
+  details.spoiler.opyt{border-left-color:var(--blue)}
+  details.opyt>summary{color:#8fc5ff}
+  figure.experiment{margin:0;padding:0;background:transparent}
+  .lab{font:16px/1.5 var(--sans);color:var(--ink);margin:15px auto 0;max-width:830px}
+  .lab .row,.lab .foot{display:flex;align-items:center;justify-content:center;gap:9px;flex-wrap:wrap;margin-top:12px}
+  .lab button,.lab input{accent-color:var(--blue);font:inherit;cursor:pointer}
+  .lab button{border-radius:8px;background:#1a2738;color:var(--ink);border:1px solid #405672;min-width:42px;min-height:39px;padding:6px 12px}
+  .lab button:not(:disabled):hover{border-color:#9fcfff;background:#243a56}
+  .lab button[aria-pressed=true],.lab .blue{background:#183856;border-color:var(--blue);color:#a6d6ff}
+  .lab button:disabled{opacity:.5;cursor:default}
+  .lab :focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+  .lab .row>b{min-width:78px}
+  .lab input[type=range]{width:min(350px,50%)}
+  .lab .foot{border-top:1px solid #304053;padding-top:12px;margin-top:17px;justify-content:space-between}
+  .lab output{flex:1;color:#cddcec;font-size:16px}
+  .lab .ok,.lab .foot .ok{color:var(--green)}
+  .lab .gold,.lab button.gold[aria-pressed=true]{background:#372a15;border-color:var(--gold);color:#ffc367}
+  .lab .reset{color:#c0cfde;background:none;font-size:14px;min-height:34px}
+  .lab .notelet{font-size:14px;color:#b6c6d6;text-align:center;margin-top:8px}
+  .lab .math{text-align:center;margin-top:12px;font:19px/1.55 var(--mono);font-variant-numeric:tabular-nums}
+  .lab .tile{display:inline-grid;place-items:center;border:1px solid #59728a;border-radius:7px;min-width:46px;padding:7px 12px;font:20px var(--mono)}
+  .lab svg{display:block;margin:12px auto 0;width:100%;max-width:570px}
+  .lab svg text:not([fill]){fill:var(--ink)}
+  @media (prefers-reduced-motion:no-preference){
+    .lab button,.lab rect,.lab g{transition:background-color .16s,transform .32s,opacity .25s,height .32s,width .32s,y .32s,x .32s}
+  }
+
+</style><div class="lab"></div><script>
+(() => {
+'use strict';
+const figure = document.currentScript.closest('figure');
+const panel = figure.closest('details');
+panel.classList.add('opyt');
+const lab = figure.querySelector('.lab');
+
+function setup(markup, reset) {
+  lab.innerHTML = markup + '<div class="foot"><output aria-live="polite" aria-atomic="true"></output>' +
+    '<button type="button" class="reset">Сначала</button></div>';
+  lab.querySelector('.reset').onclick = reset;
+  reset();
+}
+const get = selector => lab.querySelector(selector);
+const all = selector => Array.from(lab.querySelectorAll(selector));
+function say(message, correct = false) {
+  const out = get('output');
+  out.textContent = message;
+  out.classList.toggle('ok', correct);
+}
+function buttons(values, label, click) {
+  const row = document.createElement('div');
+  row.className = 'row';
+  row.setAttribute('role', 'group');
+  row.setAttribute('aria-label', label);
+  values.forEach((value, i) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.textContent = value;
+    b.onclick = () => click(i, b);
+    row.append(b);
+  });
+  return row;
+}
+function slider(label, min, max, update) {
+  const wrap = document.createElement('div');
+  wrap.className = 'row';
+  wrap.innerHTML = '<b></b><button type="button" aria-label="Уменьшить">−</button>' +
+    '<input type="range"><button type="button" aria-label="Увеличить">+</button>';
+  const bar = wrap.querySelector('input');
+  bar.setAttribute('aria-label', label);
+  bar.min = min;
+  bar.max = max;
+  function set(n) {
+    bar.value = n;
+    const value = bar.valueAsNumber;
+    wrap.querySelector('b').textContent = label + ' = ' + value;
+    wrap.querySelector('button').disabled = value === min;
+    wrap.lastChild.disabled = value === max;
+    update(value);
+  }
+  bar.oninput = () => set(bar.value);
+  wrap.querySelector('button').onclick = () => set(bar.valueAsNumber - 1);
+  wrap.lastChild.onclick = () => set(bar.valueAsNumber + 1);
+  lab.prepend(wrap);
+  return set;
+}
+function mark(b, active) {
+  b.setAttribute('aria-pressed', String(active));
+}
+
+const crews = [13,9,2];
+const people = crews.reduce((s,n) => s+n);
+let tubes, winner, setTubes;
+function draw() {
+  const base = crews.map(n => Math.floor(n*tubes/people));
+  const rem = crews.map(n => (n*tubes)%people);
+  const used = base.reduce((s,n) => s+n);
+  const left = tubes - used;
+  const order = [0,1,2].sort((a,b) => rem[b]-rem[a] || Number(b===winner)-Number(a===winner) || a-b);
+  const tie = left > 0 && rem[order[left-1]] === rem[order[left]];
+  get('.lot').hidden = !tie;
+  all('.lot button').forEach((b,i) => mark(b,winner===i));
+  const extra = crews.map((_,i) => Number(order.indexOf(i)<left));
+  const got = base.map((n,i) => n + extra[i]);
+  get('.math').textContent = 'Осталось раздать ' + tubes + ' − ' + used + ' = ' + left;
+  get('tbody').innerHTML = crews.map((n,i) =>
+      '<tr><th scope="row">' + n + '</th><td>' + n + ' · ' + tubes + ' = ' + people + ' · ' + base[i] + ' + ' + rem[i] +
+      '</td><td style="min-width:155px"><div style="background:linear-gradient(to right,' +
+      (extra[i] ? '#704c20' : '#254164') + ' ' + rem[i]*100/people + '%,transparent 0);padding:0 5px">' +
+      rem[i] + ' из ' + people + '</div></td><td>' + base[i] + '</td><td' +
+      (extra[i] ? ' class="gold"' : '') + '>+' + extra[i] + '</td><td class="blue"><b>' + got[i] + '</b></td></tr>'
+  ).join('');
+  const notes = {
+    6:'У маленького экипажа самый большой остаток. Вся добавка его!',
+    7:'Теперь два остатка обогнали 14. Маленькому экипажу не досталось ни одной трубы.',
+    8:'Первый экипаж набрал целую четвёртую трубу. У маленького экипажа снова самый большой остаток.',
+    12:'Два остатка по 12, а раздать надо одну трубу. Проверь оба исхода жребия.',
+    18:'Два остатка по 18. Труб для добавки хватило обоим экипажам, жребий не нужен.',
+    24:'Все квоты целые. Каждому пирату досталась одна труба.'
+  };
+  say(notes[tubes] || 'Проверка. ' + got.join(' + ') + ' = ' + tubes +
+    '. Сравни остатки в третьем столбце.', tubes === 8);
+}
+setup('<style>[data-lab="delezh-04"] th {color:#c2d2e8;font-size:15px}</style>' +
+  '<div class="math"></div><div class="lot" hidden><div class="notelet">Кому выпала добавка?</div></div>' +
+  '<div class="tw"><table style="margin:auto"><thead><tr><th>Пиратов</th><th>Деление с остатком</th><th>Остаток</th>' +
+  '<th>Сразу</th><th>Добавка</th><th>Всего</th></tr></thead><tbody></tbody></table></div>' +
+  '<div class="notelet">Длина полоски показывает дробную часть квоты. Золотым выделены добавки и те остатки, за которые их дали.</div>', () => {
+    if (!setTubes) {
+      get('.lot').append(buttons(['13 пиратам','9 пиратам'],'Исход жребия',i => {winner=i; draw();}));
+      setTubes = slider('Число труб',1,24,n => {tubes=n; draw();});
+    }
+    winner=0;
+    setTubes(6);
+  });
+
+})();
+</script></figure></details>
 <p class="st">Имя парадоксу дал настоящий случай. В США места в палате представителей делят между штатами по числу жителей. После переписи 1880 года посчитали, сколько мест выйдет у каждого штата при разном размере палаты. При 299 местах штату Алабама полагалось 8, а при 300 — только 7.</p>
-<p class="st">Придуманы и другие правила, в которых такого не бывает. Но у одного из самых известных своя странность: группе с квотой 5,3 оно может дать не 5 и не 6 вещей, а 7.</p>
-<div id="a1" data-art="1"><div class="card wrong st"><span class="tag">Типичная ошибка №1</span><p>отдавать добавку самой большой группе. При 6 трубах добавка ушла экипажу из двух пиратов: смотрят на остаток, а не на число людей.</p></div></div>
-<div id="a2" data-art="2"><div class="card wrong st"><span class="tag">Типичная ошибка №2</span><p>давать добавку всем, у кого дробная часть не меньше половины. В лагере с квотами 3,7, 3,6 и 2,7 таких трое, а лишних мест два.</p></div></div>
+<p class="st">А можно ли придумать правило, при котором найденная труба никогда не отнимет у пиратов старую? Можно. Например, сохранить все прежние выдачи и каждый раз решать только судьбу новой трубы. Но и у такого способа бывают свои странности.</p>
+<p class="st"><b>★</b> Вот одно такое правило. Раздаём вещи по одной. Для каждой группы считаем <code>число людей : (число уже полученных вещей + 1)</code>. Так мы узнаём, сколько людей придётся на одну вещь, если следующую отдать этой группе. Отдаём её группе с самым большим результатом. При ничьей бросаем жребий. Могут ли так группе с квотой 5,3 достаться целых 7 вещей?</p>
+<details class="card spoiler st"><summary>Ответ к ★</summary><p class="st">Да. Возьми 10 вещей и девять групп по 53, 9, 8, 7, 6, 6, 5, 4 и 2 человека. Всего 100, так что квота первой группы <code>53 · 10 : 100 = 5,3</code>.</p><p class="st">Сначала у первой группы получается <code>53 : 1</code>, потом <code>53 : 2</code>, и так до <code>53 : 5</code>. Все пять чисел больше 9. Поэтому первые пять вещей достаются ей. Теперь <code>53 : 6</code> уже меньше 9, но больше 8. Шестую вещь получает вторая группа. Для следующей вещи у неё будет уже <code>9 : 2</code>.</p><p class="st">Седьмую вещь получает первая группа, ведь <code>53 : 6 &gt; 8</code>. Восьмую — третья, ведь <code>8 &gt; 53 : 7</code>. Девятую — снова первая, ведь <code>53 : 7 &gt; 7</code>. Десятую получает четвёртая, ведь <code>7 &gt; 53 : 8</code>. Сосчитай вещи у первой группы. Их действительно семь!</p></details>
+<div id="a2" data-art="2"><div class="card wrong st"><span class="tag">Типичная ошибка №1</span><p>отдавать добавку самой большой группе. При 6 трубах добавка ушла экипажу из двух пиратов: смотрят на остаток, а не на число людей.</p></div></div>
+<div id="a3" data-art="3"><div class="card wrong st"><span class="tag">Типичная ошибка №2</span><p>давать добавку всем, у кого дробная часть не меньше половины. В лагере с квотами 3,7, 3,6 и 2,7 таких трое, а лишних мест два.</p></div></div>
 <hr>
 <div class="pager"><a href="05-glava-3-veschi-kotorye-nelzya-razrezat.html">← Глава 3. Вещи, которые нельзя разрезать</a><a href="07-glava-5-odni-byulleteni-raznye-pobediteli.html">Глава 5. Одни бюллетени, разные победители →</a></div>
 </main>

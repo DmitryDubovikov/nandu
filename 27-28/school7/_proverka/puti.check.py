@@ -22,7 +22,8 @@ def ok(cond, label):
 
 
 def zad(k):
-    return re.search(r'\*\*%s\*\* (.*)' % re.escape(k), USL).group(1)
+    m = re.search(r'\*\*%s\*\*(.*?)(?=\n\*\*\d\.\d\*\*|\n---|$)' % re.escape(k), USL, re.S)
+    return re.sub(r'\s+', ' ', m.group(1)).strip()
 
 
 def otv(k):
@@ -201,6 +202,14 @@ L, P = best(G, 'А', 'И')
 ok(L == 4 and set(P) == {'АБДЖИ', 'АГЕЗИ'}, 'гл.1 перелёты')
 ok({v: d(G, 'А', v) for v in G} == dict(А=0, Б=1, В=1, Г=1, Д=2, Е=2, Ж=3, З=3, И=4), 'гл.1 волны')
 ok(walk(U(s), 'АБДЕЗИ')[0] == 5, 'гл.1 путь из 5')
+ok('Всего три — в Б, Д и Ж.' in glava(1) and L - 1 == 3, 'гл.1 пересадки')
+flights = U(s)
+ok(all(d(adj([e for e in flights if e != cut]), 'А', 'И') == 4 for cut in flights),
+   'гл.1 одного отменённого рейса мало')
+ok(d(adj([e for e in flights if e[:2] not in [('Б', 'Д'), ('З', 'И')]]), 'А', 'И') == 5,
+   'гл.1 два рейса — пять перелётов')
+arrow = adj(list(zip('АБВГД', 'БВГДЕ')) + [('Е', 'Б')], True)
+ok(d(arrow, 'А', 'Е') == 5 and d(arrow, 'А', 'Б') == 1, 'гл.1 убывающие пометки по стрелке')
 fin = {2: 0}
 for k in range(1, 5):                       # все последовательности нажатий длины k
     for keys in product('xm', repeat=k):
@@ -221,6 +230,11 @@ G = adj(E)
 dist = {v: d(G, 'А', v) for v in sorted(G)}
 ok(dist == dict(А=0, Б=6, В=9, Г=7, Д=10, Е=15, Ж=20), 'гл.2 расстояния')
 ok(best(G, 'А', 'Ж') == (20, ['АБГДЖ']), 'гл.3 путь')
+ok(all(abs(dist[a]-dist[b]) <= w for a,b,w in E), 'гл.2 проверка пометок по рёбрам')
+for length in range(1, 19):
+    variant = adj([(a, b, length if a+b == 'ГЖ' else w) for a,b,w in E])
+    ok(d(variant, 'А', 'Ж') == min(7 + length, 20), 'гл.2 опыт, дорога Г–Ж')
+    ok(d(variant, 'А', 'В') == 9 and d(variant, 'А', 'Д') == 10, 'гл.2 опыт, соседи Г')
 ok(walk(E, 'АБГЖ')[0] == 21 and min(len(p) for _, p in paths(G, 'А', 'Ж')) == 4, 'гл.2 три дороги')
 # таблица пометок: пометка = самый короткий путь, у которого все промежуточные сёла закрыты
 order, table = 'АБГВДЕЖ', {}
@@ -259,11 +273,22 @@ G3 = adj(E3)
 ok([d(G3, 'А', v) for v in 'БВГДЕ'] == [4, 6, 9, 10, 11], 'гл.3 пометки')
 ok([len(best(G3, 'А', v)[1]) for v in 'БВГДЕ'] == [1, 2, 3, 2, 5], 'гл.3 число путей')
 ok(all(dash(p) in glava(3) for p in best(G3, 'А', 'Е')[1]), 'гл.3 все пути выписаны')
+for length in range(1, 7):
+    variant = adj([(a, b, length if a+b == 'ГЕ' else w) for a,b,w in E3])
+    distance, ways = best(variant, 'А', 'Е')
+    ok((distance, len(ways)) == ((10, 3) if length == 1 else (11, 5) if length == 2 else (11, 2)),
+       'гл.3 опыт, расстояние и число путей')
+zero = [('А', 'Б', 4), ('Б', 'В', 0)]
+for path in ('АБ', 'АБВБ', 'АБВБВБ'):
+    ok(dash(path) in glava(3) and walk(zero, path)[0] == 4, 'гл.3 повторы с нулевой длиной')
 
 # гл. 4
 N = nets(E)
 ok(sum(e[2] for e in E) == 88 and N[0][0] == 28 and N[1][0] > 28, 'гл.4 сеть 28')
 ok(N[0][1] == sorted(['БГ', 'ВГ', 'ГД', 'АБ', 'ВЕ', 'ЕЖ']), 'гл.4 состав')
+for length, count in [(2, 1), (3, 2)]:
+    triangle = nets([('А', 'Б', 2), ('Б', 'В', length), ('А', 'В', 3)])
+    ok(sum(price == triangle[0][0] for price, _ in triangle) == count, 'гл.4 одинаковые длины')
 T = adj([e for e in E if e[0] + e[1] in N[0][1]])
 ok(paths(T, 'А', 'Ж') == [(25, 'АБГВЕЖ')], 'гл.4 вдоль кабеля')
 used = {frozenset(p[i:i + 2]) for v in 'БВГДЕЖ' for p in best(G, 'А', v)[1] for i in range(len(p) - 1)}
@@ -279,6 +304,8 @@ ok('ЕЖ' in nets(E5)[0][1] and sorted(E5, key=lambda e: e[2])[4][:2] == ('Е', 
 # гл. 5
 K = [('О', 'С'), ('О', 'С'), ('О', 'Ю'), ('О', 'Ю'), ('О', 'В'), ('С', 'В'), ('Ю', 'В')]
 ok(deg(K) == dict(О=5, С=3, Ю=3, В=3) and not euler(K), 'гл.5 мосты')
+two = list(combinations('АБВ', 2)) + list(combinations('ГДЕ', 2))
+ok(set(deg(two).values()) == {2} and not euler(two), 'гл.5 два треугольника')
 F = U('А–Б, А–В, Б–В, Б–Г, В–Г, Г–Д, Г–Е, Д–Е')
 ok('А–Б, А–В, Б–В, Б–Г, В–Г, Г–Д, Г–Е, Д–Е' in glava(5), 'гл.5 список')
 ok(euler(F) == {('Б', 'В'), ('В', 'Б')} and deg(F) == dict(А=2, Б=3, В=3, Г=4, Д=2, Е=2), 'гл.5 росчерк')
@@ -300,6 +327,14 @@ ok([d(G, *x) for x in ('ГД', 'ЕЖ', 'ГЕ', 'ДЖ', 'ГЖ', 'ДЕ')] == [3, 9
 XK = dict(К=0, Л=3, М=5, Н=8)
 pk = lambda *p: sum(abs(XK[a] - XK[b]) for a, b in p)
 ok((pk('ЛМ', 'КН'), pk('КЛ', 'МН'), pk('КМ', 'ЛН')) == (10, 6, 10), 'гл.6 вдоль дороги')
+side = W(glava(6).split('Длины участков ')[1].split('.')[0]) + [('Л', 'Р', 5), ('Р', 'М', 5)]
+ok('объезд через Р длиной `5 + 5 = 10`' in glava(6) and
+   deg(side) == dict(К=1, Л=3, М=3, Н=1, Р=2), 'гл.6 контрпример с четырьмя нечётными вершинами')
+side_map = adj(side)
+ok(all(pk((a,b)) == d(side_map,a,b) for a,b in combinations(XK, 2)), 'гл.6 объезд сохраняет расстояния')
+ok(postman(side)[0] == sum(w for _,_,w in side) + 6, 'гл.6 самый короткий повтор')
+ok([best(G, *p)[1] for p in ('ГЖ','ДЕ')] == [['ГДЖ'], ['ДГЕ']], 'гл.6 общий участок Г–Д')
+ok(postman(E, 'А', back=False)[0] > 91, 'гл.6 заданный старт')
 
 # гл. 7
 D7 = {}
@@ -315,6 +350,8 @@ for k, v in ((5, '12'), (10, '181 440'), (15, '43 589 145 600'), (20, '60 822 55
     ok(f'{factorial(k - 1) // 2:,}'.replace(',', ' ') == v and f'| {k} | {v} |' in glava(7), f'гл.7 {k} городов')
 ok(len({min(q, q[::-1]) for q in permutations(range(7))}) == factorial(7) // 2, '(n − 1)! : 2 при n = 8')
 ok(11.5 < factorial(14) / 2e6 / 3600 < 12.5 and 1900 < factorial(19) / 2e6 / 3600 / 24 / 365.25 < 1950, 'гл.7 время')
+ok('`3 + 4 + 5 = 12`' in glava(7) and '`9 + 4 + 3 = 16`' in glava(7)
+   and 3+4+5 == 12 < 16 == 9+4+3, 'гл.7 разная цена направлений')
 
 # ================= РЕШЕБНИК =================
 G = adj(U(zad('1.1')))
@@ -338,6 +375,7 @@ def spread(s):
 
 
 ok(spread('А') == (4, {'Е'}), '1.3 из А')
+ok(best(G, 'А', 'Е') == (4, ['АБВГЕ']) and 'А–Б–В–Г–Е' in otv('1.3'), '1.3 середина пути')
 ok({v: spread(v)[0] for v in G if spread(v)[0] <= 2} == {'В': 2}, '1.3 центр')
 ok(max(len(G[v]) for v in G) == len(G['Б']) == 4, '1.3 друзья')
 says('1.3', '`4` минуты', 'узнает Е', 'суслику В')
@@ -361,6 +399,10 @@ for ws in product((0, 1, 2, 3, 4, 9), repeat=6):
         vals[v].add(H[v])
 ok(vals == {'В': {5}, 'Г': {6, 7, 8, 9}, 'Д': {6, 7}}, '2.3')
 says('2.3', '`5` км', '`6`, `7`, `8` или `9`')
+example = W(otv('2.3').split('Возьмём пять дорог ')[1].split('.')[0])
+for length in range(4):
+    variant = adj(example + ([('В', 'Г', length)] if length else []))
+    ok([d(variant, 'А', v) for v in 'БВГД'] == [2, 5, 5+length if length else 9, 7], '2.3 четыре карты')
 
 s = zad('3.1')
 G = adj(W(s.split('Пометки')[0]))
@@ -394,6 +436,7 @@ says('4.3', '`23`', '`5` сундуков', 'Г–Д за 6')
 
 E = U(zad('5.1'))
 ok(euler(E) == {('Б', 'Д'), ('Д', 'Б')} and len(E) == 9, '5.1')
+ok([deg(E)[v] for v in 'АБВГДЕ'] == [2,3,4,4,3,2], '5.1 степени')
 es = walk(E, 'БАВБГВДГЕД')[1]
 ok(len(es) == len(set(es)) == 9 and 'Б–А–В–Б–Г–В–Д–Г–Е–Д' in otv('5.1'), '5.1 путь')
 R = [('двор', 'кухня'), ('двор', 'зал'), ('двор', 'зал'), ('кухня', 'зал'), ('кухня', 'спальня'), ('кухня', 'чулан'), ('спальня', 'зал'), ('зал', 'чулан')]
@@ -420,6 +463,7 @@ E = W(zad('6.3'))
 l, e = postman(E, None, back=False)
 ok(sum(x[2] for x in E) == 47 and l == 51 and e == {('Б', 'В'), ('В', 'Б')} and not euler(E), '6.3')
 ok({v for v, k in deg(E).items() if k % 2} == set('АБВГ'), '6.3 нечётные')
+ok([d(adj(E),a,b) for a,b in combinations('АБВГ',2)] == [6,6,4,5,9,9], '6.3 расстояния в парах')
 says('6.3', '`51`', 'в Б и закончит в В')
 
 D = adj(W(zad('7.1')))
@@ -444,12 +488,16 @@ while front:
 for k in range(1, 6):
     ok(f'{k} — ' + ', '.join(lev[k]) in otv('8.1'), f'8.1 волна {k}: {lev[k]}')
 ok('d1' in lev[5] and 'd4' in lev[2] and lev[6] == [], '8.1')
+ride = re.findall(r'[a-d][1-4]', otv('8.1').split('Пример пути — ')[1].split('.')[0])
+ok(len(ride) == 6 and ride[0] == 'a1' and ride[-1] == 'd1' and all(
+    sorted(abs(ord(i)-ord(j)) for i,j in zip(a,b)) == [1,2] for a,b in zip(ride,ride[1:])), '8.1 ход за ходом')
 E = W(zad('8.2'))
 G = adj(E)
 N = nets(E)
 ok(best(G, 'А', 'Е') == (15, ['АБГДЕ']) and N[0] == (19, sorted(['ДЕ', 'БГ', 'ГД', 'ВГ', 'АВ'])), '8.2 1–2')
 ok(sum(e[2] for e in E) == 60 and all(postman(E, s)[0] == 66 for s in 'АБВГДЕ') and best(G, 'Б', 'Д') == (6, ['БГД']), '8.2 3')
 says('8.2', '`15`', '`19`', '`66`')
+ok([d(G, 'А', v) for v in 'ВБГДЕ'] == [7,8,10,14,15], '8.2 порядок закрытия')
 B = re.findall(r'(\d)–(\d)', zad('8.3'))
 ok(len(B) == 7 and euler(B) == {('5', '6'), ('6', '5')}, '8.3 концы')
 ok([b for b in B if any(s == f for s, f in euler([x for x in B if x != b]))] == [('5', '6')], '8.3 кольцо')
